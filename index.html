@@ -157,6 +157,48 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .chat-input-row button{flex:0 0 auto;min-height:44px}
 .chat-hint{color:#f0c987;font-size:.82rem;min-height:1.2em;margin-top:6px;line-height:1.4}
 #chatJumpBtn{position:relative}
+
+/* Speech bubbles over the sender's seat. The layer sits inside the table
+   but outside #seats, so seat re-renders never wipe a live bubble.
+   pointer-events:none throughout: a bubble never blocks the board, the
+   pot, or the bet buttons. The high z-index keeps a bubble readable even
+   where the sticky action bar or the chat dock overlap the table edge
+   (the bottom seat on phones); it fades out on its own in ~4s. */
+.bubbles{position:absolute;inset:0;z-index:70;pointer-events:none}
+.chat-bubble{position:absolute;--bo:74px;width:max-content;max-width:min(216px,54vw);
+  transform:translate(-50%,calc(-100% - var(--bo)));pointer-events:none}
+.chat-bubble.align-left{transform:translate(-14%,calc(-100% - var(--bo)))}
+.chat-bubble.align-right{transform:translate(-86%,calc(-100% - var(--bo)))}
+.chat-bubble.below{transform:translate(-50%,var(--bo))}
+.chat-bubble.below.align-left{transform:translate(-14%,var(--bo))}
+.chat-bubble.below.align-right{transform:translate(-86%,var(--bo))}
+.bubble-inner{position:relative;background:#fff8e6;color:#2a2110;border:2px solid var(--gold2);
+  border-radius:14px;padding:7px 11px 8px;box-shadow:0 10px 24px rgba(0,0,0,.45);
+  animation:bubble-pop .22s ease-out}
+.bubble-inner::after{content:"";position:absolute;left:50%;bottom:-8px;width:13px;height:13px;
+  background:#fff8e6;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);
+  border-bottom-right-radius:3px;transform:translateX(-50%) rotate(45deg)}
+.chat-bubble.below .bubble-inner::after{bottom:auto;top:-8px;border-right:0;border-bottom:0;
+  border-left:2px solid var(--gold2);border-top:2px solid var(--gold2);
+  border-bottom-right-radius:0;border-top-left-radius:3px}
+.chat-bubble.align-left .bubble-inner::after{left:16%}
+.chat-bubble.align-right .bubble-inner::after{left:84%}
+.bubble-name{font-size:.72rem;font-weight:900;color:#8a6414;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble-text{font-size:.98rem;font-weight:700;line-height:1.45;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bubble-text.big-emoji{font-size:2.3rem;line-height:1.2;text-align:center}
+.bubble-inner.leaving{opacity:0;transition:opacity .35s ease}
+@keyframes bubble-pop{from{opacity:0;transform:scale(.75) translateY(6px)}
+  to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:640px){
+  .chat-bubble{--bo:58px;max-width:min(168px,56vw)}
+  .bubble-text{font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .bubble-inner{animation:none}
+  .bubble-inner.leaving{transition:none}
+}
 @media(max-width:900px){
   .chat-msgs{height:200px}
   /* sit above the sticky action bar so hand/bet/start buttons stay clear;
@@ -251,6 +293,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
             <div class="phase" id="phaseText">等待玩家加入…</div>
           </div>
           <div id="seats"></div>
+          <div id="bubbles" class="bubbles" aria-hidden="true"></div>
         </div>
 
         <div class="actionbar" id="actionbar">
@@ -343,7 +386,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.2</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.3</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -443,6 +486,7 @@ var soloMode=false;
 var CHAT_MAX_LEN=200;
 var chatCollapsed=true, chatUnread=0;
 var chatCooldown=false, chatHintTimer=null;
+var chatBubbles={}; /* playerId -> live speech bubble over that seat */
 
 function inviteUrl(){
   // Build the invite link from wherever this page is actually hosted
@@ -1075,7 +1119,9 @@ function hostChat(player,rawText){
   player._chatTimes=(player._chatTimes||[]).filter(function(t){return now-t<5000});
   if(player._chatTimes.length>=8)return "訊息送太快了，請稍等幾秒再聊";
   player._chatTimes.push(now);
-  var msg={playerId:player.id,name:player.name,text:text,ts:now};
+  /* seat travels with the broadcast so every client can anchor the
+     speech bubble to the sender's seat in its own rotated view */
+  var msg={playerId:player.id,name:player.name,seat:player.seat,text:text,ts:now};
   H.players.forEach(function(p){
     if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
   });
@@ -1141,6 +1187,76 @@ function appendChatMsg(msg){
   }else{
     scrollChatToBottom();
   }
+  /* Every live message also pops a speech bubble over the sender's seat,
+     so the whole table sees it without opening the chat panel. This is
+     the single arrival point for host, guest, and solo messages. */
+  showChatBubble(msg,text);
+}
+function clearChatBubbles(){
+  Object.keys(chatBubbles).forEach(function(id){
+    var b=chatBubbles[id];
+    clearTimeout(b.hideTimer);clearTimeout(b.removeTimer);
+    if(b.el.parentNode)b.el.parentNode.removeChild(b.el);
+  });
+  chatBubbles={};
+}
+function showChatBubble(msg,text){
+  var layer=$("bubbles");
+  if(!layer)return;
+  var key=String(msg.playerId||msg.name||"player");
+  /* Locate the sender in this client's rotated seat layout (I sit at the
+     bottom). Fall back to the top of the table if the seat is unknown,
+     e.g. a message arriving before the first state sync. */
+  var me=myViewPlayer();
+  var senderSeat=(typeof msg.seat==="number")?msg.seat:null;
+  if(senderSeat===null&&view){
+    var sp=view.players.find(function(p){return p.id===msg.playerId});
+    if(sp)senderSeat=sp.seat;
+  }
+  var x=50,y=15,below=true;
+  if(me&&senderSeat!==null){
+    var slot=(senderSeat-me.seat+MAX_PLAYERS)%MAX_PLAYERS;
+    x=SEAT_POS[slot][0];y=SEAT_POS[slot][1];
+    below=y<=10; /* top seats: hang the bubble below, toward the felt */
+  }
+  /* One bubble per player: a new message replaces the old one in place
+     and restarts its timer, so rapid messages never stack up. */
+  var entry=chatBubbles[key];
+  if(!entry){
+    var el=document.createElement("div");
+    var inner=document.createElement("div");
+    inner.className="bubble-inner";
+    var nameEl=document.createElement("div");
+    nameEl.className="bubble-name";
+    var textEl=document.createElement("div");
+    inner.appendChild(nameEl);
+    inner.appendChild(textEl);
+    el.appendChild(inner);
+    entry={el:el,inner:inner,nameEl:nameEl,textEl:textEl,hideTimer:null,removeTimer:null};
+    chatBubbles[key]=entry;
+    layer.appendChild(el);
+  }
+  clearTimeout(entry.hideTimer);
+  clearTimeout(entry.removeTimer);
+  entry.el.className="chat-bubble"+(below?" below":"")+
+    (x<=16?" align-left":(x>=84?" align-right":""));
+  entry.el.style.left=x+"%";
+  entry.el.style.top=y+"%";
+  entry.nameEl.textContent=String(msg.name||"玩家").slice(0,24)+
+    (msg.playerId===myPlayerId?"（你）":"");
+  entry.textEl.className="bubble-text"+(isEmojiOnly(text)?" big-emoji":"");
+  entry.textEl.textContent=text;
+  entry.inner.classList.remove("leaving");
+  entry.inner.style.animation="none";
+  void entry.inner.offsetWidth; /* restart the pop animation */
+  entry.inner.style.animation="";
+  entry.hideTimer=setTimeout(function(){
+    entry.inner.classList.add("leaving");
+    entry.removeTimer=setTimeout(function(){
+      if(entry.el.parentNode)entry.el.parentNode.removeChild(entry.el);
+      if(chatBubbles[key]===entry)delete chatBubbles[key];
+    },380);
+  },4000);
 }
 function scrollChatToBottom(){
   var box=$("chatMsgs");
@@ -1167,6 +1283,7 @@ function setChatCollapsed(collapsed){
   }
 }
 function resetChat(){
+  clearChatBubbles();
   var box=$("chatMsgs");
   box.textContent="";
   var empty=document.createElement("div");
@@ -1476,10 +1593,17 @@ $("chatSendBtn").addEventListener("click",submitChatInput);
 $("chatInput").addEventListener("keydown",function(e){
   if(e.key==="Enter"&&!e.isComposing){e.preventDefault();submitChatInput()}
 });
+/* Quick phrases and emoji send immediately on tap: they never fill the
+   input box and need no separate send button. The bubble pops as soon as
+   the host broadcast comes back (instant for host/solo). On phones the
+   open panel covers the table, so collapse it after sending to reveal
+   the bubble; on desktop the panel sits clear of the seats. */
 [$("quickRow"),$("emojiRow")].forEach(function(row){
   row.addEventListener("click",function(e){
     var btn=e.target.closest("button[data-chat-send]");if(!btn)return;
-    sendChatText(btn.dataset.chatSend);
+    if(sendChatText(btn.dataset.chatSend)&&
+       window.matchMedia&&window.matchMedia("(max-width:900px)").matches)
+      setChatCollapsed(true);
   });
 });
 $("chatHeadBtn").addEventListener("click",function(){setChatCollapsed(!chatCollapsed)});
