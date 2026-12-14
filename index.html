@@ -107,32 +107,32 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .phase{display:inline-block;margin-top:11px;color:#eef6e9;font-size:.94rem;font-weight:800;
   text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.55;white-space:pre-line;
   background:rgba(6,14,9,.5);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px 16px}
-/* Playing cards: corner index (rank over suit, both corners) + big centre
-   pip; J/Q/K get a framed serif letter, A an oversized pip. Font size on
-   .card drives every inner glyph, so each size class stays proportional. */
+/* Playing cards (v17, simplified): rank in the top-left corner only and
+   ONE big suit in the centre — no corner suits, no upside-down index.
+   J/Q/K keep crown + big letter + centre suit in a clean frame; A gets
+   an oversized pip. Font size on .card drives every inner glyph, so
+   each size class stays proportional. */
 .card{position:relative;width:63px;aspect-ratio:5/7;font-size:16px;flex:0 0 auto;
   background:linear-gradient(158deg,#fffef9 0%,#fdfaf0 55%,#f1ead8 100%);color:#191d26;
   border:1px solid #cfc6ab;border-radius:9px;font-weight:900;line-height:1;
   box-shadow:0 6px 14px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.75)}
 .card.red{color:#bf2233}
-.card .corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:1}
-.card .corner b{font-family:Georgia,"Times New Roman",serif;font-size:1.12em;font-weight:900;letter-spacing:-.02em}
-.card .corner i{font-style:normal;font-size:.82em;line-height:1}
-.card .corner.tl{top:4px;left:5px}
-.card .corner.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.card .corner{position:absolute;z-index:1;font-family:Georgia,"Times New Roman",serif;
+  font-size:1.28em;font-weight:900;letter-spacing:-.02em;line-height:1}
+.card .corner.tl{top:5px;left:7px}
 .card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:2.35em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.card .pip.ace{font-size:3.1em}
+  font-size:2.7em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.card .pip.ace{font-size:3.25em}
 /* Face cards: crown + big letter + suit inside a clean frame. The
    font-size reset is essential: .pip sets 2.35em for the centre suit,
    and without it the letter/suit below multiplied to ~3.4x/2.2x the
    card size and burst out of the frame (the J/Q/K "broken image"). */
-.card .pip.face{inset:21% 20% 15%;font-size:1em;border:1.5px solid currentColor;border-radius:6px;
+.card .pip.face{inset:20% 19% 14%;font-size:1em;border:1.5px solid currentColor;border-radius:6px;
   flex-direction:column;gap:0;background:linear-gradient(160deg,rgba(227,185,89,.22),rgba(227,185,89,.05) 60%,rgba(0,0,0,.05));
   box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.55)}
-.card .pip.face .crown{font-size:.58em;line-height:.95;opacity:.8}
-.card .pip.face b{font-family:Georgia,"Times New Roman",serif;font-size:1.5em;font-weight:900;line-height:.95}
-.card .pip.face i{font-style:normal;font-size:.9em;line-height:1}
+.card .pip.face .crown{font-size:.62em;line-height:.95;opacity:.8}
+.card .pip.face b{font-family:Georgia,"Times New Roman",serif;font-size:1.62em;font-weight:900;line-height:.95}
+.card .pip.face i{font-style:normal;font-size:1.08em;line-height:1}
 .card.empty{background:rgba(0,0,0,.26);border:2px dashed rgba(255,255,255,.3);box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
 .card.empty::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:1.7em;color:rgba(255,255,255,.13)}
@@ -146,11 +146,11 @@ label{display:block;font-weight:700;margin:14px 0 6px}
   font-size:1.85em;color:rgba(245,221,157,.85);text-shadow:0 2px 6px rgba(0,0,0,.55)}
 .card.back::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(245,221,157,.75);border-radius:6px;pointer-events:none}
 .card.mini{width:39px;font-size:10.5px;border-radius:6px}
-.card.mini .corner.tl{top:2.5px;left:3.5px}.card.mini .corner.br{bottom:2.5px;right:3.5px}
+.card.mini .corner.tl{top:3px;left:4.5px}
 .card.mini.back::after{inset:2.5px;border-radius:4px}
 .card.big{width:88px;font-size:22px;border-radius:12px;
   box-shadow:0 12px 26px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.8)}
-.card.big .corner.tl{top:6px;left:8px}.card.big .corner.br{bottom:6px;right:8px}
+.card.big .corner.tl{top:7px;left:10px}
 .card.rabbit{width:47px;font-size:12px}
 .card.shown-card{border-color:#c99a35;box-shadow:0 0 0 2px rgba(227,185,89,.55),0 6px 14px rgba(0,0,0,.42)}
 .card.win-card{border-color:#e3b959;transform:translateY(-4px);z-index:2;
@@ -975,6 +975,39 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   #ytSlotStrip .yt-panel.collapsed .yt-frame{width:152px}
   .yt-title{font-size:.85rem}
 }
+
+/* Straight-flush bonus celebration: gold coins rain from the sky plus a
+   banner. Purely visual, pointer-events:none so it never blocks the
+   action bar; removed by JS after ~3.4s. Reduced motion: no coins,
+   banner fades in place. */
+.coin-rain{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+.coin{position:absolute;top:-52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fff6c4 0%,#f7d154 42%,#e0a81c 75%,#b97e08 100%);
+  border:2px solid #a97e24;color:#7a5200;font-weight:900;line-height:1;
+  box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,243,176,.75);
+  animation:coin-fall linear forwards;will-change:transform}
+@keyframes coin-fall{
+  0%{transform:translate(0,-6vh) rotate(0deg)}
+  100%{transform:translate(var(--sway,0px),114vh) rotate(680deg)}}
+.bonus-banner{position:fixed;left:50%;top:17%;transform:translate(-50%,-50%);z-index:201;
+  pointer-events:none;text-align:center;max-width:min(92vw,580px);
+  background:linear-gradient(165deg,rgba(74,56,18,.96),rgba(30,22,6,.96));
+  border:2px solid var(--gold);border-radius:20px;padding:16px 28px 15px;
+  box-shadow:0 0 0 3px rgba(227,185,89,.35),0 18px 44px rgba(0,0,0,.6);
+  animation:bonus-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.bonus-banner .bb-title{font-size:clamp(1.55rem,5.2vw,2.35rem);font-weight:900;color:#ffe9a8;
+  text-shadow:0 2px 10px rgba(0,0,0,.55);line-height:1.2}
+.bonus-banner .bb-sub{margin-top:6px;font-size:clamp(.92rem,2.8vw,1.05rem);font-weight:800;
+  color:#fff3d6;line-height:1.55}
+@keyframes bonus-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.chat-msg.system{align-self:stretch;max-width:100%;background:linear-gradient(165deg,#4a3812,#2b2110);
+  border:1px solid var(--gold);border-radius:12px}
+.chat-msg.system .chat-text{font-weight:800;color:#ffe9a8}
+@media(prefers-reduced-motion:reduce){
+  .coin{display:none}
+  .bonus-banner{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1085,7 +1118,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
-    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後約 5 秒自動發下一局（房主可按「立即開始下一局」跳過倒數，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。</p>
+    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後約 5 秒自動發下一局（房主可按「立即開始下一局」跳過倒數，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。</p>
   </section>
 
   <!-- Game -->
@@ -1283,9 +1316,9 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
         <button data-chat-send="含住">含住</button>
         <button data-chat-send="處理">處理</button>
         <button data-chat-send="要抽">要抽</button>
-        <button data-chat-send="跟了">跟了</button>
+        <button data-chat-send="那不可能">那不可能</button>
         <button data-chat-send="棄了">棄了</button>
-        <button data-chat-send="來啊！">來啊！</button>
+        <button data-chat-send="想騙喔">想騙喔</button>
       </div>
       <div class="emoji-row" id="emojiRow" aria-label="表情">
         <button data-chat-send="😂" aria-label="送出 😂">😂</button>
@@ -1304,7 +1337,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.16</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.17</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1375,8 +1408,7 @@ function cardKey(c){return c.r+"-"+c.s}
 function cardHtml(card,cls,delay){
   if(!card) return '<div class="card empty '+(cls||"")+'" aria-hidden="true"></div>';
   var red=(card.s===1||card.s===2),rank=rankLabel(card.r),suit=SUITS[card.s];
-  var corner='<span class="corner tl"><b>'+rank+'</b><i>'+suit+'</i></span>'+
-    '<span class="corner br" aria-hidden="true"><b>'+rank+'</b><i>'+suit+'</i></span>';
+  var corner='<span class="corner tl" aria-hidden="true">'+rank+'</span>';
   var pip=card.r>=11&&card.r<=13
     ?'<span class="pip face"><span class="crown" aria-hidden="true">♛</span><b>'+rank+'</b><i>'+suit+'</i></span>'
     :'<span class="pip'+(card.r===14?" ace":"")+'">'+suit+'</span>';
@@ -1839,7 +1871,7 @@ function newHostState(settings){
     startedAt:Date.now(),board:[],deck:[],dealerSeat:-1,
     settings:st,
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
-    revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,
+    revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
     autoDeal:{paused:false,deadline:null,reason:null},
     autoDeal:{paused:false,deadline:null,reason:null},
     turnDeadline:null,turnDurationMs:0,
@@ -1865,7 +1897,7 @@ function publicState(){
       reason:(H.autoDeal&&H.autoDeal.reason)||null},
     turnRemainingMs:H.turnDeadline?Math.max(0,H.turnDeadline-Date.now()):null,
     turnDurationMs:H.turnDurationMs,
-    handNames:H.handNames,winners:H.winners,resultText:H.resultText,
+    handNames:H.handNames,winners:H.winners,resultText:H.resultText,bonus:H.bonus||null,
     settings:H.settings,utgId:H.utgId,straddleId:H.straddleId,
     rabbitCards:H.rabbitCards,rabbitAvailable:!!H.rabbitAvailable,
     lastHand:H.lastHand,
@@ -2004,7 +2036,7 @@ function hostStartHand(){
   if(H.autoDeal){H.autoDeal.deadline=null;H.autoDeal.reason=null}
   showBanner("");
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
-  H.winners=[];H.resultText="";H.runningOut=false;H.currentBet=0;H.minRaise=st.bb;
+  H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.currentBet=0;H.minRaise=st.bb;
   H.rit=null;H.utgId=null;H.straddleId=null;
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
   clearTimeout(runoutTimer);clearTimeout(ritTimer);
@@ -2297,6 +2329,7 @@ function recordLastHand(pot){
     pot:pot,resultText:H.resultText,
     winners:H.winners.map(function(w){var pl=hPlayer(w.id);
       return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount}}),
+    bonus:H.bonus?JSON.parse(JSON.stringify(H.bonus)):null,
     actions:H.handActions.slice(),
     revealed:JSON.parse(JSON.stringify(H.revealed||{})),
     handNames:Object.assign({},H.handNames)};
@@ -2358,12 +2391,59 @@ function distributePots(evals,sliceAmount){
   });
   return winnings;
 }
+/* Straight-flush bonus (host-authoritative, showdown only): if any
+   contender's revealed best hand is a straight flush (royal counts;
+   run-it-twice checks both boards, still one trigger per hand), the
+   straight-flush player(s) get +3,000 each and every OTHER player who
+   was dealt into this hand (folded included; sitting-out / broke /
+   spectators were not dealt in) gets +1,500 each. It is minted on top
+   of the pot — never taken from it — so settlement net (chips minus
+   buy-ins) includes it while total buy-in is unchanged. Guarded by
+   handId so a host refresh/restore can never pay it twice: the chips
+   and H.bonus are saved together in the same broadcast. Voluntary
+   show-cards after the hand and rabbit hunts never call this. */
+var SF_BONUS=3000,SF_SHARE=1500;
+function awardStraightFlushBonus(sfList){
+  if(!sfList.length)return[];
+  if(H.bonus&&H.bonus.handId===H.handId)return[];
+  var sfIds={};
+  sfList.forEach(function(x){sfIds[x.player.id]=1});
+  var payouts=[];
+  sfList.forEach(function(x){
+    x.player.chips+=SF_BONUS;
+    payouts.push({id:x.player.id,name:x.player.name,amount:SF_BONUS,
+      kind:"sf",handName:x.handName});
+  });
+  var others=H.players.filter(function(pl){return pl.inHand&&!sfIds[pl.id]});
+  others.forEach(function(pl){
+    pl.chips+=SF_SHARE;
+    payouts.push({id:pl.id,name:pl.name,amount:SF_SHARE,kind:"share",handName:""});
+  });
+  H.bonus={handId:H.handId,payouts:payouts};
+  var sfText=sfList.map(function(x){
+    return x.player.name+"（"+x.handName+"）+"+fmt(SF_BONUS)}).join("、");
+  var lines=["🎉 同花順獎金！"+sfText+
+    (others.length?"；本局其他有發牌的玩家每人 +"+fmt(SF_SHARE)+"（"+
+      others.map(function(pl){return pl.name}).join("、")+"）":"")];
+  hLog(lines[0]);
+  H.handActions.push({street:"ended",text:lines[0]});
+  var chatText="🎉 同花順獎金！"+sfText+
+    (others.length?"；其他有發牌的 "+others.length+" 人每人 +"+fmt(SF_SHARE):"");
+  hostSystemChat(chatText);
+  return lines;
+}
 function showdown(){
   var contenders=activePlayers();
   // reveal all non-folded hole cards to everyone
   H.revealed={};H.handNames={};
   contenders.forEach(function(p){H.revealed[p.id]=p.hole});
-  var lines=[];
+  var lines=[],sfMap={};
+  function noteStraightFlush(p,ev){
+    if(ev.cat!==8)return;
+    var prev=sfMap[p.id];
+    if(!prev||(prev.handName!=="皇家同花順"&&ev.name==="皇家同花順"))
+      sfMap[p.id]={player:p,handName:ev.name};
+  }
   if(H.rit&&H.rit.times===2&&H.rit.secondBoard){
     var boards=[H.board,H.rit.secondBoard];
     var totalWinnings={};
@@ -2371,7 +2451,7 @@ function showdown(){
       var evals={},names={};
       contenders.forEach(function(p){
         var ev=evalBest(p.hole.concat(board));
-        evals[p.id]=ev;names[p.id]=ev.name;
+        evals[p.id]=ev;names[p.id]=ev.name;noteStraightFlush(p,ev);
       });
       var winnings=distributePots(evals,idx===0
         ?function(s){return Math.ceil(s/2)}
@@ -2406,7 +2486,7 @@ function showdown(){
     var evals={};
     contenders.forEach(function(p){
       var ev=evalBest(p.hole.concat(H.board));
-      evals[p.id]=ev;H.handNames[p.id]=ev.name;
+      evals[p.id]=ev;H.handNames[p.id]=ev.name;noteStraightFlush(p,ev);
     });
     var winnings=distributePots(evals,function(s){return s});
     H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
@@ -2420,6 +2500,8 @@ function showdown(){
     hLog("攤牌："+contenders.map(function(p){return p.name+" "+H.handNames[p.id]}).join("、"));
     H.winners.forEach(function(w){hLog(hPlayer(w.id).name+" 贏得 "+fmt(w.amount))});
   }
+  lines=lines.concat(awardStraightFlushBonus(
+    Object.keys(sfMap).map(function(id){return sfMap[id]})));
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
@@ -3037,6 +3119,15 @@ function deserializeHostSave(raw,now){
   });
   st.handNames=(st.handNames&&typeof st.handNames==="object")?st.handNames:{};
   st.winners=Array.isArray(st.winners)?st.winners:[];
+  if(st.bonus&&typeof st.bonus==="object"&&Array.isArray(st.bonus.payouts)){
+    st.bonus={handId:Math.max(0,Math.floor(Number(st.bonus.handId)||0)),
+      payouts:st.bonus.payouts.filter(function(x){return x&&typeof x.id==="string"})
+        .map(function(x){return{id:x.id,name:String(x.name||"玩家").slice(0,24),
+          amount:Math.max(0,Math.floor(Number(x.amount)||0)),
+          kind:x.kind==="sf"?"sf":"share",
+          handName:String(x.handName||"").slice(0,12)}})};
+    if(!st.bonus.payouts.length)st.bonus=null;
+  }else st.bonus=null;
   st.resultText=String(st.resultText||"");
   st.runningOut=!!st.runningOut;
   st.rabbitAvailable=!!st.rabbitAvailable;
@@ -3924,6 +4015,17 @@ function hostChat(player,rawText){
   appendChatMsg(msg);
   return null;
 }
+/* System announcement in chat (e.g. straight-flush bonus): broadcast
+   like a chat message so every client keeps the record, flagged
+   system so no speech bubble pops over a seat. */
+function hostSystemChat(text){
+  var msg={playerId:"system",name:"🎉 同花順獎金",seat:null,
+    text:text,ts:Date.now(),system:true};
+  H.players.concat(H.spectators).forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
+  });
+  appendChatMsg(msg);
+}
 function sendChatText(raw){
   var text=cleanChatText(raw);
   if(!text)return false;
@@ -3963,7 +4065,7 @@ function appendChatMsg(msg){
   if(empty)empty.remove();
   var isMe=msg.playerId===myPlayerId;
   var wrap=document.createElement("div");
-  wrap.className="chat-msg"+(isMe?" me":"");
+  wrap.className="chat-msg"+(isMe?" me":"")+(msg.system?" system":"");
   var meta=document.createElement("div");
   meta.className="chat-meta";
   var nameEl=document.createElement("b");
@@ -3985,8 +4087,9 @@ function appendChatMsg(msg){
   }
   /* Every live message also pops a speech bubble over the sender's seat,
      so the whole table sees it without opening the chat panel. This is
-     the single arrival point for host, guest, and solo messages. */
-  showChatBubble(msg,text);
+     the single arrival point for host, guest, and solo messages.
+     System announcements skip the bubble (the banner covers it). */
+  if(!msg.system)showChatBubble(msg,text);
 }
 function clearChatBubbles(){
   Object.keys(chatBubbles).forEach(function(id){
@@ -5100,6 +5203,93 @@ var SEAT_POS=[[50,91],[19,82],[12,53],[19,20],[36,9],[64,9],[81,20],[88,53],[81,
    for newly appearing cards instead of on every re-render. */
 var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
 var lastPhaseSeen=null,prevWinFlyKey="";
+/* Straight-flush bonus celebration, driven purely by the public state
+   (view.bonus) so host, guests, spectators and solo all see the same
+   coin rain at the same settlement. Fires once per handId and only on
+   the live transition into "ended" — joining or restoring after the
+   hand does not replay it. */
+var prevBonusKey="",bonusPhaseSeen=null;
+function maybeCelebrateBonus(){
+  if(!view)return;
+  var was=bonusPhaseSeen; bonusPhaseSeen=view.phase;
+  if(view.phase!=="ended"||!view.bonus||view.bonus.handId!==view.handId)return;
+  var key=String(view.bonus.handId);
+  if(key===prevBonusKey)return;
+  prevBonusKey=key;
+  if(was===null||was==="ended")return; /* joined after the hand: no replay */
+  showBonusCelebration(view.bonus);
+}
+function showBonusCelebration(bonus){
+  playCoinSound();
+  var reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sf=(bonus.payouts||[]).filter(function(x){return x.kind==="sf"});
+  var share=(bonus.payouts||[]).filter(function(x){return x.kind!=="sf"});
+  var banner=document.createElement("div");
+  banner.className="bonus-banner";
+  banner.setAttribute("role","status");
+  var title=document.createElement("div");
+  title.className="bb-title";
+  title.textContent="🎉 同花順獎金！";
+  var sub=document.createElement("div");
+  sub.className="bb-sub";
+  sub.textContent=sf.map(function(x){
+      return x.name+"（"+(x.handName||"同花順")+"）+"+fmt(x.amount)}).join("、")+
+    (share.length?"；其他有發牌的玩家每人 +"+fmt(share[0].amount):"");
+  banner.appendChild(title);banner.appendChild(sub);
+  document.body.appendChild(banner);
+  var layer=null;
+  if(!reduced){
+    layer=document.createElement("div");
+    layer.className="coin-rain";
+    layer.setAttribute("aria-hidden","true");
+    var count=window.innerWidth<640?46:78;
+    for(var i=0;i<count;i++){
+      var coin=document.createElement("div");
+      coin.className="coin";
+      var size=22+Math.round(Math.random()*24);
+      coin.style.width=size+"px";coin.style.height=size+"px";
+      coin.style.left=(Math.random()*98)+"vw";
+      coin.style.fontSize=Math.round(size*0.52)+"px";
+      coin.style.setProperty("--sway",Math.round(Math.random()*130-65)+"px");
+      coin.style.animationDuration=(2.1+Math.random()*1.15)+"s";
+      coin.style.animationDelay=(Math.random()*1.15)+"s";
+      coin.textContent="$";
+      layer.appendChild(coin);
+    }
+    document.body.appendChild(layer);
+  }
+  setTimeout(function(){
+    if(banner.parentNode)banner.parentNode.removeChild(banner);
+    if(layer&&layer.parentNode)layer.parentNode.removeChild(layer);
+  },reduced?2800:3600);
+}
+/* Gold-coin shower: bright metallic pings raining down over a big chip
+   clatter. Follows the 🔔 alert toggle like the other table sounds. */
+function playCoinSound(){
+  if(!alertsOn)return;
+  try{if(navigator.vibrate)navigator.vibrate([90,60,90,60,140])}catch(e){}
+  playChipSound(3000,true);
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx)return;
+    if(ctx.state==="suspended")ctx.resume();
+    var notes=[1567.98,2093,2637.02,3135.96,3520,4186.01,5274.04];
+    var t0=ctx.currentTime+0.03;
+    for(var i=0;i<22;i++){
+      var t=t0+Math.random()*1.9;
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="sine";
+      osc.frequency.value=notes[Math.floor(Math.random()*notes.length)]*
+        (0.98+Math.random()*0.04);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.11,t+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+      osc.connect(g);g.connect(ctx.destination);
+      osc.start(t);osc.stop(t+0.4);
+    }
+  }catch(e){}
+}
 function maybeFlyChipsToWinners(){
   if(!view)return;
   var was=lastPhaseSeen; lastPhaseSeen=view.phase;
@@ -5653,6 +5843,7 @@ function render(){
   renderRecords(vst);
   $("log").innerHTML=view.log.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
   maybePlayBetChips();
+  maybeCelebrateBonus();
   maybeFlyChipsToWinners();
   setMusicMode(view.runningOut?"tension":"normal");
 }
@@ -5686,6 +5877,10 @@ function renderRecords(vst){
       '<div class="lh-board">'+boardCards+"</div>"+second+
       "<div>底池 "+fmt(lh.pot)+"　·　贏家："+
       lh.winners.map(function(w){return esc(w.name)+" +"+fmt(w.amount)}).join("、")+"</div>"+
+      (lh.bonus&&lh.bonus.payouts&&lh.bonus.payouts.length
+        ?"<div>🎉 同花順獎金："+lh.bonus.payouts.map(function(x){
+            return esc(x.name)+(x.kind==="sf"?"（"+esc(x.handName||"同花順")+"）":"")+
+              " +"+fmt(x.amount)}).join("、")+"</div>":"")+
       '<div style="margin-top:6px"><b>已公開手牌</b>'+revealedHtml+"</div>"+
       '<div class="lh-actions">'+(acts||'<div class="muted">無行動紀錄</div>')+"</div>";
   }
