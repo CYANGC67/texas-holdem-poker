@@ -44,13 +44,27 @@ h1,h2{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;margin:0}
 .hidden{display:none!important}
 
 /* ---------- Lobby ---------- */
-.lobby{max-width:680px;margin:4vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.lobby{max-width:680px;margin:2vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .lobby h1{font-size:2rem;letter-spacing:.04em}
 .lobby .sub{color:var(--muted);line-height:1.7;margin:10px 0 18px}
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 20px}
-.rule{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.rule b{display:block;font-size:1.15rem;color:var(--gold)}
-.rule span{color:var(--muted);font-size:.88rem}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rule b{display:block;font-size:1.05rem;color:var(--gold)}
+.rule span{color:var(--muted);font-size:.82rem;line-height:1.45;display:block;margin-top:2px}
+/* Two equal entry points on the first screen: solo vs bots (no connection
+   needed) and creating an online room for friends. */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mode-grid:has(>#createBlock.hidden)>#soloBtn{grid-column:1/-1}
+.mode-btn{width:100%;min-height:82px;padding:14px 16px;border-radius:14px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mode-btn b{font-size:1.18rem;line-height:1.3}
+.mode-btn span{font-size:.86rem;font-weight:700;line-height:1.45;opacity:.82}
+.mode-btn.online{background:linear-gradient(180deg,#245c3a,#173d27);border-color:#4a7a5c;color:#eef6ee}
+.mode-btn.online:hover:not(:disabled){border-color:var(--gold)}
+.lobby.invite #joinBtn{min-height:58px;font-size:1.12rem;padding:10px 24px}
+.lobby.invite #codeInput{font-weight:900;letter-spacing:.08em}
+.lobby.invite .mode-grid{margin-top:10px}
+.lobby.invite .mode-btn{min-height:68px}
 label{display:block;font-weight:700;margin:14px 0 6px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1}
@@ -248,7 +262,13 @@ table.stand th{color:var(--muted);font-size:.78rem}
   .card.mini{width:24px;height:35px}.seat .cards{min-height:35px}
   .card.big{width:56px;height:80px}
   .rules{grid-template-columns:1fr 1fr}
-  .lobby{padding:20px 16px}
+  .lobby{padding:20px 16px;margin-top:0}
+  .lobby h1{font-size:1.7rem}
+  .lobby .sub{margin:8px 0 4px;line-height:1.6}
+  .mode-grid{gap:10px}
+  .mode-btn{min-height:88px;padding:12px 8px}
+  .mode-btn b{font-size:1.05rem}
+  .mode-btn span{font-size:.8rem}
   .actions button{min-width:calc(50% - 6px)}
 }
 </style>
@@ -261,27 +281,30 @@ table.stand th{color:var(--muted);font-size:.78rem}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>德州撲克</h1>
-    <p class="sub">朋友點連結、輸入名字就能入座，不用註冊。房主的瀏覽器主持牌局，請房主全程保持這個頁面開啟。</p>
-    <div class="rules">
+    <p class="sub" id="lobbySub">點開網址就能玩：直接單機跟 5 位電腦玩家對打，或建立房間傳邀請連結給朋友連線。不用註冊。</p>
+    <label for="nameInput">你的名字（可不填）</label>
+    <input id="nameInput" maxlength="16" placeholder="例如：阿明，沒填也可以直接玩" autocomplete="off">
+    <div class="mode-grid" id="modeGrid">
+      <button id="soloBtn" class="primary mode-btn"><b>單機跟電腦玩</b><span>不用連線、不用房間碼，點了馬上開打</span></button>
+      <div id="createBlock">
+        <button id="createBtn" class="mode-btn online"><b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span></button>
+      </div>
+    </div>
+    <div class="rules" id="rulesBlock">
       <div class="rule"><b>1,500</b><span>起始籌碼</span></div>
       <div class="rule"><b>10 / 20</b><span>小盲 / 大盲</span></div>
-      <div class="rule"><b>6–9 人</b><span>建議人數（最多 9 人入座）</span></div>
+      <div class="rule"><b>6 人單機</b><span>你 + 5 位電腦；連線建議 6–9 人</span></div>
       <div class="rule"><b>無限次 Rebuy</b><span>輸光後補一組 1,500，記錄次數</span></div>
     </div>
-    <label for="nameInput">你的名字</label>
-    <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
-    <div id="createBlock">
-      <label>建立新房間（你是房主）</label>
-      <button id="createBtn" class="primary" style="width:100%;min-height:52px;font-size:1.05rem">建立房間，取得邀請連結</button>
+    <div id="joinBlock">
+      <div class="divider" id="joinDivider">或加入朋友的房間</div>
+      <label for="codeInput" id="codeLabel">房間碼（或貼上完整邀請連結）</label>
+      <div class="row">
+        <input id="codeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+        <button id="joinBtn" class="primary">加入房間</button>
+      </div>
     </div>
-    <button id="soloBtn" style="width:100%;min-height:52px;font-size:1.05rem;margin-top:12px">先單機跟電腦玩（不用連線，馬上開打）</button>
-    <div class="divider">或加入朋友的房間</div>
-    <label for="codeInput">房間碼（或貼上完整邀請連結）</label>
-    <div class="row">
-      <input id="codeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
-      <button id="joinBtn" class="primary">加入房間</button>
-    </div>
-    <p class="note">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組 1,500，不能提前補、也不能一次補很多組。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
+    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組 1,500，不能提前補、也不能一次補很多組。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
   </section>
 
   <!-- Game -->
@@ -404,7 +427,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.5</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.6</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1131,8 +1154,8 @@ function createRoom(attempt){
   try{localStorage.setItem("poker_name",name)}catch(e){}
   $("createBtn").disabled=true;$("createBtn").textContent="建立房間中…";
   ensurePeer(function(){createRoomWithPeer(name,attempt)},function(){
-    $("createBtn").disabled=false;$("createBtn").textContent="建立房間，取得邀請連結";
-    showBanner("連線元件載入失敗（網路可能阻擋了外部腳本）。你可以先按「先單機跟電腦玩」，或換個網路後重新整理再試。",true);
+    $("createBtn").disabled=false;$("createBtn").innerHTML="<b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span>";
+    showBanner("連線元件載入失敗（網路可能阻擋了外部腳本）。你可以先按「單機跟電腦玩」，或換個網路後重新整理再試。",true);
   });
 }
 function createRoomWithPeer(name,attempt){
@@ -1143,8 +1166,8 @@ function createRoomWithPeer(name,attempt){
   var openTimer=setTimeout(function(){
     if(opened)return;
     try{peer.destroy()}catch(e){}
-    $("createBtn").disabled=false;$("createBtn").textContent="建立房間，取得邀請連結";
-    showBanner("建立房間逾時：連不上連線伺服器（PeerJS signaling），你的網路可能阻擋了它。請換 Wi-Fi／關閉 VPN 後再試，或先按「先單機跟電腦玩」。",true);
+    $("createBtn").disabled=false;$("createBtn").innerHTML="<b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span>";
+    showBanner("建立房間逾時：連不上連線伺服器（PeerJS signaling），你的網路可能阻擋了它。請換 Wi-Fi／關閉 VPN 後再試，或先按「單機跟電腦玩」。",true);
   },15000);
   peer.on("open",function(){
     opened=true;clearTimeout(openTimer);
@@ -1166,7 +1189,7 @@ function createRoomWithPeer(name,attempt){
       createRoomWithPeer(name,attempt+1);return;
     }
     clearTimeout(openTimer);
-    $("createBtn").disabled=false;$("createBtn").textContent="建立房間，取得邀請連結";
+    $("createBtn").disabled=false;$("createBtn").innerHTML="<b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span>";
     showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+"）。請檢查網路後再試一次。",true);
   });
   peer.on("disconnected",function(){
@@ -1241,7 +1264,7 @@ function joinRoom(code){
   showBanner("正在連線到房間 "+code+" …");
   ensurePeer(function(){joinRoomWithPeer(code,name)},function(){
     $("joinBtn").disabled=false;$("joinBtn").textContent="加入房間";
-    showBanner("連線元件載入失敗（網路可能阻擋了外部腳本）。請換個網路後重新整理再試，或先單機跟電腦玩。",true);
+    showBanner("連線元件載入失敗（網路可能阻擋了外部腳本）。請換個網路後重新整理再試，或先按「單機跟電腦玩」。",true);
   });
 }
 function joinRoomWithPeer(code,name){
@@ -1807,16 +1830,36 @@ function setupRaiseControls(me){
 
 /* ================= Solo mode (offline vs bots) ================= */
 function startSolo(){
-  var name=($("nameInput").value||"").trim()||"我";
-  try{localStorage.setItem("poker_name",name)}catch(e){}
+  var typed=($("nameInput").value||"").trim();
+  var name=typed||"玩家";
+  if(typed){try{localStorage.setItem("poker_name",typed)}catch(e){}}
   soloMode=true;roomEnded=false;roomCode="單機";
   role="host";H=newHostState();myPlayerId=myClientId;
   hostAddPlayer(myPlayerId,name,null,false);
   for(var i=0;i<5;i++)
     hostAddPlayer("bot"+Math.random().toString(36).slice(2),BOT_NAMES[i],null,true);
   setConn(true,"單機模式（跟電腦玩，不用連線）");
-  enterGame();broadcast();
-  showBanner("單機模式已開始：你 + 5 位電腦玩家，起始籌碼 1,500、盲注 10/20。按「開始牌局」開打；想跟朋友連線，請離開房間後建立線上房間。");
+  enterGame();
+  /* Deal immediately: one click from the lobby link straight into a hand
+     against the 5 bots, no room code, no extra start button. All the
+     usual rules (rebuy, showdown reveal, all-in runout, run-it-twice
+     negotiation, chat bubbles) run through the same host engine. */
+  hostStartHand();
+  window.scrollTo(0,0);
+}
+
+function restoreLobbyLayout(){
+  var lobby=$("lobby");
+  if(!lobby.classList.contains("invite"))return;
+  lobby.classList.remove("invite");
+  $("lobbySub").textContent="點開網址就能玩：直接單機跟 5 位電腦玩家對打，或建立房間傳邀請連結給朋友連線。不用註冊。";
+  $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
+  $("joinDivider").textContent="或加入朋友的房間";
+  $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
+  lobby.insertBefore($("joinBlock"),$("lobbyNote"));
+  var solo=$("soloBtn");
+  solo.classList.add("primary");solo.classList.remove("online");
+  solo.innerHTML="<b>單機跟電腦玩</b><span>不用連線、不用房間碼，點了馬上開打</span>";
 }
 
 /* ================= Events ================= */
@@ -1854,12 +1897,13 @@ $("leaveBtn").addEventListener("click",function(){
   clearTimeout(ritTimer);
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
+  restoreLobbyLayout();
   $("createBlock").classList.remove("hidden");
   $("hostTools").classList.add("hidden");
   $("hostMainBtn").classList.add("hidden");
   $("copyBtn").classList.remove("hidden");
   setConn(false,"尚未連線");
-  $("createBtn").disabled=false;$("createBtn").textContent="建立房間，取得邀請連結";
+  $("createBtn").disabled=false;$("createBtn").innerHTML="<b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span>";
   $("joinBtn").disabled=false;$("joinBtn").textContent="加入房間";
   showBanner("");
   window.scrollTo(0,0);
@@ -1970,9 +2014,22 @@ syncDockOffset();
     if(hm)room=decodeURIComponent(hm[1]);
   }
   if(room){
-    $("codeInput").value=parseRoomInput(room);
+    var code=parseRoomInput(room);
+    $("codeInput").value=code;
     $("createBlock").classList.add("hidden");
-    showBanner("你被邀請加入房間 "+parseRoomInput(room)+"。輸入名字後按「加入房間」即可入座。");
+    /* Invite landing gives two clear choices on the first screen:
+       join this room (primary, code already filled in — just add a
+       name) or skip the room and play solo against the bots. */
+    var lobby=$("lobby");
+    lobby.classList.add("invite");
+    $("lobbySub").textContent="朋友邀請你加入房間 "+code+"：輸入名字後按「加入房間」即可入座。不想加入，也可以直接單機跟電腦玩。";
+    $("codeLabel").textContent="房間碼（已自動帶入）";
+    lobby.insertBefore($("joinBlock"),$("modeGrid"));
+    $("joinDivider").textContent="或自己玩";
+    lobby.insertBefore($("joinDivider"),$("modeGrid"));
+    var solo=$("soloBtn");
+    solo.classList.remove("primary");solo.classList.add("online");
+    solo.innerHTML="<b>單機跟電腦玩</b><span>不加入房間，自己跟 5 位電腦玩家打，點了馬上開打</span>";
     setTimeout(function(){$("nameInput").focus()},300);
   }
   render();
