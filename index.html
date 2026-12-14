@@ -1144,7 +1144,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .ab-side button{min-height:42px;font-size:.88rem;padding:5px 6px}
   #rebuyBtn:disabled{display:block}
   .actions button{min-height:48px;font-size:.95rem;padding:6px 2px}
-  .pre-title{font-size:.82rem}
+  .pre-title{display:none}
   .pre-btns button{min-height:44px;font-size:.9rem;padding:5px 4px}
   .presets button{font-size:.84rem}
   .raise-box input[type=number]{flex-basis:76px}
@@ -1554,6 +1554,387 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   .tournament-banner{animation:none}
   .tournament-banner.leaving{transition:none}
 }
+
+/* ---------- v32: phone layout (portrait ≤768px + landscape phones) ----------
+   Desktop layout is untouched. On phones the top bar becomes one
+   horizontally scrollable row, the YouTube player shrinks to a slim
+   strip, seats use a phone-specific spread (SEAT_POS_MOBILE in JS),
+   and the action dock keeps every control ≥44px on one screen. */
+@media(max-width:768px){
+  html,body{overflow-x:hidden}
+  .wrap{padding:8px 8px 16px;max-width:100%}
+  #game{height:calc(100dvh - 16px)}
+  input,select,textarea{font-size:16px} /* no iOS focus zoom */
+  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  /* top bar: one row, swipe sideways for the rest */
+  .topbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;
+    padding:4px 2px;margin-bottom:6px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch}
+  .topbar::-webkit-scrollbar{display:none}
+  .topbar>*{flex:0 0 auto}
+  .topbar .pill{min-height:36px;padding:5px 10px;font-size:.82rem}
+  .topbar button{min-height:44px;padding:6px 12px;font-size:.9rem;white-space:nowrap}
+  #chatJumpBtn{min-height:44px;padding:6px 14px;font-size:.95rem}
+  .topbar .music-ctl{padding:1px 8px 1px 1px}
+  .topbar .music-toggle-btn{min-height:38px;padding:4px 10px;font-size:.86rem}
+  .topbar .music-vol{width:54px;min-height:38px}
+  .tournament-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    gap:8px;margin-bottom:6px;padding:7px 10px;font-size:.85rem}
+  .tournament-bar::-webkit-scrollbar{display:none}
+  .tournament-bar>*{flex:0 0 auto;white-space:nowrap}
+
+  /* YouTube strip: slim bar, never eats the table */
+  #ytSlotStrip .yt-panel{height:48px;margin-bottom:6px;border-radius:12px}
+  #ytSlotStrip .yt-frame{width:80px;height:100%;aspect-ratio:auto}
+  #ytSlotStrip .yt-head{padding:4px 8px;gap:2px;min-width:0}
+  #ytSlotStrip .yt-title{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ytSlotStrip .yt-status{display:none}
+  #ytSlotStrip .yt-collapse{min-height:36px;padding:3px 10px}
+  #ytSlotStrip .yt-panel.collapsed .yt-frame{width:64px}
+  #ytSlotStrip .yt-panel:has(.yt-fallback:not(.hidden)){flex-direction:row;height:48px}
+  #ytSlotStrip .yt-fallback{flex:1;min-width:0;align-self:center;height:36px;padding:3px 10px;font-size:.72rem;
+    line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* table + seats */
+  .table{margin:34px 0 42px;border-width:8px;border-radius:46%/40%}
+  .center{top:46%;width:96%}
+  .pot{gap:6px;margin-bottom:6px}
+  .pot-label{font-size:.82rem}
+  .pot-amt{font-size:1.05rem;padding:3px 10px 4px}
+  .pot .pchip{width:14px;height:14px}
+  .pot .chip-col .pchip+.pchip{margin-top:-9.5px}
+  .board{gap:4px}
+  .board .card{width:min(42px,10.6vw);font-size:11px;border-radius:7px}
+  .board.small .card{width:min(35px,9vw);font-size:9.5px}
+  .center.rit .board .card{width:min(38px,9.8vw);font-size:10px}
+  .center.rit .board.small .card{width:min(33px,8.6vw);font-size:9px}
+  .card.rabbit{width:min(35px,9vw);font-size:9.5px}
+  .board-label{font-size:.76rem;margin:5px 0 3px}
+  .rabbit-label{font-size:.74rem}
+  .phase{margin-top:7px;font-size:.78rem;padding:4px 10px;line-height:1.4;max-width:92%}
+  .seat{width:min(92px,20.5vw);transform:translate(-50%,-50%)}
+  .seat.slot-0{width:min(104px,27vw)}
+  .seat .box{padding:4px 6px 5px;border-radius:11px}
+  .seat-head{gap:4px}
+  .avatar{width:18px;height:18px;font-size:.64rem}
+  .seat .name{font-size:.74rem}
+  .seat .chips{font-size:.86rem;padding-left:15px;margin-top:-2px;gap:4px}
+  .chip-dot{width:11px;height:11px}
+  .badge{font-size:.58rem;padding:0 5px}
+  .seat .hand-name{font-size:.66rem}
+  .seat .equity{font-size:.64rem}
+  .seat .outs{font-size:.6rem;padding:2px 4px}
+  .card.mini{width:min(24px,5.8vw);font-size:7.5px}
+  .seat .cards{gap:2px;bottom:calc(100% + 3px)}
+  .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{bottom:auto;top:calc(100% + 3px)}
+  .empty-seat{width:54px;height:30px;font-size:.66rem;border-radius:10px}
+  .bet-stack{padding:1px 7px 1px 5px;gap:4px}
+  .bet-stack .pchip{width:11px;height:11px}
+  .bet-stack .chip-col .pchip+.pchip{margin-top:-7.5px}
+  .bet-amt{font-size:.76rem}
+  .seat.slot-0 .bet-stack{left:50%;right:auto;transform:translateX(-50%);top:-28px}
+  .seat.slot-4 .bet-stack,.seat.slot-5 .bet-stack{left:50%;right:auto;transform:translateX(-50%);top:calc(100% + 4px)}
+  .seat.slot-1 .bet-stack,.seat.slot-2 .bet-stack,.seat.slot-3 .bet-stack{
+    left:calc(100% - 10px);right:auto;top:-16px;transform:none}
+  .seat.slot-6 .bet-stack,.seat.slot-7 .bet-stack,.seat.slot-8 .bet-stack{
+    right:calc(100% - 10px);left:auto;top:-16px;transform:none}
+  .win-banner .win-word{font-size:clamp(26px,8.4vw,38px)}
+  .win-banner .win-amt{font-size:.8rem}
+  .cat-stage{width:98%}
+  .cat-video-wrap{width:min(220px,62vw)}
+  .cat-video-frame{max-height:42dvh}
+  .chat-bubble{--bo:52px;max-width:min(160px,58vw)}
+  .bubble-text{font-size:.88rem}
+  .version-tag{left:8px;font-size:10px;padding:1px 7px;
+    bottom:calc(var(--actionbar-h,0px) + 5px)}
+
+  /* action dock: cards + status, side buttons one swipeable row,
+     then the action row — everything ≥44px, no page scroll needed */
+  .ab-info-zone{display:grid;grid-template-columns:auto minmax(0,1fr);
+    gap:7px 10px;padding:8px 10px;align-items:center}
+  .my-cards{gap:5px}
+  .card.big{width:min(50px,13vw);font-size:13.5px;border-radius:9px}
+  .my-stack{display:none}
+  .ab-info{min-width:0}
+  .ab-info>div:first-child{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+  .ab-info .turn-msg{font-size:.98rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis}
+  .turn-clock{flex:0 0 auto}
+  .turn-clock{font-size:.84rem;margin-left:6px}
+  .hand-label{font-size:.8rem;padding:2px 9px}
+  #myInfo{font-size:.76rem;letter-spacing:-.02em}
+  .ab-side{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;
+    padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ab-side::-webkit-scrollbar{display:none}
+  .ab-side button{flex:1 0 auto;min-height:44px;padding:6px 12px;
+    font-size:.9rem;white-space:nowrap}
+  .ab-actions{padding:7px 10px 9px}
+  .ab-actions:not(:has(>:not(.hidden))){display:none}
+  .actions{gap:6px}
+  .actions button{flex:1 1 0;min-width:0;min-height:52px;
+    font-size:.97rem;padding:6px 3px;line-height:1.2}
+  .preaction{flex-wrap:nowrap;gap:8px}
+  .pre-title{font-size:.84rem}
+  .pre-btns{gap:6px}
+  .pre-btns button{min-height:48px;font-size:.9rem;padding:5px 4px}
+  .raise-box{margin-top:7px;padding-top:8px}
+  .presets{gap:6px;margin-bottom:7px}
+  .presets button{min-height:44px;font-size:.8rem;padding:5px 1px;white-space:nowrap}
+  .raise-box .row{gap:7px;flex-wrap:nowrap}
+  .raise-box input[type=range]{min-height:48px;min-width:0}
+  .raise-box input[type=number]{flex:0 0 74px;min-height:48px;padding:6px 4px}
+  #raiseConfirm{min-height:48px;padding:6px 10px;white-space:nowrap}
+  #raiseHint{font-size:.76rem}
+  /* raising: side buttons step aside so table + slider fit one screen */
+  .actionbar:has(.raise-box:not(.hidden)) .ab-side{display:none}
+  .actionbar:has(.raise-box:not(.hidden)) .card.big{width:42px;font-size:11.5px}
+  .rit-box .rit-btns button{min-height:52px}
+  .sitout-choice button{min-height:48px}
+  .throw-bar{right:8px;width:min(430px,calc(100vw - 24px));
+    max-height:52dvh;overflow-y:auto}
+  .throw-emojis{grid-template-columns:repeat(8,1fr);gap:5px}
+  .throw-emojis button{min-height:48px;font-size:1.4rem}
+  .throw-targets button{min-height:46px;flex:1 1 30%}
+
+  /* chat / wish / voice: docked above the action bar, never over it */
+  .chat-panel{left:8px;right:8px;width:auto;margin:0;
+    bottom:calc(var(--actionbar-h,0px) + 16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:min(58dvh,calc(100dvh - var(--actionbar-h,0px) - 64px))}
+  .chat-head{padding:10px 12px;min-height:48px;flex:0 0 auto}
+  .chat-body{min-height:0}
+  .chat-body{padding:0 12px 12px}
+  .chat-msgs{height:118px}
+  .quick-row button{min-height:40px;font-size:.9rem}
+  .emoji-row button{min-height:44px;font-size:1.2rem}
+  .sticker-btn img{width:26px;height:44px}
+  .chat-input-row button{min-height:48px}
+  .wish-panel,.voice-panel{left:8px!important;right:8px;width:auto;top:58px!important;
+    max-height:calc(100dvh - var(--actionbar-h,0px) - 70px)}
+  .wish-input-row input,.wish-input-row button{min-height:46px}
+  .voice-actions button{min-height:48px}
+
+  /* side panels below the table (scroll down in .game) */
+  .game>aside{margin-top:12px;padding-bottom:76px}
+  .panel{padding:13px 12px}
+  #standings,#statsBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.stats{min-width:520px}
+  .invite-link{font-size:.82rem}
+  #copyBtn{width:100%;min-height:52px}
+  #hostTools button{min-height:48px}
+  .log{max-height:200px}
+
+  /* modals + equity table fit the phone width */
+  .modal-backdrop{padding:10px 8px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .modal{padding:16px 12px;border-radius:16px}
+  table.settle{font-size:.78rem}
+  .settle-actions button{flex:1 1 calc(50% - 5px);min-width:0;min-height:52px}
+  .eq-overlay{padding:8px}
+  .eq-panel{padding:12px 10px;max-height:calc(100dvh - 16px)}
+  .eq-grid{grid-template-columns:repeat(13,minmax(0,1fr));min-width:0;gap:1.5px}
+  .eq-cell{min-height:40px;padding:3px 0;border-radius:4px}
+  .eq-cell .eq-hand{font-size:.62rem}
+  .eq-cell .eq-pct{font-size:.54rem}
+  .eq-opp button{min-height:44px;padding:6px 14px}
+  .eq-myhand{flex:1 1 100%;min-width:0}
+  .eq-close{min-height:44px}
+
+  /* lobby */
+  .lobby{padding:18px 14px 20px;margin:0 auto;border-radius:16px}
+  .lobby h1{font-size:1.72rem}
+  .lobby .sub{font-size:.92rem;line-height:1.6}
+  .game-mode-grid{gap:8px}
+  .game-mode-btn{min-height:92px;padding:10px}
+  .game-mode-btn b{font-size:1.04rem}
+  .game-mode-btn span{font-size:.78rem}
+  .mode-summary{font-size:.86rem;padding:9px 11px}
+  .mode-grid{grid-template-columns:1fr;gap:9px}
+  .mode-btn{min-height:68px;padding:11px 12px}
+  .mode-btn b{font-size:1.08rem}
+  .mode-btn span{font-size:.84rem}
+  .lobby.invite .mode-btn{min-height:64px}
+  .eq-lobby-row button{width:100%;min-height:52px}
+  .music-row{flex-direction:column;align-items:stretch;gap:8px}
+  .music-ctl{justify-content:space-between;padding:3px 12px 3px 3px}
+  .music-toggle-btn{min-height:42px}
+  .music-vol{flex:1;max-width:150px;min-height:42px}
+  #ytSlotLobby .yt-panel{max-width:min(340px,100%);margin:10px auto 2px}
+  .settings-box{padding:4px 12px 12px}
+  .settings-box summary{padding:12px 2px;line-height:1.5}
+  .settings-grid{grid-template-columns:1fr 1fr;gap:2px 10px}
+  .settings-grid label{font-size:.88rem}
+  .settings-grid .check-label{min-height:48px}
+  .rules{grid-template-columns:1fr 1fr;gap:8px}
+  .rule{padding:9px 10px}
+  .rule b{font-size:1.12rem}
+  #joinBlock .row input{flex:1 1 100%}
+  #joinBlock .row button{flex:1;min-height:52px}
+  .recovery-box .row button{min-height:52px}
+  .latest-update{padding:12px 14px}
+  .latest-update li{font-size:.9rem}
+}
+@media(max-width:560px){
+  .settings-grid{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .seat .name{font-size:.7rem}
+  .seat .chips{font-size:.82rem}
+  .actions button{font-size:.92rem}
+  .pre-title{display:none}
+  .pre-btns button{font-size:.88rem}
+  .game-mode-btn span{font-size:.76rem}
+}
+/* short portrait phones (e.g. 360×740): trim chrome, keep 44px targets */
+@media(max-width:768px) and (orientation:portrait) and (max-height:760px){
+  #raiseHint{display:none}
+  .raise-box{margin-top:5px;padding-top:6px}
+  .presets{margin-bottom:6px}
+  .raise-box input[type=range],.raise-box input[type=number],#raiseConfirm{min-height:44px}
+  #ytSlotStrip .yt-panel{height:42px}
+  #ytSlotStrip .yt-frame{width:72px}
+  .table{margin:30px 0 38px}
+  .card.big{width:46px}
+  .actions button{min-height:50px}
+  .phase{font-size:.75rem}
+}
+/* landscape phones (e.g. 844×390): table left, dock right, one screen */
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  html,body{overflow-x:hidden}
+  .wrap{padding:6px 8px 8px;max-width:100%}
+  #game{height:calc(100dvh - 14px)}
+  input,select,textarea{font-size:16px}
+  .topbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;
+    padding:3px 2px;margin-bottom:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .topbar::-webkit-scrollbar{display:none}
+  .topbar>*{flex:0 0 auto}
+  .topbar .pill{min-height:34px;padding:4px 9px;font-size:.8rem}
+  .topbar button{min-height:42px;padding:5px 11px;font-size:.88rem;white-space:nowrap}
+  #chatJumpBtn{min-height:42px;padding:5px 13px;font-size:.92rem}
+  .topbar .music-ctl{padding:1px 8px 1px 1px}
+  .topbar .music-toggle-btn{min-height:36px;padding:4px 10px;font-size:.84rem}
+  .topbar .music-vol{width:50px;min-height:36px}
+  .tournament-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    gap:8px;margin-bottom:5px;padding:5px 10px;font-size:.82rem}
+  .tournament-bar>*{flex:0 0 auto;white-space:nowrap}
+  #ytSlotStrip .yt-panel{height:40px;margin-bottom:5px;border-radius:11px;display:flex}
+  #ytSlotStrip .yt-frame{width:68px;height:100%;aspect-ratio:auto;flex:0 0 auto}
+  #ytSlotStrip .yt-head{padding:3px 8px;gap:2px;min-width:0;flex:1;
+    flex-direction:row;align-items:center}
+  #ytSlotStrip .yt-title{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ytSlotStrip .yt-status{display:none}
+  #ytSlotStrip .yt-collapse{min-height:32px;padding:2px 9px;margin-left:auto}
+  #ytSlotStrip .yt-panel.collapsed .yt-frame{width:56px}
+  #ytSlotStrip .yt-panel:has(.yt-fallback:not(.hidden)){flex-direction:row;height:40px}
+  #ytSlotStrip .yt-fallback{flex:1;min-width:0;padding:5px 10px;font-size:.76rem;
+    line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .game{overflow-y:auto}
+  .table-zone{flex-direction:row;gap:8px;height:100%}
+  .table-zone:has(.raise-box:not(.hidden)) .table{margin-top:30px;margin-bottom:22px}
+  .table{flex:1 1 auto;align-self:stretch;margin:30px 0 22px;border-width:8px;border-radius:46%/42%}
+  .center{top:48%;width:96%}
+  .pot{gap:6px;margin-bottom:4px}
+  .pot-label{font-size:.8rem}
+  .pot-amt{font-size:1rem;padding:3px 10px 4px}
+  .board{gap:4px}
+  .board .card{width:38px;font-size:10.5px;border-radius:7px}
+  .board.small .card{width:34px;font-size:9px}
+  .phase{margin-top:5px;font-size:.72rem;padding:2px 9px;line-height:1.35;max-width:92%}
+  .seat{width:82px;transform:translate(-50%,-50%)}
+  .seat.slot-0{width:92px}
+  .seat .box{padding:4px 6px 5px;border-radius:11px}
+  .avatar{width:18px;height:18px;font-size:.64rem}
+  .seat .name{font-size:.72rem}
+  .seat .chips{font-size:.84rem;padding-left:15px;margin-top:-2px;gap:4px}
+  .badge{font-size:.58rem;padding:0 5px}
+  .seat .hand-name{font-size:.64rem}
+  .seat .equity{font-size:.62rem}
+  .seat .outs{font-size:.58rem;padding:2px 4px}
+  .card.mini{width:22px;font-size:7px}
+  .seat .cards{gap:2px;bottom:calc(100% + 3px)}
+  .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{bottom:auto;top:calc(100% + 3px)}
+  .empty-seat{width:52px;height:29px;font-size:.64rem;border-radius:10px}
+  .seat.slot-4,.seat.slot-5{transform:translate(-50%,-46%)}
+  .seat.slot-2,.seat.slot-7{transform:translate(-50%,-62%)}
+  .seat.slot-1,.seat.slot-8{transform:translate(-50%,-26%)}
+  .seat.slot-0{transform:translate(-50%,-42%)}
+  .seat .badges-row{margin-top:1px}
+  .badge{line-height:1.25}
+  .bet-stack{padding:1px 7px 1px 5px;gap:4px}
+  .bet-stack .pchip{width:11px;height:11px}
+  .bet-amt{font-size:.74rem}
+  .seat.slot-0 .bet-stack{left:50%;right:auto;transform:translateX(-50%);top:-27px}
+  .seat.slot-4 .bet-stack,.seat.slot-5 .bet-stack{left:50%;right:auto;transform:translateX(-50%);top:calc(100% + 4px)}
+  .seat.slot-1 .bet-stack,.seat.slot-2 .bet-stack,.seat.slot-3 .bet-stack{
+    left:calc(100% - 10px);right:auto;top:-15px;transform:none}
+  .seat.slot-6 .bet-stack,.seat.slot-7 .bet-stack,.seat.slot-8 .bet-stack{
+    right:calc(100% - 10px);left:auto;top:-15px;transform:none}
+  .chat-bubble{--bo:50px;max-width:min(170px,40vw)}
+  .version-tag{left:8px;bottom:6px;font-size:10px;padding:1px 7px}
+  .actionbar{flex:0 0 302px;width:302px;align-self:stretch;
+    max-height:100%;overflow-y:auto;scrollbar-width:thin}
+  .ab-info-zone{display:grid;grid-template-columns:auto minmax(0,1fr);
+    gap:6px 9px;padding:7px 9px;align-items:center}
+  .my-cards{gap:5px}
+  .card.big{width:42px;font-size:11.5px;border-radius:8px}
+  .my-stack{display:none}
+  .ab-info{min-width:0}
+  .ab-info>div:first-child{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+  .ab-info .turn-msg{font-size:.9rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+  .turn-clock{flex:0 0 auto}
+  .turn-clock{font-size:.82rem;margin-left:6px}
+  .hand-label{font-size:.78rem;padding:2px 9px}
+  #myInfo{font-size:.72rem;letter-spacing:-.02em}
+  .ab-side{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;
+    padding-bottom:2px;scrollbar-width:none}
+  .ab-side::-webkit-scrollbar{display:none}
+  .ab-side button{flex:1 0 auto;min-height:42px;padding:5px 10px;
+    font-size:.88rem;white-space:nowrap}
+  .ab-actions{padding:7px 9px 9px}
+  .ab-actions:not(:has(>:not(.hidden))){display:none}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .actions button{min-width:0;min-height:50px;font-size:.95rem;padding:6px 3px;line-height:1.2}
+  .preaction{flex-wrap:nowrap;gap:6px}
+  .pre-title{display:none}
+  .pre-btns{gap:6px}
+  .pre-btns button{min-height:46px;font-size:.88rem;padding:5px 4px}
+  .raise-box{margin-top:7px;padding-top:8px}
+  .presets{gap:6px;margin-bottom:7px}
+  .presets button{min-height:42px;font-size:.78rem;padding:5px 1px;white-space:nowrap}
+  .raise-box .row{gap:6px;flex-wrap:nowrap}
+  .raise-box input[type=range]{min-height:46px;min-width:0}
+  .raise-box input[type=number]{flex:0 0 66px;min-height:46px;padding:6px 4px}
+  #raiseConfirm{min-height:46px;padding:6px 9px;white-space:nowrap}
+  #raiseHint{display:none}
+  .actionbar:has(.raise-box:not(.hidden)) .ab-side{display:none}
+  .actionbar:has(.raise-box:not(.hidden)) .actions{grid-template-columns:repeat(4,1fr)}
+  .actionbar:has(.raise-box:not(.hidden)) .actions button{min-height:46px;font-size:.84rem}
+  .rit-box .rit-btns button{min-height:50px}
+  .throw-bar{position:fixed;top:108px;right:8px;bottom:auto;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 116px);overflow-y:auto;z-index:95}
+  .throw-emojis{grid-template-columns:repeat(8,1fr);gap:5px}
+  .throw-emojis button{min-height:46px;font-size:1.35rem}
+  .chat-panel{left:auto;right:8px;width:min(360px,48vw);bottom:8px;margin:0;
+    max-height:calc(100dvh - 16px)}
+  .chat-head{padding:9px 12px;min-height:46px;flex:0 0 auto}
+  .chat-body{min-height:0}
+  .chat-msgs{height:92px}
+  .quick-row button{min-height:38px;font-size:.88rem}
+  .emoji-row button{min-height:42px;font-size:1.15rem}
+  .wish-panel,.voice-panel{left:auto!important;right:8px;width:min(340px,calc(100vw - 16px));
+    top:54px!important;max-height:calc(100dvh - 62px)}
+  .game>aside{margin-top:10px;padding-bottom:60px}
+  .panel{padding:13px 12px}
+  #standings,#statsBox{overflow-x:auto}
+  table.stats{min-width:520px}
+  .modal-backdrop{padding:8px}
+  .modal{padding:14px 14px}
+  .eq-overlay{padding:8px}
+  .eq-panel{padding:12px 12px;max-height:calc(100dvh - 16px)}
+  .eq-grid{grid-template-columns:repeat(13,minmax(0,1fr));min-width:0;gap:1.5px}
+  .eq-cell{min-height:34px;padding:2px 0}
+  .eq-cell .eq-hand{font-size:.66rem}
+  .eq-cell .eq-pct{font-size:.56rem}
+  .lobby{padding:16px 20px;margin:0 auto}
+  .lobby h1{font-size:1.8rem}
+}
 </style>
 </head>
 <body>
@@ -1674,9 +2055,9 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.14.31</h2>
+      <h2>最新更新 v2026.12.15.32</h2>
       <ul>
-        <li>🏆 錦標賽淘汰玩家安心離開：先被淘汰轉旁觀的玩家按「離開房間」、關閉頁面或斷線，只會移除他自己的連線，房間與錦標賽照常繼續，他的淘汰名次也會保留在名次紀錄裡；只有房主關閉房間（二次確認）才會結束整間房。現金桌客人離開同樣不影響房間。</li>
+        <li>📱 手機版面大調整：直式、橫式都重新排過——頂欄改成一排可左右滑、YouTube 小播放器縮成小條不擋牌桌、9 個座位重新分布不重疊，自己的手牌和棄牌／跟注／加注／All-in 按鈕都在一屏內按得到（按鈕加大好點）。電腦版版面不變。</li>
       </ul>
     </div>
   </section>
@@ -2000,7 +2381,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.31</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.32</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5762,7 +6143,7 @@ function seatPoint(seat){
   if(seat===null||seat===undefined)return[50,99];
   var mySeat=me?me.seat:0;
   var slot=((seat-mySeat)%MAX_PLAYERS+MAX_PLAYERS)%MAX_PLAYERS;
-  return SEAT_POS[slot];
+  return seatPos(slot);
 }
 /* Per-emoji hit sound, all WebAudio synthesis, follows the 🔔
    toggle: egg crack + wet splat, tomato splat, poop plop-squelch,
@@ -6403,7 +6784,7 @@ function showChatBubble(msg,text){
   if(senderSeat===null&&msg.playerId){x=50;y=96;below=false}
   if(me&&senderSeat!==null){
     var slot=(senderSeat-me.seat+MAX_PLAYERS)%MAX_PLAYERS;
-    x=SEAT_POS[slot][0];y=SEAT_POS[slot][1];
+    x=seatPos(slot)[0];y=seatPos(slot)[1];
     below=y<=10; /* top seats: hang the bubble below, toward the felt */
   }
   /* One bubble per player: a new message replaces the old one in place
@@ -9236,6 +9617,14 @@ function maybeChampionCelebration(){
 
 /* ================= Rendering ================= */
 var SEAT_POS=[[50,91],[19,82],[12,53],[19,20],[36,9],[64,9],[81,20],[88,53],[81,82]];
+/* Phone spread: seats pulled to the rails so 9 nameplates, hole cards
+   and the board never overlap on a narrow table (desktop unchanged). */
+var SEAT_POS_MOBILE=[[50,92],[16,83],[11.5,58],[16,29],[35,11],[65,11],[84,29],[88.5,58],[84,83]];
+function seatPos(slot){
+  var phone=window.matchMedia&&window.matchMedia(
+    "(max-width:768px), (orientation:landscape) and (max-height:500px) and (max-width:950px)").matches;
+  return (phone?SEAT_POS_MOBILE:SEAT_POS)[slot];
+}
 /* Which cards were already on screen, so deal/flip animation plays only
    for newly appearing cards instead of on every re-render. */
 var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
@@ -9393,7 +9782,7 @@ function showWinBanners(winners){
     var pl=view.players.find(function(x){return x.id===w.id});
     if(!pl)return;
     var slot=(pl.seat-mySeat+MAX_PLAYERS)%MAX_PLAYERS;
-    var pos=SEAT_POS[slot];
+    var pos=seatPos(slot);
     /* in front of the seat: pulled from the seat toward table centre */
     var x=pos[0]+(50-pos[0])*0.34, y=pos[1]+(46-pos[1])*0.34;
     var el=document.createElement("div");
@@ -10138,11 +10527,11 @@ function render(){
   var seatsHtml="";
   for(var slot=0;slot<MAX_PLAYERS;slot++){
     var seatIdx=(mySeat+slot)%MAX_PLAYERS;
-    var pos=SEAT_POS[slot];
+    var pos=seatPos(slot);
     var p=view.players.find(function(x){return x.seat===seatIdx});
     if(!p){
       if(seatIdx<vst.maxPlayers&&!(tourney&&tourney.started))
-        seatsHtml+='<div class="empty-seat" style="left:'+pos[0]+'%;top:'+pos[1]+'%">空位</div>';
+        seatsHtml+='<div class="empty-seat slot-'+slot+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">空位</div>';
       continue;
     }
     var isMe=p.id===myPlayerId;
@@ -11451,7 +11840,7 @@ $("ytCollapseBtn").addEventListener("click",function(){
 var ytResizeTimer=null;
 window.addEventListener("resize",function(){
   clearTimeout(ytResizeTimer);
-  ytResizeTimer=setTimeout(placeYtPlayer,250);
+  ytResizeTimer=setTimeout(function(){placeYtPlayer();render()},250);
 });
 placeYtPlayer();
 loadYtApi(); /* player loads visibly in the lobby; plays after 1st tap */
