@@ -1671,11 +1671,10 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.14.27</h2>
+      <h2>最新更新 v2026.12.14.28</h2>
       <ul>
-        <li>🏆 新增錦標賽：不可 Rebuy、7 分鐘升盲、淘汰到冠軍。</li>
-        <li>🤖 電腦翻前 All-in 跟注率調整：普通約 22%，強牌必跟、爛牌低機率跟。</li>
-        <li>🐱 歪爆演出改播 Three Cats Dancing 原影片，約 8 秒。</li>
+        <li>🛠️ 修復「輪到你行動卻說還沒輪到你」：行動按鈕、預選與加注金額不再殘留上一回合狀態，連點也不會誤報。</li>
+        <li>🔄 翻牌停留與河牌咪牌結束後保證解鎖行動；連線狀態不一致時會自動同步再執行。</li>
       </ul>
     </div>
   </section>
@@ -1986,7 +1985,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.27</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.28</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -2272,6 +2271,9 @@ var voiceLocalSpeaking=false, voiceSpeakingHoldUntil=0, voiceStatusMsg="";
 /* operation-experience client state */
 var turnClock=null; /* {playerId,deadline(local ms),durationMs} from host remaining time */
 var preAction=null; /* {type:"checkfold"|"call",handId,lockBet} local only */
+var lastSubmittedTurnKey=null; /* double-tap guard: one submit per turn state */
+var pendingActionRetry=null,awaitingSyncRetry=false; /* guest desync recovery */
+var lastActionsHtml=null; /* avoid rebuilding action buttons under a finger */
 var preActionTimer=null, preActionHint="";
 var alertsOn=true;
 try{alertsOn=localStorage.getItem("poker_alerts")!=="off"}catch(e){}
@@ -3351,20 +3353,23 @@ function advanceStreet(){
    during the dwell, so the 30s action clock only starts afterwards
    and nobody's thinking time is eaten. Pre-actions still work. */
 var FLOP_HOLD_HOST_MS=1800,flopHoldTimer=null;
+function unlockFlopHold(hostRef,handId){
+  if(!H||H!==hostRef||H.handId!==handId||!H.flopHoldPending)return;
+  H.flopHoldPending=false;H.flopHoldUntil=null;
+  clearTimeout(flopHoldTimer);flopHoldTimer=null;
+  if(H.phase!=="flop"||H.runningOut){broadcast();return}
+  var first=nextSeatPlayer(H.dealerSeat,function(p){
+    return p.inHand&&!p.folded&&!p.allIn});
+  beginBetting(first); /* may end the hand / start the runout instead */
+  broadcast();
+}
 function holdFlopReveal(ms){
   setToAct(null);
   H.flopHoldPending=true;
+  H.flopHoldUntil=Date.now()+ms;
   var hostRef=H,handId=H.handId;
   clearTimeout(flopHoldTimer);
-  flopHoldTimer=setTimeout(function(){
-    if(H!==hostRef||H.handId!==handId||!H.flopHoldPending)return;
-    H.flopHoldPending=false;
-    if(H.phase!=="flop"||H.runningOut){broadcast();return}
-    var first=nextSeatPlayer(H.dealerSeat,function(p){
-      return p.inHand&&!p.folded&&!p.allIn});
-    beginBetting(first); /* may end the hand / start the runout instead */
-    broadcast();
-  },ms);
+  flopHoldTimer=setTimeout(function(){unlockFlopHold(hostRef,handId)},ms);
 }
 /* River squeeze, host side: the river card is broadcast right away so
    every client can peel it open (~3s), but nobody may act and the
@@ -3372,22 +3377,25 @@ function holdFlopReveal(ms){
    The caller broadcasts immediately after advanceStreet(), so toActId
    is null and the turn clock has not started during the squeeze. */
 var RIVER_SQUEEZE_HOST_MS=3250,riverSqueezeTimer=null;
+function unlockRiverSqueeze(hostRef,handId){
+  if(!H||H!==hostRef||H.handId!==handId||!H.riverSqueezePending)return;
+  H.riverSqueezePending=false;H.riverSqueezeUntil=null;
+  clearTimeout(riverSqueezeTimer);riverSqueezeTimer=null;
+  if(H.phase!=="river"||H.runningOut){broadcast();return}
+  hLog("河牌："+cardText(H.board[4]));
+  recordAction("河牌 "+cardText(H.board[4]));
+  var first=nextSeatPlayer(H.dealerSeat,function(p){
+    return p.inHand&&!p.folded&&!p.allIn});
+  beginBetting(first);
+  broadcast();
+}
 function holdRiverSqueeze(ms){
   setToAct(null);
   H.riverSqueezePending=true;
+  H.riverSqueezeUntil=Date.now()+ms;
   var hostRef=H,handId=H.handId;
   clearTimeout(riverSqueezeTimer);
-  riverSqueezeTimer=setTimeout(function(){
-    if(H!==hostRef||H.handId!==handId||!H.riverSqueezePending)return;
-    H.riverSqueezePending=false;
-    hLog("河牌："+cardText(H.board[4]));
-    recordAction("河牌 "+cardText(H.board[4]));
-    if(H.phase!=="river"||H.runningOut){broadcast();return}
-    var first=nextSeatPlayer(H.dealerSeat,function(p){
-      return p.inHand&&!p.folded&&!p.allIn});
-    beginBetting(first);
-    broadcast();
-  },ms);
+  riverSqueezeTimer=setTimeout(function(){unlockRiverSqueeze(hostRef,handId)},ms);
 }
 /* All-in runout, host-controlled and broadcast at every step so every
    client sees the same sequence: (1) reveal every non-folded player's
@@ -3404,7 +3412,8 @@ var runoutTimer=null,ritTimer=null;
 var RIT_NEGOTIATE_MS=15000;
 function startAllInRunout(){
   if(H.runningOut)return;
-  clearTimeout(flopHoldTimer);H.flopHoldPending=false;
+  clearTimeout(flopHoldTimer);H.flopHoldPending=false;H.flopHoldUntil=null;
+  clearTimeout(riverSqueezeTimer);H.riverSqueezePending=false;H.riverSqueezeUntil=null;
   setToAct(null);H.runningOut=true;
   var contenders=activePlayers();
   contenders.forEach(function(p){H.revealed[p.id]=p.hole.slice()});
@@ -3530,7 +3539,8 @@ function scheduleRunoutStep(){
 }
 function cardText(c){return rankLabel(c.r)+SUITS[c.s]}
 function finishHandCleanup(){
-  clearTimeout(flopHoldTimer);H.flopHoldPending=false;
+  clearTimeout(flopHoldTimer);H.flopHoldPending=false;H.flopHoldUntil=null;
+  clearTimeout(riverSqueezeTimer);H.riverSqueezePending=false;H.riverSqueezeUntil=null;
   /* WIN hold: snapshot the pot and the final street's bets before they
      are zeroed, so every client keeps the chips on the felt while the
      gold WIN banner plays; the pot is collected (chip-fly animation)
@@ -4058,17 +4068,26 @@ function hostSitDown(sp){
 }
 
 /* ---------- Bots ---------- */
-var botTimer=null;
+var botTimer=null,botTimerKey=null;
 function scheduleBot(){
   if(role!=="host"||!H)return;
   var p=hPlayer(H.toActId);
-  if(!p||!p.isBot)return;
+  if(!p||!p.isBot){
+    /* human / nobody to act: drop any stale bot clock so it can never
+       fire into the human's turn */
+    clearTimeout(botTimer);botTimer=null;botTimerKey=null;
+    return;
+  }
+  /* Extra broadcasts while the same bot is thinking (chat, throws,
+     voice, wishes) must not restart its clock, clear the human's
+     pre-action, or wipe the turn countdown. */
+  var key=H.handId+"|"+H.phase+"|"+p.id+"|"+H.currentBet+"|"+p.bet+"|"+potTotal();
+  if(botTimer&&botTimerKey===key)return;
   clearTimeout(botTimer);
   clearTimeout(actionTimer);
-  clearPreAction("");
-  turnClock=null;prevToActId=null;prevRitAlertKey="";
-  equityJob=null;equityJobKey=null;equityCache={key:null,data:null};
+  botTimerKey=key;
   botTimer=setTimeout(function(){
+    botTimer=null;botTimerKey=null;
     if(!H||H.toActId!==p.id)return;
     botAct(p);
   },850+Math.random()*700);
@@ -5077,6 +5096,11 @@ function hostOnGuestData(conn,msg){
   var spectator=hSpectator(conn._playerId);
   var sender=player||spectator;
   if(!sender)return;
+  if(msg.t==="sync"){
+    try{conn.send({t:"state",state:publicState()})}catch(e){}
+    if(player)sendHole(player);
+    return;
+  }
   if(msg.t==="chat"){
     var errC=hostChat(sender,msg.text,msg.sticker);
     if(errC)conn.send({t:"chatError",message:errC});
@@ -5320,7 +5344,23 @@ function guestOnData(msg){
     }
     render();
   }
-  else if(msg.t==="state"){view=msg.state;noteTurnClock(view);noteTournamentClock(view);render()}
+  else if(msg.t==="state"){
+    view=msg.state;noteTurnClock(view);noteTournamentClock(view);
+    if(awaitingSyncRetry){
+      awaitingSyncRetry=false;
+      var pend=pendingActionRetry;pendingActionRetry=null;
+      if(pend&&view.toActId===myPlayerId&&Date.now()-pend.at<8000){
+        /* host confirms it really is my turn: execute the tapped action once */
+        lastSubmittedTurnKey=null;
+        sendAction(pend.action,pend.amount,{retried:true});
+        return;
+      }
+      lastSubmittedTurnKey=null;
+    }else if(pendingActionRetry&&view.toActId!==myPlayerId){
+      pendingActionRetry=null; /* action landed / turn moved on */
+    }
+    render();
+  }
   else if(msg.t==="hole"){myHole=msg.cards;render()}
   else if(msg.t==="chat"){appendChatMsg(msg.msg)}
   else if(msg.t==="wishList"){applyWishList(msg.wishes)}
@@ -5333,7 +5373,18 @@ function guestOnData(msg){
   }
   else if(msg.t==="throw"){animateThrow(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
-  else if(msg.t==="error"){showBanner(msg.message,true);render()}
+  else if(msg.t==="error"){
+    if(msg.message==="還沒輪到你"&&view&&view.toActId===myPlayerId&&
+       pendingActionRetry&&!pendingActionRetry.retried&&hostConn&&hostConn.open){
+      /* screen said "your turn" but host disagreed: resync, then retry once */
+      awaitingSyncRetry=true;
+      try{hostConn.send({t:"sync"})}catch(e){}
+      showBanner("狀態同步中，馬上重新執行你的動作…",false,true);
+      render();return;
+    }
+    lastSubmittedTurnKey=null;pendingActionRetry=null;
+    showBanner(msg.message,true);render();
+  }
   else if(msg.t==="joinError"){
     stopGuestReconnect();
     try{if(hostConn)hostConn.close()}catch(e){}
@@ -5369,12 +5420,41 @@ function guestOnData(msg){
     render();
   }
 }
-function sendAction(action,amount){
+function myTurnKey(){
+  if(!view)return "";
+  var me=myViewPlayer();
+  return [view.handId,view.phase,(view.board||[]).length,view.currentBet,
+    view.pot,me?me.bet:"",me?me.chips:""].join("|");
+}
+function sendAction(action,amount,opts){
   if(roomEnded){showBanner("房間已結束，無法再行動。",true);return}
+  if(!view||view.toActId!==myPlayerId){
+    /* Stale or double tap after the turn already moved (the buttons
+       have been replaced): resync silently instead of scolding the
+       player with "還沒輪到你" while the screen just said it was. */
+    if(role==="host"&&H)broadcast();else if(view)render();
+    return;
+  }
+  var key=myTurnKey();
+  if(lastSubmittedTurnKey===key)return; /* same turn already submitted */
   if(role==="host"){
+    if(!H)return;
+    if(H.toActId!==myPlayerId){
+      broadcast(); /* view was stale; make screen match host truth */
+      if(H.toActId!==myPlayerId){
+        var tp=hPlayer(H.toActId);
+        showBanner(tp?("現在輪到 "+tp.name+" 行動，請稍等"):"目前不在行動階段",true);
+        return;
+      }
+    }
+    lastSubmittedTurnKey=key;
     var err=hostApplyAction(hPlayer(myPlayerId),action,amount);
-    if(err)showBanner(err,true);else showBanner("");
+    if(err){lastSubmittedTurnKey=null;showBanner(err,true)}
+    else showBanner("");
   }else if(hostConn&&hostConn.open){
+    lastSubmittedTurnKey=key;
+    pendingActionRetry={action:action,amount:amount,at:Date.now(),
+      retried:!!(opts&&opts.retried)};
     hostConn.send({t:"action",action:action,amount:amount});
   }else showBanner("尚未連線到房主，無法送出動作。",true);
 }
@@ -5405,7 +5485,12 @@ function sendRunItChoice(times){
 }
 function sendTimeBank(){
   if(roomEnded){showBanner("房間已結束，無法使用時間銀行。",true);return}
+  if(!view||view.toActId!==myPlayerId){
+    if(role==="host"&&H)broadcast();else if(view)render();
+    return;
+  }
   if(role==="host"){
+    if(H&&H.toActId!==myPlayerId)broadcast();
     var err=hostUseTimeBank(hPlayer(myPlayerId));
     if(err)showBanner(err,true);else showBanner("");
   }else if(hostConn&&hostConn.open){
@@ -10108,8 +10193,14 @@ function render(){
     if(maxTo>view.currentBet&&me.canRaise)
       actionsHtml+='<button data-act="allin">All-in '+fmt(maxTo)+'</button>';
   }
-  $("actions").innerHTML=actionsHtml;
-  if(!myTurn)$("raiseBox").classList.add("hidden");
+  if(actionsHtml!==lastActionsHtml){
+    $("actions").innerHTML=actionsHtml;
+    lastActionsHtml=actionsHtml;
+  }
+  if(!myTurn){
+    $("raiseBox").classList.add("hidden");
+    $("raiseRange").dataset.turnSig=""; /* next turn starts at min raise */
+  }
   else setupRaiseControls(me);
 
   /* standings */
@@ -10274,6 +10365,7 @@ function updateRaiseHint(){
   var minTo=Math.min(view.currentBet+view.minRaise,maxTo);
   var v=Math.floor(Number($("raiseInput").value));
   if(!isFinite(v))v=minTo;
+  v=Math.max(minTo,Math.min(maxTo,v)); /* never offer a stale/invalid amount */
   var addIn=Math.max(0,v-me.bet);
   var remain=Math.max(0,me.chips-addIn);
   $("raiseHint").innerHTML="加注到 <b>"+fmt(v)+"</b>（再投入 "+fmt(addIn)+
@@ -10281,14 +10373,26 @@ function updateRaiseHint(){
   $("raiseConfirm").textContent="確認加注到 "+fmt(v);
 }
 function setupRaiseControls(me){
-  if(!me)return;
+  if(!me||!view)return;
   var maxTo=me.bet+me.chips;
   var minTo=Math.min(view.currentBet+view.minRaise,maxTo);
   var range=$("raiseRange"),input=$("raiseInput");
+  /* A new turn/street/bet level must start from the minimum raise.
+     The old code kept dataset.init across turns and read range.value
+     after raising range.min (which clamps it), so the number input
+     kept last street's amount (e.g. "確認加注到 40" facing a 60 bet)
+     and confirming was rejected even though it was the player's turn. */
+  var turnSig=[view.handId,view.phase,view.currentBet,me.bet,me.chips].join("|");
   range.min=minTo;range.max=maxTo;range.step=10;
   input.min=minTo;input.max=maxTo;
-  if(!range.dataset.init||+range.value<minTo||+range.value>maxTo){range.value=minTo;input.value=minTo}
-  range.dataset.init="1";
+  var cur=Math.floor(Number(input.value));
+  if(range.dataset.turnSig!==turnSig||!isFinite(cur)||cur<minTo||cur>maxTo){
+    range.value=minTo;input.value=minTo;
+    range.dataset.turnSig=turnSig;
+  }else{
+    range.value=cur;
+  }
+  delete range.dataset.init;
   /* pot-sized raise: call first, then raise the resulting pot */
   var toCall=Math.max(0,view.currentBet-me.bet);
   var potAfterCall=view.pot+toCall;
@@ -10298,11 +10402,15 @@ function setupRaiseControls(me){
     ["滿池",view.currentBet+Math.round(potAfterCall/10)*10],
     ["All-in",maxTo]
   ];
-  $("raisePresets").innerHTML=presets.map(function(pr){
-    var v=Math.max(minTo,Math.min(maxTo,pr[1]));
-    var suffix=(v===maxTo&&pr[0]!=="All-in")?"（All-in）":"";
-    return '<button data-preset="'+v+'">'+pr[0]+" "+fmt(v)+suffix+"</button>";
-  }).join("");
+  var presetSig=turnSig+"|"+minTo+"|"+maxTo+"|"+view.pot;
+  if($("raisePresets").dataset.sig!==presetSig){
+    $("raisePresets").dataset.sig=presetSig;
+    $("raisePresets").innerHTML=presets.map(function(pr){
+      var v=Math.max(minTo,Math.min(maxTo,pr[1]));
+      var suffix=(v===maxTo&&pr[0]!=="All-in")?"（All-in）":"";
+      return '<button data-preset="'+v+'">'+pr[0]+" "+fmt(v)+suffix+"</button>";
+    }).join("");
+  }
   updateRaiseHint();
 }
 
@@ -10501,6 +10609,8 @@ function leaveToLobby(message){
   try{if(oldPeer)oldPeer.destroy()}catch(e){}
   role=null;H=null;view=null;myHole=null;guestSession=null;
   myPlayerId=null;roomCode=null;roomEnded=false;soloMode=false;
+  lastSubmittedTurnKey=null;pendingActionRetry=null;awaitingSyncRetry=false;
+  clearTimeout(botTimer);botTimer=null;botTimerKey=null;
   amSpectator=false;throwPick=null;settleSnapshot=null;
   tournamentClockDeadline=null;lastLevelUpSeq=null;lastPendingLevelSeq=null;
   championShownKey="";championSnapshot=null;
@@ -10595,6 +10705,13 @@ function updateTurnClockUi(){
   });
 }
 setInterval(function(){
+  if(role==="host"&&H){
+    var nowMs=Date.now();
+    if(H.flopHoldPending&&H.flopHoldUntil&&nowMs>H.flopHoldUntil+400)
+      unlockFlopHold(H,H.handId);
+    if(H.riverSqueezePending&&H.riverSqueezeUntil&&nowMs>H.riverSqueezeUntil+400)
+      unlockRiverSqueeze(H,H.handId);
+  }
   var el=$("ritCountdown");
   if(el&&view&&view.rit&&!view.rit.times)
     el.textContent=String(Math.max(0,Math.ceil((view.rit.deadline-Date.now())/1000)));
@@ -10729,20 +10846,13 @@ $("raiseConfirm").addEventListener("click",function(){
   var maxTo=me.bet+me.chips;
   var minTo=Math.min(view.currentBet+view.minRaise,maxTo);
   var v=Math.floor(Number($("raiseInput").value));
-  if(!isFinite(v)||v<=view.currentBet){
-    showBanner("加注金額必須高於目前下注 "+fmt(view.currentBet)+"，最小加注到 "+fmt(minTo),true);
-    return;
-  }
-  if(v<minTo&&v<maxTo){
-    showBanner("最小加注到 "+fmt(minTo)+"（或直接 All-in 到 "+fmt(maxTo)+"）",true);
-    $("raiseInput").value=minTo;$("raiseRange").value=minTo;updateRaiseHint();
-    return;
-  }
-  if(v>maxTo)v=maxTo;
+  if(!isFinite(v))v=minTo;
+  v=Math.max(minTo,Math.min(maxTo,v)); /* stale slider value -> minimum raise */
+  $("raiseInput").value=v;$("raiseRange").value=v;
   clearPreAction("");
   sendAction("raise",v);
   $("raiseBox").classList.add("hidden");
-  delete $("raiseRange").dataset.init;
+  $("raiseRange").dataset.turnSig="";
 });
 $("standings").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-remove]");if(!btn)return;
