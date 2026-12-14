@@ -489,7 +489,6 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .turn-timer-sec{font-size:.72rem;font-weight:900;color:#cfe6d2;min-width:2.4em;text-align:right}
 .turn-timer.urgent .turn-timer-fill{background:var(--red)}
 .turn-timer.urgent .turn-timer-sec{color:#ffb3b3}
-.equity{color:#ffe9a8;font-weight:900;font-size:.78rem;margin-top:3px;line-height:1.4}
 .hand-label{display:inline-block;margin:3px 0 2px;background:#2b2110;border:1px solid #7a5b1e;
   color:#f5dd9d;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.9rem}
 /* Made-hand sparkle (trips or better, postflop): local-only golden
@@ -712,7 +711,6 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
   .mode-btn span{font-size:.8rem}
   .actions button{min-width:calc(50% - 6px)}
   .pre-btns button{min-width:calc(50% - 4px);font-size:.92rem}
-  .seat .equity{font-size:.68rem}
   .turn-tools button{flex:1}
 }
 /* ---------- v11 visual quality: chip stacks, panels, buttons ---------- */
@@ -888,14 +886,9 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
 .pre-status{grid-column:1/-1;margin-top:0;min-height:0}
 .pre-status:empty{display:none}
 .version-tag{bottom:calc(var(--actionbar-h,0px) + 8px)}
-/* outs line on a trailing player's seat during the runout */
-.outs{color:#ffd9a8;font-weight:800;font-size:.7rem;line-height:1.45;margin-top:3px;
-  background:rgba(90,40,8,.55);border:1px solid rgba(255,180,90,.45);
-  border-radius:9px;padding:3px 6px;overflow-wrap:anywhere}
-.outs.lead{color:#b9f0c9;background:rgba(10,60,30,.5);border-color:rgba(110,220,150,.4)}
-.outs .chop{color:#cfe0ff}
-/* runout seats carry equity + outs: drop the meta line so the taller
-   box (especially the bottom seat) stays clear of the dock */
+/* runout seats carry the one-line tag (v35, end of stylesheet):
+   drop the meta line so the box (especially the bottom seat)
+   stays clear of the dock */
 .seat.runout .meta{display:none}
 .seat.runout .box{padding:6px 7px 7px}
 /* slower, more suspenseful flip for runout streets */
@@ -922,7 +915,6 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .preaction{grid-template-columns:minmax(0,1fr)}
   .pre-title{font-size:.86rem}
   .pre-btns button{min-height:40px}
-  .seat .outs{font-size:.62rem;padding:2px 4px}
   .seat .name{font-size:.72rem}
   .avatar{width:17px;height:17px}
   .chat-panel.collapsed{min-width:128px}
@@ -965,7 +957,6 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
 .seat .badges-row:empty{display:none}
 .badge{font-size:.62rem;padding:1px 6px;margin:1px 1px 0}
 .seat .hand-name{font-size:.72rem;color:#ffe9a8;font-weight:800;margin-top:2px;line-height:1.35}
-.equity{font-size:.7rem}
 .turn-timer{margin-top:3px}
 .empty-seat{width:62px;height:34px;font-size:.72rem;border-radius:11px}
 /* one bet pill, on the side facing the table centre, per slot */
@@ -1031,8 +1022,6 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .ab-info-zone{padding:6px 9px;gap:8px}
   .actions button{min-height:44px;font-size:.94rem}
   .empty-seat{width:48px;height:28px;font-size:.64rem}
-  .seat .outs{font-size:.58rem}
-  .equity{font-size:.62rem}
 }
 
 /* v13 mobile seat spread + dock trim (from phone screenshot check) */
@@ -1459,27 +1448,6 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .eq-note{color:var(--muted);font-size:.8rem;line-height:1.65;margin:10px 2px 0}
 
-/* v21: runout outs as mini card icons instead of text */
-.outs-head{display:block;margin-bottom:3px}
-.outs-group{display:block}
-.outs-group+.outs-group{margin-top:5px}
-.outs-cards{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
-.outs-card{flex:0 0 auto;width:21px;height:29px;border-radius:4px;
-  background:linear-gradient(165deg,#fffdf5,#f1e7cd);
-  border:1px solid #b3a37e;box-shadow:0 1px 3px rgba(0,0,0,.45);
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  line-height:1.05;font-weight:900;color:#1c2430}
-.outs-card.red{color:#c62828}
-.outs-card .oc-r{font-size:.66rem;letter-spacing:-.02em}
-.outs-card .oc-s{font-size:.6rem}
-.outs-group.chop-group .outs-card{border-color:#7d9cc4;
-  background:linear-gradient(165deg,#f4f8ff,#dbe7f7)}
-@media(max-width:640px){
-  .outs-card{width:18px;height:25px;border-radius:3px}
-  .outs-card .oc-r{font-size:.58rem}
-  .outs-card .oc-s{font-size:.52rem}
-  .outs-cards{gap:2px}
-}
 @media(max-width:640px){
   .eq-panel{padding:13px 11px 11px}
   .eq-title{font-size:1.1rem}
@@ -1623,8 +1591,6 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   .chip-dot{width:11px;height:11px}
   .badge{font-size:.58rem;padding:0 5px}
   .seat .hand-name{font-size:.66rem}
-  .seat .equity{font-size:.64rem}
-  .seat .outs{font-size:.6rem;padding:2px 4px}
   .card.mini{width:min(24px,5.8vw);font-size:7.5px}
   .seat .cards{gap:2px;bottom:calc(100% + 3px)}
   .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{bottom:auto;top:calc(100% + 3px)}
@@ -1846,8 +1812,6 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   .seat .chips{font-size:.84rem;padding-left:15px;margin-top:-2px;gap:4px}
   .badge{font-size:.58rem;padding:0 5px}
   .seat .hand-name{font-size:.64rem}
-  .seat .equity{font-size:.62rem}
-  .seat .outs{font-size:.58rem;padding:2px 4px}
   .card.mini{width:22px;font-size:7px}
   .seat .cards{gap:2px;bottom:calc(100% + 3px)}
   .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{bottom:auto;top:calc(100% + 3px)}
@@ -2014,8 +1978,6 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   .badge{font-size:.56rem;padding:0 4px;line-height:1.5;margin:1px 1px 0}
   .seat .badges-row{margin-top:1px}
   .seat .hand-name{font-size:.64rem;margin-top:1px;line-height:1.3}
-  .seat .equity{font-size:.62rem;line-height:1.3}
-  .seat .outs{font-size:.58rem;padding:1px 4px;margin-top:2px}
   .card.mini{width:min(22px,5.6vw);font-size:7px;border-radius:4px}
   .seat .cards{gap:2px;bottom:calc(100% + 3px)}
   .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{
@@ -2051,12 +2013,14 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   #seats.players-7 .seat.slot-5 .bet-stack,#seats.players-9 .seat.slot-5 .bet-stack{
     left:auto;right:58%;transform:none}
 
-  /* my seat = badges only; the dock carries my name/chips/cards */
+  /* my seat = badges + runout tag only; the dock carries my
+     name/chips/cards, and the tag is one small line at the bottom
+     rail so my win % stays visible without covering the board */
   #seats .seat.me{width:auto}
   .seat.me .box{background:transparent;border:0;box-shadow:none;padding:0;
     backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
   .seat.me .seat-head,.seat.me .chips,.seat.me .turn-timer,
-  .seat.me .hand-name,.seat.me .equity,.seat.me .outs{display:none}
+  .seat.me .hand-name{display:none}
   .seat.me .badges-row{margin:0;white-space:nowrap}
   .seat.me .badge{font-size:.66rem;padding:1px 7px}
   .chat-bubble{--bo:46px}
@@ -2094,7 +2058,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
 }
 
 /* ---------- v34: card corners / smaller pip / frameless JQK ----------
-   Ranks hug the very corner (em offsets, so hand / board / mini outs
+   Ranks hug the very corner (em offsets, so hand / board / mini
    cards all scale together), the centre suit is smaller so it never
    touches the corner ranks, and J/Q/K lose the rectangle frame —
    just the small crown over the suit. */
@@ -2139,6 +2103,38 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   font-size:.92rem;font-weight:900;color:#2b2110;white-space:nowrap;
   background:linear-gradient(165deg,#ffe9a8,#f5c542);border:2px solid #a97e24;
   box-shadow:0 8px 22px rgba(0,0,0,.55)}
+
+/* ---------- v35: runout outs as one small tag ----------
+   Hand type + suit symbol (flush / flush draw only, red/black like
+   a card face on the cream pill) + win %, one line per board.
+   No out cards, counts, chop split or leading/trailing text, so
+   the plate never grows tall enough to cover the board, a
+   neighbour seat or the dock on a phone. The pill centres on the
+   seat and may spill a few px past the plate sides rather than
+   wrapping; run-it-twice stacks two pills, numbered 1 / 2. */
+.runout-tag{position:relative;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  width:max-content;max-width:none;margin-top:3px;padding:1px 8px;
+  border-radius:999px;white-space:nowrap;line-height:1.5;
+  background:linear-gradient(180deg,#fffdf5,#f3e9cf);
+  border:1px solid #b3a37e;color:#2a2110;
+  font-size:.68rem;font-weight:900;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.runout-tag .rt-suit{color:#1c2430;font-size:.8rem;line-height:1}
+.runout-tag .rt-suit.red{color:#c62828}
+.runout-tag .rt-pct{color:#8a5a00}
+.runout-tag .rt-board{flex:0 0 auto;width:13px;height:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #cbbd93;border-radius:50%;
+  color:#8a7a55;font-size:.56rem;line-height:1}
+.seat.runout:not(.me) .box{padding:5px 7px 6px}
+@media(max-width:768px){
+  .runout-tag{font-size:.6rem;gap:3px;margin-top:2px;padding:0 6px}
+  .runout-tag .rt-suit{font-size:.7rem}
+  .runout-tag .rt-board{width:12px;height:12px;font-size:.52rem}
+  .seat.runout:not(.me) .box{padding:3px 6px 4px}
+}
 </style>
 </head>
 <body>
@@ -2260,9 +2256,9 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.15.34</h2>
+      <h2>最新更新 v2026.12.15.35</h2>
       <ul>
-        <li>🃏 牌面調整：數字／字母更貼近左上與右下角落，中間花色縮小不再互相遮擋，J／Q／K 拿掉中間的方框，只留小皇冠＋花色（手牌、公共牌、迷你牌都一樣）。🐱 爛牌歪爆的小貓影片改成跳出來就自動播放，不用再點一下。🎵 背景音樂的 YouTube 框框平常隱藏、不佔版面，只留音樂開關（靜音）與音量，點「播放器」才展開小播放器；All-in 暫停、結算後恢復照舊。</li>
+        <li>🏷️ Outs 顯示簡化：攤牌時每位玩家座位旁只留一顆小標籤，顯示牌型（同花聽牌／順子聽牌等）＋花色符號（同花時）＋勝率，不再逐張列出 outs 牌，也拿掉數量、平分與領先等文字，手機上不會再擋住整個頁面；發兩次會分開顯示兩顆標籤。</li>
       </ul>
     </div>
   </section>
@@ -2586,7 +2582,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.34</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.35</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4106,7 +4102,7 @@ function decideRunIt(times){
   scheduleRunoutStep();
 }
 /* Suspense pacing: a long pause after the reveal so everyone can read
-   the hole cards, equity and outs; ~2.8-3.2s between streets, the
+   the hole cards and win % tags; ~2.8-3.2s between streets, the
    longest hold before the river, and a beat after the river before
    settlement. Run-it-twice deals two boards per street, so each step
    gets a little more time. */
@@ -7931,6 +7927,18 @@ function hasStraightRanks(rankSet){
   }
   return false;
 }
+/* Ranks that would complete a straight with one more card. */
+function straightDrawRanks(cards){
+  var rankSet={};cards.forEach(function(c){rankSet[c.r]=1});
+  var ranks=[];
+  for(var r=2;r<=14;r++){
+    if(rankSet[r])continue;
+    rankSet[r]=1;
+    if(hasStraightRanks(rankSet))ranks.push(r);
+    delete rankSet[r];
+  }
+  return ranks;
+}
 /* Draws on flop/turn: four to a flush, and straight outs counted by
    which single rank would complete a straight (2 ranks = open-ended,
    1 rank = gutshot, named so the player knows what they are waiting for). */
@@ -7942,14 +7950,7 @@ function drawDescription(hole,board){
   var suits={};cards.forEach(function(c){suits[c.s]=(suits[c.s]||0)+1});
   if(ev.cat<5&&Object.values(suits).some(function(n){return n===4}))draws.push("同花聽牌");
   if(ev.cat<4){
-    var rankSet={};cards.forEach(function(c){rankSet[c.r]=1});
-    var outs=[];
-    for(var r=2;r<=14;r++){
-      if(rankSet[r])continue;
-      rankSet[r]=1;
-      if(hasStraightRanks(rankSet))outs.push(r);
-      delete rankSet[r];
-    }
+    var outs=straightDrawRanks(cards);
     if(outs.length>=2)draws.push("兩頭順聽牌");
     else if(outs.length===1)draws.push("卡順聽牌（等 "+rankLabel(outs[0])+"）");
   }
@@ -8340,142 +8341,49 @@ function getEquity(contenders,boards){
 }
 function pctText(x){return (x*100).toFixed(1)+"%"}
 
-/* ================= Runout outs =================
-   For every revealed contender who is currently behind on a board,
-   enumerate every remaining card as the next board card and classify
-   it: a win out puts them strictly ahead of everyone, a chop out ties
-   them for best. Exact enumeration (no sampling); known cards are all
-   hole cards plus every board already dealt, so run-it-twice boards
-   are calculated separately against the same depleted deck. Each
-   candidate card is scored once per contender with the fast scorer
-   (the old version re-ran the object-heavy evalBest for every
-   trailing player x opponent x card). */
-var outsCacheMap=new Map();
-function computeOuts(contenders,boards){
-  var key=contenders.map(function(c){
-      return c.id+":"+c.hole.map(cardKey).join(",")}).join("|")+
-    "#"+boards.map(function(b){return b.map(cardKey).join(",")}).join("/");
-  var cached=outsCacheMap.get(key);
-  if(cached)return cached;
-  var known={};
-  contenders.forEach(function(c){
-    c.hole.forEach(function(x){known[cardKey(x)]=1})});
-  boards.forEach(function(b){
-    b.forEach(function(x){known[cardKey(x)]=1})});
-  var deck=[];
-  for(var su=0;su<4;su++)for(var r=2;r<=14;r++){
-    var card={r:r,s:su};
-    if(!known[cardKey(card)])deck.push(card);
+/* ================= Runout tag (v35) =================
+   One small pill per board on each revealed contender's seat:
+   hand type + suit symbol (flush / flush draw only) + win %.
+   No out cards, counts, chop split or leading/trailing text, so
+   the plate stays one line tall and never covers the board or a
+   neighbour on a phone. The % is the same outright-win number
+   the equity engine has always shown, updated every street;
+   "~" marks a Monte Carlo estimate that is still refining.
+   Draws outrank a made hand of two pair or worse (that is what
+   the player is waiting for); trips or better shows the made
+   hand, with the suit when it is a flush / straight flush. */
+function runoutHandLabel(hole,board){
+  if(board.length<3)
+    return{text:hole[0].r===hole[1].r?"一對":"高牌",suit:-1};
+  var cards=hole.concat(board);
+  var ev=evalBest(cards);
+  var suitCounts=[0,0,0,0];
+  cards.forEach(function(c){suitCounts[c.s]++});
+  var flushSuit=-1,drawSuit=-1;
+  for(var si=0;si<4;si++){
+    if(suitCounts[si]>=5)flushSuit=si;
+    else if(suitCounts[si]===4)drawSuit=si;
   }
-  var holes=contenders.map(function(c){return c.hole.map(cardInt)});
-  var holeKey=holes.map(function(h){
-    return EQ_CARD_POW[h[0]]+EQ_CARD_POW[h[1]]});
-  var holePack=holes.map(function(h){
-    return EQ_CARD_PACK[h[0]]+EQ_CARD_PACK[h[1]]});
-  var byId={};
-  contenders.forEach(function(c){byId[c.id]=[]});
-  boards.forEach(function(board){
-    if(board.length<3){
-      contenders.forEach(function(c){
-        byId[c.id].push({state:"preflop",win:[],chop:[]})});
-      return;
-    }
-    if(board.length>=5){
-      contenders.forEach(function(c){
-        byId[c.id].push({state:"done",win:[],chop:[]})});
-      return;
-    }
-    var boardInts=board.map(cardInt);
-    var baseKey=0,basePack=0;
-    boardInts.forEach(function(x){
-      baseKey+=EQ_CARD_POW[x];basePack+=EQ_CARD_PACK[x]});
-    var cur=holes.map(function(h,i){
-      return eqScorePacked(baseKey+holeKey[i],basePack+holePack[i],
-        h,boardInts);
-    });
-    var best=Math.max.apply(null,cur);
-    var leaders=cur.filter(function(s){return s===best}).length;
-    var entries=contenders.map(function(c,i){
-      if(cur[i]===best)
-        return{state:leaders>1?"tied":"leading",win:[],chop:[]};
-      return{state:"behind",win:[],chop:[]};
-    });
-    if(entries.some(function(e){return e.state==="behind"})){
-      var nextBoard=boardInts.concat([0]);
-      deck.forEach(function(next){
-        var ci=cardInt(next);
-        nextBoard[boardInts.length]=ci;
-        var nk=baseKey+EQ_CARD_POW[ci],np=basePack+EQ_CARD_PACK[ci];
-        var scores=holes.map(function(h,i){
-          return eqScorePacked(nk+holeKey[i],np+holePack[i],h,nextBoard);
-        });
-        var top=Math.max.apply(null,scores);
-        var topCount=scores.filter(function(s){return s===top}).length;
-        entries.forEach(function(e,i){
-          if(e.state!=="behind"||scores[i]!==top)return;
-          if(topCount===1)e.win.push(next);else e.chop.push(next);
-        });
-      });
-    }
-    contenders.forEach(function(c,i){byId[c.id].push(entries[i])});
-  });
-  var data={byId:byId,remaining:deck.length};
-  outsCacheMap.set(key,data);
-  if(outsCacheMap.size>32)
-    outsCacheMap.delete(outsCacheMap.keys().next().value);
-  return data;
+  if(ev.cat>=3)
+    return{text:ev.name,suit:(ev.cat===5||ev.cat===8)?flushSuit:-1};
+  if(board.length<5&&drawSuit>=0)
+    return{text:"同花聽牌",suit:drawSuit};
+  if(board.length<5&&straightDrawRanks(cards).length)
+    return{text:"順子聽牌",suit:-1};
+  return{text:ev.name,suit:-1};
 }
-
-/* Compact concrete list grouped by rank: A♥♦♣ K♠♥ (every suit shown). */
-function outsCardList(cards){
-  var byRank={};
-  cards.forEach(function(c){
-    (byRank[c.r]=byRank[c.r]||[]).push(c)});
-  return Object.keys(byRank).map(Number).sort(function(a,b){return b-a})
-    .map(function(r){
-      var suits=byRank[r].slice().sort(function(a,b){return a.s-b.s})
-        .map(function(c){return SUITS[c.s]}).join("");
-      return rankLabel(r)+suits;
-    }).join(" ");
-}
-/* One mini card icon per out: rank over suit, red/black like a real
-   card face, sorted high rank first. Wraps inside the seat plate. */
-function outsCardsHtml(cards){
-  return cards.slice().sort(function(a,b){return b.r-a.r||a.s-b.s})
-    .map(function(c){
-      var red=(c.s===1||c.s===2);
-      return '<span class="outs-card'+(red?" red":"")+'" title="'+
-        esc(cardText(c))+'"><span class="oc-r">'+esc(rankLabel(c.r))+
-        '</span><span class="oc-s">'+SUITS[c.s]+"</span></span>";
-    }).join("");
-}
-function outsGroupHtml(label,cards,chop){
-  return '<span class="outs-group'+(chop?" chop-group":"")+
-    '" role="img" aria-label="'+esc(label+" "+cards.length+" 張："+
-      outsCardList(cards))+'">'+
-    '<span class="outs-head'+(chop?" chop":"")+'">'+esc(label)+" "+
-    cards.length+" 張</span>"+
-    '<span class="outs-cards" aria-hidden="true">'+
-    outsCardsHtml(cards)+"</span></span>";
-}
-function outsHtmlFor(entry,prefix){
-  if(!entry)return"";
-  var pre=prefix?esc(prefix):"";
-  if(entry.state==="leading")
-    return '<div class="outs lead">'+pre+"領先中</div>";
-  if(entry.state==="tied")
-    return '<div class="outs lead">'+pre+"並列領先</div>";
-  if(entry.state==="preflop")return""; /* next card is a whole flop */
-  if(entry.state!=="behind")return"";
-  if(!entry.win.length&&!entry.chop.length)
-    return '<div class="outs">'+pre+"無 Outs（drawing dead）</div>";
-  var html='<div class="outs">'+(pre?'<span class="outs-head">'+pre+"</span>":"")+
-    (entry.win.length
-      ?outsGroupHtml("Outs",entry.win,false)
-      :'<span class="outs-head">無反超 Outs</span>');
-  if(entry.chop.length)
-    html+=outsGroupHtml("平分 Outs",entry.chop,true);
-  return html+"</div>";
+function runoutTagHtml(hole,board,entry,approx,boardNo){
+  var label=runoutHandLabel(hole,board);
+  var suitHtml=label.suit>=0
+    ?'<span class="rt-suit'+(label.suit===1||label.suit===2?" red":"")+
+      '" aria-hidden="true">'+SUITS[label.suit]+"</span>":"";
+  var pct=entry?(approx?"~":"")+pctText(entry.win):"…";
+  var aria=label.text+(label.suit>=0?" "+SUITS[label.suit]:"")+
+    (entry?" 勝率 "+pct:"");
+  return '<div class="runout-tag" role="img" aria-label="'+esc(aria)+'">'+
+    (boardNo?'<span class="rt-board" aria-hidden="true">'+boardNo+"</span>":"")+
+    '<span aria-hidden="true">'+esc(label.text)+"</span>"+suitHtml+
+    '<span class="rt-pct" aria-hidden="true">'+pct+"</span></div>";
 }
 
 /* ================= Pre-action =================
@@ -10683,8 +10591,8 @@ function render(){
      turn single; runout streets a touch slower for suspense). The
      river is squeezed instead whenever the host is holding betting /
      settlement for it (toActId null or all-in runout): ~3s peel from
-     the corner, and while squeezing every derived readout (equity,
-     outs, hand names, own hand label) still uses the 4-card board so
+     the corner, and while squeezing every derived readout (win % tag,
+     hand names, own hand label) still uses the 4-card board so
      nothing gives the river away early. Joining after the river is
      already revealed just flips it like any other card. */
   var squeezing=false;
@@ -10773,7 +10681,7 @@ function render(){
   }else{animPrev.rabbit=[];boardSig.rabbit=""}
   var ritNegotiating=!!(view.rit&&!view.rit.times&&view.runningOut);
   /* all-in equity for revealed contenders, per board when run twice */
-  var equityData=null,equityPending=false,equityIds={},outsData=null;
+  var equityData=null,equityIds={};
   if(view.runningOut){
     var contenders=view.players.filter(function(x){
       return x.inHand&&!x.folded&&view.revealed&&view.revealed[x.id]});
@@ -10783,11 +10691,7 @@ function render(){
       var eq=getEquity(
         contenders.map(function(x){return{id:x.id,hole:view.revealed[x.id].map(cardInt)}}),
         eqBoards.map(function(b){return b.map(cardInt)}));
-      equityData=eq.data||null;equityPending=!!eq.pending;
-      /* outs for whoever is behind right now, per board */
-      outsData=computeOuts(
-        contenders.map(function(x){return{id:x.id,hole:view.revealed[x.id]}}),
-        eqBoards);
+      equityData=eq.data||null;
     }
   }
   /* two boards + two result blocks are tall: lift the center stack a
@@ -10871,20 +10775,18 @@ function render(){
     if(view.winners.some(function(w){return w.id===p.id}))badges+='<span class="badge win">贏家</span>';
     if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
     else if(revealed&&view.runningOut)badges+='<span class="badge shown">攤牌</span>';
-    var handName=(!squeezing&&view.handNames&&view.handNames[p.id]&&(view.phase==="ended"||view.runningOut))?'<div class="hand-name">'+esc(view.handNames[p.id])+"</div>":"";
+    /* During the runout the tag already carries the hand type, so
+       the separate hand-name line only shows once the hand ends. */
+    var handName=(!equityIds[p.id]&&!squeezing&&view.handNames&&view.handNames[p.id]&&(view.phase==="ended"||view.runningOut))?'<div class="hand-name">'+esc(view.handNames[p.id])+"</div>":"";
     var equityHtml="";
     if(equityIds[p.id]){
-      if(equityData&&equityData.byId[p.id]){
-        equityHtml='<div class="equity">'+equityData.byId[p.id].map(function(e,bi){
-          return (ritTwice?(bi===0?"第一次 ":"第二次 "):"")+
-            "勝率"+(equityData.approx?"約":"")+" "+pctText(e.win)+
-            (e.tie>0.0005?" · 平分 "+pctText(e.tie):"");
-        }).join("<br>")+"</div>";
-      }else if(equityPending)equityHtml='<div class="equity">勝率計算中…</div>';
-      if(outsData&&outsData.byId[p.id])
-        equityHtml+=outsData.byId[p.id].map(function(entry,bi){
-          return outsHtmlFor(entry,ritTwice?(bi===0?"第一次 ":"第二次 "):"");
-        }).join("");
+      var tagBoards=ritTwice?[shownBoard,shownBoard2]:[shownBoard];
+      equityHtml=tagBoards.map(function(b,bi){
+        var e=equityData&&equityData.byId[p.id]
+          ?equityData.byId[p.id][bi]:null;
+        return runoutTagHtml(revealed,b,e,
+          !!(equityData&&equityData.approx),ritTwice?bi+1:0);
+      }).join("");
     }
     var timerHtml="";
     if(view.toActId===p.id&&turnClock&&turnClock.playerId===p.id){
