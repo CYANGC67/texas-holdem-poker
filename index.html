@@ -679,7 +679,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.9</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.10</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1839,7 +1839,177 @@ function scheduleBot(){
 /* Bot difficulty: easy = passive calling station with noisy reads and
    almost no raises; normal = the original balanced bot; hard = tighter
    vs big bets, pot-odds calls, value raises, occasional bluffs, and a
-   sharper read (pair quality vs the board, straight draws). */
+   sharper read (pair quality vs the board, straight draws).
+
+   Facing an all-in (or a raise big enough to commit most of the stack)
+   bots no longer use the crude strength thresholds below, which folded
+   AK/AQ/KQs to every preflop shove. They estimate their equity against
+   a typical aggressive range (pairs, strong aces, broadways — the range
+   a friend-game shove actually represents) and compare it with the
+   price: required equity = call / (pot + call). The margin on top of
+   the price depends on difficulty (easy reads noisily and calls too
+   much, hard demands a clearer edge), on how much of the stack the
+   call commits, on how many players are still behind who could wake
+   up with a hand, and equity is discounted for every extra caller
+   already in (while the bigger pot improves the price, so small pairs
+   and suited connectors can call multiway but trash still folds). */
+/* BOT_PURE_START */
+function botPreflopEquity(hole){
+  var hi=Math.max(hole[0].r,hole[1].r),lo=Math.min(hole[0].r,hole[1].r);
+  var suited=hole[0].s===hole[1].s;
+  if(hi===lo){
+    var pairEq={14:0.85,13:0.74,12:0.65,11:0.59,10:0.55,9:0.51,8:0.47,
+      7:0.43,6:0.40,5:0.38,4:0.36,3:0.35,2:0.34};
+    return pairEq[hi];
+  }
+  var hiBase={14:0.385,13:0.33,12:0.325,11:0.31,10:0.295,9:0.28,8:0.27,
+    7:0.26,6:0.25,5:0.245,4:0.24,3:0.235,2:0.23};
+  var loBonus={13:0.165,12:0.12,11:0.088,10:0.062,9:0.042,8:0.03,7:0.02,
+    6:0.014,5:0.016,4:0.008,3:0.004,2:0};
+  var eq=hiBase[hi]+(loBonus[lo]||0);
+  if(suited)eq+=0.028+(hi===14?0.007:0)+(lo>=10?0.012:0); /* suited broadway */
+  var gap=hi-lo;
+  if(gap===1&&hi<=12)eq+=lo>=9?0.015:(lo>=7?0.012:0.008);
+  else if(gap===2&&suited&&lo>=8)eq+=0.006;
+  if(hi===14&&lo<=9)eq-=0.035; /* dominated ace */
+  if(hi===14&&lo===5)eq+=0.01; /* wheel draw */
+  if(hi<14&&gap>=5)eq-=0.02;
+  else if(hi<14&&gap===4)eq-=0.012;
+  else if(hi<14&&gap===3&&lo<10)eq-=0.006;
+  return Math.max(0.12,Math.min(0.92,eq));
+}
+function botPostflopEquity(hole,board){
+  var ev=evalBest(hole.concat(board));
+  var boardRanks=board.map(function(c){return c.r});
+  var boardMax=Math.max.apply(null,boardRanks);
+  var boardCounts={};boardRanks.forEach(function(r){boardCounts[r]=(boardCounts[r]||0)+1});
+  var holePair=hole[0].r===hole[1].r;
+  var matched=hole.filter(function(c){return boardCounts[c.r]}).length;
+  var hi=Math.max(hole[0].r,hole[1].r);
+  var eq;
+  if(ev.cat>=7)eq=0.96;
+  else if(ev.cat===6)eq=0.93;
+  else if(ev.cat===5){
+    eq=0.88;
+    var suitCounts={};board.forEach(function(c){suitCounts[c.s]=(suitCounts[c.s]||0)+1});
+    var flushSuit=hole[0].s;
+    var holeFlush=hole.filter(function(c){
+      return hole.concat(board).filter(function(x){return x.s===c.s}).length>=5});
+    if(holeFlush.length){
+      flushSuit=holeFlush[0].s;
+      if((suitCounts[flushSuit]||0)>=4)eq=0.78; /* four-flush board: low flush is vulnerable */
+      if(holeFlush.some(function(c){return c.r===14}))eq=0.92; /* nut flush */
+    }else eq=0.55; /* playing the board flush */
+  }
+  else if(ev.cat===4){
+    /* straight using hole cards is strong; playing the board chops */
+    var sHigh=ev.tie[0];
+    var inWindow=hole.filter(function(c){
+      var r=c.r===14&&sHigh===5?1:c.r;
+      return r<=sHigh&&r>sHigh-5}).length;
+    eq=inWindow===2?0.85:(inWindow===1?0.74:0.58);
+  }
+  else if(ev.cat===3){
+    eq=holePair?0.88:(matched?0.80:0.55); /* set > trips > board trips */
+  }
+  else if(ev.cat===2){
+    eq=(matched===2||holePair)?0.74:(matched===1?0.58:0.44);
+  }
+  else if(ev.cat===1){
+    var pairRank=ev.tie[0];
+    if(holePair&&pairRank>boardMax)eq=Math.min(0.66,0.56+(pairRank-8)*0.015); /* overpair */
+    else if(matched&&pairRank===boardMax){
+      var kicker=hole[0].r===pairRank?hole[1].r:hole[0].r;
+      eq=kicker>=12?0.57:(kicker>=10?0.53:(kicker>=8?0.50:0.47)); /* top pair */
+    }
+    else if(holePair)eq=0.36; /* pocket pair under the board */
+    else if(matched){
+      var uniq=Object.keys(boardCounts).map(Number).sort(function(a,b){return b-a});
+      eq=pairRank>=uniq[1]?0.41:0.34; /* middle / bottom pair */
+    }
+    else eq=0.30; /* board pair, high card only */
+  }
+  else{
+    eq=hi===14?0.28:(hi===13?0.23:0.17);
+    if(Object.values(boardCounts).some(function(n){return n>=2}))eq-=0.03;
+  }
+  if(board.length<5&&ev.cat<4){
+    /* draws: flush draw, open-ender (two completing ranks), gutshot */
+    var suitAll={};hole.concat(board).forEach(function(c){suitAll[c.s]=(suitAll[c.s]||0)+1});
+    var flushDraw=hole.some(function(c){return suitAll[c.s]===4});
+    var ranks={};hole.concat(board).forEach(function(c){ranks[c.r]=1});
+    if(ranks[14])ranks[1]=1;
+    var completing=0;
+    for(var r=2;r<=14;r++){
+      if(ranks[r])continue;
+      var test={};Object.keys(ranks).forEach(function(k){test[k]=1});
+      test[r]=1;if(r===14)test[1]=1;
+      for(var s=1;s<=10;s++){
+        var cnt=0;for(var k2=0;k2<5;k2++)if(test[s+k2])cnt++;
+        if(cnt===5){completing++;break}
+      }
+    }
+    var flop=board.length===3;
+    var bonus=0;
+    if(flushDraw&&completing>=2)bonus=flop?0.23:0.14;
+    else if(flushDraw&&completing===1)bonus=flop?0.19:0.11;
+    else if(flushDraw)bonus=flop?0.15:0.085;
+    else if(completing>=2)bonus=flop?0.12:0.07;
+    else if(completing===1)bonus=flop?0.055:0.03;
+    if(ev.cat>=2)bonus*=0.55;
+    else if(ev.cat===1)bonus*=0.85;
+    eq+=bonus;
+  }
+  if(board.length===5){
+    if(ev.cat===1)eq-=0.05; /* one pair facing a river shove is a bluff-catcher */
+    else if(ev.cat===2)eq-=0.03;
+  }
+  return Math.max(0.05,Math.min(0.97,eq));
+}
+/* Decide call / raise / fold facing a big bet. Pure: all table context
+   is passed in, rand is injectable for simulation. */
+function botCallDecision(o){
+  var level=o.level||"normal";
+  var preflop=!o.board||o.board.length<3;
+  var eq=preflop?botPreflopEquity(o.hole):botPostflopEquity(o.hole,o.board);
+  var cat=preflop?-1:evalBest(o.hole.concat(o.board)).cat;
+  var callers=Math.max(0,o.callers||0);
+  if(callers>0){
+    var factor;
+    if(preflop){
+      var hi=Math.max(o.hole[0].r,o.hole[1].r),lo=Math.min(o.hole[0].r,o.hole[1].r);
+      if(hi===lo&&hi>=10)factor=0.89;
+      else if(hi===lo)factor=0.90; /* small pairs keep set value multiway */
+      else if(hi===14&&lo>=10)factor=0.84; /* domination risk grows */
+      else if(hi>=11&&lo>=10)factor=0.85;
+      else if(o.hole[0].s===o.hole[1].s&&hi-lo<=2)factor=0.88;
+      else factor=0.85;
+    }else factor=cat>=3?0.94:(cat===2?0.90:(cat===1?0.86:0.90));
+    eq*=Math.pow(factor,callers);
+  }
+  var required=o.callCost/Math.max(1,o.pot+o.callCost);
+  var margin=level==="hard"?0.022:(level==="easy"?-0.028:-0.008);
+  var commit=o.chips>0?o.callCost/o.chips:1;
+  if(commit>=0.8)margin+=0.012; /* calling for the whole stack needs an edge */
+  else if(eq>=0.32&&commit<=0.25)margin-=0.045; /* cheap vs stack: gamble more (but not with trash) */
+  else if(eq>=0.32&&commit<=0.5)margin-=0.022;
+  var behind=Math.max(0,o.behind||0);
+  margin+=Math.min(0.03,behind*0.006)*(level==="easy"?0.5:1)*(eq>0.75?0.3:1);
+  if(!preflop&&cat<=1&&level!=="easy")margin+=0.015; /* one pair / draw caution */
+  var rand=o.rand||Math.random;
+  var spread=level==="hard"?0.018:(level==="easy"?0.10:0.042);
+  var noise=(rand()+rand()-1)*spread; /* triangular: mostly near the read */
+  var score=eq-required-margin+noise;
+  var action=score>0?"call":"fold";
+  if(action==="call"&&o.canRaise&&o.maxTo>o.currentBet&&!o.facingAllIn){
+    var raiseEq=level==="easy"?0.72:0.62;
+    if(eq>raiseEq)action="raise";
+    else if(preflop&&eq>0.54&&o.toCall<=(o.bb||20)*8&&
+      rand()<(level==="hard"?0.55:0.4))action="raise"; /* AK/JJ 3-bet sometimes */
+  }
+  return{action:action,equity:eq,required:required,margin:margin,score:score};
+}
+/* BOT_PURE_END */
 function botStrength(p){
   var h=p.hole, hard=p.difficulty==="hard";
   if(H.board.length<3){
@@ -1851,29 +2021,9 @@ function botStrength(p){
     if(hard&&hi<=9&&hi-lo>=5&&h[0].r!==h[1].r)s-=0.1; /* trash offsuit */
     return Math.max(0.02,Math.min(s,0.97));
   }
-  var ev=evalBest(h.concat(H.board));
-  var base=[0.22,0.45,0.68,0.8,0.88,0.92,0.96,0.99,1][ev.cat];
-  var suits={};h.concat(H.board).forEach(function(c){suits[c.s]=(suits[c.s]||0)+1});
-  if(Object.values(suits).some(function(n){return n===4})&&ev.cat<5)base+=0.14;
-  if(hard){
-    var boardMax=Math.max.apply(null,H.board.map(function(c){return c.r}));
-    if(ev.cat===1){
-      /* top pair / overpair is much stronger than a low pair */
-      if(ev.tie[0]>boardMax)base=0.72;
-      else if(ev.tie[0]===boardMax)base=0.64;
-      else base=0.4;
-    }
-    if(ev.cat===0){
-      var ranks={};h.concat(H.board).forEach(function(c){ranks[c.r]=1});
-      if(ranks[14])ranks[1]=1;
-      for(var r=2;r<=11;r++){
-        var cnt=0;for(var k=0;k<5;k++)if(ranks[r+k])cnt++;
-        if(cnt===4){base+=0.12;break}
-      }
-      if(Math.max(h[0].r,h[1].r)===14)base+=0.05; /* ace high */
-    }
-  }
-  return Math.min(base,1);
+  /* postflop strength is the equity estimate: overpair / top pair /
+     two pair / draws are distinguished instead of one flat pair value */
+  return botPostflopEquity(h,H.board);
 }
 function botAct(p){
   var bb=H.settings.bb;
@@ -1903,12 +2053,37 @@ function botAct(p){
     else hostApplyAction(p,"check");
     return;
   }
+  /* Facing an all-in or a stack-committing raise, decide by equity vs
+     pot odds (see botCallDecision) instead of the thresholds below:
+     premium hands call, marginal hands call at the right price or
+     multiway, trash still folds. */
+  var callCost=Math.min(toCall,p.chips);
+  var matchedOthers=H.players.filter(function(x){
+    return x!==p&&x.inHand&&!x.folded&&H.currentBet>0&&x.bet>=H.currentBet});
+  var facingAllIn=matchedOthers.some(function(x){return x.allIn})||callCost>=p.chips;
+  var bigDecision=facingAllIn||callCost>=p.chips*0.55||toCall>=bb*12||
+    (H.board.length<3?toCall>=bb*4:toCall>=pot*0.45);
+  if(bigDecision&&p.hole&&p.hole.length===2){
+    var behind=H.players.filter(function(x){
+      return x!==p&&x.inHand&&!x.folded&&!x.allIn&&
+        (!x.acted||x.bet<H.currentBet)}).length;
+    var decision=botCallDecision({
+      hole:p.hole,board:H.board,level:level,toCall:toCall,callCost:callCost,
+      pot:pot,chips:p.chips,bb:bb,callers:Math.max(0,matchedOthers.length-1),
+      behind:behind,facingAllIn:facingAllIn,canRaise:p.canRaise,
+      maxTo:maxTo,currentBet:H.currentBet});
+    if(decision.action==="raise"){
+      if(H.currentBet>=maxTo*0.35||decision.equity>0.8)raiseTo(maxTo);
+      else raiseTo(H.currentBet+Math.max(H.minRaise,pot*0.75));
+    }
+    else hostApplyAction(p,decision.action);
+    return;
+  }
   var raiseAt=level==="easy"?0.92:(level==="hard"?0.78:0.82);
   var bluffRaise=level==="hard"&&strength<0.3&&toCall<=bb*3&&Math.random()<0.07;
   if((strength>raiseAt||bluffRaise)&&p.canRaise&&maxTo>H.currentBet){
     raiseTo(H.currentBet+Math.max(H.minRaise,pot*(level==="hard"?0.75:0.6)));return;
   }
-  var callCost=Math.min(toCall,p.chips);
   if(level==="easy"){
     /* calls too much for small bets, gives up vs big ones without a hand */
     if(callCost<=bb*2||(strength>0.4&&callCost<=pot*0.6)||strength>0.75)
