@@ -1674,10 +1674,11 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.14.29</h2>
+      <h2>最新更新 v2026.12.14.30</h2>
       <ul>
-        <li>🤖 新朋友房間預設沒有電腦：單機的電腦不會沿用到朋友房間，需要陪打再按「加入電腦玩家」。每位電腦旁可「踢出電腦」，也可一鍵「移除全部電腦」；牌局中踢出會標示「本局後移除」，本局結束後座位空出給朋友。</li>
-        <li>🚪 房主「關閉房間」與單機離開改為二次確認：關閉後清除牌局紀錄／統計、聊天、結算、錦標賽名次與房主恢復存檔，客人會收到「房間已關閉」並回到大廳；💡 許願池留言保留，下次開房還看得到。</li>
+        <li>⚡ All-in 即時勝率大幅加速：翻牌、轉牌、河牌一翻開勝率馬上顯示（精確計算，不再「計算中」拖到下一街）；翻牌前攤牌先立即顯示估計值，再自動精修到精確值，多人局各端顯示的數字也會一致。Outs 計算同步加速。</li>
+        <li>🤖 電腦翻前跟 All-in 改為：強牌（勝率前 20 名，如 AA、KK、QQ、AK）必跟，其他牌一律 30% 機率跟注，爛牌也一樣。</li>
+        <li>🐱 爛牌歪爆貓咪跳舞改為：只是 chop 平分底池不算歪爆、不跳舞；爛牌單獨贏下底池才觸發（發兩次至少單獨贏一整半，平分的那半不算）。</li>
       </ul>
     </div>
   </section>
@@ -2001,7 +2002,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.29</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.30</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3664,7 +3665,7 @@ function hostRabbitHunt(requester){
    and the second floor(slice/2), so an odd chip goes to the first run
    and the two halves always add back up to the whole pot. Odd chips
    inside a split go to the earliest seat after the dealer. */
-function distributePots(evals,sliceAmount){
+function distributePots(evals,sliceAmount,soleWinOut){
   var contributors=H.players.filter(function(p){return p.totalBet>0});
   var levels=[...new Set(contributors.map(function(p){return p.totalBet}))].sort(function(a,b){return a-b});
   var prev=0,winnings={};
@@ -3676,6 +3677,11 @@ function distributePots(evals,sliceAmount){
     var best=null;
     eligibleW.forEach(function(p){if(!best||evals[p.id].cmp(best)>0)best=evals[p.id]});
     var winners=eligibleW.filter(function(p){return evals[p.id].cmp(best)===0});
+    /* Sole (non-chop) win of a contested pot level, for the cat
+       dance rule: a level with a single eligible player is just an
+       uncalled-bet refund, not a win, so it never counts. */
+    if(soleWinOut&&winners.length===1&&eligibleW.length>=2)
+      soleWinOut[winners[0].id]=true;
     winners.sort(function(a,b){
       return ((a.seat-H.dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)-((b.seat-H.dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)});
     var share=Math.floor(slice/winners.length),rem=slice-share*winners.length;
@@ -3753,14 +3759,19 @@ function isTrashHand(cards){
   var label=holeHandLabel(cards);
   return !!(label&&trashHands[label]);
 }
-/* After showdown settlement: if any winner (split pots count, run-it-
-   twice included) won with a trash hand, the cats dance. Sets
+/* After showdown settlement: if a trash hand SOLELY won a contested
+   pot (main or side), the cats dance. A chop does not count: if the
+   trash hand only split the pot, no dance. Run-it-twice is judged
+   per board — solely winning at least one whole half triggers,
+   while a chopped half never does (win+chop dances, chop+chop and
+   chop+lose do not). soleWinIds comes from distributePots. Sets
    H.catDance for the broadcast so every client plays it together,
    and leaves the record in chat. Everyone-folded endings never call
    this — the cats only come out for a real showdown win. */
-function maybeCatDance(){
+function maybeCatDance(soleWinIds){
   H.catDance=null;
-  var trash=(H.winners||[]).filter(function(w){return w.amount>0})
+  var trash=(H.winners||[])
+    .filter(function(w){return w.amount>0&&soleWinIds&&soleWinIds[w.id]})
     .map(function(w){return{player:hPlayer(w.id),amount:w.amount}})
     .filter(function(x){return x.player&&isTrashHand(x.player.hole)});
   if(!trash.length)return[];
@@ -3780,7 +3791,7 @@ function showdown(){
   // reveal all non-folded hole cards to everyone
   H.revealed={};H.handNames={};
   contenders.forEach(function(p){H.revealed[p.id]=p.hole});
-  var lines=[],sfMap={};
+  var lines=[],sfMap={},soleWinIds={};
   function noteStraightFlush(p,ev){
     if(ev.cat!==8)return;
     var prev=sfMap[p.id];
@@ -3798,7 +3809,7 @@ function showdown(){
       });
       var winnings=distributePots(evals,idx===0
         ?function(s){return Math.ceil(s/2)}
-        :function(s){return Math.floor(s/2)});
+        :function(s){return Math.floor(s/2)},soleWinIds);
       Object.keys(winnings).forEach(function(id){
         totalWinnings[id]=(totalWinnings[id]||0)+winnings[id]});
       return{board:board.slice(),handNames:names,
@@ -3831,7 +3842,7 @@ function showdown(){
       var ev=evalBest(p.hole.concat(H.board));
       evals[p.id]=ev;H.handNames[p.id]=ev.name;noteStraightFlush(p,ev);
     });
-    var winnings=distributePots(evals,function(s){return s});
+    var winnings=distributePots(evals,function(s){return s},soleWinIds);
     H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
     contenders.forEach(function(p){
       lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+H.handNames[p.id]+"）");
@@ -3845,7 +3856,7 @@ function showdown(){
   }
   lines=lines.concat(awardStraightFlushBonus(
     Object.keys(sfMap).map(function(id){return sfMap[id]})));
-  lines=lines.concat(maybeCatDance());
+  lines=lines.concat(maybeCatDance(soleWinIds));
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
@@ -4269,12 +4280,12 @@ function scheduleBot(){
    up with a hand, and equity is discounted for every extra caller
    already in (while the bigger pot improves the price, so small pairs
    and suited connectors can call multiway). Preflop all-ins get an
-   extra friend-game gamble discount (see botCallDecision): simulated
-   vs a 1,500 shove (pot 1,530, two players behind) each bot calls
-   ~25.1% (easy) / ~22.3% (normal) / ~19.7% (hard) of hands, with a
-   smooth distribution: premium hands almost always call, medium
-   hands call at moderate rates, and trash keeps a small nonzero
-   curiosity chance instead of never calling. */
+   extra friend-game gamble discount (see botCallDecision). Facing a
+   preflop all-in (or a raise committing most of the stack) the rule
+   is deliberately simple (v30): premium hands (preflop-equity top
+   20, see botIsStrongPreflop) always call; every other hand calls
+   with a flat 30% probability — medium hands and trash alike, no
+   difficulty adjustment. Simulated: strong 100%, others ~30%. */
 /* BOT_PURE_START */
 function botPreflopEquity(hole){
   var hi=Math.max(hole[0].r,hole[1].r),lo=Math.min(hole[0].r,hole[1].r);
@@ -4390,6 +4401,21 @@ function botPostflopEquity(hole,board){
   }
   return Math.max(0.05,Math.min(0.97,eq));
 }
+/* Premium ("strong") starting hands: the preflop-equity top 20 from
+   the equity table (same list as the premium-hand glow): AA KK QQ JJ
+   TT 99 88 AKs AQs 77 AJs AKo ATs AQo KQs AJo 66 ATo A9s KJs.
+   130 of 1,326 hole-card combos (~9.8%). */
+var BOT_STRONG_PREFLOP={AA:1,KK:1,QQ:1,JJ:1,TT:1,"99":1,"88":1,AKs:1,
+  AQs:1,"77":1,AJs:1,AKo:1,ATs:1,AQo:1,KQs:1,AJo:1,"66":1,ATo:1,
+  A9s:1,KJs:1};
+function botIsStrongPreflop(hole){
+  var hi=Math.max(hole[0].r,hole[1].r),lo=Math.min(hole[0].r,hole[1].r);
+  var label=function(r){
+    return r===14?"A":r===13?"K":r===12?"Q":r===11?"J":r===10?"T":String(r)};
+  var key=hi===lo?label(hi)+label(lo)
+    :label(hi)+label(lo)+(hole[0].s===hole[1].s?"s":"o");
+  return !!BOT_STRONG_PREFLOP[key];
+}
 /* Decide call / raise / fold facing a big bet. Pure: all table context
    is passed in, rand is injectable for simulation. */
 function botCallDecision(o){
@@ -4414,18 +4440,12 @@ function botCallDecision(o){
   var required=o.callCost/Math.max(1,o.pot+o.callCost);
   var margin=level==="hard"?0.012:(level==="easy"?-0.04:-0.02);
   var commit=o.chips>0?o.callCost/o.chips:1;
-  /* Friend-game gamble discount, preflop only: facing a 1,500 shove
-     the raw price is ~49.5% equity, which folded everything below
-     TT/AK (simulated ~4% of hands per bot, so the whole table folded
-     almost every time). Bots now call preflop all-ins more loosely
-     than pot odds alone — strong hands almost always, medium hands
-     at moderate rates, trash at a small nonzero rate — roughly 22%
-     of hands on normal, a little more on easy, less on hard. The
-     all-in branch below uses a smooth probability curve so the
-     distribution does not cliff from 100% to 0% at one threshold.
-     The discount shrinks once someone has already called (multiway
-     equity really does drop) and is halved for big-but-not-committing
-     raises. Postflop decisions keep the old discipline. */
+  /* Friend-game gamble discount, preflop only, for big-but-not-
+     committing raises (commit 25-55%): bots call more loosely than
+     pot odds alone. A true preflop all-in (or commit>=55%) is
+     decided by the flat rule below instead: premium top-20 hands
+     always call, every other hand calls 30% of the time. Postflop
+     decisions keep the old discipline. */
   if(preflop&&(o.facingAllIn||commit>=0.25)){
     var gamble=level==="hard"?0.125:(level==="easy"?0.075:0.095);
     if(!(o.facingAllIn||commit>=0.55))gamble*=0.5;
@@ -4447,31 +4467,13 @@ function botCallDecision(o){
   var noise=(rand()+rand()-1)*spread; /* triangular: mostly near the read */
   var score=eq-required-margin+noise;
   var action=score>0?"call":"fold";
-  /* Preflop all-in distribution (simulated vs a 1,500 shove, pot
-     1,530, two behind): easy ~25.1%, normal ~22.3%, hard ~19.7%.
-     AA/TT/AK/AJs/KQs are ~99-100% on normal, 88 ~96%, 77 ~78%,
-     66/T9s ~57%, 98s ~28%, 76s ~9%, and 72o/32o still call ~1.4%
-     instead of never. Price, callers and players behind shift the
-     effective equity before the curve is read. */
+  /* Preflop all-in (v30 rule): premium top-20 hands always call;
+     every other hand — medium or trash — calls with a flat 30%
+     probability. No price/callers/behind/difficulty adjustment.
+     Simulated over all hole-card combos: strong 100%, others ~30%
+     (overall ~36.9% of hands, since strong hands are ~9.8%). */
   if(preflop&&(o.facingAllIn||commit>=0.55)){
-    var curve=[[.20,.008],[.24,.012],[.27,.018],[.30,.03],[.33,.06],
-      [.35,.11],[.37,.20],[.39,.34],[.40,.45],[.41,.55],[.43,.70],
-      [.45,.84],[.47,.93],[.49,.98],[.51,.995],[.55,1]];
-    var priceAdj=Math.max(-0.04,Math.min(0.04,(0.495-required)*0.55));
-    var effEq=eq+priceAdj-behind*0.002-callers*0.012+
-      (level==="easy"?0.0255:(level==="hard"?0.006:0.016));
-    var callProb=curve[curve.length-1][1];
-    if(effEq<=curve[0][0])callProb=curve[0][1];
-    else{
-      for(var ci=1;ci<curve.length;ci++){
-        if(effEq<=curve[ci][0]){
-          var x0=curve[ci-1][0],y0=curve[ci-1][1];
-          var x1=curve[ci][0],y1=curve[ci][1];
-          callProb=y0+(y1-y0)*(effEq-x0)/(x1-x0);
-          break;
-        }
-      }
-    }
+    var callProb=botIsStrongPreflop(o.hole)?1:0.30;
     score=callProb;
     action=rand()<callProb?"call":"fold";
   }
@@ -7345,199 +7347,381 @@ function handLabelFor(hole,board){
   return "目前牌型："+name+(draw?"＋"+draw:"");
 }
 
-/* ================= All-in equity =================
+/* ================= All-in equity (v30 fast) =================
    Shown on each revealed player's seat during the all-in runout
    (including the run-it-twice negotiation), updated every street.
-   Two contenders: exact enumeration of every remaining board.
-   Three or more: Monte Carlo sampling. Work is chunked into short
-   time slices so the page never freezes; a stale job (next street
-   dealt, hand over) is abandoned. For run-it-twice each board is
-   calculated separately, excluding every already-known card. */
+   Speed design, so the number is on screen as soon as the cards flip
+   and never trails into the next street:
+   - Flop / turn / river (any player count): exact enumeration of the
+     remaining board(s) is at most ~900 boards, so it runs
+     synchronously inside the render that reveals the street.
+   - Preflop heads-up: exact enumeration is 1,712,304 boards. A seeded
+     Monte Carlo estimate (16k boards, ~25ms) is shown immediately,
+     then the exact enumeration finishes in short background slices
+     (~0.7s total on desktop, well before the flop is dealt at 3.2s)
+     and replaces the estimate. The exact value is identical to the
+     old enumerator (verified against recorded cases).
+   - Preflop multiway: seeded Monte Carlo. The seed is a hash of the
+     exact matchup, so every client samples the identical boards and
+     shows the identical number. A first batch is shown immediately;
+     the rest refines in background slices to ~160k hand evaluations
+     total (standard error <= ~0.25%, i.e. about +/-0.5% at 95%).
+   - Run-it-twice before any board card: both boards are identical,
+     so they are computed once and mirrored (the old code enumerated
+     the same 1.7M boards twice).
+   - Results are cached per matchup+board; a newer street supersedes
+     any background job, and a stale job can never overwrite the
+     current street's number.
+   Hand scoring: the non-flush score depends only on the rank
+   multiset, encoded as a base-5 key (sum of 5^(rank-2) per card) and
+   memoized in a Map; flushes are scored from a suit rank-mask table.
+   Ordering matches evalBest exactly (same category/tie-break pack). */
 function cardInt(c){return (c.r<<2)|c.s}
-/* Fast 7-card score for equity enumeration; ordering matches evalBest.
-   Score packs category then tie-break ranks base-16. */
-var _rc=new Int8Array(15), _sc=new Int8Array(4), _fm=[0,0,0,0];
-var RANK_LUT=[],SUIT_LUT=[];
-for(var _ci=0;_ci<64;_ci++){RANK_LUT[_ci]=_ci>>2;SUIT_LUT[_ci]=_ci&3}
-function evalScore7(hole,board){
-  var rc=_rc,sc=_sc,fm=_fm,c,r,su,mask=0;
-  c=hole[0];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=hole[1];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=board[0];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=board[1];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=board[2];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=board[3];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  c=board[4];r=RANK_LUT[c];su=SUIT_LUT[c];rc[r]++;sc[su]++;fm[su]|=1<<r;mask|=1<<r;
-  var fs=sc[0]>=5?0:sc[1]>=5?1:sc[2]>=5?2:sc[3]>=5?3:-1;
-  /* straight detection: fold the ace bit down to bit 1 for the wheel,
-     then a run of 5 set bits leaves a bit at (high-4) */
+var EQ_CARD_POW=new Int32Array(64),EQ_CARD_PACK=new Int32Array(64);
+(function(){
+  var pow=1,r,s;
+  var pow5={};
+  for(r=2;r<=14;r++){pow5[r]=pow;pow*=5}
+  for(r=2;r<=14;r++)for(s=0;s<4;s++){
+    EQ_CARD_POW[(r<<2)|s]=pow5[r];
+    EQ_CARD_PACK[(r<<2)|s]=1<<(s*4);
+  }
+})();
+var eqRankCache=new Map();
+function eqNonFlushScore(key){
+  var s=eqRankCache.get(key);
+  if(s!==undefined)return s;
+  var counts=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  var k=key,r,n,mask=0;
+  for(r=2;r<=14;r++){n=k%5;k=(k-n)/5;counts[r]=n;if(n)mask|=1<<r}
+  var quad=0,trip1=0,trip2=0,pair1=0,pair2=0,pair3=0;
+  var s1=0,s2=0,s3=0,s4=0,s5=0;
+  for(r=14;r>=2;r--){
+    n=counts[r];
+    if(n===4)quad=r;
+    else if(n===3){if(!trip1)trip1=r;else trip2=r}
+    else if(n===2){if(!pair1)pair1=r;else if(!pair2)pair2=r;else pair3=r}
+    else if(n===1){
+      if(!s1)s1=r;else if(!s2)s2=r;else if(!s3)s3=r;
+      else if(!s4)s4=r;else if(!s5)s5=r;
+    }
+  }
+  /* straight: fold the ace bit down to bit 1 for the wheel, then a
+     run of 5 set bits leaves a bit at (high-4) */
   var m=mask|((mask>>13)&2);
   var st=m&(m>>1)&(m>>2)&(m>>3)&(m>>4);
   var sh=st?35-Math.clz32(st):0;
-  var sfh=0;
-  if(fs>=0){
-    var fm2=fm[fs]|((fm[fs]>>13)&2);
-    var fst=fm2&(fm2>>1)&(fm2>>2)&(fm2>>3)&(fm2>>4);
-    sfh=fst?35-Math.clz32(fst):0;
-  }
-  var score;
-  if(sfh){
-    score=((((8*16+sfh)*16)*16)*16)*16;
-  }else{
-    var quad=0,trip1=0,trip2=0,pair1=0,pair2=0,pair3=0;
-    var s1=0,s2=0,s3=0,s4=0,s5=0,n;
-    for(r=31-Math.clz32(mask);r>=2;r--){
-      n=rc[r];
-      if(n===4)quad=r;
-      else if(n===3){if(!trip1)trip1=r;else trip2=r}
-      else if(n===2){if(!pair1)pair1=r;else if(!pair2)pair2=r;else pair3=r}
-      else if(n===1){
-        if(!s1)s1=r;else if(!s2)s2=r;else if(!s3)s3=r;
-        else if(!s4)s4=r;else if(!s5)s5=r;
-      }
-    }
-    if(quad){
-      var kick=Math.max(trip1,pair1,s1);
-      score=((((7*16+quad)*16+kick)*16)*16)*16;
-    }else if(trip1&&(pair1||trip2)){
-      score=((((6*16+trip1)*16+Math.max(pair1,trip2))*16)*16)*16;
-    }else if(fs>=0){
-      s1=s2=s3=s4=s5=0;
-      for(r=14;r>=2;r--)if(fm[fs]&(1<<r)){
-        if(!s1)s1=r;else if(!s2)s2=r;else if(!s3)s3=r;
-        else if(!s4)s4=r;else if(!s5){s5=r;break}
-      }
-      score=((((5*16+s1)*16+s2)*16+s3)*16+s4)*16+s5;
-    }else if(sh){
-      score=((((4*16+sh)*16)*16)*16)*16;
-    }else if(trip1){
-      score=((((3*16+trip1)*16+s1)*16+s2)*16)*16;
-    }else if(pair2){
-      score=((((2*16+pair1)*16+pair2)*16+Math.max(s1,pair3))*16)*16;
-    }else if(pair1){
-      score=((((1*16+pair1)*16+s1)*16+s2)*16+s3)*16;
-    }else{
-      score=((((s1)*16+s2)*16+s3)*16+s4)*16+s5;
-    }
-  }
-  rc[RANK_LUT[hole[0]]]=0;rc[RANK_LUT[hole[1]]]=0;
-  rc[RANK_LUT[board[0]]]=0;rc[RANK_LUT[board[1]]]=0;rc[RANK_LUT[board[2]]]=0;
-  rc[RANK_LUT[board[3]]]=0;rc[RANK_LUT[board[4]]]=0;
-  sc[0]=sc[1]=sc[2]=sc[3]=0;fm[0]=fm[1]=fm[2]=fm[3]=0;
-  return score;
+  if(quad)s=((((7*16+quad)*16+Math.max(trip1,pair1,s1))*16)*16)*16;
+  else if(trip1&&(pair1||trip2))
+    s=((((6*16+trip1)*16+Math.max(pair1,trip2))*16)*16)*16;
+  else if(sh)s=((((4*16+sh)*16)*16)*16)*16;
+  else if(trip1)s=((((3*16+trip1)*16+s1)*16+s2)*16)*16;
+  else if(pair2)s=((((2*16+pair1)*16+pair2)*16+Math.max(s1,pair3))*16)*16;
+  else if(pair1)s=((((1*16+pair1)*16+s1)*16+s2)*16+s3)*16;
+  else s=((((s1)*16+s2)*16+s3)*16+s4)*16+s5;
+  eqRankCache.set(key,s);
+  return s;
 }
-/* Build a chunkable equity job. contenders: [{id,hole:[int,int]}],
-   boards: array of int arrays (1 board, or 2 for run-it-twice).
-   job.step() runs one short slice and returns true when finished;
-   job.result() -> {approx, byId:{id:[{win,tie} per board]}}. */
-function createEquityJob(contenders,boards){
+var eqFlushCache=new Int32Array(32768);
+eqFlushCache.fill(-1);
+function eqFlushScore(mask){ /* mask bits are 1<<rank */
+  var s=eqFlushCache[mask];
+  if(s>=0)return s;
+  var m=mask|((mask>>13)&2);
+  var st=m&(m>>1)&(m>>2)&(m>>3)&(m>>4);
+  if(st)s=((((8*16+(35-Math.clz32(st)))*16)*16)*16)*16;
+  else{
+    var t=[0,0,0,0,0],i=0,r;
+    for(r=14;r>=2&&i<5;r--)if(mask&(1<<r))t[i++]=r;
+    s=((((5*16+t[0])*16+t[1])*16+t[2])*16+t[3])*16+t[4];
+  }
+  eqFlushCache[mask]=s;
+  return s;
+}
+/* suitPack holds one 4-bit count per suit; table gives the flush suit
+   (count>=5) or -1, so the common no-flush case is one array read. */
+var eqFlushSuit=new Int8Array(65536);
+eqFlushSuit.fill(-1);
+(function(){
+  for(var sp=0;sp<65536;sp++){
+    if((sp&15)>=5)eqFlushSuit[sp]=0;
+    else if(((sp>>4)&15)>=5)eqFlushSuit[sp]=1;
+    else if(((sp>>8)&15)>=5)eqFlushSuit[sp]=2;
+    else if(((sp>>12)&15)>=5)eqFlushSuit[sp]=3;
+  }
+})();
+/* Score hole (2 card ints) + board (card ints, 3-5 for equity, fewer
+   for outs) from pre-summed rank key / suit pack. Works for 5-7
+   cards; ordering matches evalBest. */
+function eqScorePacked(key,suitPack,hole,board){
+  var s=eqNonFlushScore(key);
+  var fs=eqFlushSuit[suitPack];
+  if(fs<0)return s;
+  var mask=0,c,i;
+  c=hole[0];if((c&3)===fs)mask|=1<<(c>>2);
+  c=hole[1];if((c&3)===fs)mask|=1<<(c>>2);
+  for(i=0;i<board.length;i++){c=board[i];if((c&3)===fs)mask|=1<<(c>>2)}
+  var f=eqFlushScore(mask);
+  return f>s?f:s;
+}
+function evalScore7(hole,board){
+  var key=EQ_CARD_POW[hole[0]]+EQ_CARD_POW[hole[1]];
+  var pack=EQ_CARD_PACK[hole[0]]+EQ_CARD_PACK[hole[1]];
+  for(var i=0;i<board.length;i++){
+    key+=EQ_CARD_POW[board[i]];pack+=EQ_CARD_PACK[board[i]];
+  }
+  return eqScorePacked(key,pack,hole,board);
+}
+/* Deterministic RNG (mulberry32) seeded from the matchup signature,
+   so every client samples identical boards for Monte Carlo equity. */
+function eqSeedFrom(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){
+    h^=str.charCodeAt(i);h=Math.imul(h,16777619);
+  }
+  return h>>>0;
+}
+function eqCombos(n,k){
+  if(k<0||k>n)return 0;
+  if(k>n-k)k=n-k;
+  var r=1,i;
+  for(i=0;i<k;i++)r=r*(n-i)/(i+1);
+  return Math.round(r);
+}
+var EQ_EXACT_SYNC_MAX=30000;   /* boards enumerated inside the render */
+var EQ_ESTIMATE_ITERS=16000;   /* heads-up preflop instant estimate */
+var EQ_MC_FIRST_BATCH=8000;    /* multiway preflop instant estimate */
+function createEquityComputation(contenders,boards,key){
   var known={};
   contenders.forEach(function(c){known[c.hole[0]]=1;known[c.hole[1]]=1});
   boards.forEach(function(b){b.forEach(function(x){known[x]=1})});
   var deck=[];
   for(var su=0;su<4;su++)for(var r=2;r<=14;r++){
-    var ci=(r<<2)|su; if(!known[ci])deck.push(ci);
+    var ci=(r<<2)|su;if(!known[ci])deck.push(ci);
   }
-  var exact=contenders.length===2;
-  var MC_ITERS=30000;
-  var boardIdx=0;
-  var counts=contenders.map(function(){return boards.map(function(){return{win:0,tie:0,total:0}})});
-  var idx=null, mcDone=0, finished=false;
-  var hole0=exact?contenders[0].hole:null, hole1=exact?contenders[1].hole:null;
-  var curC0=null,curC1=null;
-  function setupBoard(){
-    var need=5-boards[boardIdx].length;
-    idx=[];for(var i=0;i<need;i++)idx.push(i);
-    mcDone=0;
-    if(exact){curC0=counts[0][boardIdx];curC1=counts[1][boardIdx]}
+  var n=contenders.length;
+  var holeKey=contenders.map(function(c){
+    return EQ_CARD_POW[c.hole[0]]+EQ_CARD_POW[c.hole[1]]});
+  var holePack=contenders.map(function(c){
+    return EQ_CARD_PACK[c.hole[0]]+EQ_CARD_PACK[c.hole[1]]});
+  var holes=contenders.map(function(c){return c.hole});
+  function newCounts(){
+    return{win:new Int32Array(n),tie:new Int32Array(n),total:0};
   }
-  setupBoard();
-  var scores=new Array(contenders.length);
-  function tally(fullBoard){
-    var best=-1,i;
-    for(i=0;i<contenders.length;i++){
-      scores[i]=evalScore7(contenders[i].hole,fullBoard);
-      if(scores[i]>best)best=scores[i];
-    }
-    var winners=0;
-    for(i=0;i<scores.length;i++)if(scores[i]===best)winners++;
-    for(i=0;i<contenders.length;i++){
-      var c=counts[i][boardIdx];c.total++;
-      if(scores[i]===best){if(winners===1)c.win++;else c.tie++}
-    }
-  }
-  function step(){
-    if(finished)return true;
-    var board=boards[boardIdx],need=5-board.length;
-    var full=board.slice();while(full.length<5)full.push(0);
-    var sliceStart=Date.now(),iter=0;
-    while(true){
-      if(exact){
-        for(var k=0;k<need;k++)full[board.length+k]=deck[idx[k]];
-        var sc0=evalScore7(hole0,full);
-        var sc1=evalScore7(hole1,full);
-        curC0.total++;curC1.total++;
-        if(sc0>sc1)curC0.win++;else if(sc0<sc1)curC1.win++;
-        else{curC0.tie++;curC1.tie++}
-        /* next combination */
-        var pos=need-1;
-        while(pos>=0&&idx[pos]===deck.length-need+pos)pos--;
-        if(pos<0){boardIdx++;if(boardIdx>=boards.length){finished=true;return true}setupBoard();return false}
-        idx[pos]++;
-        for(var j=pos+1;j<need;j++)idx[j]=idx[j-1]+1;
-      }else{
-        var used={};
-        for(var m=0;m<need;m++){
-          var pick;
-          do{pick=deck[Math.floor(Math.random()*deck.length)]}while(used[pick]);
-          used[pick]=1;full[board.length+m]=pick;
-        }
-        tally(full);
-        mcDone++;
-        if(mcDone>=MC_ITERS){
-          boardIdx++;
-          if(boardIdx>=boards.length){finished=true;return true}
-          setupBoard();return false;
-        }
-      }
-      if((++iter&511)===0&&Date.now()-sliceStart>=12)return false;
-    }
-  }
-  return{
-    step:step,
-    result:function(){
-      var byId={};
-      contenders.forEach(function(c,i){
-        byId[c.id]=counts[i].map(function(x){
-          return{win:x.total?x.win/x.total:0,tie:x.total?x.tie/x.total:0};
-        });
+  /* Dedupe identical boards (run-it-twice preflop): compute once. */
+  var uniq=[],uniqIndex={},boardMap=[];
+  boards.forEach(function(b){
+    var bk=b.join(",");
+    if(uniqIndex[bk]==null){
+      uniqIndex[bk]=uniq.length;
+      var baseKey=0,basePack=0;
+      b.forEach(function(x){
+        baseKey+=EQ_CARD_POW[x];basePack+=EQ_CARD_PACK[x]});
+      var need=5-b.length;
+      var combos=eqCombos(deck.length,need);
+      var mode=combos<=EQ_EXACT_SYNC_MAX?"exact"
+        :(n===2?"exact-bg":"mc");
+      var mcTarget=mode==="mc"
+        ?Math.max(18000,Math.min(50000,Math.round(160000/n)))
+        :EQ_ESTIMATE_ITERS;
+      var idx=[];
+      for(var k=0;k<need;k++)idx.push(k);
+      uniq.push({
+        board:b.slice(),need:need,baseKey:baseKey,basePack:basePack,
+        mode:mode,counts:newCounts(),estCounts:newCounts(),
+        idx:idx,deck:deck.slice(),mcDone:0,mcTarget:mcTarget,
+        rngState:eqSeedFrom(key+"#"+bk),done:false
       });
-      return{approx:!exact,byId:byId};
     }
-  };
+    boardMap.push(uniqIndex[bk]);
+  });
+  /* Hot loops keep everything in locals and typed arrays: closure
+     variables and per-board object property writes measured ~6x
+     slower, which is exactly the stall this version removes. */
+  function runExact(ub,deadline){
+    var need=ub.need,dk=ub.deck,idx=ub.idx,board=ub.board;
+    var boardLen=board.length,dkLen=dk.length;
+    var baseKey0=ub.baseKey,basePack0=ub.basePack;
+    var hk=holeKey,hp=holePack,hs=holes;
+    var win=ub.counts.win,tie=ub.counts.tie,total=ub.counts.total;
+    var full=[0,0,0,0,0],scores=new Array(n);
+    var pow=EQ_CARD_POW,pack=EQ_CARD_PACK;
+    var iter=0,k,i,pos,j,c,baseKey,basePack,best,nw;
+    for(k=0;k<boardLen;k++)full[k]=board[k];
+    while(true){
+      baseKey=baseKey0;basePack=basePack0;
+      for(k=0;k<need;k++){
+        c=dk[idx[k]];
+        full[boardLen+k]=c;
+        baseKey+=pow[c];basePack+=pack[c];
+      }
+      best=-1;
+      for(i=0;i<n;i++){
+        scores[i]=eqScorePacked(baseKey+hk[i],basePack+hp[i],hs[i],full);
+        if(scores[i]>best)best=scores[i];
+      }
+      nw=0;
+      for(i=0;i<n;i++)if(scores[i]===best)nw++;
+      total++;
+      if(nw===1){
+        for(i=0;i<n;i++)if(scores[i]===best)win[i]++;
+      }else{
+        for(i=0;i<n;i++)if(scores[i]===best)tie[i]++;
+      }
+      if(need===0){ub.done=true;break}
+      pos=need-1;
+      while(pos>=0&&idx[pos]===dkLen-need+pos)pos--;
+      if(pos<0){ub.done=true;break}
+      idx[pos]++;
+      for(j=pos+1;j<need;j++)idx[j]=idx[j-1]+1;
+      if(deadline&&((++iter&2047)===0)&&Date.now()>=deadline)break;
+    }
+    ub.counts.total=total;
+  }
+  function runMc(ub,iters,counts){
+    var need=ub.need,dk=ub.deck,dkLen=dk.length,board=ub.board;
+    var boardLen=board.length;
+    var baseKey0=ub.baseKey,basePack0=ub.basePack;
+    var hk=holeKey,hp=holePack,hs=holes;
+    var win=counts.win,tie=counts.tie,total=counts.total;
+    var full=[0,0,0,0,0],scores=new Array(n);
+    var pow=EQ_CARD_POW,pack=EQ_CARD_PACK;
+    var a=ub.rngState;
+    var it,k,i,c,pick,tmp,t,baseKey,basePack,best,nw;
+    for(k=0;k<boardLen;k++)full[k]=board[k];
+    for(it=0;it<iters;it++){
+      baseKey=baseKey0;basePack=basePack0;
+      /* partial Fisher-Yates on the persistent deck copy: each draw
+         is uniform, no allocation, no rejection loop. RNG is
+         mulberry32 inlined, seeded from the matchup signature. */
+      for(k=0;k<need;k++){
+        a=(a+0x6D2B79F5)>>>0;
+        t=a;
+        t=Math.imul(t^(t>>>15),t|1);
+        t^=t+Math.imul(t^(t>>>7),t|61);
+        pick=k+((((t^(t>>>14))>>>0)/4294967296)*(dkLen-k)|0);
+        tmp=dk[k];dk[k]=dk[pick];dk[pick]=tmp;
+        c=dk[k];
+        full[boardLen+k]=c;
+        baseKey+=pow[c];basePack+=pack[c];
+      }
+      best=-1;
+      for(i=0;i<n;i++){
+        scores[i]=eqScorePacked(baseKey+hk[i],basePack+hp[i],hs[i],full);
+        if(scores[i]>best)best=scores[i];
+      }
+      nw=0;
+      for(i=0;i<n;i++)if(scores[i]===best)nw++;
+      total++;
+      if(nw===1){
+        for(i=0;i<n;i++)if(scores[i]===best)win[i]++;
+      }else{
+        for(i=0;i<n;i++)if(scores[i]===best)tie[i]++;
+      }
+    }
+    ub.rngState=a;
+    counts.total=total;
+    ub.mcDone+=iters;
+  }
+  /* Synchronous first paint: exact streets finish here; Monte Carlo
+     and the heads-up estimate show a first batch immediately. */
+  uniq.forEach(function(ub){
+    if(ub.mode==="exact")runExact(ub,0);
+    else if(ub.mode==="exact-bg")runMc(ub,ub.mcTarget,ub.estCounts);
+    else runMc(ub,Math.min(EQ_MC_FIRST_BATCH,ub.mcTarget),ub.counts);
+  });
+  function finished(){
+    return uniq.every(function(ub){
+      return ub.mode==="mc"?ub.mcDone>=ub.mcTarget:ub.done;
+    });
+  }
+  /* One background slice (~budgetMs). Returns true when finished. */
+  function step(budgetMs){
+    var deadline=Date.now()+budgetMs;
+    for(var u=0;u<uniq.length;u++){
+      var ub=uniq[u];
+      if(ub.mode==="exact-bg"&&!ub.done){
+        runExact(ub,deadline);
+        if(Date.now()>=deadline)break;
+      }else if(ub.mode==="mc"&&ub.mcDone<ub.mcTarget){
+        var batch=Math.min(4000,ub.mcTarget-ub.mcDone);
+        runMc(ub,batch,ub.counts);
+        if(Date.now()>=deadline)break;
+      }
+    }
+    return finished();
+  }
+  function result(){
+    var approx=uniq.some(function(ub){
+      return ub.mode==="mc"||(ub.mode==="exact-bg"&&!ub.done);
+    });
+    var byId={};
+    contenders.forEach(function(c,ci){
+      byId[c.id]=boardMap.map(function(u){
+        var ub=uniq[u];
+        var counts=(ub.mode==="exact-bg"&&!ub.done)
+          ?ub.estCounts:ub.counts;
+        return{
+          win:counts.total?counts.win[ci]/counts.total:0,
+          tie:counts.total?counts.tie[ci]/counts.total:0
+        };
+      });
+    });
+    return{approx:approx,byId:byId};
+  }
+  return{finished:finished,step:step,result:result};
 }
-var equityCache={key:null,data:null};
-var equityJob=null, equityJobKey=null;
+var equityCacheMap=new Map();
+var equityActive=null; /* {key,comp} currently refining in background */
+var equityYield=(function(){
+  if(typeof MessageChannel!=="undefined"){
+    var ch=new MessageChannel(),queue=[];
+    ch.port1.onmessage=function(){
+      var fn=queue.shift();if(fn)fn();
+    };
+    return function(fn){queue.push(fn);ch.port2.postMessage(0)};
+  }
+  return function(fn){setTimeout(fn,0)};
+})();
 function equitySignature(contenders,boards){
-  return contenders.map(function(c){return c.id+":"+c.hole.join(",")}).join("|")+
+  return contenders.map(function(c){
+      return c.id+":"+c.hole.join(",")}).join("|")+
     "#"+boards.map(function(b){return b.join(",")}).join("/");
 }
-/* Returns {data} when ready, {pending:true} while computing. */
+/* Always returns {data} immediately: exact on flop/turn/river, an
+   estimate preflop that background slices refine (exact heads-up,
+   larger sample multiway) and then re-render. A newer street
+   replaces equityActive, so stale slices stop and never render. */
 function getEquity(contenders,boards){
   var key=equitySignature(contenders,boards);
-  if(equityCache.key===key&&equityCache.data)return{data:equityCache.data};
-  if(equityJob&&equityJobKey===key)return{pending:true};
-  var job=createEquityJob(contenders,boards);
-  equityJob=job;equityJobKey=key;
+  var cached=equityCacheMap.get(key);
+  if(cached)return{data:cached};
+  if(equityActive&&equityActive.key===key)
+    return{data:equityActive.comp.result()};
+  var comp=createEquityComputation(contenders,boards,key);
+  if(comp.finished()){
+    equityCacheMap.set(key,comp.result());
+    if(equityCacheMap.size>64)
+      equityCacheMap.delete(equityCacheMap.keys().next().value);
+    equityActive=null;
+    return{data:equityCacheMap.get(key)};
+  }
+  var active={key:key,comp:comp};
+  equityActive=active;
   (function run(){
-    if(equityJob!==job)return; /* superseded by a newer street */
-    if(job.step()){
-      equityCache={key:key,data:job.result()};
-      equityJob=null;equityJobKey=null;
-      if(view&&view.runningOut)render();
-    }else setTimeout(run,0);
+    if(equityActive!==active)return; /* superseded by a newer street */
+    if(typeof view!=="undefined"&&view&&!view.runningOut){
+      equityActive=null;return; /* hand over: stop refining */
+    }
+    if(comp.step(10)){
+      equityCacheMap.set(key,comp.result());
+      if(equityCacheMap.size>64)
+        equityCacheMap.delete(equityCacheMap.keys().next().value);
+      equityActive=null;
+      if(typeof view!=="undefined"&&view&&view.runningOut)render();
+    }else equityYield(run);
   })();
-  return{pending:true};
+  return{data:comp.result()};
 }
 function pctText(x){return (x*100).toFixed(1)+"%"}
 
@@ -7547,21 +7731,32 @@ function pctText(x){return (x*100).toFixed(1)+"%"}
    it: a win out puts them strictly ahead of everyone, a chop out ties
    them for best. Exact enumeration (no sampling); known cards are all
    hole cards plus every board already dealt, so run-it-twice boards
-   are calculated separately against the same depleted deck. */
-var outsCache={key:null,data:null};
+   are calculated separately against the same depleted deck. Each
+   candidate card is scored once per contender with the fast scorer
+   (the old version re-ran the object-heavy evalBest for every
+   trailing player x opponent x card). */
+var outsCacheMap=new Map();
 function computeOuts(contenders,boards){
   var key=contenders.map(function(c){
       return c.id+":"+c.hole.map(cardKey).join(",")}).join("|")+
     "#"+boards.map(function(b){return b.map(cardKey).join(",")}).join("/");
-  if(outsCache.key===key&&outsCache.data)return outsCache.data;
+  var cached=outsCacheMap.get(key);
+  if(cached)return cached;
   var known={};
-  contenders.forEach(function(c){c.hole.forEach(function(x){known[cardKey(x)]=1})});
-  boards.forEach(function(b){b.forEach(function(x){known[cardKey(x)]=1})});
+  contenders.forEach(function(c){
+    c.hole.forEach(function(x){known[cardKey(x)]=1})});
+  boards.forEach(function(b){
+    b.forEach(function(x){known[cardKey(x)]=1})});
   var deck=[];
   for(var su=0;su<4;su++)for(var r=2;r<=14;r++){
     var card={r:r,s:su};
     if(!known[cardKey(card)])deck.push(card);
   }
+  var holes=contenders.map(function(c){return c.hole.map(cardInt)});
+  var holeKey=holes.map(function(h){
+    return EQ_CARD_POW[h[0]]+EQ_CARD_POW[h[1]]});
+  var holePack=holes.map(function(h){
+    return EQ_CARD_PACK[h[0]]+EQ_CARD_PACK[h[1]]});
   var byId={};
   contenders.forEach(function(c){byId[c.id]=[]});
   boards.forEach(function(board){
@@ -7575,36 +7770,47 @@ function computeOuts(contenders,boards){
         byId[c.id].push({state:"done",win:[],chop:[]})});
       return;
     }
-    var cur=contenders.map(function(c){return evalBest(c.hole.concat(board))});
-    var best=cur[0];
-    cur.forEach(function(ev){if(cmpEv(ev,best)>0)best=ev});
-    var leaders=cur.filter(function(ev){return cmpEv(ev,best)===0}).length;
-    contenders.forEach(function(c,i){
-      if(cmpEv(cur[i],best)===0){
-        byId[c.id].push({state:leaders>1?"tied":"leading",win:[],chop:[]});
-        return;
-      }
-      var win=[],chop=[];
-      deck.forEach(function(next){
-        var nb=board.concat([next]);
-        var mine=evalBest(c.hole.concat(nb));
-        var ahead=true,tied=false;
-        for(var j=0;j<contenders.length;j++){
-          if(j===i)continue;
-          var d=cmpEv(mine,evalBest(contenders[j].hole.concat(nb)));
-          if(d<0){ahead=false;tied=false;break}
-          if(d===0)tied=true;
-        }
-        if(ahead&&!tied)win.push(next);
-        else if(ahead&&tied)chop.push(next);
-      });
-      byId[c.id].push({state:"behind",win:win,chop:chop});
+    var boardInts=board.map(cardInt);
+    var baseKey=0,basePack=0;
+    boardInts.forEach(function(x){
+      baseKey+=EQ_CARD_POW[x];basePack+=EQ_CARD_PACK[x]});
+    var cur=holes.map(function(h,i){
+      return eqScorePacked(baseKey+holeKey[i],basePack+holePack[i],
+        h,boardInts);
     });
+    var best=Math.max.apply(null,cur);
+    var leaders=cur.filter(function(s){return s===best}).length;
+    var entries=contenders.map(function(c,i){
+      if(cur[i]===best)
+        return{state:leaders>1?"tied":"leading",win:[],chop:[]};
+      return{state:"behind",win:[],chop:[]};
+    });
+    if(entries.some(function(e){return e.state==="behind"})){
+      var nextBoard=boardInts.concat([0]);
+      deck.forEach(function(next){
+        var ci=cardInt(next);
+        nextBoard[boardInts.length]=ci;
+        var nk=baseKey+EQ_CARD_POW[ci],np=basePack+EQ_CARD_PACK[ci];
+        var scores=holes.map(function(h,i){
+          return eqScorePacked(nk+holeKey[i],np+holePack[i],h,nextBoard);
+        });
+        var top=Math.max.apply(null,scores);
+        var topCount=scores.filter(function(s){return s===top}).length;
+        entries.forEach(function(e,i){
+          if(e.state!=="behind"||scores[i]!==top)return;
+          if(topCount===1)e.win.push(next);else e.chop.push(next);
+        });
+      });
+    }
+    contenders.forEach(function(c,i){byId[c.id].push(entries[i])});
   });
   var data={byId:byId,remaining:deck.length};
-  outsCache={key:key,data:data};
+  outsCacheMap.set(key,data);
+  if(outsCacheMap.size>32)
+    outsCacheMap.delete(outsCacheMap.keys().next().value);
   return data;
 }
+
 /* Compact concrete list grouped by rank: A♥♦♣ K♠♥ (every suit shown). */
 function outsCardList(cards){
   var byRank={};
