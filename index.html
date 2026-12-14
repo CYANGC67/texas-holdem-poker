@@ -161,6 +161,35 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .card.win-card.deal-in{animation-name:card-in-win}
 @keyframes card-in-win{from{opacity:0;transform:translateY(-16px) rotateY(72deg) scale(.9)}
   to{opacity:1;transform:translateY(-4px) rotateY(0) scale(1)}}
+/* Premium starting hand (preflop-equity top 10): ONLY on my own dock
+   cards, purely local — opponents see the same card backs as always,
+   nothing about it is broadcast. ~2s of golden sparkle, then a soft
+   halo for the rest of the hand (until fold / hand end). */
+.card.premium-glow{border-color:#e3b959;
+  box-shadow:0 0 0 2px rgba(227,185,89,.75),0 0 20px rgba(227,185,89,.65),
+    0 12px 26px rgba(0,0,0,.5)}
+.card.premium-sparkle{animation:premium-sparkle 2s ease-out both}
+.card.premium-sparkle::before,.card.premium-sparkle::after{
+  content:"✦";position:absolute;z-index:3;color:#f5c542;pointer-events:none;
+  text-shadow:0 0 8px rgba(245,197,66,.95),0 0 2px #fff3c4;
+  animation:premium-star 2s ease-out both}
+.card.premium-sparkle::before{top:-9px;right:-6px;font-size:19px}
+.card.premium-sparkle::after{bottom:-7px;left:-6px;font-size:14px;animation-delay:.35s}
+@keyframes premium-sparkle{
+  0%{box-shadow:0 0 0 2px rgba(255,233,168,.95),0 0 6px rgba(245,197,66,.9),0 12px 26px rgba(0,0,0,.5);filter:brightness(1.22)}
+  35%{box-shadow:0 0 0 3px rgba(255,233,168,1),0 0 38px rgba(245,197,66,1),0 12px 26px rgba(0,0,0,.5);filter:brightness(1.3)}
+  65%{box-shadow:0 0 0 2.5px rgba(227,185,89,.9),0 0 26px rgba(227,185,89,.85),0 12px 26px rgba(0,0,0,.5);filter:brightness(1.14)}
+  100%{box-shadow:0 0 0 2px rgba(227,185,89,.75),0 0 20px rgba(227,185,89,.65),0 12px 26px rgba(0,0,0,.5);filter:brightness(1)}}
+@keyframes premium-star{
+  0%{opacity:0;transform:scale(.4) rotate(0deg)}
+  25%{opacity:1;transform:scale(1.25) rotate(40deg)}
+  55%{opacity:.85;transform:scale(.9) rotate(80deg)}
+  100%{opacity:0;transform:scale(.5) rotate(130deg)}}
+@media(prefers-reduced-motion:reduce){
+  .card.premium-sparkle,.card.premium-sparkle::before,
+  .card.premium-sparkle::after{animation:none}
+  .card.premium-sparkle::before,.card.premium-sparkle::after{display:none}
+}
 
 .seat{position:absolute;transform:translate(-50%,-50%);width:134px;text-align:center;z-index:3}
 .seat .cards{display:flex;justify-content:center;gap:4px;margin-bottom:4px;min-height:55px;align-items:flex-end}
@@ -1012,7 +1041,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
    Card face: rank top-left AND bottom-right (inverted), one big suit in
    the centre, no corner suits. Fresh board cards flip over in 3D from
    the card back (flop staggered, turn single); the river is squeezed:
-   the back peels away diagonally from the top-left corner over ~1.9s,
+   the back peels away diagonally from the top-left corner over ~3s,
    gradually uncovering rank then suit, before betting/settlement. */
 .card .corner.br{bottom:5px;right:7px;transform:rotate(180deg)}
 .card.mini .corner.br{bottom:3px;right:4.5px}
@@ -1032,39 +1061,39 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   55%{transform:translateY(-5px) rotateY(74deg) scale(1.03)}
   100%{transform:translateY(0) rotateY(0deg) scale(1)}}
 .card.squeeze-card{filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
-  animation:sq-pop 1.9s cubic-bezier(.3,.6,.3,1) both;will-change:transform}
+  animation:sq-pop 3s cubic-bezier(.3,.6,.3,1) both;will-change:transform}
 .sq-face,.sq-back{position:absolute;inset:0;border-radius:9px;overflow:hidden}
 .sq-face{background:linear-gradient(158deg,#fffef9 0%,#fdfaf0 55%,#f1ead8 100%);
   border:1px solid #cfc6ab;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75);
-  animation:sq-face 1.9s cubic-bezier(.3,.6,.3,1) both}
+  animation:sq-face 3s cubic-bezier(.3,.6,.3,1) both}
 .sq-back{border:1px solid #e8dcc0;transform-origin:88% 92%;
   background:
     radial-gradient(circle at 50% 50%,rgba(227,185,89,.32) 0%,rgba(227,185,89,0) 46%),
     repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
     repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
     linear-gradient(155deg,#93222f 0%,#6d1622 52%,#4c0e18 100%);
-  animation:sq-back 1.9s cubic-bezier(.3,.6,.3,1) both}
+  animation:sq-back 3s cubic-bezier(.3,.6,.3,1) both}
 .sq-back::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:1.85em;color:rgba(245,221,157,.85);text-shadow:0 2px 6px rgba(0,0,0,.55)}
 .sq-back::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(245,221,157,.75);border-radius:6px;pointer-events:none}
 @keyframes sq-face{
-  0%,16%{clip-path:polygon(0 0,2% 0,0 2%,0 2%)}
-  34%{clip-path:polygon(0 0,36% 0,19% 21%,0 40%)}
-  56%{clip-path:polygon(0 0,60% 0,36% 44%,0 68%)}
-  76%{clip-path:polygon(0 0,88% 0,64% 72%,0 97%)}
-  90%,100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+  0%,18%{clip-path:polygon(0 0,2% 0,0 2%,0 2%)}
+  38%{clip-path:polygon(0 0,34% 0,18% 20%,0 38%)}
+  60%{clip-path:polygon(0 0,58% 0,34% 42%,0 66%)}
+  80%{clip-path:polygon(0 0,86% 0,62% 70%,0 96%)}
+  93%,100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
 @keyframes sq-back{
-  0%,16%{clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,0 2%,0 2%);transform:none;opacity:1}
-  34%{clip-path:polygon(36% 0,100% 0,100% 100%,0 100%,0 40%,19% 21%);transform:rotate(1.5deg) translate(1px,-1px);opacity:1}
-  56%{clip-path:polygon(60% 0,100% 0,100% 100%,0 100%,0 68%,36% 44%);transform:rotate(3deg) translate(2px,-1px);opacity:1}
-  76%{clip-path:polygon(88% 0,100% 0,100% 100%,0 100%,0 97%,64% 72%);transform:rotate(5deg) translate(4px,1px);opacity:1}
-  90%{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%,0 100%,100% 100%);transform:rotate(8deg) translate(7px,5px);opacity:1}
+  0%,18%{clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,0 2%,0 2%);transform:none;opacity:1}
+  38%{clip-path:polygon(34% 0,100% 0,100% 100%,0 100%,0 38%,18% 20%);transform:rotate(1.5deg) translate(1px,-1px);opacity:1}
+  60%{clip-path:polygon(58% 0,100% 0,100% 100%,0 100%,0 66%,34% 42%);transform:rotate(3deg) translate(2px,-1px);opacity:1}
+  80%{clip-path:polygon(86% 0,100% 0,100% 100%,0 100%,0 96%,62% 70%);transform:rotate(5deg) translate(4px,1px);opacity:1}
+  93%{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%,0 100%,100% 100%);transform:rotate(8deg) translate(7px,5px);opacity:1}
   100%{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%,0 100%,100% 100%);transform:rotate(9deg) translate(8px,6px);opacity:0}}
 @keyframes sq-pop{
   0%{transform:translateY(-10px) scale(.94)}
-  16%{transform:translateY(0) scale(1)}
-  76%{transform:translateY(0) scale(1.035)}
-  90%{transform:translateY(-3px) scale(1.07)}
+  18%{transform:translateY(0) scale(1)}
+  80%{transform:translateY(0) scale(1.035)}
+  93%{transform:translateY(-3px) scale(1.07)}
   100%{transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){
   .flip-inner,.card.squeeze-card,.sq-face,.sq-back{animation:none}
@@ -1641,7 +1670,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.21</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.22</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1741,7 +1770,7 @@ function flipCardHtml(card,cls,delayMs,runout){
     '</div></div>';
 }
 /* River squeeze （咪牌）: the back peels diagonally from the top-left
-   corner over ~1.9s, uncovering the corner rank first, then the suit.
+   corner over ~3s, uncovering the corner rank first, then the suit.
    The aria label stays neutral until the squeeze is over. */
 function squeezeCardHtml(card,delayMs){
   var red=(card.s===1||card.s===2);
@@ -2219,6 +2248,7 @@ function newHostState(settings){
     settings:st,
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
+    announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
     autoDeal:{paused:false,deadline:null,reason:null},
     turnDeadline:null,turnDurationMs:0,
@@ -2236,6 +2266,7 @@ function publicState(){
     dealerId:(H.players.find(function(p){return p.seat===H.dealerSeat})||{}).id||null,
     sbId:H.sbId,bbId:H.bbId,log:H.log.slice(0,40),revealed:H.revealed,
     runningOut:!!H.runningOut,rit:H.rit,
+    announceSeq:H.announceSeq||0,announceKind:H.announceKind||null,
     autoDeal:{paused:!!(H.autoDeal&&H.autoDeal.paused),
       deadline:(H.autoDeal&&H.autoDeal.deadline)||null,
       reason:(H.autoDeal&&H.autoDeal.reason)||null},
@@ -2387,7 +2418,8 @@ function hostStartHand(){
   H.rit=null;H.utgId=null;H.straddleId=null;
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
   clearTimeout(runoutTimer);clearTimeout(ritTimer);clearTimeout(riverSqueezeTimer);
-  H.riverSqueezePending=false;
+  clearTimeout(flopHoldTimer);
+  H.riverSqueezePending=false;H.flopHoldPending=false;
   H.players.forEach(function(p){
     p.hole=[];p.folded=false;p.allIn=false;p.bet=0;p.totalBet=0;p.lastAction="";
     p.acted=false;p.canRaise=true;p.timeBankUsed=false;
@@ -2515,7 +2547,12 @@ function advanceStreet(){
   H.players.forEach(function(p){p.bet=0;p.acted=false;p.canRaise=true;
     if(p.inHand&&!p.folded&&!p.allIn)p.lastAction=""});
   H.currentBet=0;H.minRaise=H.settings.bb;
-  if(H.phase==="preflop"){H.phase="flop";H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());hLog("翻牌："+H.board.map(cardText).join(" "));recordAction("翻牌 "+H.board.map(cardText).join(" "))}
+  if(H.phase==="preflop"){
+    H.phase="flop";H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
+    hLog("翻牌："+H.board.map(cardText).join(" "));recordAction("翻牌 "+H.board.map(cardText).join(" "));
+    holdFlopReveal(FLOP_HOLD_HOST_MS);
+    return; /* betting (and the action clock) starts after the dwell */
+  }
   else if(H.phase==="flop"){H.phase="turn";H.board.push(H.deck.pop());hLog("轉牌："+cardText(H.board[3]));recordAction("轉牌 "+cardText(H.board[3]))}
   else if(H.phase==="turn"){
     H.phase="river";H.board.push(H.deck.pop());
@@ -2526,12 +2563,33 @@ function advanceStreet(){
   var first=nextSeatPlayer(H.dealerSeat,function(p){return p.inHand&&!p.folded&&!p.allIn});
   beginBetting(first);
 }
+/* Flop dwell, host side: the three flop cards flip over staggered
+   (~0.86s of animation), then the table pauses ~0.9s more so everyone
+   can read the board before flop betting opens. toActId stays null
+   during the dwell, so the 30s action clock only starts afterwards
+   and nobody's thinking time is eaten. Pre-actions still work. */
+var FLOP_HOLD_HOST_MS=1800,flopHoldTimer=null;
+function holdFlopReveal(ms){
+  setToAct(null);
+  H.flopHoldPending=true;
+  var hostRef=H,handId=H.handId;
+  clearTimeout(flopHoldTimer);
+  flopHoldTimer=setTimeout(function(){
+    if(H!==hostRef||H.handId!==handId||!H.flopHoldPending)return;
+    H.flopHoldPending=false;
+    if(H.phase!=="flop"||H.runningOut){broadcast();return}
+    var first=nextSeatPlayer(H.dealerSeat,function(p){
+      return p.inHand&&!p.folded&&!p.allIn});
+    beginBetting(first); /* may end the hand / start the runout instead */
+    broadcast();
+  },ms);
+}
 /* River squeeze, host side: the river card is broadcast right away so
-   every client can peel it open (~1.9s), but nobody may act and the
+   every client can peel it open (~3s), but nobody may act and the
    log/action record do not name the card until the squeeze is over.
    The caller broadcasts immediately after advanceStreet(), so toActId
    is null and the turn clock has not started during the squeeze. */
-var RIVER_SQUEEZE_HOST_MS=2150,riverSqueezeTimer=null;
+var RIVER_SQUEEZE_HOST_MS=3250,riverSqueezeTimer=null;
 function holdRiverSqueeze(ms){
   setToAct(null);
   H.riverSqueezePending=true;
@@ -2564,6 +2622,7 @@ var runoutTimer=null,ritTimer=null;
 var RIT_NEGOTIATE_MS=15000;
 function startAllInRunout(){
   if(H.runningOut)return;
+  clearTimeout(flopHoldTimer);H.flopHoldPending=false;
   setToAct(null);H.runningOut=true;
   var contenders=activePlayers();
   contenders.forEach(function(p){H.revealed[p.id]=p.hole.slice()});
@@ -2636,9 +2695,9 @@ function decideRunIt(times){
 function runoutDelayMs(){
   var twice=!!(H.rit&&H.rit.times===2);
   if(H.phase==="preflop")return twice?3400:3200;   /* reveal -> flop */
-  if(H.phase==="flop")return twice?3200:2900;      /* flop -> turn */
+  if(H.phase==="flop")return twice?4100:3800;      /* flop -> turn: dwell on the flop */
   if(H.phase==="turn")return twice?4400:4000;      /* turn -> river: longest */
-  return twice?3600:3200;                          /* river -> settlement */
+  return twice?4600:4200;                          /* river squeeze (~3s) -> settlement */
 }
 function scheduleRunoutStep(){
   var hostRef=H,handId=H.handId;
@@ -2667,9 +2726,9 @@ function scheduleRunoutStep(){
     else if(H.phase==="turn"){
       H.phase="river";H.board.push(H.deck.pop());
       if(second)second.push(H.deck.pop());
-      /* River squeeze: clients peel the river(s) open for ~1.9s; the log
+      /* River squeeze: clients peel the river(s) open for ~3s; the log
          must not name the card before that, and settlement (next step,
-         3.2-3.6s away) only happens after the squeeze. handNames are
+         4.2-4.6s away) only happens after the squeeze. handNames are
          updated now but masked client-side while squeezing. */
       var riverLog=second
         ?"河牌 第一次："+cardText(H.board[4])+"／第二次："+cardText(second[4])
@@ -2689,6 +2748,7 @@ function scheduleRunoutStep(){
 }
 function cardText(c){return rankLabel(c.r)+SUITS[c.s]}
 function finishHandCleanup(){
+  clearTimeout(flopHoldTimer);H.flopHoldPending=false;
   H.phase="ended";setToAct(null);H.runningOut=false;H.currentBet=0;
   H.players.forEach(function(p){p.bet=0;p.totalBet=0});
   /* "sit out after this hand" takes effect now, before the auto-deal
@@ -2924,15 +2984,18 @@ function hostApplyAction(player,action,amount){
     return null;
   }
   if(action==="fold"){
+    H.announceSeq++;H.announceKind="fold";
     player.folded=true;player.acted=true;player.lastAction="棄牌";
     hLog(player.name+" 棄牌");recordAction(player.name+" 棄牌");
   }else if(action==="check"){
     if(toCall>0)return"有人下注，不能過牌，請跟注或棄牌";
+    H.announceSeq++;H.announceKind="check";
     player.acted=true;player.canRaise=false;player.lastAction="過牌";
     hLog(player.name+" 過牌");recordAction(player.name+" 過牌");
   }else if(action==="call"){
     if(toCall<=0)return"目前無需跟注，可以過牌";
     var pay=postBet(player,toCall);
+    H.announceSeq++;H.announceKind=player.allIn?"allin":"call";
     player.acted=true;player.canRaise=false;
     player.lastAction=(player.allIn?"All-in 跟注 ":"跟注 ")+fmt(player.bet);
     hLog(player.name+" 跟注 "+fmt(pay)+(player.allIn?"（All-in）":""));
@@ -2948,7 +3011,10 @@ function hostApplyAction(player,action,amount){
     if(!isAllIn&&raiseTo<H.currentBet+H.minRaise)
       return"最小加注到 "+fmt(H.currentBet+H.minRaise);
     var raiseSize=raiseTo-H.currentBet;
+    var wasBet=H.currentBet===0;
     postBet(player,raiseTo-player.bet);
+    H.announceSeq++;
+    H.announceKind=player.allIn?"allin":(wasBet?"bet":"raise");
     player.acted=true;player.canRaise=false;
     player.lastAction=(player.allIn?"All-in ":"加注到 ")+fmt(player.bet);
     hLog(player.name+(player.allIn?" All-in ":" 加注到 ")+fmt(player.bet));
@@ -3053,6 +3119,7 @@ function hostSetSitOut(player,mode){
       if(err){player.sitOutPending=false;return err}
       return null; /* afterAction already broadcast */
     }
+    H.announceSeq++;H.announceKind="fold";
     player.folded=true;player.acted=true;player.lastAction="棄牌（站起）";
     recordAction(player.name+" 棄牌（站起）");
     if(activePlayers().length<=1)endUncontested();
@@ -3518,6 +3585,10 @@ function deserializeHostSave(raw,now){
           handName:String(x.handName||"").slice(0,12)}})};
     if(!st.bonus.payouts.length)st.bonus=null;
   }else st.bonus=null;
+  st.announceSeq=Math.max(0,Math.floor(Number(st.announceSeq)||0));
+  st.announceKind=["check","call","bet","raise","allin","fold"].indexOf(st.announceKind)>=0
+    ?st.announceKind:null;
+  st.flopHoldPending=false;st.riverSqueezePending=false;
   st.resultText=String(st.resultText||"");
   st.runningOut=!!st.runningOut;
   st.rabbitAvailable=!!st.rabbitAvailable;
@@ -3713,9 +3784,12 @@ function resumeHostTimers(prepared){
     if(p&&!p.isBot)scheduleActionTimer();
   }
   /* Saved mid-squeeze (river out, nobody to act, not running out):
-     replay a shorter squeeze, then start river betting as usual. */
+     replay the squeeze, then start river betting as usual. */
   if(H.phase==="river"&&!H.toActId&&!H.runningOut&&H.board.length===5)
-    holdRiverSqueeze(1400);
+    holdRiverSqueeze(RIVER_SQUEEZE_HOST_MS);
+  /* Saved during the flop dwell: replay a short dwell, then betting. */
+  if(H.phase==="flop"&&!H.toActId&&!H.runningOut&&H.board.length===3)
+    holdFlopReveal(1200);
   if(H.phase==="ended")scheduleAutoDeal();
 }
 
@@ -6209,7 +6283,7 @@ function playCardFlipSound(delayMs){
     cardNoise(ctx,bus,t0+0.115,0.05,3300,2150,1.2,0.2); /* snap */
   }catch(e){}
 }
-/* River squeeze （咪牌）: ~1.6s of slow peel friction with tiny paper
+/* River squeeze （咪牌）: ~2.7s of slow peel friction with tiny paper
    crackles, ending in the flip snap as the card opens fully. */
 function playSqueezeSound(){
   if(!alertsOn)return;
@@ -6220,13 +6294,139 @@ function playSqueezeSound(){
     var ctx=ensureAudioCtx();
     if(ctx&&ctx.state==="running"){
       var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
-      cardNoise(ctx,bus,t0,1.62,640,1780,1.1,0.07);
-      for(var i=0;i<7;i++)
-        cardNoise(ctx,bus,t0+0.25+i*0.19+Math.random()*0.08,0.045,
+      cardNoise(ctx,bus,t0,2.72,560,1720,1.1,0.07);
+      for(var i=0;i<11;i++)
+        cardNoise(ctx,bus,t0+0.35+i*0.22+Math.random()*0.09,0.045,
           1900+Math.random()*1400,1400,2,0.045);
     }
   }catch(e){}
-  playCardFlipSound(1680);
+  playCardFlipSound(2820);
+}
+/* Fold sound: two hole cards sliding face-down across the felt — a
+   paper swish sweeping down, the second card a beat behind, and a
+   soft thud as they land in the muck. Triggered by diffing the
+   folded flag between broadcasts, so own / other / bot / timeout /
+   stand-up folds all sound the same on every screen. */
+var prevFoldState=null,lastFoldSoundAt=0;
+function playFoldSound(){
+  if(!alertsOn)return;
+  var nowMs=Date.now();
+  if(nowMs-lastFoldSoundAt<140)return;
+  lastFoldSoundAt=nowMs;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return;
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.01;
+    cardNoise(ctx,bus,t0,0.3,2150,520,0.8,0.15);        /* card 1 slides */
+    cardNoise(ctx,bus,t0+0.08,0.24,1650,430,0.9,0.11);  /* card 2 follows */
+    var osc=ctx.createOscillator(),g=ctx.createGain();   /* soft felt thud */
+    osc.type="sine";
+    osc.frequency.setValueAtTime(128,t0+0.16);
+    osc.frequency.exponentialRampToValueAtTime(58,t0+0.3);
+    g.gain.setValueAtTime(0.0001,t0+0.16);
+    g.gain.exponentialRampToValueAtTime(0.075,t0+0.19);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+0.34);
+    osc.connect(g);g.connect(bus);
+    osc.start(t0+0.16);osc.stop(t0+0.38);
+  }catch(e){}
+}
+function maybePlayFoldSound(){
+  if(!view)return;
+  var folded={};
+  view.players.forEach(function(pl){folded[pl.id]=!!pl.folded});
+  var prev=prevFoldState;
+  prevFoldState={handId:view.handId,folded:folded};
+  if(!prev||prev.handId!==view.handId)return;
+  var anyNew=false;
+  view.players.forEach(function(pl){
+    if(pl.folded&&!prev.folded[pl.id])anyNew=true;
+  });
+  if(anyNew)playFoldSound();
+}
+/* Spoken action announcements (Check / Bet / Raise / Call / All in /
+   Fold — the fold word plays together with the muck slide sound)
+   via speechSynthesis. The host stamps every such action with a
+   sequence number in the broadcast state; each client speaks a kind
+   only when the sequence advances past what it has already seen, so
+   nobody hears repeats and late joiners start from a silent baseline.
+   A new announcement cancels the old one instead of queueing. The
+   engine is only touched after the first user interaction. */
+var speechUnlocked=false,lastAnnounceSeq=null,speechVoice=null;
+var ANNOUNCE_TEXT={check:"Check",bet:"Bet",raise:"Raise",call:"Call",allin:"All in",fold:"Fold"};
+function pickSpeechVoice(){
+  try{
+    var voices=window.speechSynthesis.getVoices()||[];
+    speechVoice=voices.find(function(v){return /^en[-_]/i.test(v.lang||"")})||null;
+  }catch(e){}
+}
+function unlockSpeech(){
+  if(speechUnlocked)return;
+  speechUnlocked=true;
+  if(!window.speechSynthesis)return;
+  pickSpeechVoice();
+  if(window.speechSynthesis.addEventListener)
+    window.speechSynthesis.addEventListener("voiceschanged",pickSpeechVoice);
+  try{window.speechSynthesis.resume()}catch(e){}
+}
+function speakAction(kind){
+  var text=ANNOUNCE_TEXT[kind];
+  if(!text||!alertsOn||!speechUnlocked||!window.speechSynthesis)return;
+  try{
+    window.speechSynthesis.cancel(); /* interrupt, never queue up */
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=1.05;u.pitch=1;u.volume=0.9;
+    if(speechVoice)u.voice=speechVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function maybeSpeakAction(){
+  if(!view||typeof view.announceSeq!=="number")return;
+  if(lastAnnounceSeq===null){lastAnnounceSeq=view.announceSeq;return}
+  if(view.announceSeq<=lastAnnounceSeq)return;
+  lastAnnounceSeq=view.announceSeq;
+  speakAction(view.announceKind);
+}
+/* Premium starting hand: top 10 of the preflop equity table (EQ1,
+   vs one random hand — AA KK QQ JJ TT 99 88 AKs AQs 77). Computed
+   locally from my own hole cards only; never broadcast, so opponents
+   see and hear nothing. Sparkle sound once per hand, glow in the
+   dock until fold / hand end. */
+var top10Hands=null;
+var premiumState={handId:null,holeKey:"",startedAt:0,sounded:false};
+function isPremiumHand(){
+  if(!top10Hands){
+    var cells=[];
+    for(var i=0;i<13;i++)for(var j=0;j<13;j++)
+      cells.push({label:eqHandLabel(i,j),v:EQ1[i][j]});
+    cells.sort(function(a,b){return b.v-a.v});
+    top10Hands={};
+    cells.slice(0,10).forEach(function(c){top10Hands[c.label]=1});
+  }
+  var cell=myEqCell();
+  return !!(cell&&top10Hands[cell.label]);
+}
+function playSparkleSound(){
+  if(!alertsOn)return true; /* glow only, nothing to retry */
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return false; /* retry next render */
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+    [1318.5,1568,1975.5,2637].forEach(function(freq,i){
+      var t=t0+i*0.09;
+      [1,2].forEach(function(mult){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type="sine";osc.frequency.value=freq*mult;
+        var peak=(mult===1?0.11:0.035)*(1-i*0.14);
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(peak,t+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.95);
+        osc.connect(g);g.connect(bus);
+        osc.start(t);osc.stop(t+1.05);
+      });
+    });
+    cardNoise(ctx,bus,t0,0.55,5200,8600,2.2,0.028); /* shimmer */
+    return true;
+  }catch(e){return true}
 }
 /* Diff each player's street bet against the previous broadcast: any
    increase is chips hitting the table (blinds, ante-driven bets, call,
@@ -6251,9 +6451,13 @@ function maybePlayBetChips(){
    Default BGM (v16): an embedded, always-visible YouTube mini player
    looping 倪子岡 - Superman (video XKigvhkz-HY) via the IFrame Player
    API. The existing toggle + volume slider drive that player
-   (play/pause + volume). All-in runout: the YouTube volume ducks to
-   15% while synthesised tension music (heartbeat drums, swelling low
-   strings) plays over it, restoring after settlement. If YouTube
+   (play/pause + volume). All-in showdown / runout: the YouTube music
+   is PAUSED outright while synthesised battle music (war drums,
+   heartbeat, low-string ostinato, brass stabs — intensity rising by
+   street, peaking during the river squeeze) takes over; after
+   settlement it stops and YouTube resumes only if it was playing
+   before (a user-paused / muted player is never restarted). The
+   run-it-twice negotiation keeps the battle music running. If YouTube
    fails to load or embedding is blocked, we fall back automatically
    to the synthesised lounge jazz (Rhodes-style pads, walking bass,
    brush hats over Dm9-G13-Cmaj9-Am9 at 72 BPM) so the table is never
@@ -6270,7 +6474,8 @@ try{
 }catch(e){}
 var musicMaster=null,musicBus=null,rhythmBus=null,noiseBuf=null;
 var musicTimer=null,musicBar=0,musicNextBar=0;
-var musicMode="normal"; /* "normal" lounge | "tension" runout */
+var musicMode="normal"; /* "normal" lounge | "tension" all-in battle */
+var battleIntensity=0; /* 0 reveal/negotiate .. 4 river squeeze */
 var musicBarsScheduled=0,musicLastBarAt=0;
 var MUSIC_BEAT=60/72,MUSIC_BAR=MUSIC_BEAT*4;
 var MUSIC_CHORDS=[
@@ -6324,7 +6529,7 @@ function musicTargetGain(){
   /* v11 gain was ~0.06 at the default volume: effectively inaudible.
      This curve gives ~0.26 at the 55% default, clearly audible under
      the compressor without covering the turn alert. */
-  return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.15:1)*(voiceJoined?0.25:1);
+  return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.3:1)*(voiceJoined?0.25:1);
 }
 function isSynthPlaying(){
   return !!(musicOn&&musicTimer&&audioCtx&&audioCtx.state==="running"&&
@@ -6333,27 +6538,54 @@ function isSynthPlaying(){
 function isMusicPlaying(){
   return ytIsPlaying()||isSynthPlaying();
 }
-function setMusicMode(mode){
-  if(musicMode===mode)return;
+function setMusicMode(mode,intensity){
+  if(typeof intensity==="number")battleIntensity=intensity;
+  if(musicMode===mode)return; /* intensity rises are picked up per bar */
   musicMode=mode;
-  if(musicOn){
-    if(ytFailed){
-      /* fallback lounge <-> tension: restart the scheduler on the new
-         pattern right away; queued notes fade within a beat */
-      if(musicTimer&&audioCtx){
+  if(mode==="tension"){
+    pauseYtForBattle(); /* Superman stops, battle music takes over */
+    if(musicOn&&!document.hidden){
+      if(ytFailed&&musicTimer&&audioCtx){
+        /* fallback lounge -> battle: restart the scheduler on the new
+           pattern right away; queued notes fade within a beat */
         musicBar=0;
         musicNextBar=audioCtx.currentTime+0.08;
         musicScheduleTick();
       }else startSynthMusic();
-    }else if(mode==="tension"){
-      startSynthMusic(); /* tension synth over the ducked YouTube */
-    }else{
-      stopSynthMusic(); /* back to YouTube alone */
     }
+  }else{
+    stopSynthMusic(); /* battle over */
+    if(ytFailed){
+      if(musicOn&&!document.hidden){
+        if(musicTimer&&audioCtx){
+          musicBar=0;
+          musicNextBar=audioCtx.currentTime+0.08;
+          musicScheduleTick();
+        }else startSynthMusic();
+      }
+    }else resumeYtAfterBattle();
   }
   applyMusicGain(0.35);
-  applyYtVolume(true); /* duck for the runout, restore after */
+  applyYtVolume(true);
   updateMusicUi();
+}
+/* Pause YouTube for the all-in battle and remember whether it was
+   actually playing, so settlement can resume exactly that state. */
+var ytPausedForBattle=false,ytWasPlayingBeforeBattle=false;
+function pauseYtForBattle(){
+  if(ytPausedForBattle)return;
+  ytPausedForBattle=true;
+  ytWasPlayingBeforeBattle=ytIsPlaying()||ytState===3;
+  if(ytReady&&ytPlayer&&ytPlayer.pauseVideo){
+    ytProgrammaticPauseAt=Date.now();
+    try{ytPlayer.pauseVideo()}catch(e){}
+  }
+}
+function resumeYtAfterBattle(){
+  var should=ytPausedForBattle&&ytWasPlayingBeforeBattle&&
+    musicOn&&ytUserInteracted&&!ytFailed;
+  ytPausedForBattle=false;ytWasPlayingBeforeBattle=false;
+  if(should&&!document.hidden){applyYtVolume();playYt()}
 }
 function applyMusicGain(tau){
   if(!musicMaster||!audioCtx)return;
@@ -6430,8 +6662,12 @@ function melodyTone(midi,t,lenBeats){
   harm.connect(harmG);harmG.connect(g);
   harm.start(t);harm.stop(t+dur+0.25);
 }
-/* --- tension pattern: heartbeat kick, pulsing low bass, swelling
-       low strings over Dm - Bb - Gm - A, quickening each cycle --- */
+/* --- battle pattern (all-in showdown): war drums, heartbeat, a
+       driving low-string ostinato and swelling strings over
+       Dm - Bb - Gm - A. battleIntensity (set from the street) raises
+       the tempo and layers: 0 reveal/negotiation, 1 flop, 2 turn
+       (+16th ostinato, brass stabs), 3 river, 4 river squeeze
+       (+drum rolls and a riser — maximum tension). --- */
 var TENSION_CHORDS=[
   {root:38,tones:[50,53,57,64]},   /* Dm  */
   {root:34,tones:[46,50,53,60]},   /* Bb  */
@@ -6467,17 +6703,108 @@ function lowString(midi,t,dur){
     osc.connect(filter);osc.start(t);osc.stop(t+dur+0.3);
   });
 }
+function warDrum(t,gain,baseHz){
+  var ctx=audioCtx,osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(baseHz,t);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(36,baseHz*0.42),t+0.22);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+  osc.connect(g);g.connect(rhythmBus);
+  osc.start(t);osc.stop(t+0.4);
+  var src=ctx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=850;
+  var ng=ctx.createGain();
+  ng.gain.setValueAtTime(0.0001,t);
+  ng.gain.exponentialRampToValueAtTime(gain*0.32,t+0.008);
+  ng.gain.exponentialRampToValueAtTime(0.0001,t+0.11);
+  src.connect(lp);lp.connect(ng);ng.connect(rhythmBus);
+  src.start(t,Math.random()*0.5);src.stop(t+0.16);
+}
+function ostinatoNote(midi,t,dur,gain){
+  var ctx=audioCtx;
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.frequency.value=1050;filter.Q.value=0.7;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  filter.connect(g);g.connect(musicBus);
+  [-5,5].forEach(function(cents){
+    var osc=ctx.createOscillator();
+    osc.type="sawtooth";osc.frequency.value=midiHz(midi);osc.detune.value=cents;
+    osc.connect(filter);osc.start(t);osc.stop(t+dur+0.05);
+  });
+}
+function brassStab(tones,t,gain){
+  var ctx=audioCtx;
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.Q.value=0.6;
+  filter.frequency.setValueAtTime(700,t);
+  filter.frequency.linearRampToValueAtTime(2400,t+0.09);
+  filter.frequency.linearRampToValueAtTime(900,t+0.42);
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+0.035);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.46);
+  filter.connect(g);g.connect(musicBus);
+  tones.forEach(function(m){
+    var osc=ctx.createOscillator();
+    osc.type="sawtooth";osc.frequency.value=midiHz(m+12);
+    osc.connect(filter);osc.start(t);osc.stop(t+0.55);
+  });
+}
+function riserNoise(t,dur,gain){
+  var ctx=audioCtx,src=ctx.createBufferSource();
+  src.buffer=noiseBuf;src.loop=true;
+  var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.4;
+  bp.frequency.setValueAtTime(520,t);
+  bp.frequency.exponentialRampToValueAtTime(3800,t+dur);
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+dur*0.92);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.05);
+  src.connect(bp);bp.connect(g);g.connect(rhythmBus);
+  src.start(t,Math.random()*0.5);src.stop(t+dur+0.1);
+}
 function scheduleTensionBar(bar,t){
   var chord=TENSION_CHORDS[bar%TENSION_CHORDS.length];
-  var cycle=Math.floor(bar/TENSION_CHORDS.length);
-  var dur=Math.max(1.12,1.72-cycle*0.14); /* heartbeat quickens */
-  heartbeat(t,0.85);
-  heartbeat(t+dur*0.22,0.55);
-  heartbeat(t+dur*0.5,0.95);
-  heartbeat(t+dur*0.72,0.6);
-  for(var e=0;e<8;e++)
-    bassTone(chord.root+(e%4===3?3:0),t+e*dur/8);
+  var lvl=battleIntensity;
+  var beat=60/(132+lvl*8); /* 132 -> 164 BPM as streets advance */
+  var dur=beat*4;
+  var third=chord.tones[1]-chord.tones[0];
+  /* heartbeat pairs on beats 1 and 3, louder as intensity rises */
+  var hg=0.72+lvl*0.09;
+  heartbeat(t,hg);heartbeat(t+beat*0.45,hg*0.62);
+  heartbeat(t+beat*2,hg*1.08);heartbeat(t+beat*2.45,hg*0.68);
+  /* war drums: a marching pattern that fills in by level */
+  warDrum(t,0.95,138);warDrum(t+beat*1.5,0.7,118);
+  warDrum(t+beat*2,1.0,138);warDrum(t+beat*3,0.78,126);
+  if(lvl>=1)warDrum(t+beat*3.5,0.66,112);
+  if(lvl>=2){warDrum(t+beat*0.75,0.55,108);warDrum(t+beat*2.75,0.6,108)}
+  if(lvl>=3){ /* drum roll into the next bar */
+    var rollFrom=lvl>=4?2:3,steps=lvl>=4?16:8;
+    for(var r=0;r<steps;r++)
+      warDrum(t+beat*(rollFrom+r*(4-rollFrom)/steps),
+        0.3+0.55*(r+1)/steps,150);
+  }
+  /* low-string ostinato driving underneath */
+  var steps2=lvl>=2?16:8;
+  var pat=[0,0,12,0,0,third,0,10,0,0,12,0,0,third,10,12];
+  for(var i=0;i<steps2;i++){
+    var off=steps2===16?pat[i]:pat[i*2];
+    ostinatoNote(chord.root+12+off,t+i*dur/steps2,dur/steps2*0.92,
+      (i%4===0?0.16:0.105)+lvl*0.012);
+  }
+  [0,3,4,6].forEach(function(e){
+    bassTone(chord.root+(e===3?3:0),t+e*dur/8);
+  });
   chord.tones.forEach(function(m){lowString(m,t,dur)});
+  if(lvl>=2)brassStab(chord.tones,t,0.05+lvl*0.012);
+  if(lvl>=3)brassStab(chord.tones,t+beat*3,0.045+lvl*0.01);
+  if(lvl>=4)riserNoise(t,dur,0.05);
+  else if(lvl===3)riserNoise(t+beat*3,beat,0.028);
   return dur;
 }
 function scheduleMusicBar(bar,t){
@@ -6541,7 +6868,7 @@ var ytUserInteracted=false,ytNeedsTap=false;
 var ytProgrammaticPauseAt=0,ytLoadTimer=null,ytPlayCheckTimer=null,ytVolRamp=null;
 function ytIsPlaying(){return !!(ytReady&&ytState===1)}
 function ytTargetVolume(){
-  return Math.round(musicVol*100*(musicMode==="tension"?0.15:1)*(voiceJoined?0.25:1));
+  return Math.round(musicVol*100*(voiceJoined?0.25:1));
 }
 function applyYtVolume(ramp){
   if(!ytReady||!ytPlayer||!ytPlayer.setVolume)return;
@@ -6605,7 +6932,12 @@ function onYtReady(){
   ytReady=true;
   clearTimeout(ytLoadTimer);
   applyYtVolume();
-  if(musicOn&&ytUserInteracted)playYt();
+  if(musicOn&&ytUserInteracted){
+    if(musicMode==="tension"){
+      /* player (re)loaded mid-battle: stay paused, resume after */
+      ytPausedForBattle=true;ytWasPlayingBeforeBattle=true;
+    }else playYt();
+  }
   updateMusicUi();
 }
 function onYtState(e){
@@ -6614,16 +6946,20 @@ function onYtState(e){
     ytNeedsTap=false;
     if(!musicOn){musicOn=true;saveMusicPrefs()}
     applyYtVolume();
-    if(musicMode!=="tension")stopSynthMusic();
+    if(musicMode==="tension"){
+      /* user manually pressed play over the battle: hand control back,
+         so settlement does not try to resume an already-playing song */
+      ytPausedForBattle=false;ytWasPlayingBeforeBattle=false;
+    }else stopSynthMusic();
   }else if(ytState===2){ /* paused */
-    if(musicOn&&!document.hidden&&
+    if(!ytPausedForBattle&&musicOn&&!document.hidden&&
        Date.now()-ytProgrammaticPauseAt>1500){
       /* The user paused via the player's own controls: honour it, so
          the next table tap does not restart the music behind them. */
       musicOn=false;saveMusicPrefs();stopSynthMusic();
     }
   }else if(ytState===0){ /* ended: loop param should prevent this */
-    if(musicOn&&ytPlayer){
+    if(musicOn&&ytPlayer&&musicMode!=="tension"){
       try{ytPlayer.seekTo(0,true);ytPlayer.playVideo()}catch(err){}
     }
   }
@@ -6636,6 +6972,7 @@ function onYtError(){
 function failYt(){
   if(ytFailed)return;
   ytFailed=true;ytReady=false;ytState=-1;
+  ytPausedForBattle=false;ytWasPlayingBeforeBattle=false;
   clearTimeout(ytLoadTimer);clearTimeout(ytPlayCheckTimer);
   clearInterval(ytVolRamp);ytVolRamp=null;
   if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
@@ -6671,9 +7008,14 @@ function startMusic(){
   if(!musicOn)return;
   if(ytFailed){startSynthMusic();updateMusicUi();return}
   loadYtApi();
-  if(musicMode==="tension")startSynthMusic();
-  else stopSynthMusic();
-  if(ytReady&&ytUserInteracted)playYt();
+  if(musicMode==="tension"){
+    pauseYtForBattle();
+    ytWasPlayingBeforeBattle=true; /* music wanted: resume after battle */
+    startSynthMusic();
+  }else{
+    stopSynthMusic();
+    if(ytReady&&ytUserInteracted)playYt();
+  }
   applyYtVolume();
   updateMusicUi();
 }
@@ -6692,16 +7034,19 @@ function updateMusicUi(){
     label="🔇 音樂關（已靜音）";
     status="🔇 背景音樂已靜音（點右邊按鈕開啟）";
   }else if(ytFailed){
-    label=playing?(musicMode==="tension"?"🔥 緊張音樂播放中":"🎷 lounge 音樂播放中")
+    label=playing?(musicMode==="tension"?"🔥 戰鬥音樂播放中":"🎷 lounge 音樂播放中")
       :"👆 點一下開啟音樂";
     status=playing?"🎷 YouTube 載入失敗，已改播 lounge 背景音樂"
       :"🎷 YouTube 載入失敗，將改播 lounge 背景音樂，點一下畫面開始";
   }else if(musicMode==="tension"&&synth){
-    label="🔥 緊張音樂播放中";
-    status="🔥 All-in 跑馬中：緊張音樂播放，Superman 已降低音量";
+    label="🔥 戰鬥音樂播放中";
+    status="🔥 All-in 攤牌跑馬中：超級緊張戰鬥音樂播放，Superman 已暫停，結算後自動恢復";
+  }else if(musicMode==="tension"){
+    label="🔥 戰鬥音樂（點一下開啟）";
+    status="🔥 All-in 攤牌跑馬中：Superman 已暫停，點一下畫面開啟戰鬥音樂";
   }else if(yt){
     label="🎵 音樂播放中";
-    status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，跑馬時自動降低音量）";
+    status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，All-in 跑馬時自動暫停）";
   }else if(!ytReady){
     label="⏳ 音樂載入中…";
     status="🎵 背景音樂載入中：倪子岡 - Superman（YouTube 小播放器）";
@@ -6724,7 +7069,8 @@ function updateMusicUi(){
   var ys=$("ytStatus");
   if(ys)ys.textContent=!musicOn?"已暫停（靜音）"
     :ytFailed?"改播 lounge"
-    :yt?(musicMode==="tension"?"播放中（跑馬降低音量）":"播放中 · 循環")
+    :ytPausedForBattle?"已暫停（All-in 戰鬥音樂中）"
+    :yt?"播放中 · 循環"
     :!ytReady?"載入中…"
     :ytState===3?"緩衝中…"
     :"已暫停，點 ▶ 播放";
@@ -6748,7 +7094,7 @@ var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
    rebuilds the card with a negative animation-delay (resuming where it
    was) instead of restarting or snapping the face open early. */
 var boardAnim={handId:null,slots:[],slots2:[]};
-var SQUEEZE_MS=1900,squeezeRenderTimer=null,boardSqueezing=false;
+var SQUEEZE_MS=3000,squeezeRenderTimer=null,boardSqueezing=false;
 /* last rendered board signatures: when nothing about the board changed,
    skip rebuilding its DOM so a running flip/squeeze animation is never
    restarted by an unrelated re-render (chat, bot action, tick) */
@@ -6985,7 +7331,7 @@ function render(){
   /* Fresh board cards flip over from the back (flop staggered ~170ms,
      turn single; runout streets a touch slower for suspense). The
      river is squeezed instead whenever the host is holding betting /
-     settlement for it (toActId null or all-in runout): ~1.9s peel from
+     settlement for it (toActId null or all-in runout): ~3s peel from
      the corner, and while squeezing every derived readout (equity,
      outs, hand names, own hand label) still uses the 4-card board so
      nothing gives the river away early. Joining after the river is
@@ -7050,6 +7396,7 @@ function render(){
   var shownBoard2=ritTwice
     ?(squeezing?view.rit.secondBoard.slice(0,4):view.rit.secondBoard):null;
   var riverHold=view.phase==="river"&&view.toActId===null&&!view.runningOut;
+  var flopHold=view.phase==="flop"&&view.toActId===null&&!view.runningOut;
   boardSqueezing=squeezing;
   var rabbitCards=view.rabbitCards||[];
   $("rabbitRow").classList.toggle("hidden",!rabbitCards.length);
@@ -7099,6 +7446,7 @@ function render(){
     if(ritNegotiating)phaseLine+="\n全員 All-in，已攤牌，兩位玩家協商發一次／發兩次…";
     else if(view.runningOut&&ritTwice)phaseLine+="\n全員 All-in，已攤牌，發兩次，依序開兩組公共牌…";
     else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…"+(squeezing?"（河牌咪牌中…）":"");
+    else if(flopHold)phaseLine+="\n翻牌！看清牌面，馬上開始行動…";
     else if(riverHold)phaseLine+="\n河牌咪牌中…";
     else{
       var turnP=view.players.find(function(p){return p.id===view.toActId});
@@ -7205,10 +7553,27 @@ function render(){
     var holeKey=myHole.map(cardKey).join(",");
     var holeFresh=animPrev.hole!==holeKey;
     animPrev.hole=holeKey;
+    /* premium glow: local only, sparkle ~2s then soft halo */
+    var premium=isPremiumHand()&&!me.folded&&
+      ["preflop","flop","turn","river"].indexOf(view.phase)>=0;
+    var premiumElapsed=0;
+    if(premium){
+      if(premiumState.handId!==view.handId||premiumState.holeKey!==holeKey)
+        premiumState={handId:view.handId,holeKey:holeKey,
+          startedAt:Date.now(),sounded:false};
+      if(!premiumState.sounded&&playSparkleSound())
+        premiumState.sounded=true;
+      premiumElapsed=Date.now()-premiumState.startedAt;
+    }
+    var premiumSparkle=premium&&premiumElapsed<2000;
     $("myCards").innerHTML=myHole.map(function(c,ci){
       var cls="big"+(winHoleKeys[myPlayerId+":"+cardKey(c)]?" win-card":"")+
-        (me.folded?" dimmed":"")+(holeFresh?" deal-in":"");
-      return cardHtml(c,cls,holeFresh?ci*130:null);
+        (me.folded?" dimmed":"")+
+        (premium?" premium-glow":"")+(premiumSparkle?" premium-sparkle":"")+
+        (!premium&&holeFresh?" deal-in":"");
+      var delay=premiumSparkle?(-premiumElapsed+ci*90)
+        :(!premium&&holeFresh?ci*130:null);
+      return cardHtml(c,cls,delay);
     }).join("");
   }
   else if(amSpectator&&!me)$("myCards").innerHTML='<div style="font-size:2.4rem;line-height:1;padding:8px 4px" aria-hidden="true">👀</div>';
@@ -7246,6 +7611,7 @@ function render(){
   else if(view.phase==="ended")turnMsg=endedTurnMsg();
   else if(ritNegotiating)turnMsg=(view.rit.playerIds.indexOf(myPlayerId)>=0)
     ?"已攤牌，請選擇發 1 次或發 2 次":"兩位玩家協商發一次／發兩次中";
+  else if(flopHold)turnMsg="翻牌中，看清牌面後開始行動…";
   else if(riverHold)turnMsg="河牌咪牌中，咪完才開始行動…";
   else if(view.runningOut)turnMsg=(me&&me.inHand&&!me.folded)
     ?(ritTwice?"已攤牌（發兩次），等待依序開兩組公共牌…":"已攤牌，等待依序開公共牌…")
@@ -7470,9 +7836,15 @@ function render(){
   renderRecords(vst);
   $("log").innerHTML=view.log.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
   maybePlayBetChips();
+  maybePlayFoldSound();
+  maybeSpeakAction();
   maybeCelebrateBonus();
   maybeFlyChipsToWinners();
-  setMusicMode(view.runningOut?"tension":"normal");
+  setMusicMode(view.runningOut?"tension":"normal",
+    view.runningOut
+      ?(view.phase==="river"?(squeezing?4:3)
+        :view.phase==="turn"?2:view.phase==="flop"?1:0)
+      :0);
 }
 function pctOrDash(num,den){
   if(!den)return"—";
@@ -7946,6 +8318,9 @@ $("preCheckFoldBtn").addEventListener("click",function(){setPreAction("checkfold
 $("preCallBtn").addEventListener("click",function(){setPreAction("call")});
 $("alertToggleBtn").addEventListener("click",function(){
   alertsOn=!alertsOn;
+  if(!alertsOn&&window.speechSynthesis){
+    try{window.speechSynthesis.cancel()}catch(e){}
+  }
   try{localStorage.setItem("poker_alerts",alertsOn?"on":"off")}catch(e){}
   updateAlertBtn();
   if(alertsOn)playTurnAlert(); /* also unlocks audio inside the tap */
@@ -7990,15 +8365,22 @@ updateMusicUi();
    click handler decides on/off. Entering the table also starts it. */
 document.addEventListener("pointerdown",function(e){
   ytUserInteracted=true;
+  unlockSpeech();
   if(e.target&&e.target.closest&&e.target.closest(".music-toggle-btn"))return;
   if(musicOn)startMusic();
 });
 document.addEventListener("keydown",function(){
   ytUserInteracted=true;
+  unlockSpeech();
   if(musicOn)startMusic();
 });
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden)stopMusic();
+  if(document.hidden){
+    stopMusic();
+    if(window.speechSynthesis){
+      try{window.speechSynthesis.cancel()}catch(e){}
+    }
+  }
   else if(musicOn)startMusic();
 });
 /* Browsers only allow audio after a user gesture; warm it up on the
