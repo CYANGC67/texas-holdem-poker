@@ -2092,6 +2092,53 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   .actions button{min-height:48px}
   .phase{font-size:.72rem}
 }
+
+/* ---------- v34: card corners / smaller pip / frameless JQK ----------
+   Ranks hug the very corner (em offsets, so hand / board / mini outs
+   cards all scale together), the centre suit is smaller so it never
+   touches the corner ranks, and J/Q/K lose the rectangle frame —
+   just the small crown over the suit. */
+.card .corner{font-size:1.22em}
+.card .corner.tl,.card.mini .corner.tl,.card.big .corner.tl{top:.06em;left:.13em}
+.card .corner.br,.card.mini .corner.br,.card.big .corner.br{bottom:.06em;right:.13em}
+.card .pip{font-size:1.65em}
+.card .pip.ace{font-size:1.95em}
+.card .pip.face{inset:0;border:0;border-radius:0;background:none;box-shadow:none}
+.card .pip.face .crown{font-size:.58em;color:#c99a35;opacity:1;margin-bottom:.02em}
+.card .pip.face i{font-size:1.55em}
+
+/* ---------- v34: background-music player hidden by default ----------
+   Only the music toggle (mute/unmute) + volume slider stay on screen.
+   The YouTube panel itself is a fixed popover that takes no layout
+   space: collapsed it shrinks to a 2px clipped box (never
+   display:none, so playback keeps running), and the 播放器 button
+   next to the music toggle expands it when wanted. JS parks the
+   panel on <body> once, so lobby/game/resize never reload it. */
+#ytPanel{position:fixed;right:10px;top:64px;z-index:240;width:min(272px,78vw);
+  margin:0;transform-origin:top right}
+#ytPanel:not(.expanded){width:2px;height:2px;top:0;right:0;opacity:.01;
+  visibility:hidden;pointer-events:none;overflow:hidden;border:0;box-shadow:none}
+#ytPanel .yt-frame{width:100%;height:auto;aspect-ratio:16/9}
+#ytPanel .yt-head{flex-direction:row;align-items:center;padding:7px 10px}
+#ytPanel .yt-title{white-space:nowrap}
+#ytPanel .yt-status{display:block;white-space:nowrap}
+.yt-vol-row{display:flex;align-items:center;gap:8px;padding:2px 12px 9px;
+  color:#ffe9a8;font-size:.82rem;font-weight:800}
+.yt-vol-row .music-vol{flex:1;width:auto;min-width:0}
+.yt-expand-btn{min-height:34px;border-radius:999px;padding:5px 11px;font-size:.85rem;flex:0 0 auto}
+.topbar .yt-expand-btn{min-height:38px;padding:4px 10px;font-size:.84rem}
+@media(max-width:768px){
+  #ytPanel{top:56px;right:8px}
+  #ytPanel .yt-status{display:none}
+  .topbar .yt-expand-btn{min-height:36px;padding:4px 9px;font-size:.82rem}
+}
+/* cat video: tap-for-sound pill, only shown if unmuting was blocked */
+.cat-video-wrap{position:relative}
+.cat-video-sound{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+  z-index:3;pointer-events:auto;border-radius:999px;padding:8px 16px;
+  font-size:.92rem;font-weight:900;color:#2b2110;white-space:nowrap;
+  background:linear-gradient(165deg,#ffe9a8,#f5c542);border:2px solid #a97e24;
+  box-shadow:0 8px 22px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -2122,17 +2169,18 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     </div>
     <div class="eq-lobby-row"><button id="eqBtnLobby" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">📊 翻牌前勝率表（所有起手牌組合）</button></div>
     <div class="music-row">
-      <span id="musicStatusText">🎵 背景音樂：倪子岡 - Superman（YouTube 小播放器，點一下畫面就開始播放）</span>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
+      <span id="musicStatusText">🎵 背景音樂：倪子岡 - Superman（播放器平常隱藏，只留音樂，點一下畫面就開始播放）</span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
     </div>
     <div class="yt-slot" id="ytSlotLobby">
-      <div class="yt-panel" id="ytPanel">
+      <div class="yt-panel" id="ytPanel" aria-hidden="true" inert>
         <div class="yt-head">
           <span class="yt-title">🎵 倪子岡 - Superman</span>
           <span class="yt-status" id="ytStatus">載入中…</span>
-          <button class="yt-collapse" id="ytCollapseBtn" aria-expanded="true" title="縮小／放大播放器（縮小後仍看得見）">縮小</button>
+          <button class="yt-collapse" id="ytCollapseBtn" aria-expanded="false" title="隱藏播放器（音樂照常播放）">隱藏</button>
         </div>
         <div class="yt-frame" id="ytFrameWrap"><div id="ytPlayer"></div></div>
+        <div class="yt-vol-row"><span>🔊 音量</span><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></div>
         <div class="yt-fallback hidden" id="ytFallback">⚠️ YouTube 播放器載入失敗（可能被網路或瀏覽器擋下），已自動改播 lounge 背景音樂，遊戲不受影響。</div>
       </div>
     </div>
@@ -2212,9 +2260,9 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.15.33</h2>
+      <h2>最新更新 v2026.12.15.34</h2>
       <ul>
-        <li>📱 手機直式再優化：依實際人數（6 人／9 人都一樣）把每位玩家均勻分布到牌桌四周，不再擠在同一邊、空位隱藏，每個人的名字、籌碼、莊家／盲注標記、行動倒數和手牌位置都看得清楚不互相遮擋；公共牌置中完整可見，自己座位整合到底部操作區，站起／時間銀行／Rebuy 三顆按鈕完整一排，YouTube 縮成右上角小條。電腦版版面不變。</li>
+        <li>🃏 牌面調整：數字／字母更貼近左上與右下角落，中間花色縮小不再互相遮擋，J／Q／K 拿掉中間的方框，只留小皇冠＋花色（手牌、公共牌、迷你牌都一樣）。🐱 爛牌歪爆的小貓影片改成跳出來就自動播放，不用再點一下。🎵 背景音樂的 YouTube 框框平常隱藏、不佔版面，只留音樂開關（靜音）與音量，點「播放器」才展開小播放器；All-in 暫停、結算後恢復照舊。</li>
       </ul>
     </div>
   </section>
@@ -2234,7 +2282,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">🎤 加入語音</button>
       <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
       <button id="alertToggleBtn" title="輪到你行動時的提示音與手機震動">🔔 提示開</button>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
@@ -2538,7 +2586,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.33</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.34</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -2930,7 +2978,7 @@ function enterGame(){
      the side column, or the action dock; the dock pill and the top
      bar's 💬 聊天 entry (with unread badge) stay always visible. */
   setChatCollapsed(true);
-  placeYtPlayer(); /* move the visible player to the rail / phone strip */
+  placeYtPlayer(); /* player stays hidden; music toggle only */
   if(musicOn)startMusic(); /* entering the table is a user gesture */
   render();
 }
@@ -9498,25 +9546,27 @@ function failYt(){
   if(musicOn&&musicMode!=="party")startSynthMusic(); /* lounge fallback */
   updateMusicUi();
 }
-/* The one visible player panel lives in whichever in-flow slot fits
-   the current screen: lobby / right rail (desktop) / strip under the
-   top bar (phone). Moving an iframe reloads it, so the player is
-   recreated after a move and resumes if music is on. */
+/* v34: the player panel is hidden by default (only the music
+   toggle + volume stay on screen; the 播放器 button expands it as a
+   fixed popover). Park it on <body> exactly once — before the iframe
+   is created — so entering/leaving the table or resizing never
+   moves or reloads it and the music never restarts. */
 function placeYtPlayer(){
   var panel=$("ytPanel");
   if(!panel)return;
-  var inGame=!$("game").classList.contains("hidden");
-  var slot=!inGame?$("ytSlotLobby")
-    :(window.innerWidth<=900?$("ytSlotStrip"):$("ytSlotAside"));
-  if(!slot||panel.parentNode===slot)return;
-  slot.appendChild(panel);
-  if(ytPlayer){
-    try{ytPlayer.destroy()}catch(e){}
-    ytPlayer=null;ytReady=false;ytState=-1;
-    createYtPlayer();
-    if(!ytApiReady)loadYtApi();
-  }
+  if(panel.parentNode!==document.body)document.body.appendChild(panel);
   updateMusicUi();
+}
+function setYtExpanded(on){
+  var panel=$("ytPanel");
+  if(panel){panel.classList.toggle("expanded",!!on);
+    panel.setAttribute("aria-hidden",String(!on));panel.inert=!on}
+  var cb=$("ytCollapseBtn");
+  if(cb)cb.setAttribute("aria-expanded",String(!!on));
+  document.querySelectorAll(".yt-expand-btn").forEach(function(btn){
+    btn.setAttribute("aria-expanded",String(!!on));
+    btn.textContent=on?"隱藏播放器":"播放器";
+  });
 }
 
 /* ---------- Music orchestration (toggle / slider / gestures) ---------- */
@@ -9571,10 +9621,10 @@ function updateMusicUi(){
     status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，All-in 跑馬時自動暫停）";
   }else if(!ytReady){
     label="⏳ 音樂載入中…";
-    status="🎵 背景音樂載入中：倪子岡 - Superman（YouTube 小播放器）";
+    status="🎵 背景音樂載入中：倪子岡 - Superman（播放器已隱藏，只留音樂）";
   }else if(ytNeedsTap){
     label="👆 點一下開啟音樂";
-    status="🎵 倪子岡 - Superman 已就緒，點一下畫面或播放器上的 ▶ 開始";
+    status="🎵 倪子岡 - Superman 已就緒，點一下畫面就開始播放";
   }else{
     label="👆 點一下開啟音樂";
     status="🎵 背景音樂：倪子岡 - Superman，點一下畫面就開始播放";
@@ -9595,7 +9645,7 @@ function updateMusicUi(){
     :yt?"播放中 · 循環"
     :!ytReady?"載入中…"
     :ytState===3?"緩衝中…"
-    :"已暫停，點 ▶ 播放";
+    :"已暫停（靜音）";
   document.querySelectorAll(".music-vol").forEach(function(input){
     input.value=String(Math.round(musicVol*100));
   });
@@ -10178,8 +10228,10 @@ var CAT_PALETTES=[
 var CAT_VIDEO_ID="_VvPjfjOpxE";
 var catVideoPlayer=null,catVideoTimer=null,catVideoPlaying=false;
 var catVideoDance=null,catVideoLive=false,catVideoFallbackDone=false;
+var catVideoUnmuteTried=false,catVideoRetryTried=false;
 function destroyCatVideo(){
   clearTimeout(catVideoTimer);catVideoTimer=null;
+  catVideoUnmuteTried=false;catVideoRetryTried=false;
   if(catVideoPlayer){
     try{catVideoPlayer.destroy()}catch(e){}
     catVideoPlayer=null;
@@ -10226,24 +10278,55 @@ function tryStartCatVideo(){
     return;
   }
   try{
+    /* v34 autoplay: browsers refuse autoplay WITH sound, which left
+       the cats sitting behind a ▶ button. Always start MUTED +
+       playsinline (that always autoplays), then unmute once it is
+       actually playing; if the browser still keeps it muted, show a
+       tap-for-sound pill — the video itself moves either way. */
     catVideoPlayer=new YT.Player("catVideoPlayer",{
       videoId:CAT_VIDEO_ID,
-      playerVars:{autoplay:1,mute:alertsOn?0:1,playsinline:1,controls:1,
+      playerVars:{autoplay:1,mute:1,playsinline:1,controls:1,
         rel:0,loop:1,playlist:CAT_VIDEO_ID,fs:0},
       events:{
         onReady:function(e){
           try{
-            if(alertsOn){e.target.unMute();e.target.setVolume(100)}
-            else e.target.mute();
+            e.target.mute();e.target.setVolume(100);
             e.target.playVideo();
           }catch(err){fallbackCatDance()}
         },
         onStateChange:function(e){
-          if(e.data===1){ /* playing: cats + original music */
+          if(e.data===1){ /* playing: cats moving, now try sound */
             catVideoPlaying=true;
             clearTimeout(catVideoTimer);catVideoTimer=null;
             var loading=document.querySelector(".cat-video-loading");
             if(loading)loading.remove();
+            if(alertsOn&&!catVideoUnmuteTried){
+              catVideoUnmuteTried=true;
+              setTimeout(function(){
+                if(!catVideoPlayer)return;
+                try{
+                  catVideoPlayer.unMute();catVideoPlayer.setVolume(100);
+                }catch(err){}
+                setTimeout(function(){
+                  if(!catVideoPlayer)return;
+                  var muted=true,state=-1;
+                  try{muted=catVideoPlayer.isMuted()}catch(err){}
+                  try{state=catVideoPlayer.getPlayerState()}catch(err){}
+                  if(state===2){ /* unmute got it paused: keep it moving */
+                    try{catVideoPlayer.mute();catVideoPlayer.playVideo()}catch(err){}
+                    muted=true;
+                  }
+                  if(muted){
+                    var pill=document.querySelector(".cat-video-sound");
+                    if(pill)pill.classList.remove("hidden");
+                  }
+                },700);
+              },350);
+            }
+          }else if(e.data===2&&!catVideoPlaying&&!catVideoRetryTried){
+            /* paused before ever playing: one muted retry */
+            catVideoRetryTried=true;
+            try{catVideoPlayer.mute();catVideoPlayer.playVideo()}catch(err){}
           }else if(e.data===0&&catVideoPlayer){
             try{catVideoPlayer.seekTo(0,true);catVideoPlayer.playVideo()}catch(err){}
           }
@@ -10255,13 +10338,14 @@ function tryStartCatVideo(){
   clearTimeout(catVideoTimer);
   catVideoTimer=setTimeout(function(){
     if(!catVideoPlaying)fallbackCatDance();
-  },3200);
+  },4500);
 }
 function showCatDance(dance,live){
   var layer=$("catLayer");
   if(!layer)return;
   destroyCatVideo();
   catVideoDance=dance;catVideoLive=!!live;catVideoFallbackDone=false;
+  catVideoUnmuteTried=false;catVideoRetryTried=false;
   layer.innerHTML="";
   var stage=document.createElement("div");
   stage.className="cat-stage video";
@@ -10281,16 +10365,27 @@ function showCatDance(dance,live){
       '<div class="cat-video-loading">🐱 貓咪影片載入中…<br>Three Cats Dancing</div>'+
       '<div id="catVideoPlayer"></div>'+
     '</div>'+
+    '<button class="cat-video-sound hidden" type="button">🔊 點一下開聲音</button>'+
     '<a class="cat-video-source" href="https://www.youtube.com/shorts/_VvPjfjOpxE" '+
       'target="_blank" rel="noopener">▶ Three Cats Dancing · YouTube 原影片</a>';
   stage.appendChild(wrap);
   layer.appendChild(stage);
+  var soundPill=wrap.querySelector(".cat-video-sound");
+  if(soundPill)soundPill.addEventListener("click",function(){
+    soundPill.classList.add("hidden");
+    if(catVideoPlayer){
+      try{
+        catVideoPlayer.unMute();catVideoPlayer.setVolume(100);
+        catVideoPlayer.playVideo();
+      }catch(err){}
+    }
+  });
   tryStartCatVideo();
   /* API script itself blocked / never ready: SVG fallback in time */
   clearTimeout(catVideoTimer);
   catVideoTimer=setTimeout(function(){
     if(!catVideoPlaying)fallbackCatDance();
-  },3200);
+  },4500);
 }
 function hideCatDance(){
   destroyCatVideo();
@@ -11678,7 +11773,7 @@ function leaveToLobby(message,opts){
   clearTimeout(autoDealTimer);autoDealTimer=null;
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
-  placeYtPlayer(); /* player returns to the lobby slot, still visible */
+  placeYtPlayer(); /* player stays parked + hidden; music keeps playing */
   restoreLobbyLayout();
   $("createBlock").classList.remove("hidden");
   $("hostTools").classList.add("hidden");
@@ -12036,10 +12131,12 @@ document.querySelectorAll(".music-vol").forEach(function(input){
     saveMusicPrefs();updateMusicUi();applyMusicGain(0.12);applyYtVolume();
   });
 });
-$("ytCollapseBtn").addEventListener("click",function(){
-  var collapsed=$("ytPanel").classList.toggle("collapsed");
-  this.textContent=collapsed?"放大":"縮小";
-  this.setAttribute("aria-expanded",String(!collapsed));
+$("ytCollapseBtn").addEventListener("click",function(){setYtExpanded(false)});
+document.querySelectorAll(".yt-expand-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var panel=$("ytPanel");
+    setYtExpanded(!(panel&&panel.classList.contains("expanded")));
+  });
 });
 var ytResizeTimer=null;
 window.addEventListener("resize",function(){
@@ -12047,7 +12144,7 @@ window.addEventListener("resize",function(){
   ytResizeTimer=setTimeout(function(){placeYtPlayer();render()},250);
 });
 placeYtPlayer();
-loadYtApi(); /* player loads visibly in the lobby; plays after 1st tap */
+loadYtApi(); /* player loads hidden; music plays after 1st tap */
 updateMusicUi();
 /* Every tap/keypress retries starting the music until it is actually
    running (autoplay rules); the toggle button is excluded so its own
