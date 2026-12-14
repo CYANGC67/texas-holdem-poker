@@ -1674,11 +1674,9 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.14.30</h2>
+      <h2>最新更新 v2026.12.14.31</h2>
       <ul>
-        <li>⚡ All-in 即時勝率大幅加速：翻牌、轉牌、河牌一翻開勝率馬上顯示（精確計算，不再「計算中」拖到下一街）；翻牌前攤牌先立即顯示估計值，再自動精修到精確值，多人局各端顯示的數字也會一致。Outs 計算同步加速。</li>
-        <li>🤖 電腦翻前跟 All-in 改為：強牌（勝率前 20 名，如 AA、KK、QQ、AK）必跟，其他牌一律 30% 機率跟注，爛牌也一樣。</li>
-        <li>🐱 爛牌歪爆貓咪跳舞改為：只是 chop 平分底池不算歪爆、不跳舞；爛牌單獨贏下底池才觸發（發兩次至少單獨贏一整半，平分的那半不算）。</li>
+        <li>🏆 錦標賽淘汰玩家安心離開：先被淘汰轉旁觀的玩家按「離開房間」、關閉頁面或斷線，只會移除他自己的連線，房間與錦標賽照常繼續，他的淘汰名次也會保留在名次紀錄裡；只有房主關閉房間（二次確認）才會結束整間房。現金桌客人離開同樣不影響房間。</li>
       </ul>
     </div>
   </section>
@@ -2002,7 +2000,7 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.30</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.31</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5269,6 +5267,30 @@ function hostOnGuestData(conn,msg){
   var spectator=hSpectator(conn._playerId);
   var sender=player||spectator;
   if(!sender)return;
+  if(msg.t==="leave"){
+    /* A guest leaving on purpose (including an eliminated tournament
+       player who is now spectating) only drops their own connection.
+       The room, the tournament and every record stay exactly as they
+       are: an eliminated player's place stays in the standings, a
+       seated player's seat is held for reconnect, and only the host
+       closing the room ever ends it for everyone. The record itself
+       is kept (marked offline) so the same invite link can bring
+       them back to spectate / their seat. */
+    if(sender.conn===conn){sender.connected=false;sender.conn=null}
+    if(clearHostVoicePresence(sender))broadcastVoiceRoster();
+    if(spectator){
+      hLog(spectator.name+" 已離開房間"+
+        (spectator.eliminatedPlace
+          ?"（已淘汰第 "+spectator.eliminatedPlace+" 名，名次紀錄保留；錦標賽繼續進行）"
+          :"（旁觀離開，牌局繼續進行）"));
+    }else if(player.eliminated){
+      hLog(player.name+" 已離開房間（已淘汰第 "+(player.place||"?")+
+        " 名，名次紀錄保留；錦標賽繼續進行）");
+    }else{
+      hLog(player.name+" 已離開房間（座位保留，可用同一瀏覽器重連；牌局繼續進行）");
+    }
+    broadcast();return;
+  }
   if(msg.t==="sync"){
     try{conn.send({t:"state",state:publicState()})}catch(e){}
     if(player)sendHole(player);
@@ -5331,18 +5353,25 @@ function hostOnGuestData(conn,msg){
 }
 function hostOnGuestClose(conn){
   if(!H||!conn._playerId)return;
+  /* A guest disconnecting / closing the page only marks that guest
+     offline. It never ends the room or the tournament, and an
+     eliminated player's place stays in the standings. */
   var sp=hSpectator(conn._playerId);
   if(sp&&sp.conn===conn&&sp.connected){
     sp.connected=false;sp.conn=null;
     if(clearHostVoicePresence(sp))broadcastVoiceRoster();
-    hLog(sp.name+" 已離開旁觀（離線）");
+    hLog(sp.name+" 已離開旁觀（離線）"+
+      (sp.eliminatedPlace
+        ?"：已淘汰第 "+sp.eliminatedPlace+" 名，名次紀錄保留，錦標賽繼續進行":""));
     broadcast();return;
   }
   var p=hPlayer(conn._playerId);
   if(p&&p.conn===conn&&p.connected){
     p.connected=false;p.conn=null;
     if(clearHostVoicePresence(p))broadcastVoiceRoster();
-    hLog(p.name+" 已離線（座位保留，可用同一瀏覽器重連）");
+    hLog(p.name+(p.eliminated
+      ?" 已離線（已淘汰第 "+(p.place||"?")+" 名，名次紀錄保留，錦標賽繼續進行）"
+      :" 已離線（座位保留，可用同一瀏覽器重連）"));
     broadcast();
   }
 }
@@ -11013,10 +11042,17 @@ function leaveToLobby(message,opts){
     },400);
     peer=null;hostConn=null;
   }else{
+    /* Guest leaving: tell the host explicitly, then drop only our own
+       connection. This never ends the room — even for an eliminated
+       tournament player spectating — the game carries on without us
+       and our place / seat record stays with the host. */
     var oldPeer=peer,oldConn=hostConn;
     peer=null;hostConn=null;
-    try{if(oldConn)oldConn.close()}catch(e){}
-    try{if(oldPeer)oldPeer.destroy()}catch(e){}
+    try{if(oldConn)oldConn.send({t:"leave"})}catch(e){}
+    setTimeout(function(){
+      try{if(oldConn)oldConn.close()}catch(e){}
+      try{if(oldPeer)oldPeer.destroy()}catch(e){}
+    },250);
   }
   if(role==="guest"){
     stopGuestReconnect();
@@ -11160,7 +11196,9 @@ $("leaveBtn").addEventListener("click",function(){
   var btn=$("leaveBtn");
   if(btn.dataset.armed==="1"){btn.dataset.armed="";leaveToLobby("");return}
   btn.dataset.armed="1";
-  btn.textContent="確定離開？再按一次（座位會保留）";
+  btn.textContent=amSpectator
+    ?"確定離開？再按一次（房間與比賽會繼續）"
+    :"確定離開？再按一次（座位會保留）";
   clearTimeout(leaveArmTimer);
   leaveArmTimer=setTimeout(function(){
     btn.dataset.armed="";btn.textContent="離開房間";
