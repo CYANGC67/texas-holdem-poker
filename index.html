@@ -28,10 +28,12 @@ button.danger{background:#4a1f1f;border-color:#7a3434}
 button.ghost{background:transparent}
 input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0f1a15;color:var(--text);padding:9px 12px;width:100%}
 input:focus{outline:2px solid var(--gold2);outline-offset:1px}
-.wrap{max-width:1240px;margin:0 auto;padding:14px 14px 28px}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 14px 28px}
 h1,h2{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;margin:0}
 .muted{color:var(--muted)} .small{font-size:.85rem}
-.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;
+  position:sticky;top:0;z-index:30;padding:8px 0;background:rgba(13,21,18,.94);backdrop-filter:blur(8px)}
+#chatJumpBtn{min-height:44px;padding:8px 18px;border-radius:999px;font-size:1rem;display:inline-flex;align-items:center;gap:7px}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(22,33,28,.85);
   border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
 .dot{width:9px;height:9px;border-radius:50%;background:#888;display:inline-block}
@@ -115,7 +117,19 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .mini-btn{min-height:32px;padding:3px 9px;font-size:.8rem;border-radius:8px}
 
 /* ---------- Chat ---------- */
-.chat-panel{padding:0;overflow:hidden}
+/* Chat is a fixed dock, outside the lobby/game sections, so it exists in
+   every state: lobby, waiting room, mid-hand, showdown, solo. */
+.chat-panel{padding:0;overflow:hidden;border-color:#8a6a24;margin:0;
+  position:fixed;right:16px;z-index:60;width:min(344px,calc(100vw - 24px));
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-height:calc(100dvh - 32px);display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(227,185,89,.28),0 18px 44px rgba(0,0,0,.55)}
+.chat-panel.collapsed{width:auto;min-width:208px}
+.chat-body{overflow-y:auto}
+.version-tag{position:fixed;left:10px;z-index:59;pointer-events:none;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+  background:rgba(13,21,18,.72);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .chat-head{width:100%;display:flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:0;
   padding:14px 16px;text-align:left;font-size:1.05rem}
 .chat-head .chat-title{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:900}
@@ -124,7 +138,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
   border-radius:999px;background:var(--red);color:#fff;font-size:.78rem;font-weight:900}
 .chat-body{padding:0 14px 14px}
-.chat-msgs{height:238px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+.chat-msgs{height:176px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
   background:#0f1a15;border:1px solid var(--line);border-radius:12px;padding:10px;scrollbar-width:thin}
 .chat-empty{color:var(--muted);font-size:.88rem;text-align:center;margin:auto;line-height:1.7}
 .chat-msg{max-width:90%;align-self:flex-start;background:var(--panel2);border:1px solid var(--line);
@@ -144,7 +158,12 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .chat-hint{color:#f0c987;font-size:.82rem;min-height:1.2em;margin-top:6px;line-height:1.4}
 #chatJumpBtn{position:relative}
 @media(max-width:900px){
-  .chat-msgs{height:210px}
+  .chat-msgs{height:200px}
+  /* sit above the sticky action bar so hand/bet/start buttons stay clear;
+     --actionbar-h is kept in sync by JS (0 in the lobby) */
+  .chat-panel{right:12px;bottom:calc(var(--actionbar-h,0px) + 10px);
+    max-height:calc(100dvh - var(--actionbar-h,0px) - 20px)}
+  .version-tag{bottom:calc(var(--actionbar-h,0px) + 10px)}
 }
 
 /* ---------- Action bar ---------- */
@@ -165,6 +184,10 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .presets button{flex:1;min-width:76px}
 @media(max-width:640px){
+  .hide-sm{display:none}
+  .topbar{gap:6px}
+  .pill{padding:5px 9px;font-size:.8rem}
+  #chatJumpBtn{min-height:40px;padding:6px 14px}
   .table{height:560px;min-height:520px;border-width:9px;border-radius:44%/38%}
   .seat{width:88px}
   .seat .name{font-size:.78rem}.seat .chips{font-size:.8rem}.seat .meta{font-size:.64rem}
@@ -214,8 +237,8 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <span class="pill"><span id="connDot" class="dot"></span><span id="connText">連線中…</span></span>
       <span class="pill">房間碼 <b id="roomCode">—</b></span>
       <span class="pill" id="playerCount">0 / 9 人</span>
-      <span class="pill">盲注 10 / 20</span>
-      <button id="chatJumpBtn" class="mini-btn">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
+      <span class="pill hide-sm">盲注 10 / 20</span>
+      <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
@@ -256,43 +279,6 @@ table.stand th{color:var(--muted);font-size:.78rem}
       </div>
 
       <aside>
-        <div class="panel chat-panel" id="chatPanel">
-          <button class="chat-head" id="chatHeadBtn" aria-expanded="true" aria-controls="chatBody">
-            <span class="chat-title">聊天室</span>
-            <span id="chatUnreadBadge" class="unread-badge hidden"></span>
-            <span class="spacer"></span>
-            <span class="chat-toggle-label" id="chatToggleLabel">收合 ▴</span>
-          </button>
-          <div class="chat-body" id="chatBody">
-            <div class="chat-msgs" id="chatMsgs" aria-live="polite">
-              <div class="chat-empty" id="chatEmpty">還沒有訊息，說句話吧<br>點下面的快捷用語或表情也能直接送出</div>
-            </div>
-            <div class="quick-row" id="quickRow" aria-label="快捷用語">
-              <button data-chat-send="含住">含住</button>
-              <button data-chat-send="處理">處理</button>
-              <button data-chat-send="要抽">要抽</button>
-              <button data-chat-send="跟了">跟了</button>
-              <button data-chat-send="棄了">棄了</button>
-              <button data-chat-send="來啊！">來啊！</button>
-            </div>
-            <div class="emoji-row" id="emojiRow" aria-label="表情">
-              <button data-chat-send="😂" aria-label="送出 😂">😂</button>
-              <button data-chat-send="😎" aria-label="送出 😎">😎</button>
-              <button data-chat-send="😱" aria-label="送出 😱">😱</button>
-              <button data-chat-send="🔥" aria-label="送出 🔥">🔥</button>
-              <button data-chat-send="👏" aria-label="送出 👏">👏</button>
-              <button data-chat-send="💸" aria-label="送出 💸">💸</button>
-              <button data-chat-send="🃏" aria-label="送出 🃏">🃏</button>
-              <button data-chat-send="🤔" aria-label="送出 🤔">🤔</button>
-            </div>
-            <div class="chat-input-row">
-              <input id="chatInput" maxlength="200" placeholder="輸入訊息，Enter 送出…" autocomplete="off" aria-label="聊天訊息">
-              <button id="chatSendBtn" class="primary">送出</button>
-            </div>
-            <div class="chat-hint" id="chatHint"></div>
-          </div>
-        </div>
-
         <div class="panel" id="invitePanel">
           <h2>邀請朋友</h2>
           <div class="invite-link" id="inviteLink">建立房間後會產生連結…</div>
@@ -321,6 +307,43 @@ table.stand th{color:var(--muted);font-size:.78rem}
   </section>
 </div>
 
+  <div class="panel chat-panel collapsed" id="chatPanel">
+    <button class="chat-head" id="chatHeadBtn" aria-expanded="false" aria-controls="chatBody">
+      <span class="chat-title">💬 聊天室</span>
+      <span id="chatUnreadBadge" class="unread-badge hidden"></span>
+      <span class="spacer"></span>
+      <span class="chat-toggle-label" id="chatToggleLabel">展開 ▾</span>
+    </button>
+    <div class="chat-body hidden" id="chatBody">
+      <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+        <div class="chat-empty" id="chatEmpty">還沒有訊息，說句話吧<br>點下面的快捷用語或表情也能直接送出</div>
+      </div>
+      <div class="quick-row" id="quickRow" aria-label="快捷用語">
+        <button data-chat-send="含住">含住</button>
+        <button data-chat-send="處理">處理</button>
+        <button data-chat-send="要抽">要抽</button>
+        <button data-chat-send="跟了">跟了</button>
+        <button data-chat-send="棄了">棄了</button>
+        <button data-chat-send="來啊！">來啊！</button>
+      </div>
+      <div class="emoji-row" id="emojiRow" aria-label="表情">
+        <button data-chat-send="😂" aria-label="送出 😂">😂</button>
+        <button data-chat-send="😎" aria-label="送出 😎">😎</button>
+        <button data-chat-send="😱" aria-label="送出 😱">😱</button>
+        <button data-chat-send="🔥" aria-label="送出 🔥">🔥</button>
+        <button data-chat-send="👏" aria-label="送出 👏">👏</button>
+        <button data-chat-send="💸" aria-label="送出 💸">💸</button>
+        <button data-chat-send="🃏" aria-label="送出 🃏">🃏</button>
+        <button data-chat-send="🤔" aria-label="送出 🤔">🤔</button>
+      </div>
+      <div class="chat-input-row">
+        <input id="chatInput" maxlength="200" placeholder="輸入訊息，Enter 送出…" autocomplete="off" aria-label="聊天訊息">
+        <button id="chatSendBtn" class="primary">送出</button>
+      </div>
+      <div class="chat-hint" id="chatHint"></div>
+    </div>
+  </div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.2</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -418,7 +441,7 @@ var roomEnded=false;
 var soloMode=false;
 /* chat state */
 var CHAT_MAX_LEN=200;
-var chatCollapsed=false, chatUnread=0, chatInitDone=false;
+var chatCollapsed=true, chatUnread=0;
 var chatCooldown=false, chatHintTimer=null;
 
 function inviteUrl(){
@@ -452,11 +475,11 @@ function enterGame(){
   if(role==="host"){$("hostTools").classList.remove("hidden");$("hostMainBtn").classList.remove("hidden")}
   else{$("hostTools").classList.add("hidden");$("hostMainBtn").classList.add("hidden")}
   resetChat();
-  if(!chatInitDone){
-    chatInitDone=true;
-    /* phones start collapsed so the table and bet buttons stay in view */
-    setChatCollapsed(window.matchMedia&&window.matchMedia("(max-width:900px)").matches);
-  }
+  /* Desktop: the chat dock starts expanded so the quick phrases and
+     emoji are visible without scrolling. Phones start collapsed so the
+     table and bet buttons stay in view; the dock pill and the sticky
+     top bar's 💬 聊天 entry (with unread badge) stay always visible. */
+  setChatCollapsed(window.matchMedia&&window.matchMedia("(max-width:900px)").matches);
   render();
 }
 
@@ -1062,6 +1085,7 @@ function hostChat(player,rawText){
 function sendChatText(raw){
   var text=cleanChatText(raw);
   if(!text)return false;
+  if(!role){showChatHint("先建立或加入房間，進房後就能跟全桌聊天");return false}
   if(roomEnded){showChatHint("房間已結束，無法再傳訊息");return false}
   if(chatCooldown){showChatHint("送太快了，稍等一下");return false}
   if(role==="host"){
@@ -1131,8 +1155,10 @@ function updateChatBadges(){
 }
 function setChatCollapsed(collapsed){
   chatCollapsed=!!collapsed;
+  $("chatPanel").classList.toggle("collapsed",chatCollapsed);
   $("chatBody").classList.toggle("hidden",chatCollapsed);
   $("chatHeadBtn").setAttribute("aria-expanded",String(!chatCollapsed));
+  $("chatJumpBtn").setAttribute("aria-expanded",String(!chatCollapsed));
   $("chatToggleLabel").textContent=chatCollapsed?"展開 ▾":"收合 ▴";
   if(!chatCollapsed){
     chatUnread=0;
@@ -1381,6 +1407,7 @@ $("leaveBtn").addEventListener("click",function(){
   peer=null;hostConn=null;role=null;H=null;view=null;myHole=null;
   myPlayerId=null;roomCode=null;roomEnded=false;soloMode=false;
   resetChat();
+  setChatCollapsed(true);
   clearTimeout(botTimer);
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
@@ -1458,8 +1485,18 @@ $("chatInput").addEventListener("keydown",function(e){
 $("chatHeadBtn").addEventListener("click",function(){setChatCollapsed(!chatCollapsed)});
 $("chatJumpBtn").addEventListener("click",function(){
   setChatCollapsed(false);
-  $("chatPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  if(window.matchMedia&&window.matchMedia("(min-width:901px)").matches)
+    setTimeout(function(){$("chatInput").focus({preventScroll:true})},50);
 });
+/* Keep the mobile chat dock above the sticky action bar. */
+function syncDockOffset(){
+  var ab=$("actionbar");
+  var h=ab?ab.getBoundingClientRect().height:0;
+  document.documentElement.style.setProperty("--actionbar-h",h+"px");
+}
+if(window.ResizeObserver)new ResizeObserver(syncDockOffset).observe($("actionbar"));
+window.addEventListener("resize",syncDockOffset);
+syncDockOffset();
 
 /* invite link landing */
 (function(){
