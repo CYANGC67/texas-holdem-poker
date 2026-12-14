@@ -99,6 +99,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .badge.allin{background:#8c2b2b;color:#ffe1e1}
 .badge.off{background:#555;color:#eee}
 .badge.win{background:var(--gold);color:#2a1f05}
+.badge.shown{background:#7a5b1e;color:#ffe9a8}
 .bet-chip{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;background:#f5c542;color:#2a1f05;
   font-weight:900;font-size:.78rem;border-radius:999px;padding:2px 9px;border:2px dashed #a97e24;white-space:nowrap;z-index:4}
 .empty-seat{position:absolute;transform:translate(-50%,-50%);width:74px;height:44px;border:2px dashed rgba(255,255,255,.22);
@@ -255,7 +256,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <div class="rule"><b>1,500</b><span>起始籌碼</span></div>
       <div class="rule"><b>10 / 20</b><span>小盲 / 大盲</span></div>
       <div class="rule"><b>6–9 人</b><span>建議人數（最多 9 人入座）</span></div>
-      <div class="rule"><b>無限 Rebuy</b><span>每次 +1,500，並記錄次數</span></div>
+      <div class="rule"><b>無限次 Rebuy</b><span>輸光後補一組 1,500，記錄次數</span></div>
     </div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -270,7 +271,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <input id="codeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
       <button id="joinBtn" class="primary">加入房間</button>
     </div>
-    <p class="note">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；棄牌者的底牌不會公開。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
+    <p class="note">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組 1,500，不能提前補、也不能一次補很多組。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
   </section>
 
   <!-- Game -->
@@ -304,7 +305,8 @@ table.stand th{color:var(--muted);font-size:.78rem}
               <div class="muted small" id="myInfo"></div>
             </div>
             <div class="row" style="flex:0 0 auto">
-              <button id="rebuyBtn">Rebuy +1,500</button>
+              <button id="showCardsBtn" class="hidden">亮牌給大家看</button>
+              <button id="rebuyBtn">Rebuy 一組 +1,500</button>
               <button id="hostMainBtn" class="primary hidden">開始牌局</button>
             </div>
           </div>
@@ -338,7 +340,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
         <div class="panel">
           <h2>玩家與 Rebuy 紀錄</h2>
           <div id="standings"></div>
-          <p class="note">淨損益 = 目前籌碼 − 1,500 ×（1 + Rebuy 次數）。</p>
+          <p class="note">淨損益 = 目前籌碼 − 1,500 ×（1 + Rebuy 次數）。Rebuy 只能在籌碼輸光後補一組 1,500；再次輸光才能再補。</p>
         </div>
 
         <div class="panel">
@@ -386,7 +388,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.3</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.4</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -548,7 +550,7 @@ function publicState(){
       id:p.id,name:p.name,chips:p.chips,rebuys:p.rebuys,seat:p.seat,
       connected:p.connected,isBot:!!p.isBot,folded:p.folded,allIn:p.allIn,
       inHand:p.inHand,bet:p.bet,totalBet:p.totalBet,lastAction:p.lastAction,
-      canRaise:p.canRaise
+      canRaise:p.canRaise,hasHole:!!(p.hole&&p.hole.length===2)
     }})};
 }
 function broadcast(){
@@ -605,8 +607,8 @@ function nextSeatPlayer(fromSeat,filter){
 }
 function hostStartHand(){
   if(H.phase!=="lobby"&&H.phase!=="ended")return;
-  // bots auto-rebuy when broke
-  H.players.forEach(function(p){if(p.isBot&&p.chips===0){p.chips+=START_CHIPS;p.rebuys++;hLog(p.name+" Rebuy +"+fmt(START_CHIPS)+"（第 "+p.rebuys+" 次）")}});
+  // bots follow the same rule: only when broke, exactly one set
+  H.players.forEach(function(p){if(p.isBot&&p.chips===0){p.chips=START_CHIPS;p.rebuys++;hLog(p.name+" Rebuy 一組 +"+fmt(START_CHIPS)+"（第 "+p.rebuys+" 次）")}});
   var elig=eligible();
   if(elig.length<2){showBanner("至少需要 2 位有籌碼的玩家才能開始。籌碼歸零的玩家請先 Rebuy。",true);return}
   showBanner("");
@@ -790,13 +792,48 @@ function hostApplyAction(player,action,amount){
   afterAction(player);
   return null;
 }
+/* Rebuy rule (host-authoritative): only when completely broke
+   (chips===0) and not still in a live hand — an all-in player has
+   0 chips but must wait for the hand to end. Each rebuy is exactly
+   one set of START_CHIPS, so after rebuying (chips=1,500) the next
+   rebuy is blocked until the player busts again. No top-ups, no
+   stacking several sets at once. Folded / sitting-out broke players
+   may rebuy mid-hand; the chips only take effect next hand. */
+function rebuyBlockReason(player,phase){
+  if(!player)return"找不到玩家";
+  if(player.chips>0)return"籌碼未輸光，不能 Rebuy";
+  var handActive=["preflop","flop","turn","river"].indexOf(phase)>=0;
+  if(handActive&&player.inHand&&!player.folded)return"本局進行中，不能 Rebuy";
+  return null;
+}
 function hostRebuy(player){
   if(!player)return"找不到玩家";
-  var handActive=["preflop","flop","turn","river"].indexOf(H.phase)>=0;
-  if(handActive&&player.inHand&&!player.folded)
-    return"本局進行中不能中途 Rebuy，請等本局結束（或棄牌後）再補籌碼";
-  player.chips+=START_CHIPS;player.rebuys++;
-  hLog(player.name+" Rebuy +"+fmt(START_CHIPS)+"（第 "+player.rebuys+" 次，目前籌碼 "+fmt(player.chips)+"）");
+  var reason=rebuyBlockReason(player,H.phase);
+  if(reason)return reason==="籌碼未輸光，不能 Rebuy"
+    ?reason+"：輸光後才能補一組 "+fmt(START_CHIPS)+"，不能提前補籌碼，也不能一次補很多組"
+    :reason+"，請等本局結束後再補一組 "+fmt(START_CHIPS);
+  player.chips=START_CHIPS;player.rebuys++;
+  hLog(player.name+" Rebuy 一組 +"+fmt(START_CHIPS)+"（第 "+player.rebuys+" 次，目前籌碼 "+fmt(player.chips)+"）");
+  broadcast();
+  return null;
+}
+/* Voluntary show after the hand ends: anyone who was dealt cards this
+   hand (folded players and the uncontested winner included) may flip
+   their own hole cards face-up for the whole table. The host validates
+   phase + ownership (the request carries no cards; the host reveals
+   from its own state), it cannot be taken back, and hostStartHand
+   resets revealed/handNames for the next hand. */
+function hostShowCards(player){
+  if(!player)return"找不到玩家";
+  if(H.phase!=="ended")return"只能在本局結束後、下一局開始前亮牌";
+  if(!player.inHand||!player.hole||player.hole.length!==2)return"你這一局沒有拿到手牌，不能亮牌";
+  if(H.revealed[player.id])return"你的手牌已經亮出，不能收回";
+  H.revealed[player.id]=player.hole.slice();
+  var handName="";
+  if(H.board.length>=3){handName=evalBest(player.hole.concat(H.board)).name;H.handNames[player.id]=handName}
+  var line=player.name+" 亮牌："+player.hole.map(cardText).join(" ")+(handName?"（"+handName+"）":"");
+  H.resultText=H.resultText?H.resultText+"\n"+line:line;
+  hLog(line);
   broadcast();
   return null;
 }
@@ -985,6 +1022,9 @@ function hostOnGuestData(conn,msg){
   }else if(msg.t==="rebuy"){
     var err2=hostRebuy(player);
     if(err2)conn.send({t:"error",message:err2});
+  }else if(msg.t==="showCards"){
+    var errS=hostShowCards(player);
+    if(errS)conn.send({t:"error",message:errS});
   }else if(msg.t==="chat"){
     var err3=hostChat(player,msg.text);
     if(err3)conn.send({t:"chatError",message:err3});
@@ -1072,7 +1112,7 @@ function guestOnData(msg){
   else if(msg.t==="hole"){myHole=msg.cards;render()}
   else if(msg.t==="chat"){appendChatMsg(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
-  else if(msg.t==="error"){showBanner(msg.message,true)}
+  else if(msg.t==="error"){showBanner(msg.message,true);render()}
   else if(msg.t==="kicked"){
     roomEnded=true;setConn(false,"已被房主移出房間");
     showBanner("你已被房主移出這個房間。",true);render();
@@ -1089,11 +1129,27 @@ function sendAction(action,amount){
 }
 function sendRebuy(){
   if(roomEnded){showBanner("房間已結束，無法 Rebuy。",true);return}
+  var me=myViewPlayer();
+  var reason=me?rebuyBlockReason(me,view?view.phase:null):null;
+  if(reason){showBanner(reason==="籌碼未輸光，不能 Rebuy"
+    ?reason+"：輸光後才能補一組 1,500，不能提前補籌碼，也不能一次補很多組"
+    :reason+"，請等本局結束後再補一組 1,500",true);return}
   if(role==="host"){
     var err=hostRebuy(hPlayer(myPlayerId));
     if(err)showBanner(err,true);else showBanner("");
   }else if(hostConn&&hostConn.open){
+    $("rebuyBtn").disabled=true; /* block double-clicks; host re-validates, next state render restores */
     hostConn.send({t:"rebuy"});
+  }else showBanner("尚未連線到房主。",true);
+}
+function sendShowCards(){
+  if(roomEnded){showBanner("房間已結束，無法亮牌。",true);return}
+  if(role==="host"){
+    var err=hostShowCards(hPlayer(myPlayerId));
+    if(err)showBanner(err,true);else showBanner("");
+  }else if(hostConn&&hostConn.open){
+    $("showCardsBtn").disabled=true; /* one-way: no un-showing, block double-clicks */
+    hostConn.send({t:"showCards"});
   }else showBanner("尚未連線到房主。",true);
 }
 
@@ -1367,8 +1423,9 @@ function render(){
     if(p.allIn&&p.inHand)badges+='<span class="badge allin">ALL-IN</span>';
     if(!p.connected&&!p.isBot)badges+='<span class="badge off">離線</span>';
     if(view.winners.some(function(w){return w.id===p.id}))badges+='<span class="badge win">贏家</span>';
+    if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
     var handName=(view.handNames&&view.handNames[p.id])?"<div>"+esc(view.handNames[p.id])+"</div>":"";
-    seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.folded?" folded":"")+
+    seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.folded&&!revealed?" folded":"")+
       '" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
       '<div class="cards">'+cardsHtml+'</div>'+
       '<div class="box"><div class="name">'+esc(p.name)+(isMe?"（你）":"")+'</div>'+
@@ -1394,7 +1451,13 @@ function render(){
   var turnMsg="";
   if(roomEnded)turnMsg="房間已結束";
   else if(view.phase==="lobby")turnMsg=role==="host"?"等朋友入座後開始牌局":"等待房主開始牌局";
-  else if(view.phase==="ended")turnMsg=role==="host"?"本局結束，可 Rebuy 後開始下一局":"本局結束，等待房主開始下一局（可先 Rebuy）";
+  else if(view.phase==="ended"){
+    var broke=me&&me.chips===0;
+    turnMsg=role==="host"
+      ?(broke?"本局結束，你已輸光，可 Rebuy 一組後開始下一局":"本局結束，可開始下一局")
+      :(broke?"本局結束，你已輸光，可先 Rebuy 一組，等待房主開始下一局":"本局結束，等待房主開始下一局");
+    if(me&&me.hasHole&&!(view.revealed&&view.revealed[myPlayerId]))turnMsg+="，也可亮牌給大家看";
+  }
   else if(myTurn)turnMsg="輪到你行動！";
   else if(me&&!me.inHand)turnMsg="你未參與本局，下一局自動入局";
   else if(me&&me.folded)turnMsg="你已棄牌，觀戰中";
@@ -1418,12 +1481,29 @@ function render(){
     if(showForce)$("forceBtn").textContent="讓離線的 "+turnPlayer.name+" 過牌／棄牌";
   }
 
-  /* rebuy button */
-  var handActive=["preflop","flop","turn","river"].indexOf(view.phase)>=0;
-  var canRebuy=me&&!roomEnded&&!(handActive&&me.inHand&&!me.folded);
+  /* rebuy button: only when broke and out of the live hand, one set */
+  var rebuyReason=roomEnded?"房間已結束，不能 Rebuy"
+    :(!me?"等待入座":rebuyBlockReason(me,view.phase));
+  var canRebuy=!rebuyReason;
   $("rebuyBtn").disabled=!canRebuy;
-  $("rebuyBtn").textContent="Rebuy +1,500"+(me?"（已 "+me.rebuys+" 次）":"");
-  $("rebuyBtn").title=canRebuy?"":"本局進行中不能中途 Rebuy";
+  $("rebuyBtn").textContent=canRebuy
+    ?"Rebuy 一組 +1,500"+(me?"（已 "+me.rebuys+" 次）":"")
+    :rebuyReason;
+  $("rebuyBtn").title=canRebuy
+    ?"你已輸光，可補一組 1,500；再次輸光前不能再 Rebuy"
+    :(rebuyReason==="籌碼未輸光，不能 Rebuy"
+      ?"輸光後才能補一組 1,500，不能提前補籌碼，也不能一次補很多組"
+      :rebuyReason);
+
+  /* show-cards button: settlement only, players dealt this hand only */
+  var showBtn=$("showCardsBtn");
+  var alreadyShown=!!(view.revealed&&view.revealed[myPlayerId]);
+  if(view.phase==="ended"&&me&&me.hasHole&&!roomEnded){
+    showBtn.classList.remove("hidden");
+    showBtn.disabled=alreadyShown;
+    showBtn.textContent=alreadyShown?"已亮牌":"亮牌給大家看";
+    showBtn.title=alreadyShown?"你的手牌已公開給全桌，不能收回":"把你的兩張手牌翻開給全桌看，亮了不能收回";
+  }else showBtn.classList.add("hidden");
 
   /* action buttons */
   var actionsHtml="";
@@ -1556,6 +1636,7 @@ $("forceBtn").addEventListener("click",function(){
   if(err)showBanner(err,true);
 });
 $("rebuyBtn").addEventListener("click",sendRebuy);
+$("showCardsBtn").addEventListener("click",sendShowCards);
 $("actions").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]");if(!btn)return;
   var act=btn.dataset.act,me=myViewPlayer();
