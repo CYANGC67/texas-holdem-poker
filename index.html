@@ -1072,6 +1072,95 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .sq-face{clip-path:none}
   .flip-face.backface{display:none}
 }
+
+/* ---------- v20: wish pool (許願池) ----------
+   Small popover anchored under the top-bar button (JS positions it),
+   never a full-screen modal: closing it leaves the table untouched,
+   and even open it only covers a corner, not the action dock. */
+#wishBtn{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:999px}
+.wish-panel{position:fixed;z-index:90;width:min(340px,calc(100vw - 24px));
+  max-height:min(520px,calc(100dvh - 90px));display:flex;flex-direction:column;
+  background:linear-gradient(168deg,#1e3025,var(--panel) 55%,#121f17);
+  border:1px solid rgba(227,185,89,.6);border-radius:16px;padding:12px 12px 10px;
+  box-shadow:0 0 0 1px rgba(227,185,89,.22),0 18px 44px rgba(0,0,0,.6)}
+.wish-head{display:flex;align-items:center;gap:8px}
+.wish-title{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:1.05rem;color:#ffe9a8}
+.wish-count{font-size:.75rem;font-weight:800;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:2px 8px;white-space:nowrap}
+.wish-head .spacer{flex:1}
+.wish-close{flex:0 0 auto;min-height:32px;min-width:36px;padding:3px 10px;border-radius:999px;font-size:.85rem}
+.wish-sub{color:var(--muted);font-size:.8rem;line-height:1.5;margin:6px 2px 9px}
+.wish-input-row{display:flex;gap:8px}
+.wish-input-row input{flex:1;min-width:0;min-height:42px}
+.wish-input-row button{flex:0 0 auto;min-height:42px}
+.wish-meta-row{display:flex;align-items:center;gap:8px;min-height:1.25em;margin-top:5px}
+.wish-hint{flex:1;color:#f0c987;font-size:.8rem;line-height:1.4}
+.wish-char{color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wish-list{margin-top:7px;overflow-y:auto;max-height:264px;flex:0 1 auto;display:flex;flex-direction:column;gap:7px;
+  padding-right:2px;scrollbar-width:thin;min-height:64px}
+.wish-empty{color:var(--muted);font-size:.88rem;text-align:center;line-height:1.7;
+  border:1px dashed var(--line);border-radius:12px;padding:16px 10px}
+.wish-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 10px 8px}
+.wish-item.done{opacity:.62}
+.wish-item-meta{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--muted)}
+.wish-item-meta b{color:var(--gold);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wish-done-badge{flex:0 0 auto;background:#1e4630;border:1px solid #3fae6a;color:#b9f0cd;
+  border-radius:999px;padding:1px 8px;font-weight:900;font-size:.7rem}
+.wish-item-text{margin-top:3px;line-height:1.5;word-break:break-word;white-space:pre-wrap;font-size:.93rem}
+.wish-item.done .wish-item-text{text-decoration:line-through;text-decoration-thickness:1px}
+.wish-item-actions{display:flex;gap:6px;margin-top:7px}
+.wish-item-actions button{min-height:32px;padding:3px 11px;font-size:.8rem;border-radius:999px}
+@media(max-width:640px){
+  .wish-panel{width:min(330px,calc(100vw - 20px));max-height:min(480px,calc(100dvh - 110px))}
+  .wish-sub{font-size:.78rem}
+  .wish-list{max-height:216px}
+}
+
+/* ---------- v20: voice chat （語音） ----------
+   Top-bar button + small popover like the wish pool. Seat nameplates
+   get a mic icon; speaking seats glow green. Remote audio elements
+   live in a hidden container (audio only, nothing to see). */
+#voiceBtn{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:999px}
+#voiceBtn.in-voice{border-color:#3fae6a;background:linear-gradient(180deg,#245c3a,#173d27);color:#eafff0}
+#voiceBtn.muted{border-color:#7a5b1e;background:#2b2110;color:#f5dd9d}
+#voiceBtn.speaking{box-shadow:0 0 0 3px rgba(63,174,106,.55)}
+#voiceMuteBtn{border-radius:999px}
+.voice-panel{position:fixed;z-index:90;width:min(320px,calc(100vw - 24px));
+  max-height:min(460px,calc(100dvh - 90px));display:flex;flex-direction:column;
+  background:linear-gradient(168deg,#1e3025,var(--panel) 55%,#121f17);
+  border:1px solid rgba(63,174,106,.55);border-radius:16px;padding:12px 12px 10px;
+  box-shadow:0 0 0 1px rgba(63,174,106,.2),0 18px 44px rgba(0,0,0,.6)}
+.voice-head{display:flex;align-items:center;gap:8px}
+.voice-title{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:1.05rem;color:#b9f0cd}
+.voice-head .spacer{flex:1}
+.voice-status{color:var(--muted);font-size:.84rem;line-height:1.55;margin:7px 2px 9px}
+.voice-status b{color:#b9f0cd}
+.voice-members{overflow-y:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;min-height:40px}
+.voice-empty{color:var(--muted);font-size:.88rem;text-align:center;line-height:1.7;
+  border:1px dashed var(--line);border-radius:12px;padding:13px 10px}
+.voice-member{display:flex;align-items:center;gap:8px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:700}
+.voice-member .vm-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voice-member.speaking{border-color:#3fae6a;box-shadow:0 0 0 2px rgba(63,174,106,.45)}
+.voice-member .vm-state{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.voice-member.speaking .vm-state{color:#7fe6a8}
+.voice-actions{display:flex;gap:8px;margin-top:10px}
+.voice-actions button{flex:1;min-height:44px}
+.voice-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:8px 2px 0}
+.voice-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:20px;height:20px;border-radius:50%;font-size:.72rem;line-height:1;
+  background:rgba(30,70,48,.9);border:1px solid #3fae6a}
+.voice-ico.muted{background:rgba(74,56,18,.9);border-color:#7a5b1e}
+.voice-ico.speaking{box-shadow:0 0 0 3px rgba(63,174,106,.6);background:#1e7a42}
+.seat.voice-speaking .box{border-color:#3fae6a!important;
+  box-shadow:0 0 0 3px rgba(63,174,106,.55),0 10px 24px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:no-preference){
+  .voice-ico.speaking{animation:voice-pulse 1s ease-in-out infinite}
+  @keyframes voice-pulse{50%{box-shadow:0 0 0 6px rgba(63,174,106,.25)}}
+}
+@media(max-width:640px){
+  .voice-panel{width:min(314px,calc(100vw - 20px))}
+}
 </style>
 </head>
 <body>
@@ -1182,7 +1271,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
-    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後約 5 秒自動發下一局（房主可按「立即開始下一局」跳過倒數，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。</p>
+    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後約 5 秒自動發下一局（房主可按「立即開始下一局」跳過倒數，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。進房後頂欄有「💡 許願池」，大家都能留言給房主，留言會保存在房主的瀏覽器，下次開房還看得到。頂欄「🎤 加入語音」可跟全桌語音對話（預設不開麥，按了才請求權限，不錄音）。</p>
   </section>
 
   <!-- Game -->
@@ -1195,6 +1284,9 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <button id="settleBtn" class="primary">🧾 結算</button>
       <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
       <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
+      <button id="wishBtn" aria-expanded="false" aria-controls="wishPanel" title="留言給房主的意見箱">💡 許願池 <span id="wishBadge" class="unread-badge hidden"></span></button>
+      <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">🎤 加入語音</button>
+      <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
       <button id="alertToggleBtn" title="輪到你行動時的提示音與手機震動">🔔 提示開</button>
       <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
@@ -1401,7 +1493,41 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.19</div>
+  <div class="wish-panel hidden" id="wishPanel" role="dialog" aria-label="許願池留言">
+    <div class="wish-head">
+      <span class="wish-title">💡 許願池</span>
+      <span class="wish-count" id="wishCount">0 則</span>
+      <span class="spacer"></span>
+      <button class="wish-close" id="wishCloseBtn" aria-label="關閉許願池">✕ 關閉</button>
+    </div>
+    <p class="wish-sub" id="wishSub">有想法就丟進來，房主看得到每一則留言。</p>
+    <div class="wish-input-row">
+      <input id="wishInput" maxlength="200" placeholder="寫下你的意見…（最多 200 字）" autocomplete="off" aria-label="許願池留言">
+      <button id="wishSendBtn" class="primary">送出</button>
+    </div>
+    <div class="wish-meta-row">
+      <span class="wish-hint" id="wishHint" aria-live="polite"></span>
+      <span class="wish-char" id="wishChar">0 / 200</span>
+    </div>
+    <div class="wish-list" id="wishList" aria-live="polite"></div>
+  </div>
+  <div class="voice-panel hidden" id="voicePanel" role="dialog" aria-label="語音通話">
+    <div class="voice-head">
+      <span class="voice-title">🎤 語音通話</span>
+      <span class="spacer"></span>
+      <button class="wish-close" id="voiceCloseBtn" aria-label="關閉語音面板">✕ 關閉</button>
+    </div>
+    <p class="voice-status" id="voiceStatus">還沒加入語音，麥克風不會開啟。</p>
+    <div class="voice-members" id="voiceMembers"></div>
+    <div class="voice-actions">
+      <button id="voiceJoinBtn" class="primary">🎤 加入語音</button>
+      <button id="voiceMuteBtn2" class="hidden">🔇 靜音</button>
+      <button id="voiceLeaveBtn" class="danger hidden">離開語音</button>
+    </div>
+    <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
+  </div>
+  <div id="voiceAudios" aria-hidden="true"></div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.20</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1635,6 +1761,14 @@ var CHAT_MAX_LEN=200;
 var chatCollapsed=true, chatUnread=0;
 var chatCooldown=false, chatHintTimer=null;
 var chatBubbles={}; /* playerId -> live speech bubble over that seat */
+/* wish pool state */
+var wishListData=[], wishOpen=false, wishUnread=0, wishKnown={}, wishBaselineDone=false;
+var wishCooldown=false, wishHintTimer=null;
+/* voice chat state */
+var voiceJoined=false, voiceJoining=false, voiceMuted=false, voiceOpen=false;
+var voiceStream=null, voiceRoster=[], voiceSpeaking={}, voiceCalls={};
+var voicePendingCalls=[], voiceAnalyser=null, voiceAnalyserTimer=null;
+var voiceLocalSpeaking=false, voiceSpeakingHoldUntil=0, voiceStatusMsg="";
 /* operation-experience client state */
 var turnClock=null; /* {playerId,deadline(local ms),durationMs} from host remaining time */
 var preAction=null; /* {type:"checkfold"|"call",handId,lockBet} local only */
@@ -1699,6 +1833,8 @@ function enterGame(){
     $("addBotLevel").value=$("setBotLevel").value}
   else{$("hostTools").classList.add("hidden");$("hostMainBtn").classList.add("hidden")}
   resetChat();
+  initWishPoolForEnter();
+  initVoiceForEnter();
   throwPick=null;
   $("throwBar").classList.add("hidden");
   $("throwBtn").setAttribute("aria-expanded","false");
@@ -2827,6 +2963,7 @@ function hostRemovePlayer(id){
     if(sp.conn){try{sp.conn.send({t:"kicked"})}catch(e){} try{sp.conn.close()}catch(e){}}
     H.spectators=H.spectators.filter(function(x){return x.id!==id});
     hLog(sp.name+" 已離開旁觀");
+    broadcastVoiceRoster();
     broadcast();return;
   }
   var p=hPlayer(id);if(!p)return;
@@ -2841,6 +2978,7 @@ function hostRemovePlayer(id){
     isBot:!!p.isBot,totalBet:p.totalBet||0,handIdAtRemoval:H.handId});
   hLog(p.name+" 已離開牌桌（結算表會保留其買入紀錄）");
   scheduleAutoDeal();
+  broadcastVoiceRoster();
   broadcast();
 }
 
@@ -2854,8 +2992,12 @@ function hostSitDown(sp){
   H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
   var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken);
   if(!p){H.spectators.push(sp);return"沒有空位了，先繼續旁觀"}
+  p.voicePeerId=sp.voicePeerId||null;
+  p.voiceMuted=!!sp.voiceMuted;
+  p.voiceSpeaking=!!sp.voiceSpeaking;
   if(p.conn&&p.connected){try{p.conn.send({t:"welcome",playerId:p.id,spectator:false,name:p.name,
     message:"已入座！起始籌碼 "+fmt(H.settings.startChips)+"，下一局開始時加入。"})}catch(e){}}
+  if(p.conn&&p.connected){sendWishListTo(p.conn);sendVoiceRosterTo(p.conn)}
   scheduleAutoDeal();
   broadcast();
   return null;
@@ -3586,6 +3728,7 @@ function startHostPeer(opts){
         opts.code+"」可用同一個房間碼繼續，朋友不用換連結；主動離開房間才會結束。");
     }
   });
+  attachVoiceCallHandler(thisPeer);
   thisPeer.on("connection",function(conn){
     conn.on("data",function(msg){hostOnGuestData(conn,msg)});
     conn.on("close",function(){hostOnGuestClose(conn)});
@@ -3659,6 +3802,7 @@ function hostOnGuestData(conn,msg){
         name:existing.name,reconnected:true,
         message:"已回到原座位：籌碼 "+fmt(existing.chips)+"、Rebuy "+
           existing.rebuys+" 次都保留著。"});
+      sendWishListTo(conn);sendVoiceRosterTo(conn);
       sendHole(existing);broadcast();return;
     }
     var existingSpec=hSpectator(msg.clientId);
@@ -3679,6 +3823,7 @@ function hostOnGuestData(conn,msg){
       conn.send({t:"welcome",playerId:existingSpec.id,spectator:true,
         name:existingSpec.name,reconnected:true,
         message:"已回到旁觀身分：可以看牌局、聊天、丟表情，有空位且本局結束後可按「入座」。"});
+      sendWishListTo(conn);sendVoiceRosterTo(conn);
       broadcast();return;
     }
     var wantSpectate=msg.mode==="spectate";
@@ -3690,12 +3835,14 @@ function hostOnGuestData(conn,msg){
         message:full&&!wantSpectate
           ?"房間已滿（最多 "+H.settings.maxPlayers+" 人），已自動改為旁觀：可以看牌局、聊天、丟表情，有空位且本局結束後可按「入座」。"
           :"你正在旁觀：可以看牌局、聊天、丟表情，有空位且本局結束後可按「入座」加入。"});
+      sendWishListTo(conn);sendVoiceRosterTo(conn);
       broadcast();return;
     }
     var p=hostAddPlayer(msg.clientId,(msg.name||"玩家").slice(0,16),conn,false,null,joinToken);
     conn._playerId=p.id;
     conn.send({t:"welcome",playerId:p.id,spectator:false,name:p.name,
       message:"已加入房間。本房設定："+settingsText(H.settings)});
+    sendWishListTo(conn);sendVoiceRosterTo(conn);
     scheduleAutoDeal();
     sendHole(p);broadcast();return;
   }
@@ -3706,6 +3853,16 @@ function hostOnGuestData(conn,msg){
   if(msg.t==="chat"){
     var errC=hostChat(sender,msg.text);
     if(errC)conn.send({t:"chatError",message:errC});
+    return;
+  }
+  if(msg.t==="voiceJoin"||msg.t==="voiceLeave"||
+     msg.t==="voiceMute"||msg.t==="voiceSpeaking"){
+    hostVoiceMessage(sender,msg);
+    return;
+  }
+  if(msg.t==="wish"){
+    var errW=hostAddWish(sender,msg.text);
+    if(errW){try{conn.send({t:"wishError",message:errW})}catch(e){}}
     return;
   }
   if(msg.t==="throw"){
@@ -3753,12 +3910,14 @@ function hostOnGuestClose(conn){
   var sp=hSpectator(conn._playerId);
   if(sp&&sp.conn===conn&&sp.connected){
     sp.connected=false;sp.conn=null;
+    if(clearHostVoicePresence(sp))broadcastVoiceRoster();
     hLog(sp.name+" 已離開旁觀（離線）");
     broadcast();return;
   }
   var p=hPlayer(conn._playerId);
   if(p&&p.conn===conn&&p.connected){
     p.connected=false;p.conn=null;
+    if(clearHostVoicePresence(p))broadcastVoiceRoster();
     hLog(p.name+" 已離線（座位保留，可用同一瀏覽器重連）");
     broadcast();
   }
@@ -3821,6 +3980,7 @@ function startGuestAttempt(){
   var welcomed=false;
   var thisPeer=new Peer(undefined,PEER_OPTS);
   peer=thisPeer;
+  attachVoiceCallHandler(thisPeer);
   function stale(){return sess.stopped||seq!==sess.attemptSeq||guestSession!==sess}
   sess.timeout=setTimeout(function(){
     if(stale()||welcomed)return;
@@ -3866,6 +4026,10 @@ function startGuestAttempt(){
 function scheduleGuestReconnect(reason){
   var sess=guestSession;
   if(!sess||sess.stopped)return;
+  closeAllVoiceCalls(); /* mic stays granted; rejoin after welcome */
+  voiceRoster=[];voiceSpeaking={};
+  if(voiceJoined)voiceStatusMsg="連線中斷，語音暫停中；重連回座位後會自動回到語音。";
+  updateVoiceUi();
   sess.attemptSeq++; /* invalidate events from the dead attempt */
   clearTimeout(sess.timeout);
   clearTimeout(sess.timer);
@@ -3924,11 +4088,22 @@ function guestOnData(msg){
     if($("game").classList.contains("hidden"))enterGame();
     if(msg.message)showBanner(msg.message);
     else if(msg.reconnected)showBanner("已重新連線，回到原座位。");
+    if(voiceJoined&&voiceStream){
+      voiceStatusMsg="";sendVoiceJoinToHost();updateVoiceUi();
+    }
     render();
   }
   else if(msg.t==="state"){view=msg.state;noteTurnClock(view);render()}
   else if(msg.t==="hole"){myHole=msg.cards;render()}
   else if(msg.t==="chat"){appendChatMsg(msg.msg)}
+  else if(msg.t==="wishList"){applyWishList(msg.wishes)}
+  else if(msg.t==="voiceRoster"){applyVoiceRoster(msg.members)}
+  else if(msg.t==="voiceSpeaking"){setVoiceSpeaking(msg.playerId,msg.speaking)}
+  else if(msg.t==="voiceError"){leaveVoice(true);showBanner(msg.message,true)}
+  else if(msg.t==="wishError"){
+    if(wishOpen)showWishHint(msg.message);
+    else showBanner(msg.message,true);
+  }
   else if(msg.t==="throw"){animateThrow(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
   else if(msg.t==="error"){showBanner(msg.message,true);render()}
@@ -3942,12 +4117,14 @@ function guestOnData(msg){
     renderRecoveryBox();
   }
   else if(msg.t==="replaced"){
+    leaveVoice(true);
     stopGuestReconnect();
     roomEnded=true;setConn(false,"已在其他分頁回到座位");
     showBanner(msg.message||"你已在其他分頁回到座位，本頁停止重連。",true);
     render();
   }
   else if(msg.t==="roomEnded"){
+    leaveVoice(true);
     stopGuestReconnect();
     if(guestSession)clearGuestSession(guestSession.code,true);
     roomEnded=true;setConn(false,"房間已結束");
@@ -3956,6 +4133,7 @@ function guestOnData(msg){
     render();
   }
   else if(msg.t==="kicked"){
+    leaveVoice(true);
     stopGuestReconnect();
     if(guestSession)clearGuestSession(guestSession.code,true);
     roomEnded=true;setConn(false,"已被房主移出房間");
@@ -4345,6 +4523,822 @@ function showChatHint(msg){
   if(msg)chatHintTimer=setTimeout(function(){hint.textContent=""},3500);
 }
 
+
+/* ================= Wish pool （許願池） =================
+   A small suggestion box in the top bar. Host-authoritative like chat:
+   guests/spectators send {t:"wish",text}, the host validates (length,
+   rate limit, sender name from the seat — never from the client),
+   appends, persists to the host browser's localStorage, and syncs the
+   whole list {t:"wishList"} to everyone, so the whole table sees every
+   wish and the host keeps them across rooms and refreshes. Solo mode
+   runs through the same host path and saves to the same local pool.
+   Guests never write the synced list into their own localStorage, so a
+   guest who later hosts still sees only their own pool. Only the host
+   can delete a wish or mark it done; that is enforced here, not just
+   hidden in the UI (there is no guest message for it at all).
+   All wish text renders with textContent, never innerHTML. */
+var WISH_MAX_LEN=200, WISH_MAX_ITEMS=200, WISH_KEY="poker_wish_pool_v1";
+function cleanWishText(raw){
+  if(typeof raw!=="string")return "";
+  return raw.replace(/[\u0000-\u001F\u007F]/g," ").trim();
+}
+function sanitizeWishItem(raw){
+  if(!raw||typeof raw!=="object")return null;
+  var text=cleanWishText(raw.text);
+  if(!text||Array.from(text).length>WISH_MAX_LEN)return null;
+  var ts=Number(raw.ts);
+  if(!isFinite(ts)||ts<=0)ts=Date.now();
+  return{
+    id:(typeof raw.id==="string"&&raw.id)?raw.id.slice(0,64)
+      :"w"+ts.toString(36)+Math.random().toString(36).slice(2,8),
+    authorId:(typeof raw.authorId==="string")?raw.authorId.slice(0,64):"",
+    name:(typeof raw.name==="string"&&raw.name.trim())
+      ?raw.name.replace(/[\u0000-\u001F\u007F]/g," ").trim().slice(0,24):"玩家",
+    text:text,ts:ts,done:!!raw.done};
+}
+function sanitizeWishList(raw){
+  if(!Array.isArray(raw))return [];
+  var out=[],seen={};
+  raw.forEach(function(item){
+    var w=sanitizeWishItem(item);
+    if(w&&!seen[w.id]){seen[w.id]=1;out.push(w)}
+  });
+  out.sort(function(a,b){return a.ts-b.ts});
+  if(out.length>WISH_MAX_ITEMS)out=out.slice(out.length-WISH_MAX_ITEMS);
+  return out;
+}
+function loadWishPoolLocal(){
+  try{
+    var raw=localStorage.getItem(WISH_KEY);
+    return raw?sanitizeWishList(JSON.parse(raw)):[];
+  }catch(e){return []}
+}
+function saveWishPoolLocal(){
+  if(role!=="host")return; /* guests must not persist the host's pool */
+  try{localStorage.setItem(WISH_KEY,JSON.stringify(wishListData))}catch(e){}
+}
+function wishTimeText(ts){
+  var d=new Date(ts||Date.now());
+  function pad(n){return (n<10?"0":"")+n}
+  return (d.getMonth()+1)+"/"+d.getDate()+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function updateWishBadge(){
+  var b=$("wishBadge");
+  if(!b)return;
+  b.textContent=wishUnread>0?(wishUnread>99?"99+":String(wishUnread)):"";
+  b.classList.toggle("hidden",wishUnread<=0);
+}
+function showWishHint(msg){
+  var hint=$("wishHint");
+  if(!hint)return;
+  hint.textContent=msg||"";
+  clearTimeout(wishHintTimer);
+  if(msg)wishHintTimer=setTimeout(function(){hint.textContent=""},4000);
+}
+function renderWishList(){
+  var list=$("wishList");
+  if(!list)return;
+  $("wishCount").textContent=wishListData.length+" 則";
+  $("wishSub").textContent=role==="host"
+    ?(soloMode
+      ?"留言存在這台裝置，下次打開還在；你可以刪除或標記「已完成」。"
+      :"你是房主：看得到每一則留言，可刪除或標記「已完成」；留言存在你的瀏覽器，下次開房還在。")
+    :"有想法就丟進來，房主看得到每一則留言，大家也都看得到。";
+  list.textContent="";
+  if(!wishListData.length){
+    var empty=document.createElement("div");
+    empty.className="wish-empty";
+    empty.textContent="還沒有留言，來許第一個願吧";
+    list.appendChild(empty);
+    return;
+  }
+  /* newest first: the host sees the latest wish at the top */
+  wishListData.slice().reverse().forEach(function(w){
+    var item=document.createElement("div");
+    item.className="wish-item"+(w.done?" done":"");
+    var meta=document.createElement("div");
+    meta.className="wish-item-meta";
+    var nameEl=document.createElement("b");
+    nameEl.textContent=w.name+(w.authorId&&w.authorId===myPlayerId?"（你）":"");
+    meta.appendChild(nameEl);
+    meta.appendChild(document.createTextNode(wishTimeText(w.ts)));
+    if(w.done){
+      var badge=document.createElement("span");
+      badge.className="wish-done-badge";
+      badge.textContent="已完成";
+      meta.appendChild(badge);
+    }
+    var body=document.createElement("div");
+    body.className="wish-item-text";
+    body.textContent=w.text;
+    item.appendChild(meta);
+    item.appendChild(body);
+    if(role==="host"){
+      var actions=document.createElement("div");
+      actions.className="wish-item-actions";
+      var doneBtn=document.createElement("button");
+      doneBtn.textContent=w.done?"↩ 取消完成":"✓ 標記已完成";
+      doneBtn.dataset.wishDone=w.id;
+      var delBtn=document.createElement("button");
+      delBtn.className="danger";
+      delBtn.textContent="🗑 刪除";
+      delBtn.dataset.wishDelete=w.id;
+      actions.appendChild(doneBtn);
+      actions.appendChild(delBtn);
+      item.appendChild(actions);
+    }
+    list.appendChild(item);
+  });
+}
+/* Replace the displayed list with a synced/stored one. The first list
+   after entering a room is the baseline (history, no badge); after
+   that, wishes from other people arriving while the panel is closed
+   count toward the badge. */
+function applyWishList(raw){
+  var next=sanitizeWishList(raw);
+  if(wishBaselineDone&&!wishOpen){
+    next.forEach(function(w){
+      if(!wishKnown[w.id]&&w.authorId!==myPlayerId)wishUnread++;
+    });
+  }
+  wishKnown={};
+  next.forEach(function(w){wishKnown[w.id]=1});
+  wishListData=next;
+  wishBaselineDone=true;
+  renderWishList();
+  updateWishBadge();
+}
+function sendWishListTo(conn){
+  if(!conn)return;
+  try{conn.send({t:"wishList",wishes:wishListData})}catch(e){}
+}
+function broadcastWishList(){
+  if(role==="host"&&H){
+    H.players.concat(H.spectators).forEach(function(x){
+      if(x.conn&&x.connected)sendWishListTo(x.conn);
+    });
+  }
+  applyWishList(wishListData);
+}
+function hostAddWish(sender,rawText){
+  if(!sender||sender.isBot)return "無法送出留言";
+  var text=cleanWishText(rawText);
+  if(!text)return "先寫一點內容再送出";
+  if(Array.from(text).length>WISH_MAX_LEN)
+    return "留言最多 "+WISH_MAX_LEN+" 字，請縮短一點";
+  var now=Date.now();
+  sender._wishTimes=(sender._wishTimes||[]).filter(function(t){return now-t<60000});
+  if(sender._wishTimes.length>=5)return "留言送太快了，請稍等一下再送";
+  sender._wishTimes.push(now);
+  wishListData.push({
+    id:"w"+now.toString(36)+Math.random().toString(36).slice(2,9),
+    authorId:sender.id,name:sender.name,text:text,ts:now,done:false});
+  while(wishListData.length>WISH_MAX_ITEMS){
+    var drop=wishListData.findIndex(function(w){return w.done});
+    wishListData.splice(drop>=0?drop:0,1);
+  }
+  saveWishPoolLocal();
+  broadcastWishList();
+  return null;
+}
+function hostManageWish(id,action){
+  if(role!=="host")return;
+  var idx=wishListData.findIndex(function(w){return w.id===id});
+  if(idx<0)return;
+  if(action==="delete")wishListData.splice(idx,1);
+  else if(action==="done")wishListData[idx].done=!wishListData[idx].done;
+  else return;
+  saveWishPoolLocal();
+  broadcastWishList();
+}
+function sendWishText(raw){
+  var text=cleanWishText(raw);
+  if(!text){showWishHint("先寫一點內容再送出");return false}
+  if(Array.from(text).length>WISH_MAX_LEN){
+    showWishHint("留言最多 "+WISH_MAX_LEN+" 字，請縮短一點");return false}
+  if(!role){showWishHint("先建立或加入房間，進房後就能留言");return false}
+  if(roomEnded){showWishHint("房間已結束，無法再留言");return false}
+  if(wishCooldown){showWishHint("送太快了，稍等一下");return false}
+  if(role==="host"){
+    var err=hostAddWish(hPlayer(myPlayerId)||hSpectator(myPlayerId),text);
+    if(err){showWishHint(err);return false}
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"wish",text:text});
+  }else{
+    showWishHint("尚未連線到房主，留言送不出去");
+    return false;
+  }
+  wishCooldown=true;
+  setTimeout(function(){wishCooldown=false},1500);
+  showWishHint("已送出，房主看得到這則留言");
+  return true;
+}
+function positionWishPanel(){
+  var btn=$("wishBtn"),panel=$("wishPanel");
+  if(!btn||!panel||panel.classList.contains("hidden"))return;
+  var r=btn.getBoundingClientRect();
+  var w=Math.min(340,window.innerWidth-24);
+  var left=Math.min(Math.max(12,r.right-w),window.innerWidth-w-12);
+  panel.style.left=Math.max(12,left)+"px";
+  panel.style.top=(r.bottom+8)+"px";
+  panel.style.maxHeight=Math.max(260,Math.min(520,
+    window.innerHeight-r.bottom-20))+"px";
+}
+function setWishOpen(open){
+  wishOpen=!!open;
+  $("wishPanel").classList.toggle("hidden",!wishOpen);
+  $("wishBtn").setAttribute("aria-expanded",String(wishOpen));
+  if(wishOpen){
+    setVoiceOpen(false);
+    wishUnread=0;
+    updateWishBadge();
+    setChatCollapsed(true); /* the two docks never cover each other */
+    renderWishList();
+    positionWishPanel();
+    if(window.matchMedia&&window.matchMedia("(min-width:901px)").matches)
+      setTimeout(function(){$("wishInput").focus({preventScroll:true})},50);
+  }
+}
+function initWishPoolForEnter(){
+  wishOpen=false;wishUnread=0;wishKnown={};wishBaselineDone=false;
+  wishCooldown=false;
+  $("wishPanel").classList.add("hidden");
+  $("wishBtn").setAttribute("aria-expanded","false");
+  $("wishInput").value="";
+  $("wishChar").textContent="0 / "+WISH_MAX_LEN;
+  showWishHint("");
+  if(role==="host"){
+    /* host/solo: my own saved pool, shown immediately and synced to
+       each guest as they join */
+    applyWishList(loadWishPoolLocal());
+  }else{
+    /* guest: wait for the host's sync (sent right after welcome) */
+    wishListData=[];
+    renderWishList();
+    updateWishBadge();
+  }
+}
+function resetWishPool(){
+  wishOpen=false;wishUnread=0;wishKnown={};wishBaselineDone=false;
+  wishListData=[];wishCooldown=false;
+  $("wishPanel").classList.add("hidden");
+  $("wishBtn").setAttribute("aria-expanded","false");
+  $("wishInput").value="";
+  $("wishChar").textContent="0 / "+WISH_MAX_LEN;
+  showWishHint("");
+  renderWishList();
+  updateWishBadge();
+}
+
+/* ================= Voice chat （語音通話） =================
+   Mesh audio over the existing PeerJS peers: everyone who joins voice
+   calls everyone else in voice directly (no audio through the host,
+   nothing recorded or stored). The host only coordinates the roster:
+   clients send {t:"voiceJoin",peerId} over their data connection, the
+   host validates the sender from the seat and broadcasts
+   {t:"voiceRoster"}; speaking state is detected locally with a
+   WebAudio analyser on my own mic and relayed by the host as
+   {t:"voiceSpeaking"} so even people not in voice see who is talking.
+   Privacy: the mic is only requested when the player taps
+   「🎤 加入語音」; leaving voice stops the mic tracks. Incoming calls
+   are only answered when the caller's peer id matches the host's
+   roster, so knowing the room code alone cannot inject audio. */
+var VOICE_MAX_MEMBERS=12;
+function voiceMember(id){
+  return voiceRoster.find(function(m){return m.playerId===id})||null;
+}
+function hostVoiceRosterList(){
+  if(!H)return [];
+  return H.players.concat(H.spectators)
+    .filter(function(x){return x.voicePeerId&&x.connected&&!x.isBot})
+    .map(function(x){return{playerId:x.id,name:x.name,
+      peerId:x.voicePeerId,muted:!!x.voiceMuted}});
+}
+function sendVoiceRosterTo(conn){
+  if(role!=="host"||!conn)return;
+  try{conn.send({t:"voiceRoster",members:hostVoiceRosterList()})}catch(e){}
+}
+function broadcastVoiceRoster(){
+  if(role!=="host"||!H)return;
+  var list=hostVoiceRosterList();
+  H.players.concat(H.spectators).forEach(function(x){
+    if(x.conn&&x.connected){
+      try{x.conn.send({t:"voiceRoster",members:list})}catch(e){}
+    }
+  });
+  applyVoiceRoster(list);
+}
+function clearHostVoicePresence(rec){
+  if(!rec||!rec.voicePeerId)return false;
+  rec.voicePeerId=null;rec.voiceMuted=false;rec.voiceSpeaking=false;
+  return true;
+}
+function hostVoiceMessage(sender,msg){
+  if(!sender||sender.isBot||!H)return;
+  if(msg.t==="voiceJoin"){
+    var peerId=(typeof msg.peerId==="string")?msg.peerId:"";
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(peerId))return;
+    var already=hostVoiceRosterList().some(function(m){
+      return m.playerId===sender.id});
+    if(!already&&hostVoiceRosterList().length>=VOICE_MAX_MEMBERS){
+      if(sender.conn){try{sender.conn.send({t:"voiceError",
+        message:"語音人數已滿（最多 "+VOICE_MAX_MEMBERS+" 人），先等有人離開語音再加入。遊戲不受影響。"})}catch(e){}}
+      return;
+    }
+    sender.voicePeerId=peerId;
+    sender.voiceMuted=!!msg.muted;
+    sender.voiceSpeaking=false;
+    broadcastVoiceRoster();
+  }else if(msg.t==="voiceLeave"){
+    if(clearHostVoicePresence(sender))broadcastVoiceRoster();
+  }else if(msg.t==="voiceMute"){
+    if(!sender.voicePeerId)return;
+    sender.voiceMuted=!!msg.muted;
+    if(sender.voiceMuted)sender.voiceSpeaking=false;
+    broadcastVoiceRoster();
+  }else if(msg.t==="voiceSpeaking"){
+    if(!sender.voicePeerId)return;
+    var now=Date.now();
+    if(sender._voiceSpeakAt&&now-sender._voiceSpeakAt<200)return;
+    sender._voiceSpeakAt=now;
+    var speaking=!!msg.speaking&&!sender.voiceMuted;
+    sender.voiceSpeaking=speaking;
+    H.players.concat(H.spectators).forEach(function(x){
+      if(x.conn&&x.connected){
+        try{x.conn.send({t:"voiceSpeaking",playerId:sender.id,
+          speaking:speaking})}catch(e){}
+      }
+    });
+    setVoiceSpeaking(sender.id,speaking);
+  }
+}
+function sanitizeVoiceRoster(raw){
+  if(!Array.isArray(raw))return [];
+  var out=[],seen={};
+  raw.forEach(function(m){
+    if(!m||typeof m.playerId!=="string"||typeof m.peerId!=="string")return;
+    if(seen[m.playerId])return;
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(m.peerId))return;
+    seen[m.playerId]=1;
+    out.push({playerId:m.playerId.slice(0,64),
+      name:(typeof m.name==="string"&&m.name.trim())
+        ?m.name.replace(/[\u0000-\u001F\u007F]/g," ").trim().slice(0,24):"玩家",
+      peerId:m.peerId,muted:!!m.muted});
+  });
+  return out.slice(0,VOICE_MAX_MEMBERS+4);
+}
+function applyVoiceRoster(raw){
+  voiceRoster=sanitizeVoiceRoster(raw);
+  Object.keys(voiceSpeaking).forEach(function(id){
+    var m=voiceMember(id);
+    if(!m||m.muted)delete voiceSpeaking[id];
+  });
+  updateVoiceUi();
+  syncVoiceCalls();
+  checkPendingVoiceCalls();
+  if(view)render(); /* seat mic icons */
+}
+function setVoiceSpeaking(id,speaking){
+  if(!id)return;
+  var m=voiceMember(id);
+  speaking=!!speaking&&!!m&&!m.muted;
+  if(!!voiceSpeaking[id]===speaking&&id!==myPlayerId)return;
+  if(speaking)voiceSpeaking[id]=true;else delete voiceSpeaking[id];
+  var seat=document.querySelector('.seat[data-player-id="'+
+    (window.CSS&&window.CSS.escape?window.CSS.escape(id):id)+'"]');
+  if(seat)seat.classList.toggle("voice-speaking",speaking);
+  var ico=document.querySelector('[data-voice-ico="'+
+    (window.CSS&&window.CSS.escape?window.CSS.escape(id):id)+'"]');
+  if(ico)ico.classList.toggle("speaking",speaking);
+  if(id===myPlayerId)
+    $("voiceBtn").classList.toggle("speaking",speaking&&voiceJoined&&!voiceMuted);
+  renderVoiceMembers();
+}
+/* ---- mesh calls ---- */
+var voiceCallRetries={};
+function syncVoiceCalls(){
+  if(!voiceJoined||!voiceStream||!peer||!peer.id)return;
+  var others=voiceRoster.filter(function(m){return m.playerId!==myPlayerId});
+  Object.keys(voiceCalls).forEach(function(id){
+    var m=voiceMember(id);
+    if(!m||m.peerId!==voiceCalls[id].peerId)closeVoiceCall(id);
+  });
+  others.forEach(function(m){
+    if(voiceCalls[m.playerId])return;
+    /* deterministic caller (smaller playerId calls) avoids glare */
+    if(String(myPlayerId)<String(m.playerId))callVoicePeer(m);
+  });
+}
+function callVoicePeer(member){
+  if(!peer||!voiceStream)return;
+  var call=null;
+  try{
+    call=peer.call(member.peerId,voiceStream,
+      {metadata:{playerId:myPlayerId,voice:true}});
+  }catch(e){call=null}
+  if(!call){voiceCallFailed(member);return}
+  registerVoiceCall(member.playerId,call);
+}
+function registerVoiceCall(playerId,call){
+  if(voiceCalls[playerId]&&voiceCalls[playerId].call!==call)
+    closeVoiceCall(playerId);
+  var entry={call:call,peerId:call.peer,audio:null,gotStream:false};
+  voiceCalls[playerId]=entry;
+  call.on("stream",function(stream){
+    if(voiceCalls[playerId]!==entry)return;
+    entry.gotStream=true;
+    voiceCallRetries[playerId]=0;
+    attachRemoteAudio(playerId,entry,stream);
+  });
+  call.on("close",function(){
+    if(voiceCalls[playerId]!==entry)return;
+    cleanupVoiceCall(playerId,entry);
+    maybeRetryVoiceCall(playerId,entry);
+  });
+  call.on("error",function(){
+    if(voiceCalls[playerId]!==entry)return;
+    cleanupVoiceCall(playerId,entry);
+    voiceCallFailed(voiceMember(playerId));
+    maybeRetryVoiceCall(playerId,entry);
+  });
+  var pc=call.peerConnection;
+  if(pc&&pc.addEventListener){
+    pc.addEventListener("iceconnectionstatechange",function(){
+      if(voiceCalls[playerId]!==entry)return;
+      if(pc.iceConnectionState==="failed"){
+        voiceCallFailed(voiceMember(playerId));
+        closeVoiceCall(playerId);
+        maybeRetryVoiceCall(playerId,entry);
+      }
+    });
+  }
+}
+function attachRemoteAudio(playerId,entry,stream){
+  if(entry.audio){entry.audio.srcObject=stream}
+  else{
+    var audio=document.createElement("audio");
+    audio.autoplay=true;
+    audio.playsInline=true;
+    audio.srcObject=stream;
+    entry.audio=audio;
+    $("voiceAudios").appendChild(audio);
+  }
+  var pr=entry.audio.play();
+  if(pr&&pr.catch)pr.catch(function(){
+    voiceStatusMsg="有人在語音中，但瀏覽器擋住自動播放：點一下畫面任意處開啟語音聲音。";
+    updateVoiceUi();
+  });
+}
+function cleanupVoiceCall(playerId,entry){
+  if(entry.audio){
+    try{entry.audio.pause();entry.audio.srcObject=null}catch(e){}
+    if(entry.audio.parentNode)entry.audio.parentNode.removeChild(entry.audio);
+    entry.audio=null;
+  }
+  if(voiceCalls[playerId]===entry)delete voiceCalls[playerId];
+}
+function closeVoiceCall(playerId){
+  var entry=voiceCalls[playerId];
+  if(!entry)return;
+  cleanupVoiceCall(playerId,entry);
+  try{entry.call.close()}catch(e){}
+}
+function closeAllVoiceCalls(){
+  Object.keys(voiceCalls).forEach(closeVoiceCall);
+  voicePendingCalls.forEach(function(p){try{p.call.close()}catch(e){}});
+  voicePendingCalls=[];
+  voiceCallRetries={};
+}
+function maybeRetryVoiceCall(playerId,entry){
+  if(!voiceJoined||!voiceStream)return;
+  var member=voiceMember(playerId);
+  if(!member||member.peerId!==entry.peerId)return;
+  if(!(String(myPlayerId)<String(playerId)))return; /* they re-call me */
+  var n=(voiceCallRetries[playerId]||0)+1;
+  voiceCallRetries[playerId]=n;
+  if(n>3)return;
+  setTimeout(function(){
+    if(voiceJoined&&voiceStream&&!voiceCalls[playerId]&&voiceMember(playerId))
+      callVoicePeer(voiceMember(playerId));
+  },2000);
+}
+function voiceCallFailed(member){
+  if(!member)return;
+  voiceStatusMsg="與 "+member.name+" 的語音連線失敗（網路可能擋住 WebRTC），遊戲不受影響，可離開語音再重新加入試試。";
+  updateVoiceUi();
+}
+function attachVoiceCallHandler(thisPeer){
+  thisPeer.on("call",function(call){
+    if(peer!==thisPeer){try{call.close()}catch(e){}return}
+    var meta=call.metadata||{};
+    if(!meta.voice||typeof meta.playerId!=="string"){
+      try{call.close()}catch(e){}
+      return;
+    }
+    if(!tryAnswerVoiceCall(call)){
+      /* roster may not have arrived yet: hold briefly, then re-check */
+      voicePendingCalls.push({call:call,at:Date.now()});
+      setTimeout(checkPendingVoiceCalls,6000);
+    }
+  });
+}
+function tryAnswerVoiceCall(call){
+  var meta=call.metadata||{};
+  var member=voiceMember(meta.playerId);
+  if(!voiceJoined||!voiceStream||!member||member.peerId!==call.peer)
+    return false;
+  try{call.answer(voiceStream)}catch(e){return false}
+  registerVoiceCall(member.playerId,call);
+  return true;
+}
+function checkPendingVoiceCalls(){
+  var now=Date.now(),keep=[];
+  voicePendingCalls.forEach(function(p){
+    if(tryAnswerVoiceCall(p.call))return;
+    if(now-p.at>6000||!voiceJoined){try{p.call.close()}catch(e){}}
+    else keep.push(p);
+  });
+  voicePendingCalls=keep;
+}
+/* ---- join / mute / leave ---- */
+function sendVoiceJoinToHost(){
+  if(role==="host"){
+    var me=hPlayer(myPlayerId)||hSpectator(myPlayerId);
+    if(me&&peer&&peer.id){
+      me.voicePeerId=peer.id;
+      me.voiceMuted=voiceMuted;
+      me.voiceSpeaking=false;
+      broadcastVoiceRoster();
+    }
+  }else if(hostConn&&hostConn.open&&peer&&peer.id){
+    hostConn.send({t:"voiceJoin",peerId:peer.id,muted:voiceMuted});
+  }
+}
+function voiceErrorText(err){
+  var name=err&&err.name;
+  if(name==="NotAllowedError"||name==="SecurityError")
+    return "麥克風權限被瀏覽器擋住了，所以還沒加入語音。請點網址列旁的鎖頭／網站設定，把「麥克風」改成允許，再按一次「加入語音」。遊戲照常進行。";
+  if(name==="NotFoundError"||name==="OverconstrainedError")
+    return "找不到可用的麥克風，所以還沒加入語音。請確認裝置有麥克風並已插好，再按一次「加入語音」。遊戲照常進行。";
+  if(name==="NotReadableError"||name==="AbortError")
+    return "麥克風正被其他程式占用或讀取失敗，所以還沒加入語音。請關閉其他通話軟體後再試。遊戲照常進行。";
+  return "無法開啟麥克風（"+(name||"未知錯誤")+"），還沒加入語音。遊戲照常進行。";
+}
+function joinVoice(){
+  if(soloMode){
+    showBanner("單機模式沒有語音對象：建立線上房間、朋友加入後，就能用語音對話。",true);
+    return;
+  }
+  if(voiceJoined||voiceJoining)return;
+  if(!role||roomEnded){
+    showBanner("先建立或加入房間，進房後就能加入語音。",true);
+    return;
+  }
+  if(!peer||!peer.id){
+    showBanner("連線尚未就緒，等連上房間後再加入語音。",true);
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    voiceStatusMsg="這個瀏覽器不支援麥克風，或目前不是安全連線（語音需要 HTTPS 網址），所以無法加入語音。遊戲照常進行。";
+    setVoiceOpen(true);
+    updateVoiceUi();
+    return;
+  }
+  voiceJoining=true;
+  voiceStatusMsg="正在請求麥克風權限…";
+  updateVoiceUi();
+  navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
+    video:false
+  }).then(function(stream){
+    voiceJoining=false;
+    if(!role||roomEnded||soloMode){
+      stream.getTracks().forEach(function(t){t.stop()});
+      updateVoiceUi();
+      return;
+    }
+    voiceStream=stream;
+    voiceJoined=true;
+    voiceMuted=false;
+    voiceStatusMsg="";
+    stream.getAudioTracks().forEach(function(track){
+      track.addEventListener("ended",function(){
+        if(voiceStream!==stream)return;
+        leaveVoice(true);
+        showBanner("麥克風已中斷，已離開語音。遊戲不受影響。",true);
+      });
+    });
+    startVoiceAnalyser();
+    sendVoiceJoinToHost();
+    syncVoiceCalls();
+    duckMusicForVoice();
+    updateVoiceUi();
+    showBanner("已加入語音：麥克風開啟中，語音裡的人都聽得到你。按頂欄「🔇 靜音」可隨時靜音。");
+  }).catch(function(err){
+    voiceJoining=false;
+    voiceStatusMsg=voiceErrorText(err);
+    setVoiceOpen(true);
+    updateVoiceUi();
+  });
+}
+function toggleVoiceMute(){
+  if(!voiceJoined||!voiceStream)return;
+  voiceMuted=!voiceMuted;
+  voiceStream.getAudioTracks().forEach(function(t){t.enabled=!voiceMuted});
+  if(voiceMuted)setLocalVoiceSpeaking(false);
+  if(role==="host"){
+    var me=hPlayer(myPlayerId)||hSpectator(myPlayerId);
+    if(me){me.voiceMuted=voiceMuted;me.voiceSpeaking=false;
+      broadcastVoiceRoster()}
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"voiceMute",muted:voiceMuted});
+  }
+  var mine=voiceMember(myPlayerId);
+  if(mine)mine.muted=voiceMuted;
+  updateVoiceUi();
+  if(view)render();
+}
+function leaveVoice(silent){
+  var wasJoined=voiceJoined||!!voiceStream;
+  if(voiceJoined){
+    if(role==="host"){
+      var me=H?(hPlayer(myPlayerId)||hSpectator(myPlayerId)):null;
+      if(me&&clearHostVoicePresence(me))broadcastVoiceRoster();
+    }else if(hostConn&&hostConn.open){
+      try{hostConn.send({t:"voiceLeave"})}catch(e){}
+    }
+  }
+  closeAllVoiceCalls();
+  stopVoiceAnalyser();
+  if(voiceStream){
+    voiceStream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
+    voiceStream=null;
+  }
+  voiceJoined=false;
+  voiceJoining=false;
+  voiceMuted=false;
+  voiceLocalSpeaking=false;
+  delete voiceSpeaking[myPlayerId];
+  voiceRoster=voiceRoster.filter(function(m){return m.playerId!==myPlayerId});
+  if(wasJoined)voiceStatusMsg="";
+  duckMusicForVoice();
+  updateVoiceUi();
+  if(view)render();
+  if(wasJoined&&!silent)showBanner("已離開語音，麥克風已關閉。");
+}
+function duckMusicForVoice(){
+  try{applyMusicGain(0.15)}catch(e){}
+  try{applyYtVolume()}catch(e){}
+}
+/* ---- speaking detection (own mic analyser) ---- */
+function startVoiceAnalyser(){
+  stopVoiceAnalyser();
+  var ctx=ensureAudioCtx();
+  if(!ctx||!voiceStream)return;
+  try{
+    var source=ctx.createMediaStreamSource(voiceStream);
+    var analyser=ctx.createAnalyser();
+    analyser.fftSize=512;
+    source.connect(analyser);
+    voiceAnalyser={source:source,analyser:analyser,
+      data:new Float32Array(analyser.fftSize)};
+  }catch(e){voiceAnalyser=null;return}
+  voiceAnalyserTimer=setInterval(function(){
+    if(!voiceAnalyser||!voiceJoined)return;
+    if(voiceMuted){setLocalVoiceSpeaking(false);return}
+    var a=voiceAnalyser;
+    a.analyser.getFloatTimeDomainData(a.data);
+    var sum=0;
+    for(var i=0;i<a.data.length;i++)sum+=a.data[i]*a.data[i];
+    var rms=Math.sqrt(sum/a.data.length);
+    var now=Date.now();
+    if(rms>0.04)voiceSpeakingHoldUntil=now+700;
+    setLocalVoiceSpeaking(now<voiceSpeakingHoldUntil);
+  },120);
+}
+function stopVoiceAnalyser(){
+  if(voiceAnalyserTimer)clearInterval(voiceAnalyserTimer);
+  voiceAnalyserTimer=null;
+  if(voiceAnalyser){
+    try{voiceAnalyser.source.disconnect()}catch(e){}
+    voiceAnalyser=null;
+  }
+}
+function setLocalVoiceSpeaking(speaking){
+  speaking=!!speaking&&voiceJoined&&!voiceMuted;
+  if(speaking===voiceLocalSpeaking)return;
+  voiceLocalSpeaking=speaking;
+  setVoiceSpeaking(myPlayerId,speaking);
+  if(role==="host"){
+    var me=H?(hPlayer(myPlayerId)||hSpectator(myPlayerId)):null;
+    if(me&&me.voicePeerId){
+      me.voiceSpeaking=speaking;
+      H.players.concat(H.spectators).forEach(function(x){
+        if(x.conn&&x.connected){
+          try{x.conn.send({t:"voiceSpeaking",playerId:myPlayerId,
+            speaking:speaking})}catch(e){}
+        }
+      });
+    }
+  }else if(hostConn&&hostConn.open){
+    try{hostConn.send({t:"voiceSpeaking",speaking:speaking})}catch(e){}
+  }
+}
+/* ---- voice UI ---- */
+function renderVoiceMembers(){
+  var box=$("voiceMembers");
+  if(!box)return;
+  box.textContent="";
+  if(!voiceRoster.length){
+    var empty=document.createElement("div");
+    empty.className="voice-empty";
+    empty.textContent="還沒有人在語音裡";
+    box.appendChild(empty);
+    return;
+  }
+  voiceRoster.forEach(function(m){
+    var row=document.createElement("div");
+    var speaking=!!voiceSpeaking[m.playerId]&&!m.muted;
+    row.className="voice-member"+(speaking?" speaking":"");
+    var ico=document.createElement("span");
+    ico.textContent=m.muted?"🔇":"🎤";
+    var name=document.createElement("span");
+    name.className="vm-name";
+    name.textContent=m.name+(m.playerId===myPlayerId?"（你）":"");
+    var state=document.createElement("span");
+    state.className="vm-state";
+    state.textContent=m.muted?"已靜音":(speaking?"說話中…":"語音中");
+    row.appendChild(ico);
+    row.appendChild(name);
+    row.appendChild(state);
+    box.appendChild(row);
+  });
+}
+function updateVoiceUi(){
+  var btn=$("voiceBtn");
+  if(!btn)return;
+  btn.classList.toggle("hidden",!!soloMode);
+  $("voiceMuteBtn").classList.toggle("hidden",!voiceJoined||!!soloMode);
+  btn.disabled=voiceJoining;
+  var count=voiceRoster.length;
+  if(voiceJoining)btn.textContent="🎤 連線中…";
+  else if(voiceJoined)
+    btn.textContent=(voiceMuted?"🔇 語音靜音中":"🎤 語音中")+
+      (count>1?"（"+count+" 人）":"");
+  else btn.textContent="🎤 加入語音"+(count?"（"+count+" 人在語音）":"");
+  btn.classList.toggle("in-voice",voiceJoined&&!voiceMuted);
+  btn.classList.toggle("muted",voiceJoined&&voiceMuted);
+  btn.classList.toggle("speaking",
+    voiceJoined&&!voiceMuted&&voiceLocalSpeaking);
+  $("voiceMuteBtn").textContent=voiceMuted?"🎤 取消靜音":"🔇 靜音";
+  $("voiceMuteBtn2").textContent=voiceMuted?"🎤 取消靜音":"🔇 靜音";
+  $("voiceJoinBtn").classList.toggle("hidden",voiceJoined);
+  $("voiceJoinBtn").disabled=voiceJoining;
+  $("voiceJoinBtn").textContent=voiceJoining?"🎤 連線中…":"🎤 加入語音";
+  $("voiceMuteBtn2").classList.toggle("hidden",!voiceJoined);
+  $("voiceLeaveBtn").classList.toggle("hidden",!voiceJoined);
+  var status=$("voiceStatus");
+  if(voiceStatusMsg)status.textContent=voiceStatusMsg;
+  else if(voiceJoined)
+    status.textContent=voiceMuted
+      ?"你已加入語音，目前靜音中（別人聽不到你，你聽得到別人）。"
+      :"你已加入語音，麥克風開啟中，語音裡的人都聽得到你。";
+  else if(count)
+    status.textContent="有 "+count+" 人在語音裡。按「加入語音」才會請求麥克風權限。";
+  else status.textContent="還沒加入語音，麥克風不會開啟。按「加入語音」才會請求權限。";
+  renderVoiceMembers();
+}
+function positionVoicePanel(){
+  var btn=$("voiceBtn"),panel=$("voicePanel");
+  if(!btn||!panel||panel.classList.contains("hidden"))return;
+  var r=btn.getBoundingClientRect();
+  var w=Math.min(320,window.innerWidth-24);
+  var left=Math.min(Math.max(12,r.right-w),window.innerWidth-w-12);
+  panel.style.left=Math.max(12,left)+"px";
+  panel.style.top=(r.bottom+8)+"px";
+  panel.style.maxHeight=Math.max(240,Math.min(460,
+    window.innerHeight-r.bottom-20))+"px";
+}
+function setVoiceOpen(open){
+  voiceOpen=!!open;
+  $("voicePanel").classList.toggle("hidden",!voiceOpen);
+  $("voiceBtn").setAttribute("aria-expanded",String(voiceOpen));
+  if(voiceOpen){
+    setWishOpen(false);
+    setChatCollapsed(true);
+    updateVoiceUi();
+    positionVoicePanel();
+  }
+}
+function initVoiceForEnter(){
+  voiceOpen=false;
+  voiceRoster=[];
+  voiceSpeaking={};
+  voiceStatusMsg="";
+  $("voicePanel").classList.add("hidden");
+  $("voiceBtn").setAttribute("aria-expanded","false");
+  updateVoiceUi();
+}
 
 /* ================= Current hand label ================= */
 function holeDescription(hole){
@@ -5007,7 +6001,7 @@ function musicTargetGain(){
   /* v11 gain was ~0.06 at the default volume: effectively inaudible.
      This curve gives ~0.26 at the 55% default, clearly audible under
      the compressor without covering the turn alert. */
-  return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.15:1);
+  return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.15:1)*(voiceJoined?0.25:1);
 }
 function isSynthPlaying(){
   return !!(musicOn&&musicTimer&&audioCtx&&audioCtx.state==="running"&&
@@ -5224,7 +6218,7 @@ var ytUserInteracted=false,ytNeedsTap=false;
 var ytProgrammaticPauseAt=0,ytLoadTimer=null,ytPlayCheckTimer=null,ytVolRamp=null;
 function ytIsPlaying(){return !!(ytReady&&ytState===1)}
 function ytTargetVolume(){
-  return Math.round(musicVol*100*(musicMode==="tension"?0.15:1));
+  return Math.round(musicVol*100*(musicMode==="tension"?0.15:1)*(voiceJoined?0.25:1));
 }
 function applyYtVolume(ramp){
   if(!ytReady||!ytPlayer||!ytPlayer.setVolume)return;
@@ -5859,13 +6853,18 @@ function render(){
         '<span class="turn-timer-sec">'+secs0+' 秒</span></div>';
     }
     var isWinner=view.winners.some(function(w){return w.id===p.id});
-    seatsHtml+='<div class="seat slot-'+slot+(equityIds[p.id]?" runout":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.sittingOut?" sitout":"")+
+    var vm=voiceMember(p.id);
+    var vSpeaking=!!(vm&&voiceSpeaking[p.id]&&!vm.muted);
+    seatsHtml+='<div class="seat slot-'+slot+(equityIds[p.id]?" runout":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.sittingOut?" sitout":"")+(vSpeaking?" voice-speaking":"")+
       (isWinner?" winner":"")+(p.folded&&!revealed?" folded":"")+
       (throwPick?" throw-target":"")+
       '" data-player-id="'+esc(p.id)+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">' +
       '<div class="cards">'+cardsHtml+'</div>'+
       '<div class="box"><div class="seat-head">'+avatarHtml(p)+
-      '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div></div>'+
+      '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
+      (vm?'<span class="voice-ico'+(vm.muted?" muted":"")+(vSpeaking?" speaking":"")+
+        '" data-voice-ico="'+esc(p.id)+'" title="'+(vm.muted?"語音已靜音":"語音中")+'">'+
+        (vm.muted?"🔇":"🎤")+"</span>":"")+'</div>'+
       '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
       handName+equityHtml+timerHtml+'<div class="badges-row">'+badges+'</div></div>'+
       (p.bet>0?'<div class="bet-stack" aria-label="下注 '+fmt(p.bet)+'">'+chipStackHtml(p.bet,2)+
@@ -6136,7 +7135,9 @@ function render(){
   $("spectatorList").innerHTML=specs.map(function(x){
     var rm=(role==="host"&&x.id!==myPlayerId)
       ?' <button class="mini-btn danger" data-remove-spec="'+esc(x.id)+'">移除</button>':"";
+    var svm=voiceMember(x.id);
     return '<span class="spec-name">👀 '+esc(x.name)+(x.id===myPlayerId?"（你）":"")+
+      (svm?(svm.muted?" 🔇":" 🎤"):"")+
       (x.connected?"":"（離線）")+rm+"</span>";
   }).join("");
   renderRecords(vst);
@@ -6355,6 +7356,7 @@ function fallbackCopy(text,done){
    host recovery save is cleared. A refresh or crash does neither, so
    the room can be restored with the same code. */
 function leaveToLobby(message){
+  leaveVoice(true);
   clearTimeout(autoJoinTimer);
   clearTimeout(leaveArmTimer);
   if(role==="host"&&!soloMode&&H){
@@ -6381,6 +7383,7 @@ function leaveToLobby(message){
   amSpectator=false;throwPick=null;settleSnapshot=null;
   $("throws").innerHTML="";
   resetChat();
+  resetWishPool();
   setChatCollapsed(true);
   closeSettlement();
   clearTimeout(botTimer);
@@ -6796,9 +7799,87 @@ $("chatInput").addEventListener("keydown",function(e){
 });
 $("chatHeadBtn").addEventListener("click",function(){setChatCollapsed(!chatCollapsed)});
 $("chatJumpBtn").addEventListener("click",function(){
+  setWishOpen(false);
+  setVoiceOpen(false);
   setChatCollapsed(false);
   if(window.matchMedia&&window.matchMedia("(min-width:901px)").matches)
     setTimeout(function(){$("chatInput").focus({preventScroll:true})},50);
+});
+
+/* wish pool events */
+function submitWishInput(){
+  var input=$("wishInput");
+  if(sendWishText(input.value)){
+    input.value="";
+    $("wishChar").textContent="0 / "+WISH_MAX_LEN;
+  }
+  input.focus();
+}
+$("wishBtn").addEventListener("click",function(){setWishOpen(!wishOpen)});
+$("wishCloseBtn").addEventListener("click",function(){setWishOpen(false)});
+$("wishSendBtn").addEventListener("click",submitWishInput);
+$("wishInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing){e.preventDefault();submitWishInput()}
+});
+$("wishInput").addEventListener("input",function(){
+  $("wishChar").textContent=Array.from(this.value).length+" / "+WISH_MAX_LEN;
+});
+$("wishList").addEventListener("click",function(e){
+  var doneBtn=e.target.closest("button[data-wish-done]");
+  if(doneBtn){hostManageWish(doneBtn.dataset.wishDone,"done");return}
+  var delBtn=e.target.closest("button[data-wish-delete]");
+  if(!delBtn)return;
+  /* two-step delete so a stray tap cannot erase someone's wish */
+  if(delBtn.dataset.armed==="1"){
+    hostManageWish(delBtn.dataset.wishDelete,"delete");
+    return;
+  }
+  delBtn.dataset.armed="1";
+  delBtn.textContent="確定刪除？再按一次";
+  setTimeout(function(){
+    if(delBtn.isConnected){
+      delBtn.dataset.armed="";delBtn.textContent="🗑 刪除";
+    }
+  },3000);
+});
+document.addEventListener("pointerdown",function(e){
+  if(!wishOpen)return;
+  if(e.target.closest&&
+     (e.target.closest("#wishPanel")||e.target.closest("#wishBtn")))return;
+  setWishOpen(false); /* tapping elsewhere closes it, tap still lands */
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&wishOpen)setWishOpen(false);
+});
+window.addEventListener("resize",function(){if(wishOpen)positionWishPanel()});
+
+/* voice events */
+$("voiceBtn").addEventListener("click",function(){
+  if(voiceJoined||voiceJoining)setVoiceOpen(!voiceOpen);
+  else joinVoice();
+});
+$("voiceJoinBtn").addEventListener("click",joinVoice);
+$("voiceMuteBtn").addEventListener("click",toggleVoiceMute);
+$("voiceMuteBtn2").addEventListener("click",toggleVoiceMute);
+$("voiceLeaveBtn").addEventListener("click",function(){leaveVoice(false)});
+$("voiceCloseBtn").addEventListener("click",function(){setVoiceOpen(false)});
+document.addEventListener("pointerdown",function(e){
+  /* retry remote audio playback inside any user tap */
+  Object.keys(voiceCalls).forEach(function(id){
+    var a=voiceCalls[id].audio;
+    if(a&&a.paused){var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}
+  });
+  if(!voiceOpen)return;
+  if(e.target.closest&&
+     (e.target.closest("#voicePanel")||e.target.closest("#voiceBtn")||
+      e.target.closest("#voiceMuteBtn")))return;
+  setVoiceOpen(false);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&voiceOpen)setVoiceOpen(false);
+});
+window.addEventListener("resize",function(){
+  if(voiceOpen)positionVoicePanel();
 });
 /* Keep the mobile chat dock above the sticky action bar. */
 function syncDockOffset(){
