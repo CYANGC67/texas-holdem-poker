@@ -262,6 +262,74 @@ label{display:block;font-weight:700;margin:14px 0 6px}
   .win-banner,.win-banner .win-word{animation:none}
   .win-banner.leaving{transition:none}
 }
+/* 「歪爆你啦」cat dance: when a bottom-15% starting hand wins at
+   showdown, three little cats jump onto the felt after the WIN hold
+   and dance ~6s under a big banner; the next hand waits for them.
+   Original inline-SVG cats (cream tabby / milk-tea / white), standing
+   on their hind legs, front paws waving, swaying side to side.
+   pointer-events:none throughout so chat / throws / show-cards keep
+   working while they dance. */
+.cat-layer{position:absolute;inset:0;z-index:73;pointer-events:none;overflow:visible}
+.cat-stage{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);
+  width:min(560px,96%);text-align:center;pointer-events:none;
+  animation:cat-stage-in .55s cubic-bezier(.18,1.5,.36,1) both}
+.cat-stage.leaving{opacity:0;transition:opacity .5s ease}
+.cat-banner-title{display:inline-block;font-size:clamp(36px,7.4vw,60px);font-weight:900;
+  letter-spacing:.04em;line-height:1.08;transform:rotate(-2deg);
+  background:linear-gradient(100deg,#ff7d9c 0%,#ffb35c 34%,#ffe9a8 52%,#ff8fb2 76%,#ff6b8a 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.5px rgba(122,44,66,.8);
+  filter:drop-shadow(0 2px 0 rgba(122,44,66,.9)) drop-shadow(0 8px 16px rgba(0,0,0,.55));
+  animation:win-shine 1.1s linear infinite,cat-title-wiggle .46s ease-in-out infinite alternate}
+.cat-banner-sub{display:inline-block;margin-top:6px;padding:3px 16px;border-radius:999px;
+  background:linear-gradient(165deg,rgba(74,56,18,.96),rgba(30,22,6,.96));
+  border:1.5px solid var(--gold);color:#ffe9a8;font-weight:900;
+  font-size:clamp(.86rem,2.6vw,1.02rem);box-shadow:0 8px 20px rgba(0,0,0,.55);
+  max-width:94%}
+.cat-row{display:flex;justify-content:center;align-items:flex-end;gap:2%;margin-top:2px}
+.cat{width:31%;max-width:152px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45));
+  animation:cat-hop .46s ease-in-out infinite alternate}
+.cat:nth-child(2){animation-delay:.15s}
+.cat:nth-child(3){animation-delay:.3s}
+.cat svg{display:block;width:100%;height:auto;overflow:visible}
+.cat .cat-arm{transform-box:fill-box}
+.cat .cat-arm-l{transform-origin:88% 92%;animation:cat-wave-l .46s ease-in-out infinite alternate}
+.cat .cat-arm-r{transform-origin:12% 92%;animation:cat-wave-r .46s ease-in-out infinite alternate}
+.cat:nth-child(2) .cat-arm-l,.cat:nth-child(2) .cat-arm-r{animation-delay:.15s}
+.cat:nth-child(3) .cat-arm-l,.cat:nth-child(3) .cat-arm-r{animation-delay:.3s}
+.cat .cat-head{transform-box:fill-box;transform-origin:50% 88%;
+  animation:cat-head-bob .46s ease-in-out infinite alternate}
+.cat:nth-child(2) .cat-head{animation-delay:.15s}
+.cat:nth-child(3) .cat-head{animation-delay:.3s}
+.cat .cat-tail{transform-box:fill-box;transform-origin:12% 92%;
+  animation:cat-tail-sway .92s ease-in-out infinite alternate}
+.cat-note{position:absolute;font-size:clamp(18px,3.4vw,26px);color:#ffe9a8;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);opacity:0;pointer-events:none;
+  animation:cat-note-float 1.84s ease-out infinite}
+@keyframes cat-stage-in{0%{opacity:0;transform:translate(-50%,-38%) scale(.55)}
+  60%{opacity:1;transform:translate(-50%,-54%) scale(1.06)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes cat-title-wiggle{from{rotate:-2.4deg}to{rotate:1.2deg}}
+@keyframes cat-hop{from{transform:translateY(0) rotate(-3.2deg)}
+  to{transform:translateY(-13px) rotate(3.2deg)}}
+@keyframes cat-wave-l{from{transform:rotate(16deg)}to{transform:rotate(-24deg)}}
+@keyframes cat-wave-r{from{transform:rotate(-16deg)}to{transform:rotate(24deg)}}
+@keyframes cat-head-bob{from{transform:rotate(-5deg) translateY(0)}
+  to{transform:rotate(5deg) translateY(-2.5px)}}
+@keyframes cat-tail-sway{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+@keyframes cat-note-float{0%{opacity:0;transform:translateY(10px) rotate(-8deg)}
+  25%{opacity:1}100%{opacity:0;transform:translateY(-46px) rotate(10deg)}}
+@media(max-width:640px){
+  .cat-stage{top:54%;width:98%}
+  .cat{max-width:112px}
+  .cat-banner-title{font-size:clamp(30px,9.6vw,42px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cat-stage,.cat-banner-title,.cat,.cat .cat-arm-l,.cat .cat-arm-r,
+  .cat .cat-head,.cat .cat-tail{animation:none}
+  .cat-note{display:none}
+  .cat-stage.leaving{transition:none}
+}
 .badge.shown{background:#7a5b1e;color:#ffe9a8}
 .empty-seat{position:absolute;transform:translate(-50%,-50%);width:78px;height:46px;
   border:2px dashed rgba(255,255,255,.26);background:rgba(6,14,9,.35);backdrop-filter:blur(3px);
@@ -448,6 +516,86 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .thrown{position:absolute;font-size:2.5rem;line-height:1;transform:translate(-50%,-50%);pointer-events:none;
   filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));will-change:transform,opacity}
 .thrown .splat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:3.4rem;opacity:0}
+/* Per-emoji hit effects: each thrown emoji lands differently — egg
+   goo with a yolk and drips, tomato juice splat, melting poop
+   puddle, a real explosion only for the bomb, flickering flames,
+   floating mini hearts, laughing tears, clap ripples with stars.
+   The fx box sits on the target seat ~2.1s then fades; particles
+   are Web-Animations driven from JS. pointer-events:none always. */
+.hit-fx{position:absolute;width:132px;height:132px;transform:translate(-50%,-50%);
+  pointer-events:none;animation:hit-fx-life 2.15s ease-out forwards}
+@keyframes hit-fx-life{0%{opacity:0}6%{opacity:1}76%{opacity:1}100%{opacity:0}}
+.hit-particle{position:absolute;left:50%;top:50%;line-height:1;pointer-events:none;
+  will-change:transform,opacity}
+.hit-particle.dot{border-radius:50%}
+.goo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  animation:goo-spread .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes goo-spread{from{transform:translate(-50%,-50%) scale(.3)}
+  to{transform:translate(-50%,-50%) scale(1)}}
+.goo-egg{width:86px;height:68px;
+  background:radial-gradient(circle at 42% 38%,#ffffff,#fdf3d8 68%,#f3e2b8);
+  border-radius:48% 52% 56% 44%/60% 56% 44% 40%;
+  box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -6px 12px rgba(217,164,65,.35)}
+.goo-egg .yolk{position:absolute;left:50%;top:46%;width:35px;height:35px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 38% 32%,#ffe08a,#f5a623 68%,#d97706);
+  box-shadow:inset 0 -4px 8px rgba(146,64,14,.45),0 2px 6px rgba(0,0,0,.25);
+  animation:yolk-settle .6s ease-out both}
+@keyframes yolk-settle{0%{transform:translate(-50%,-72%) scale(.6)}
+  55%{transform:translate(-50%,-44%) scale(1.12,0.82)}
+  100%{transform:translate(-50%,-50%) scale(1)}}
+.goo .drip{position:absolute;top:64%;width:9px;height:44px;border-radius:999px;
+  transform-origin:top center;animation:drip-run 1.55s ease-in both}
+.goo-egg .drip{background:linear-gradient(180deg,#fdf3d8,#f7e3ae)}
+.goo-tomato .drip{background:linear-gradient(180deg,#e23b2e,#b91c1c)}
+@keyframes drip-run{0%{transform:scaleY(0);opacity:0}18%{opacity:1}
+  100%{transform:scaleY(1);opacity:.92}}
+.goo-egg .shell{position:absolute;width:36px;height:19px;background:#fffdf6;
+  border:2px solid #e0cf9f;border-radius:50% 50% 8px 8px/100% 100% 8px 8px;
+  box-shadow:0 3px 7px rgba(0,0,0,.3)}
+.goo-tomato{width:88px;height:70px;
+  background:radial-gradient(circle at 44% 40%,#ff6b57,#e23b2e 62%,#b91c1c);
+  border-radius:52% 48% 44% 56%/56% 60% 40% 44%;
+  box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 -7px 13px rgba(127,29,29,.55)}
+.goo-tomato .seed{position:absolute;width:7px;height:10px;border-radius:50%;
+  background:#ffd9a0;opacity:.9}
+.goo-poop{width:92px;height:44px;top:62%;
+  background:radial-gradient(ellipse at 46% 38%,#9a6a3f,#7c4a21 62%,#5b3413);
+  border-radius:50%;box-shadow:0 6px 14px rgba(0,0,0,.45),
+    inset 0 -6px 11px rgba(46,26,8,.6);
+  animation:poop-spread 1.7s ease-out both}
+@keyframes poop-spread{0%{transform:translate(-50%,-50%) scale(.35,.7)}
+  30%{transform:translate(-50%,-50%) scale(.85,.95)}
+  100%{transform:translate(-50%,-50%) scale(1.12,.82)}}
+.goo-poop .bubble{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,#c99a63,#8a5a2e);
+  animation:bubble-pop 1s ease-out both}
+@keyframes bubble-pop{0%{transform:scale(0);opacity:0}35%{transform:scale(1.15);opacity:1}
+  70%{transform:scale(1)}100%{transform:scale(1.25);opacity:0}}
+.boom-flash{position:absolute;left:50%;top:50%;width:138px;height:138px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff7cc 0,#ffd166 30%,rgba(255,120,40,.8) 54%,transparent 72%);
+  animation:boom-flash .6s ease-out both}
+@keyframes boom-flash{0%{transform:translate(-50%,-50%) scale(.35);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.65);opacity:0}}
+.boom-ring,.clap-ring{position:absolute;left:50%;top:50%;width:44px;height:44px;
+  margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none}
+.boom-ring{border:5px solid rgba(255,170,60,.9);animation:ring-expand .8s ease-out both}
+.clap-ring{border:3.5px solid rgba(245,197,66,.95);animation:ring-expand 1.05s ease-out both}
+@keyframes ring-expand{0%{transform:scale(.45);opacity:.95}
+  100%{transform:scale(2.9);opacity:0}}
+.flame{position:absolute;bottom:16%;line-height:1;pointer-events:none;
+  filter:drop-shadow(0 4px 10px rgba(255,110,0,.65));
+  animation:flame-flicker .26s ease-in-out infinite alternate}
+@keyframes flame-flicker{from{transform:translateX(-50%) scale(1,.92) rotate(-3deg)}
+  to{transform:translateX(-50%) scale(1.08,1.14) rotate(3deg)}}
+@media(max-width:640px){
+  .hit-fx{width:112px;height:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hit-fx,.goo,.goo-poop,.goo .drip,.goo-egg .yolk,.goo-poop .bubble,
+  .boom-flash,.boom-ring,.clap-ring,.flame{animation:none}
+}
 .rabbit-row{margin-top:8px}
 .rabbit-label{color:#cfe6d2;font-weight:900;font-size:.82rem;text-shadow:0 1px 4px rgba(0,0,0,.8);margin-bottom:4px}
 .rabbit-cards{display:flex;gap:6px;justify-content:center}
@@ -1427,7 +1575,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
-    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後贏家座位前會跳出金色 WIN 並停留約 3.5 秒看清贏家與金額，收池後倒數約 3 秒自動發下一局（房主可按「立即開始下一局」跳過，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。進房後頂欄有「💡 許願池」，大家都能留言給房主，留言會保存在房主的瀏覽器，下次開房還看得到。頂欄「🎤 加入語音」可跟全桌語音對話（預設不開麥，按了才請求權限，不錄音）。頂欄「📊 勝率表」可看 13×13 所有起手牌組合的翻牌前勝率（可切換對 1／3／5 位隨機對手，你的手牌會金框標出）；聊天室快捷列還有「這些垃圾永遠贏不了我」貼圖，點一下就送出給全桌看。</p>
+    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後贏家座位前會跳出金色 WIN 並停留約 3.5 秒看清贏家與金額，收池後倒數約 3 秒自動發下一局（房主可按「立即開始下一局」跳過，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。進房後頂欄有「💡 許願池」，大家都能留言給房主，留言會保存在房主的瀏覽器，下次開房還看得到。頂欄「🎤 加入語音」可跟全桌語音對話（預設不開麥，按了才請求權限，不錄音）。頂欄「📊 勝率表」可看 13×13 所有起手牌組合的翻牌前勝率（可切換對 1／3／5 位隨機對手，你的手牌會金框標出）；聊天室快捷列還有「這些垃圾永遠贏不了我」貼圖，點一下就送出給全桌看。有人用翻牌前勝率排名最後 15% 的爛牌（32o、72o 那種）攤牌打贏時，三隻貓咪會跳上牌桌跳舞喊「歪爆你啦！」，全桌看完跳舞才會進下一局。</p>
   </section>
 
   <!-- Game -->
@@ -1472,6 +1620,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
           <div id="bubbles" class="bubbles" aria-hidden="true"></div>
           <div id="throws" class="throws" aria-hidden="true"></div>
           <div id="winLayer" class="win-layer" aria-hidden="true"></div>
+          <div id="catLayer" class="cat-layer" aria-hidden="true"></div>
         </div>
 
         <div class="actionbar" id="actionbar">
@@ -1713,7 +1862,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.25</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.26</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -2291,7 +2440,7 @@ function newHostState(settings){
     settings:st,
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
-    winHoldUntil:null,finalPot:0,finalBets:{},
+    winHoldUntil:null,finalPot:0,finalBets:{},catDance:null,
     announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
     autoDeal:{paused:false,deadline:null,reason:null},
@@ -2321,6 +2470,7 @@ function publicState(){
     turnDurationMs:H.turnDurationMs,
     handNames:H.handNames,winners:H.winners,resultText:H.resultText,bonus:H.bonus||null,
     winHoldUntil:H.winHoldUntil||null,finalPot:H.finalPot||0,finalBets:H.finalBets||{},
+    catDance:H.catDance||null,
     settings:H.settings,utgId:H.utgId,straddleId:H.straddleId,
     rabbitCards:H.rabbitCards,rabbitAvailable:!!H.rabbitAvailable,
     lastHand:H.lastHand,
@@ -2413,8 +2563,12 @@ function autoDealReason(){
    rebuy and sit out / return; table-changing actions restart the
    countdown via scheduleAutoDeal, but never push it past the hold.
    The host may start immediately or pause auto-deal entirely. When
-   fewer than 2 players can be dealt in, we wait and say why. */
-var AUTO_DEAL_MS=3000,WIN_HOLD_MS=3500,autoDealTimer=null;
+   fewer than 2 players can be dealt in, we wait and say why.
+   「歪爆你啦」cat dance: a bottom-15% trash hand winning at showdown
+   extends the hold by CAT_DANCE_MS after the WIN banner — the cats
+   dance on the felt and nobody (host included) can start the next
+   hand until they finish; the countdown only starts after that. */
+var AUTO_DEAL_MS=3000,WIN_HOLD_MS=3500,CAT_DANCE_MS=6000,autoDealTimer=null;
 function scheduleAutoDeal(){
   clearTimeout(autoDealTimer);autoDealTimer=null;
   if(!H)return;
@@ -2432,6 +2586,11 @@ function scheduleAutoDeal(){
     if(H!==hostRef||H.phase!=="ended"||H.handId!==handId)return;
     if(H.autoDeal&&H.autoDeal.paused)return;
     if(autoDealReason()){scheduleAutoDeal();broadcast();return}
+    /* cat dance still running (timer fired early / clock skew):
+       wait for the hold to expire instead of stalling the table */
+    if(H.catDance&&H.winHoldUntil&&Date.now()<H.winHoldUntil){
+      scheduleAutoDeal();broadcast();return;
+    }
     hLog("自動發下一局");
     hostStartHand();
   },Math.max(0,H.autoDeal.deadline-Date.now()));
@@ -2454,6 +2613,12 @@ function nextSeatPlayer(fromSeat,filter){
 }
 function hostStartHand(){
   if(H.phase!=="lobby"&&H.phase!=="ended")return;
+  /* cat dance must finish first: even the host's 立即開始 waits */
+  if(H.phase==="ended"&&H.catDance&&H.winHoldUntil&&Date.now()<H.winHoldUntil){
+    showBanner("🐱 貓咪跳舞中，大家看完才能進下一局！",true);
+    scheduleAutoDeal(); /* make sure the next hand still auto-deals */
+    return;
+  }
   var st=H.settings;
   // bots follow the same rule: only when broke, exactly one set
   H.players.forEach(function(p){if(p.isBot&&p.chips===0&&!p.sittingOut){p.chips=st.startChips;p.rebuys++;hLog(p.name+" Rebuy 一組 +"+fmt(st.startChips)+"（第 "+p.rebuys+" 次）")}});
@@ -2464,7 +2629,7 @@ function hostStartHand(){
   showBanner("");
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
   H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.currentBet=0;H.minRaise=st.bb;
-  H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
+  H.winHoldUntil=null;H.finalPot=0;H.finalBets={};H.catDance=null;
   H.rit=null;H.utgId=null;H.straddleId=null;
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
   clearTimeout(runoutTimer);clearTimeout(ritTimer);clearTimeout(riverSqueezeTimer);
@@ -2807,7 +2972,8 @@ function finishHandCleanup(){
   H.finalPot=potTotal();
   H.finalBets={};
   H.players.forEach(function(p){if(p.bet>0)H.finalBets[p.id]=p.bet});
-  H.winHoldUntil=(H.winners&&H.winners.length)?Date.now()+WIN_HOLD_MS:null;
+  H.winHoldUntil=(H.winners&&H.winners.length)
+    ?Date.now()+WIN_HOLD_MS+(H.catDance?CAT_DANCE_MS:0):null;
   H.phase="ended";setToAct(null);H.runningOut=false;H.currentBet=0;
   H.players.forEach(function(p){p.bet=0;p.totalBet=0});
   /* "sit out after this hand" takes effect now, before the auto-deal
@@ -2844,7 +3010,7 @@ function endUncontested(){
   if(winner){winner.chips+=pot;H.winners=[{id:winner.id,amount:pot}];
     H.resultText=winner.name+" 贏得底池 "+fmt(pot)+"（其他玩家棄牌，不需亮牌）";
     hLog(H.resultText);recordAction(H.resultText);}
-  H.revealed={};H.handNames={};
+  H.revealed={};H.handNames={};H.catDance=null; /* no showdown, no cats */
   /* rabbit hunt: the hand ended early with board cards still to come */
   H.rabbitAvailable=H.board.length<5;
   H.rabbitCards=[];
@@ -2935,6 +3101,56 @@ function awardStraightFlushBonus(sfList){
   hostSystemChat(chatText);
   return lines;
 }
+/* 「歪爆你啦」trash hands: the bottom 15% of the 169 starting-hand
+   combos by preflop equity vs one random hand (EQ1, the same data
+   behind the 📊 勝率表) — the worst 25 combos, 32o up to 93o.
+   Computed once from EQ1; EQ1/eqHandLabel are defined further down
+   the script but assigned at load, long before any showdown. */
+var TRASH_HAND_COUNT=25,trashHands=null;
+function holeHandLabel(cards){
+  if(!cards||cards.length<2)return null;
+  var a=cards[0],b=cards[1];
+  if(!a||!b||typeof a.r!=="number"||typeof b.r!=="number")return null;
+  var hi=Math.max(a.r,b.r),lo=Math.min(a.r,b.r);
+  var i=14-hi,j=14-lo;
+  if(hi===lo)return eqHandLabel(i,i);
+  return a.s===b.s?eqHandLabel(i,j):eqHandLabel(j,i);
+}
+function isTrashHand(cards){
+  if(!trashHands){
+    var cells=[];
+    for(var i=0;i<13;i++)for(var j=0;j<13;j++)
+      cells.push({label:eqHandLabel(i,j),v:EQ1[i][j]});
+    cells.sort(function(x,y){return x.v-y.v});
+    trashHands={};
+    cells.slice(0,TRASH_HAND_COUNT).forEach(function(c){
+      trashHands[c.label]=1});
+  }
+  var label=holeHandLabel(cards);
+  return !!(label&&trashHands[label]);
+}
+/* After showdown settlement: if any winner (split pots count, run-it-
+   twice included) won with a trash hand, the cats dance. Sets
+   H.catDance for the broadcast so every client plays it together,
+   and leaves the record in chat. Everyone-folded endings never call
+   this — the cats only come out for a real showdown win. */
+function maybeCatDance(){
+  H.catDance=null;
+  var trash=(H.winners||[]).filter(function(w){return w.amount>0})
+    .map(function(w){return{player:hPlayer(w.id),amount:w.amount}})
+    .filter(function(x){return x.player&&isTrashHand(x.player.hole)});
+  if(!trash.length)return[];
+  H.catDance={handId:H.handId,winners:trash.map(function(x){
+    return{id:x.player.id,name:x.player.name,
+      label:holeHandLabel(x.player.hole),
+      cards:x.player.hole.map(function(c){return{r:c.r,s:c.s}})}})};
+  var who=trash.map(function(x){
+    return x.player.name+"（"+holeHandLabel(x.player.hole)+"）"}).join("、");
+  var line="🐱 歪爆你啦！"+who+" 用爛牌歪爆全場！";
+  hLog(line);
+  hostSystemChat("🐱 "+who+" 用爛牌歪爆全場！","🐱 歪爆你啦");
+  return[line];
+}
 function showdown(){
   var contenders=activePlayers();
   // reveal all non-folded hole cards to everyone
@@ -3005,6 +3221,7 @@ function showdown(){
   }
   lines=lines.concat(awardStraightFlushBonus(
     Object.keys(sfMap).map(function(id){return sfMap[id]})));
+  lines=lines.concat(maybeCatDance());
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
@@ -3275,7 +3492,11 @@ function scheduleBot(){
    call commits, on how many players are still behind who could wake
    up with a hand, and equity is discounted for every extra caller
    already in (while the bigger pot improves the price, so small pairs
-   and suited connectors can call multiway but trash still folds). */
+   and suited connectors can call multiway). Preflop all-ins get an
+   extra friend-game gamble discount (see botCallDecision): simulated
+   vs a 1,500 shove each bot now calls ~49% (easy) / ~36% (normal) /
+   ~19% (hard) of hands instead of ~6% / ~4% / ~3%, so the whole
+   table no longer folds to every shove. */
 /* BOT_PURE_START */
 function botPreflopEquity(hole){
   var hi=Math.max(hole[0].r,hole[1].r),lo=Math.min(hole[0].r,hole[1].r);
@@ -3294,6 +3515,8 @@ function botPreflopEquity(hole){
   var gap=hi-lo;
   if(gap===1&&hi<=12)eq+=lo>=9?0.015:(lo>=7?0.012:0.008);
   else if(gap===2&&suited&&lo>=8)eq+=0.006;
+  if(suited&&gap===1&&hi<=11)eq+=0.02; /* suited connectors play well multiway */
+  else if(suited&&gap===2&&hi<=11)eq+=0.012;
   if(hi===14&&lo<=9)eq-=0.035; /* dominated ace */
   if(hi===14&&lo===5)eq+=0.01; /* wheel draw */
   if(hi<14&&gap>=5)eq-=0.02;
@@ -3401,29 +3624,54 @@ function botCallDecision(o){
     var factor;
     if(preflop){
       var hi=Math.max(o.hole[0].r,o.hole[1].r),lo=Math.min(o.hole[0].r,o.hole[1].r);
-      if(hi===lo&&hi>=10)factor=0.89;
-      else if(hi===lo)factor=0.90; /* small pairs keep set value multiway */
-      else if(hi===14&&lo>=10)factor=0.84; /* domination risk grows */
-      else if(hi>=11&&lo>=10)factor=0.85;
-      else if(o.hole[0].s===o.hole[1].s&&hi-lo<=2)factor=0.88;
-      else factor=0.85;
+      if(hi===lo&&hi>=10)factor=0.92;
+      else if(hi===lo)factor=0.93; /* small pairs keep set value multiway */
+      else if(hi===14&&lo>=10)factor=0.88; /* domination risk grows */
+      else if(hi>=11&&lo>=10)factor=0.89;
+      else if(o.hole[0].s===o.hole[1].s&&hi-lo<=2)factor=0.91;
+      else factor=0.89;
     }else factor=cat>=3?0.94:(cat===2?0.90:(cat===1?0.86:0.90));
     eq*=Math.pow(factor,callers);
   }
   var required=o.callCost/Math.max(1,o.pot+o.callCost);
-  var margin=level==="hard"?0.022:(level==="easy"?-0.028:-0.008);
+  var margin=level==="hard"?0.012:(level==="easy"?-0.04:-0.02);
   var commit=o.chips>0?o.callCost/o.chips:1;
-  if(commit>=0.8)margin+=0.012; /* calling for the whole stack needs an edge */
+  /* Friend-game gamble discount, preflop only: facing a 1,500 shove
+     the raw price is ~49.5% equity, which folded everything below
+     TT/AK (simulated ~4% of hands per bot, so the whole table folded
+     almost every time). Bots now call preflop all-ins far more
+     loosely — strong hands always, medium pairs / Ax / Kx / suited
+     connectors mostly, trash occasionally via the wider noise —
+     roughly 35% of hands on normal, more on easy, less on hard.
+     The discount shrinks once someone has already called (multiway
+     equity really does drop) and is halved for big-but-not-committing
+     raises. Postflop decisions keep the old discipline. */
+  if(preflop&&(o.facingAllIn||commit>=0.25)){
+    var gamble=level==="hard"?0.125:(level==="easy"?0.125:0.13);
+    if(!(o.facingAllIn||commit>=0.55))gamble*=0.5;
+    margin-=gamble/(1+callers*1.0);
+  }
+  if(commit>=0.8&&!preflop)margin+=0.012; /* whole-stack call needs an edge */
   else if(eq>=0.32&&commit<=0.25)margin-=0.045; /* cheap vs stack: gamble more (but not with trash) */
   else if(eq>=0.32&&commit<=0.5)margin-=0.022;
   var behind=Math.max(0,o.behind||0);
-  margin+=Math.min(0.03,behind*0.006)*(level==="easy"?0.5:1)*(eq>0.75?0.3:1);
+  /* players still to act behind used to add up to +0.03 and fold 99/AJs
+     from early position; preflop that fear is now much smaller */
+  margin+=Math.min(0.03,behind*0.006)*(level==="easy"?0.5:1)*
+    (eq>0.75?0.3:1)*(preflop?0.35:1);
   if(!preflop&&cat<=1&&level!=="easy")margin+=0.015; /* one pair / draw caution */
   var rand=o.rand||Math.random;
-  var spread=level==="hard"?0.018:(level==="easy"?0.10:0.042);
+  var spread=(preflop&&(o.facingAllIn||commit>=0.55))
+    ?(level==="hard"?0.035:(level==="easy"?0.11:0.07))
+    :(level==="hard"?0.018:(level==="easy"?0.10:0.042));
   var noise=(rand()+rand()-1)*spread; /* triangular: mostly near the read */
   var score=eq-required-margin+noise;
   var action=score>0?"call":"fold";
+  /* curiosity call: even trash occasionally looks up a preflop shove
+     in a friend game (easy most often, hard almost never) */
+  if(action==="fold"&&preflop&&o.facingAllIn&&
+     rand()<(level==="hard"?0.005:(level==="easy"?0.05:0.02)))
+    action="call";
   if(action==="call"&&o.canRaise&&o.maxTo>o.currentBet&&!o.facingAllIn){
     var raiseEq=level==="easy"?0.72:0.62;
     if(eq>raiseEq)action="raise";
@@ -3635,8 +3883,23 @@ function deserializeHostSave(raw,now){
   });
   st.handNames=(st.handNames&&typeof st.handNames==="object")?st.handNames:{};
   st.winners=Array.isArray(st.winners)?st.winners:[];
+  /* cat dance survives a host refresh mid-dance: keep it only for
+     this hand with real winners, and let the hold keep its full
+     WIN + dance length instead of the plain 3.5s clamp. */
+  if(st.catDance&&typeof st.catDance==="object"&&
+     st.catDance.handId===st.handId&&Array.isArray(st.catDance.winners)){
+    st.catDance={handId:st.handId,
+      winners:st.catDance.winners
+        .filter(function(x){return x&&typeof x.id==="string"&&ids[x.id]})
+        .map(function(x){return{id:x.id,
+          name:String(x.name||"玩家").slice(0,24),
+          label:String(x.label||"").slice(0,4),
+          cards:cleanCards(x.cards,2)||[]}})};
+    if(!st.catDance.winners.length)st.catDance=null;
+  }else st.catDance=null;
   st.winHoldUntil=(typeof st.winHoldUntil==="number"&&st.winHoldUntil>now)
-    ?Math.min(st.winHoldUntil,now+3500):null;
+    ?Math.min(st.winHoldUntil,now+(st.catDance?3500+6000:3500)):null;
+  if(!st.winHoldUntil)st.catDance=null;
   st.finalPot=Math.max(0,Math.floor(Number(st.finalPot)||0));
   st.finalBets=(st.finalBets&&typeof st.finalBets==="object")?st.finalBets:{};
   Object.keys(st.finalBets).forEach(function(id){
@@ -4513,6 +4776,289 @@ function seatPoint(seat){
   var slot=((seat-mySeat)%MAX_PLAYERS+MAX_PLAYERS)%MAX_PLAYERS;
   return SEAT_POS[slot];
 }
+/* Per-emoji hit sound, all WebAudio synthesis, follows the 🔔
+   toggle: egg crack + wet splat, tomato splat, poop plop-squelch,
+   bomb boom (the only explosion), fire whoosh + crackles, heart
+   chime, squeaky ha-ha, three claps. */
+function playThrowHitSound(emoji,isMe){
+  if(!alertsOn)return;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx)return;
+    if(ctx.state==="suspended")ctx.resume();
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.01;
+    function noise(t,dur,type,f0,f1,peak,q){
+      var src=ctx.createBufferSource();src.buffer=tableNoiseBuf(ctx);
+      src.loop=true;
+      var f=ctx.createBiquadFilter();f.type=type;f.Q.value=q||0.8;
+      f.frequency.setValueAtTime(f0,t);
+      if(f1&&f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+      var g=ctx.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(peak,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      src.connect(f);f.connect(g);g.connect(bus);
+      src.start(t);src.stop(t+dur+0.05);
+    }
+    function tone(t,dur,type,f0,f1,peak){
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type=type;
+      osc.frequency.setValueAtTime(f0,t);
+      if(f1&&f1!==f0)osc.frequency.exponentialRampToValueAtTime(f1,t+dur);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(peak,t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      osc.connect(g);g.connect(bus);
+      osc.start(t);osc.stop(t+dur+0.05);
+    }
+    if(emoji==="🥚"){ /* crack-crack, then goo */
+      noise(t0,0.07,"highpass",2800,5200,0.16);
+      noise(t0+0.06,0.09,"highpass",2200,4600,0.13);
+      noise(t0+0.1,0.34,"lowpass",900,240,0.17);
+      tone(t0+0.1,0.22,"sine",240,90,0.08);
+    }else if(emoji==="🍅"){ /* wet splat + thump */
+      noise(t0,0.3,"lowpass",1500,260,0.24);
+      noise(t0+0.05,0.18,"bandpass",700,320,0.12,1.4);
+      tone(t0,0.24,"sine",210,64,0.16);
+    }else if(emoji==="💩"){ /* plop, then squelch */
+      tone(t0,0.3,"sine",320,68,0.2);
+      noise(t0+0.08,0.42,"lowpass",620,170,0.13);
+      tone(t0+0.3,0.24,"sine",170,58,0.11);
+    }else if(emoji==="💣"){ /* the one real explosion */
+      noise(t0,0.85,"lowpass",2600,90,0.5);
+      tone(t0,0.8,"sine",110,32,0.42);
+      noise(t0+0.02,0.16,"highpass",1800,900,0.18);
+      if(isMe&&navigator.vibrate)navigator.vibrate([90,40,140]);
+    }else if(emoji==="🔥"){ /* whoosh + crackles */
+      noise(t0,0.55,"bandpass",420,1900,0.2,1.1);
+      noise(t0+0.25,1.15,"bandpass",900,520,0.075,0.7);
+      for(var i=0;i<7;i++)
+        noise(t0+0.35+i*0.19+(i%3)*0.045,0.045,"highpass",3200,5200,0.07);
+    }else if(emoji==="❤️"){ /* soft chime + pop */
+      [659.25,783.99,987.77,1318.5].forEach(function(f,i){
+        tone(t0+i*0.11,0.55,"sine",f,f,0.075-i*0.01);
+      });
+      tone(t0,0.14,"sine",520,880,0.06);
+    }else if(emoji==="😂"){ /* squeaky ha-ha-ha */
+      for(var j=0;j<4;j++)
+        tone(t0+j*0.17,0.13,"square",760-j*55,520-j*40,0.045);
+    }else if(emoji==="👏"){ /* three claps */
+      [0,0.24,0.48].forEach(function(off){
+        noise(t0+off,0.11,"bandpass",1650,1250,0.22,1.3);
+        noise(t0+off+0.03,0.08,"bandpass",2100,1600,0.1,1.6);
+      });
+    }
+  }catch(e){}
+}
+/* Particles for a hit effect: text glyphs or coloured dots flying
+   out from the seat centre (or floating up, for hearts/embers). */
+function hitParticles(fx,specs){
+  specs.forEach(function(s){
+    var p=document.createElement("span");
+    p.className="hit-particle"+(s.c?" dot":"");
+    if(s.t)p.textContent=s.t;
+    if(s.c)p.style.background=s.c;
+    if(s.s)p.style.fontSize=s.s+"px";
+    if(s.w){p.style.width=s.w+"px";p.style.height=s.w+"px"}
+    fx.appendChild(p);
+    var mid=s.float
+      ?{transform:"translate(calc(-50% + "+(s.dx*0.45)+"px),calc(-50% + "+
+          (s.dy*0.5)+"px)) scale(1) rotate("+(s.rot||0)+"deg)",opacity:1,offset:.55}
+      :null;
+    var frames=[{transform:"translate(-50%,-50%) scale(.45) rotate(0deg)",
+        opacity:1}];
+    if(mid)frames.push(mid);
+    frames.push({transform:"translate(calc(-50% + "+s.dx+"px),calc(-50% + "+
+      s.dy+"px)) scale("+(s.endScale||1)+") rotate("+((s.rot||0)*2)+"deg)",
+      opacity:0});
+    p.animate(frames,{duration:s.d||1050,delay:s.delay||0,
+      easing:s.float?"ease-out":"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+  });
+}
+function gooEl(cls,inner){
+  var d=document.createElement("div");
+  d.className="goo "+cls;
+  if(inner)d.innerHTML=inner;
+  return d;
+}
+/* Build the landing effect for one emoji on the target seat and
+   animate the flying emoji itself into it. ~2.1s, then the caller
+   removes the fx box. Reduced motion: static residue, no particles. */
+function populateHitFx(fx,emoji,main,reduced){
+  function mainAnim(frames,dur){
+    if(reduced||!main.animate)return;
+    main.animate(frames,{duration:dur,easing:"ease-out",fill:"forwards"});
+  }
+  if(emoji==="🥚"){
+    fx.appendChild(gooEl("goo-egg",
+      '<span class="yolk"></span>'+
+      '<span class="drip" style="left:16%"></span>'+
+      '<span class="drip" style="left:76%;height:34px;animation-delay:.14s"></span>'+
+      '<span class="shell" style="left:2%;top:-16%;transform:rotate(-24deg)"></span>'+
+      '<span class="shell" style="right:0;top:-10%;transform:rotate(31deg) scale(.82)"></span>'));
+    mainAnim([{transform:"scale(1.05)"},
+      {transform:"scale(1.32,.52) rotate(-9deg)",opacity:1,offset:.45},
+      {transform:"scale(1.4,.4) rotate(-12deg)",opacity:0}],420);
+    if(!reduced)hitParticles(fx,[
+      {c:"#ffffff",w:9,dx:-52,dy:-30,d:720},{c:"#fdf3d8",w:7,dx:48,dy:-38,d:760},
+      {c:"#f5a623",w:8,dx:-38,dy:26,d:680},{c:"#f5a623",w:6,dx:44,dy:20,d:700},
+      {c:"#ffffff",w:6,dx:-62,dy:6,d:780},{c:"#ffffff",w:6,dx:60,dy:-6,d:740},
+      {c:"#ffd968",w:7,dx:8,dy:-56,d:800}]);
+  }else if(emoji==="🍅"){
+    fx.appendChild(gooEl("goo-tomato",
+      '<span class="seed" style="left:30%;top:34%;transform:rotate(-24deg)"></span>'+
+      '<span class="seed" style="left:56%;top:52%;transform:rotate(38deg)"></span>'+
+      '<span class="seed" style="left:44%;top:66%;transform:rotate(12deg)"></span>'+
+      '<span class="drip" style="left:22%"></span>'+
+      '<span class="drip" style="left:70%;height:36px;animation-delay:.12s"></span>'));
+    mainAnim([{transform:"scale(1.05)"},
+      {transform:"scale(1.48,.48)",opacity:1,offset:.4},
+      {transform:"scale(1.58,.36)",opacity:0}],440);
+    if(!reduced)hitParticles(fx,[
+      {c:"#e23b2e",w:11,dx:-64,dy:-34,d:780},{c:"#c62828",w:8,dx:58,dy:-46,d:820},
+      {c:"#ff6b57",w:7,dx:-48,dy:30,d:720},{c:"#e23b2e",w:9,dx:66,dy:16,d:760},
+      {c:"#b91c1c",w:6,dx:-74,dy:-4,d:860},{c:"#ff8a75",w:6,dx:34,dy:-64,d:840},
+      {c:"#e23b2e",w:7,dx:-16,dy:-68,d:800},{c:"#c62828",w:6,dx:12,dy:48,d:700},
+      {t:"💦",s:17,dx:-56,dy:-58,d:760,rot:-18}]);
+  }else if(emoji==="💩"){
+    fx.appendChild(gooEl("goo-poop",
+      '<span class="bubble" style="left:26%;top:16%;width:15px;height:15px"></span>'+
+      '<span class="bubble" style="left:56%;top:8%;width:11px;height:11px;animation-delay:.35s"></span>'+
+      '<span class="bubble" style="left:72%;top:30%;width:9px;height:9px;animation-delay:.65s"></span>'));
+    mainAnim([{transform:"scale(1.05)"},
+      {transform:"scale(1.22,.62) translateY(9px)",opacity:1,offset:.55},
+      {transform:"scale(1.38,.3) translateY(17px)",opacity:0}],1050);
+    if(!reduced){
+      hitParticles(fx,[
+        {c:"#7c4a21",w:9,dx:-50,dy:22,d:700},{c:"#8a5a2e",w:7,dx:52,dy:26,d:740},
+        {c:"#5b3413",w:6,dx:-64,dy:-2,d:780},{c:"#9a6a3f",w:6,dx:62,dy:-8,d:720},
+        {t:"💨",s:19,dx:-34,dy:-52,d:1250,float:true,rot:-12},
+        {t:"💨",s:15,dx:38,dy:-62,d:1350,delay:180,float:true,rot:10}]);
+      /* two flies circling the puddle */
+      [0,1].forEach(function(k){
+        var fly=document.createElement("span");
+        fly.className="hit-particle";fly.textContent="🪰";
+        fly.style.fontSize="16px";
+        fx.appendChild(fly);
+        var frames=[];
+        for(var i=0;i<=8;i++){
+          var a=(i/8)*Math.PI*2+(k?Math.PI:0);
+          frames.push({transform:"translate(calc(-50% + "+
+            Math.round(Math.cos(a)*46)+"px),calc(-50% + "+
+            Math.round(-34+Math.sin(a)*15)+"px)) scale(1)",
+            opacity:i===8?0:1});
+        }
+        fly.animate(frames,{duration:1750,easing:"linear",fill:"forwards"});
+      });
+    }
+  }else if(emoji==="💣"){
+    var flash=document.createElement("div");flash.className="boom-flash";
+    fx.appendChild(flash);
+    var ring=document.createElement("div");ring.className="boom-ring";
+    fx.appendChild(ring);
+    mainAnim([{transform:"scale(1.05)"},
+      {transform:"scale(1.7) rotate(14deg)",opacity:0}],320);
+    if(!reduced)hitParticles(fx,[
+      {t:"💥",s:66,dx:0,dy:-8,d:720,endScale:1.5},
+      {t:"🔥",s:30,dx:-46,dy:-40,d:900,rot:-16},
+      {t:"🔥",s:26,dx:50,dy:-30,d:860,rot:14},
+      {t:"💨",s:30,dx:-40,dy:-72,d:1450,float:true,rot:-10},
+      {t:"💨",s:36,dx:30,dy:-84,d:1550,delay:120,float:true,rot:8},
+      {t:"💨",s:24,dx:2,dy:-96,d:1650,delay:240,float:true},
+      {c:"#ffb35c",w:7,dx:-72,dy:-18,d:680},{c:"#ff7840",w:6,dx:74,dy:-26,d:700},
+      {c:"#ffd166",w:6,dx:-30,dy:-78,d:760},{c:"#ff7840",w:7,dx:44,dy:34,d:660},
+      {c:"#ffb35c",w:6,dx:-58,dy:36,d:640}]);
+  }else if(emoji==="🔥"){
+    [[24,40,0],[50,54,.09],[76,40,.18]].forEach(function(f){
+      var fl=document.createElement("span");
+      fl.className="flame";fl.textContent="🔥";
+      fl.style.left=f[0]+"%";fl.style.fontSize=f[1]+"px";
+      fl.style.animationDelay=f[2]+"s";
+      fx.appendChild(fl);
+    });
+    mainAnim([{transform:"scale(1.05)"},{transform:"scale(1.22) rotate(-4deg)",offset:.3},
+      {transform:"scale(1.1) rotate(4deg)",offset:.55},
+      {transform:"scale(1.24) rotate(-3deg)",opacity:1,offset:.8},
+      {transform:"scale(1.3)",opacity:0}],1950);
+    if(!reduced)hitParticles(fx,[
+      {c:"#ffb35c",w:6,dx:-34,dy:-84,d:1400,float:true},
+      {c:"#ff7840",w:5,dx:26,dy:-96,d:1500,delay:150,float:true},
+      {c:"#ffd166",w:5,dx:-6,dy:-108,d:1600,delay:300,float:true},
+      {c:"#ff9a3c",w:6,dx:48,dy:-74,d:1300,delay:420,float:true},
+      {t:"✨",s:17,dx:-52,dy:-62,d:1200,delay:200,float:true,rot:-14}]);
+  }else if(emoji==="❤️"){
+    mainAnim([{transform:"scale(1.05)"},{transform:"scale(1.38)",offset:.28},
+      {transform:"scale(1.12)",offset:.5},{transform:"scale(1.34)",opacity:1,offset:.74},
+      {transform:"scale(1.5) translateY(-16px)",opacity:0}],1750);
+    if(!reduced)hitParticles(fx,[
+      {t:"💗",s:24,dx:-52,dy:-92,d:1650,float:true,rot:-16},
+      {t:"💖",s:21,dx:48,dy:-104,d:1750,delay:120,float:true,rot:14},
+      {t:"❤️",s:18,dx:-24,dy:-122,d:1850,delay:240,float:true,rot:-8},
+      {t:"💕",s:22,dx:26,dy:-86,d:1600,delay:80,float:true,rot:10},
+      {t:"💗",s:16,dx:-70,dy:-58,d:1500,delay:320,float:true,rot:-20},
+      {t:"💖",s:16,dx:72,dy:-64,d:1550,delay:400,float:true,rot:18},
+      {t:"✨",s:16,dx:0,dy:-132,d:1700,delay:200,float:true},
+      {t:"💕",s:15,dx:-44,dy:-128,d:1800,delay:480,float:true,rot:-12}]);
+  }else if(emoji==="😂"){
+    var frames=[{transform:"scale(1.08) rotate(0deg)"}];
+    for(var i=0;i<9;i++)
+      frames.push({transform:"scale(1.14) rotate("+(i%2?11:-11)+
+        "deg) translate("+(i%2?4:-4)+"px,"+(i%3-1)*3+"px)"});
+    frames.push({transform:"scale(1.2) rotate(0deg)",opacity:1,offset:.88});
+    frames.push({transform:"scale(1.3)",opacity:0});
+    mainAnim(frames,1700);
+    if(!reduced)hitParticles(fx,[
+      {t:"💦",s:21,dx:-62,dy:-30,d:950,rot:-22},
+      {t:"💦",s:21,dx:62,dy:-30,d:950,rot:22},
+      {t:"💦",s:17,dx:-74,dy:8,d:1050,delay:220,rot:-14},
+      {t:"💦",s:17,dx:74,dy:8,d:1050,delay:220,rot:14},
+      {t:"😂",s:21,dx:-46,dy:-72,d:1350,float:true,rot:-14},
+      {t:"😂",s:19,dx:50,dy:-80,d:1450,delay:180,float:true,rot:12},
+      {t:"🤣",s:19,dx:2,dy:-98,d:1550,delay:340,float:true,rot:-6}]);
+  }else if(emoji==="👏"){
+    [0,260,520].forEach(function(off){
+      var r=document.createElement("div");
+      r.className="clap-ring";r.style.animationDelay=off+"ms";
+      fx.appendChild(r);
+    });
+    mainAnim([{transform:"scale(1.05)"},
+      {transform:"scale(1.3) translateY(-9px) rotate(-7deg)",offset:.22},
+      {transform:"scale(1.08)",offset:.42},
+      {transform:"scale(1.3) translateY(-9px) rotate(7deg)",offset:.62},
+      {transform:"scale(1.1)",opacity:1,offset:.84},
+      {transform:"scale(1.24)",opacity:0}],1650);
+    if(!reduced)hitParticles(fx,[
+      {t:"✨",s:21,dx:-58,dy:-56,d:1250,float:true,rot:-16},
+      {t:"⭐",s:19,dx:58,dy:-62,d:1300,delay:140,float:true,rot:16},
+      {t:"✨",s:17,dx:-70,dy:-8,d:1150,delay:280,rot:-10},
+      {t:"✨",s:17,dx:70,dy:-4,d:1150,delay:380,rot:12},
+      {t:"🌟",s:19,dx:0,dy:-96,d:1450,delay:220,float:true},
+      {c:"#f5c542",w:6,dx:-36,dy:-88,d:1200,delay:100,float:true},
+      {c:"#ffe9a8",w:5,dx:40,dy:-92,d:1250,delay:320,float:true}]);
+  }
+}
+/* Shake the target seat's box on impact (bomb hardest, laugh a
+   wobble). The box has no positioning transform of its own, so
+   WAAPI jitter never fights the seat placement. */
+function shakeTargetSeat(targetId,emoji,reduced){
+  if(reduced||!targetId)return;
+  var amp=emoji==="💣"?7:(emoji==="😂"?3.5:0);
+  if(!amp)return;
+  var seatEl=null;
+  document.querySelectorAll(".seat").forEach(function(el){
+    if(el.dataset.playerId===targetId)seatEl=el;
+  });
+  var box=seatEl?seatEl.querySelector(".box"):null;
+  if(!box||!box.animate)return;
+  var frames=[{transform:"translate(0,0) rotate(0deg)"}];
+  for(var i=0;i<7;i++){
+    var k=amp*(1-i/8);
+    frames.push({transform:"translate("+((i%2?1:-1)*k)+"px,"+
+      ((i%3-1)*k*0.55)+"px) rotate("+((i%2?1:-1)*k*0.32)+"deg)"});
+  }
+  frames.push({transform:"translate(0,0) rotate(0deg)"});
+  box.animate(frames,{duration:emoji==="💣"?560:720,easing:"ease-out"});
+}
 function animateThrow(msg){
   if(!msg||THROW_EMOJIS.indexOf(msg.emoji)<0)return;
   var layer=$("throws"),table=$("table");
@@ -4525,15 +5071,28 @@ function animateThrow(msg){
   el.className="thrown";
   el.style.left=from[0]+"%";el.style.top=from[1]+"%";
   var main=document.createElement("span");main.textContent=msg.emoji;
-  var splat=document.createElement("span");splat.className="splat";splat.textContent="💥";
-  el.appendChild(main);el.appendChild(splat);
+  main.style.display="inline-block";
+  el.appendChild(main);
   layer.appendChild(el);
-  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var reduced=!!(window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion:reduce)").matches);
   function cleanup(){if(el.parentNode)el.parentNode.removeChild(el)}
+  function impact(){
+    playThrowHitSound(msg.emoji,msg.targetId===myPlayerId);
+    shakeTargetSeat(msg.targetId,msg.emoji,reduced);
+    var fx=document.createElement("div");
+    fx.className="hit-fx";
+    fx.style.left=to[0]+"%";fx.style.top=to[1]+"%";
+    layer.appendChild(fx);
+    populateHitFx(fx,msg.emoji,main,reduced);
+    setTimeout(function(){
+      if(fx.parentNode)fx.parentNode.removeChild(fx);
+    },reduced?1500:2200);
+    setTimeout(cleanup,reduced?1500:2050);
+  }
   if(reduced||!el.animate){
     el.style.left=to[0]+"%";el.style.top=to[1]+"%";
-    splat.style.opacity="1";
-    setTimeout(cleanup,1100);
+    impact();
     return;
   }
   var arc=Math.max(60,Math.min(170,Math.abs(dx)*0.35+70));
@@ -4542,16 +5101,7 @@ function animateThrow(msg){
     {transform:"translate(calc(-50% + "+(dx/2)+"px),calc(-50% + "+(dy/2-arc)+"px)) scale(1.35) rotate(200deg)",opacity:1,offset:.55},
     {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.05) rotate(360deg)",opacity:1}
   ],{duration:780,easing:"cubic-bezier(.3,.7,.4,1)",fill:"forwards"});
-  flight.onfinish=function(){
-    splat.animate([{opacity:0,transform:"translate(-50%,-50%) scale(.4)"},
-      {opacity:1,transform:"translate(-50%,-50%) scale(1.25)"},
-      {opacity:0,transform:"translate(-50%,-50%) scale(1.6)"}],
-      {duration:650,easing:"ease-out",fill:"forwards"});
-    main.animate([{transform:"scale(1.05)"},{transform:"scale(1.5) rotate(-14deg)"},
-      {transform:"scale(1.15)",opacity:1},{opacity:0}],
-      {duration:900,easing:"ease-out",fill:"forwards"});
-    setTimeout(cleanup,950);
-  };
+  flight.onfinish=impact;
 }
 
 /* ================= Chat sticker （快捷貼圖） =================
@@ -4736,8 +5286,8 @@ function hostChat(player,rawText,stickerId){
 /* System announcement in chat (e.g. straight-flush bonus): broadcast
    like a chat message so every client keeps the record, flagged
    system so no speech bubble pops over a seat. */
-function hostSystemChat(text){
-  var msg={playerId:"system",name:"🎉 同花順獎金",seat:null,
+function hostSystemChat(text,name){
+  var msg={playerId:"system",name:name||"🎉 同花順獎金",seat:null,
     text:text,ts:Date.now(),system:true};
   H.players.concat(H.spectators).forEach(function(p){
     if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
@@ -6704,7 +7254,7 @@ try{
 }catch(e){}
 var musicMaster=null,musicBus=null,rhythmBus=null,noiseBuf=null;
 var musicTimer=null,musicBar=0,musicNextBar=0;
-var musicMode="normal"; /* "normal" lounge | "tension" all-in battle */
+var musicMode="normal"; /* "normal" lounge | "tension" all-in battle | "party" cat dance */
 var battleIntensity=0; /* 0 reveal/negotiate .. 4 river squeeze */
 var musicBarsScheduled=0,musicLastBarAt=0;
 var MUSIC_BEAT=60/72,MUSIC_BAR=MUSIC_BEAT*4;
@@ -6783,6 +7333,11 @@ function setMusicMode(mode,intensity){
         musicScheduleTick();
       }else startSynthMusic();
     }
+  }else if(mode==="party"){
+    /* cat dance: pause YouTube / lounge, the one-shot party tune
+       (playCatDanceSound) plays instead; normal mode resumes after */
+    pauseYtForBattle();
+    stopSynthMusic();
   }else{
     stopSynthMusic(); /* battle over */
     if(ytFailed){
@@ -7163,8 +7718,8 @@ function onYtReady(){
   clearTimeout(ytLoadTimer);
   applyYtVolume();
   if(musicOn&&ytUserInteracted){
-    if(musicMode==="tension"){
-      /* player (re)loaded mid-battle: stay paused, resume after */
+    if(musicMode==="tension"||musicMode==="party"){
+      /* player (re)loaded mid-battle/dance: stay paused, resume after */
       ytPausedForBattle=true;ytWasPlayingBeforeBattle=true;
     }else playYt();
   }
@@ -7176,7 +7731,7 @@ function onYtState(e){
     ytNeedsTap=false;
     if(!musicOn){musicOn=true;saveMusicPrefs()}
     applyYtVolume();
-    if(musicMode==="tension"){
+    if(musicMode==="tension"||musicMode==="party"){
       /* user manually pressed play over the battle: hand control back,
          so settlement does not try to resume an already-playing song */
       ytPausedForBattle=false;ytWasPlayingBeforeBattle=false;
@@ -7189,7 +7744,7 @@ function onYtState(e){
       musicOn=false;saveMusicPrefs();stopSynthMusic();
     }
   }else if(ytState===0){ /* ended: loop param should prevent this */
-    if(musicOn&&ytPlayer&&musicMode!=="tension"){
+    if(musicOn&&ytPlayer&&musicMode!=="tension"&&musicMode!=="party"){
       try{ytPlayer.seekTo(0,true);ytPlayer.playVideo()}catch(err){}
     }
   }
@@ -7209,7 +7764,7 @@ function failYt(){
   var wrap=$("ytFrameWrap"),fb=$("ytFallback");
   if(wrap)wrap.classList.add("hidden");
   if(fb)fb.classList.remove("hidden");
-  if(musicOn)startSynthMusic(); /* automatic lounge fallback */
+  if(musicOn&&musicMode!=="party")startSynthMusic(); /* lounge fallback */
   updateMusicUi();
 }
 /* The one visible player panel lives in whichever in-flow slot fits
@@ -7242,6 +7797,9 @@ function startMusic(){
     pauseYtForBattle();
     ytWasPlayingBeforeBattle=true; /* music wanted: resume after battle */
     startSynthMusic();
+  }else if(musicMode==="party"){
+    pauseYtForBattle();
+    ytWasPlayingBeforeBattle=true; /* resume after the cats finish */
   }else{
     stopSynthMusic();
     if(ytReady&&ytUserInteracted)playYt();
@@ -7263,6 +7821,9 @@ function updateMusicUi(){
   if(!musicOn){
     label="🔇 音樂關（已靜音）";
     status="🔇 背景音樂已靜音（點右邊按鈕開啟）";
+  }else if(musicMode==="party"){
+    label=alertsOn?"🐱 貓咪派對音樂播放中":"🐱 貓咪跳舞中";
+    status="🐱 歪爆你啦！貓咪跳舞中，背景音樂先暫停，跳完自動恢復";
   }else if(ytFailed){
     label=playing?(musicMode==="tension"?"🔥 戰鬥音樂播放中":"🎷 lounge 音樂播放中")
       :"👆 點一下開啟音樂";
@@ -7270,10 +7831,10 @@ function updateMusicUi(){
       :"🎷 YouTube 載入失敗，將改播 lounge 背景音樂，點一下畫面開始";
   }else if(musicMode==="tension"&&synth){
     label="🔥 戰鬥音樂播放中";
-    status="🔥 All-in 攤牌跑馬中：超級緊張戰鬥音樂播放，Superman 已暫停，結算後自動恢復";
+    status="🔥 有人 All-in！超級緊張戰鬥音樂播放，Superman 已暫停，結算後自動恢復";
   }else if(musicMode==="tension"){
     label="🔥 戰鬥音樂（點一下開啟）";
-    status="🔥 All-in 攤牌跑馬中：Superman 已暫停，點一下畫面開啟戰鬥音樂";
+    status="🔥 有人 All-in！Superman 已暫停，點一下畫面開啟戰鬥音樂";
   }else if(yt){
     label="🎵 音樂播放中";
     status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，All-in 跑馬時自動暫停）";
@@ -7299,7 +7860,7 @@ function updateMusicUi(){
   var ys=$("ytStatus");
   if(ys)ys.textContent=!musicOn?"已暫停（靜音）"
     :ytFailed?"改播 lounge"
-    :ytPausedForBattle?"已暫停（All-in 戰鬥音樂中）"
+    :ytPausedForBattle?(musicMode==="party"?"已暫停（貓咪跳舞中）":"已暫停（All-in 戰鬥音樂中）")
     :yt?"播放中 · 循環"
     :!ytReady?"載入中…"
     :ytState===3?"緩衝中…"
@@ -7431,6 +7992,7 @@ function playCoinSound(){
    replay anything. Follows the 🔔 toggle; reduced motion gets a
    static banner. */
 var winCelebKey="",winCollectTimer=null,winHoldLocalUntil=0,winCollectedHandId=null;
+var catDanceTimer=null,catDancingLocal=false;
 function winHoldRemainingMs(){
   if(!view||view.phase!=="ended")return 0;
   if(view.handId===winCollectedHandId)return 0; /* collection already ran */
@@ -7439,7 +8001,27 @@ function winHoldRemainingMs(){
 }
 function clearWinCelebration(){
   clearTimeout(winCollectTimer);winCollectTimer=null;winHoldLocalUntil=0;
+  clearTimeout(catDanceTimer);catDanceTimer=null;catDancingLocal=false;
   var layer=$("winLayer");if(layer)layer.innerHTML="";
+  var cats=$("catLayer");if(cats)cats.innerHTML="";
+}
+/* 「歪爆你啦」cat dance info from the broadcast state (host decided
+   it at showdown), or null. Phase is derived from the shared hold
+   deadline: the last CAT_DANCE_MS of the hold is the dance, anything
+   before it is the WIN banner. */
+function catDanceInfo(){
+  if(!view||view.phase!=="ended"||!view.catDance)return null;
+  if(view.catDance.handId!==view.handId)return null;
+  if(!Array.isArray(view.catDance.winners)||!view.catDance.winners.length)
+    return null;
+  return view.catDance;
+}
+function catDancePhase(){
+  if(!catDanceInfo())return null;
+  if(catDancingLocal)return "dance"; /* driven by the actual dance timer */
+  var rem=winHoldRemainingMs();
+  if(rem<=0)return null;
+  return rem>CAT_DANCE_MS+250?"win":"dance";
 }
 function showWinBanners(winners){
   var layer=$("winLayer");
@@ -7571,6 +8153,192 @@ function flyChipsToWinners(winners){
     }
   });
 }
+/* Original dancing-cat SVG: standing on hind legs, front paws up
+   waving, happy closed eyes. Three palettes — cream tabby, milk-tea,
+   white — drawn fresh here, not traced from any video. The CSS
+   animations (hop / wave / head bob / tail sway) run on the .cat
+   wrapper and the arm/head/tail groups inside. */
+function catSvg(p){
+  var outline='stroke="rgba(96,64,32,.4)" stroke-width="2"';
+  var stripes=p.stripe?
+    '<g stroke="'+p.stripe+'" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85">'+
+    '<path d="M48 17v8"/><path d="M60 14v9"/><path d="M72 17v8"/>'+
+    '<path d="M31 88q8 4 15 1"/><path d="M31 103q8 4 15 1"/>'+
+    '<path d="M89 88q-8 4-15 1"/><path d="M89 103q-8 4-15 1"/></g>':"";
+  return '<svg viewBox="0 0 120 152" role="img" aria-label="跳舞的貓咪">'+
+    '<g class="cat-tail"><path d="M86 120Q112 114 109 84" fill="none" stroke="'+p.body+
+      '" stroke-width="11" stroke-linecap="round"/>'+
+      (p.stripe?'<circle cx="109" cy="84" r="5.5" fill="'+p.stripe+'"/>':"")+'</g>'+
+    '<rect x="37" y="116" width="13" height="26" rx="6.5" fill="'+p.body+'" '+outline+'/>'+
+    '<rect x="70" y="116" width="13" height="26" rx="6.5" fill="'+p.body+'" '+outline+'/>'+
+    '<ellipse cx="43" cy="144" rx="14" ry="6.5" fill="'+p.body+'" '+outline+'/>'+
+    '<ellipse cx="77" cy="144" rx="14" ry="6.5" fill="'+p.body+'" '+outline+'/>'+
+    '<ellipse cx="60" cy="100" rx="31" ry="40" fill="'+p.body+'" '+outline+'/>'+
+    '<ellipse cx="60" cy="111" rx="18" ry="27" fill="'+p.belly+'"/>'+
+    stripes+
+    '<g class="cat-arm cat-arm-l"><path d="M37 87Q16 77 14 52" fill="none" stroke="'+p.body+
+      '" stroke-width="13" stroke-linecap="round"/>'+
+      '<circle cx="14" cy="47" r="9.5" fill="'+p.body+'" '+outline+'/>'+
+      '<circle cx="14" cy="48" r="3.6" fill="#f2a0b5"/>'+
+      '<circle cx="8.5" cy="42" r="1.9" fill="#f2a0b5"/><circle cx="14" cy="40.5" r="1.9" fill="#f2a0b5"/>'+
+      '<circle cx="19.5" cy="42" r="1.9" fill="#f2a0b5"/></g>'+
+    '<g class="cat-arm cat-arm-r"><path d="M83 87Q104 77 106 52" fill="none" stroke="'+p.body+
+      '" stroke-width="13" stroke-linecap="round"/>'+
+      '<circle cx="106" cy="47" r="9.5" fill="'+p.body+'" '+outline+'/>'+
+      '<circle cx="106" cy="48" r="3.6" fill="#f2a0b5"/>'+
+      '<circle cx="100.5" cy="42" r="1.9" fill="#f2a0b5"/><circle cx="106" cy="40.5" r="1.9" fill="#f2a0b5"/>'+
+      '<circle cx="111.5" cy="42" r="1.9" fill="#f2a0b5"/></g>'+
+    '<g class="cat-head">'+
+      '<polygon points="34,31 29,5 53,18" fill="'+p.body+'" '+outline+' stroke-linejoin="round"/>'+
+      '<polygon points="86,31 91,5 67,18" fill="'+p.body+'" '+outline+' stroke-linejoin="round"/>'+
+      '<polygon points="37,25 34,12 48,19" fill="#f6b8c6"/>'+
+      '<polygon points="83,25 86,12 72,19" fill="#f6b8c6"/>'+
+      '<circle cx="60" cy="42" r="29" fill="'+p.body+'" '+outline+'/>'+
+      (p.stripe?'<g stroke="'+p.stripe+'" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85">'+
+        '<path d="M48 17v8"/><path d="M60 14v9"/><path d="M72 17v8"/></g>':"")+
+      '<g stroke="#4a3421" stroke-width="3.4" stroke-linecap="round" fill="none">'+
+        '<path d="M40 43Q46 36.5 52 43"/><path d="M68 43Q74 36.5 80 43"/></g>'+
+      '<polygon points="55.5,50 64.5,50 60,55.5" fill="#e87a90"/>'+
+      '<path d="M60 55.5Q60 60.5 53.5 60.5M60 55.5Q60 60.5 66.5 60.5" fill="none" '+
+        'stroke="#4a3421" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<ellipse cx="37" cy="54" rx="6" ry="3.6" fill="#ffb3c2" opacity=".8"/>'+
+      '<ellipse cx="83" cy="54" rx="6" ry="3.6" fill="#ffb3c2" opacity=".8"/>'+
+      '<g stroke="rgba(96,64,32,.45)" stroke-width="2" stroke-linecap="round">'+
+        '<path d="M31 49L16 46"/><path d="M31 56L17 58"/>'+
+        '<path d="M89 49L104 46"/><path d="M89 56L103 58"/></g>'+
+    '</g>'+
+    '<path d="M41 65Q60 76 79 65" fill="none" stroke="'+p.collar+'" stroke-width="5.5" stroke-linecap="round"/>'+
+    '<circle cx="60" cy="72" r="5.2" fill="#f5c542" stroke="#a97e24" stroke-width="1.6"/>'+
+    '</svg>';
+}
+var CAT_PALETTES=[
+  {body:"#f4e3c0",belly:"#fff7e6",stripe:"#d9a05b",collar:"#d94f4f"}, /* cream tabby */
+  {body:"#e9c69c",belly:"#fceedb",stripe:"#c98d54",collar:"#2e8b8b"}, /* milk-tea */
+  {body:"#ffffff",belly:"#fff5f5",stripe:null,collar:"#e87a9c"}        /* white */
+];
+function showCatDance(dance){
+  var layer=$("catLayer");
+  if(!layer)return;
+  layer.innerHTML="";
+  var stage=document.createElement("div");
+  stage.className="cat-stage";
+  var title=document.createElement("div");
+  title.className="cat-banner-title";title.textContent="歪爆你啦！";
+  stage.appendChild(title);
+  stage.appendChild(document.createElement("br"));
+  var sub=document.createElement("div");
+  sub.className="cat-banner-sub";
+  sub.textContent="🐱 "+dance.winners.map(function(w){
+    return w.name+(w.label?"（"+w.label+"）":"")}).join("、")+" 用爛牌歪爆全場！";
+  stage.appendChild(sub);
+  var row=document.createElement("div");
+  row.className="cat-row";
+  row.innerHTML=CAT_PALETTES.map(function(p){
+    return '<div class="cat">'+catSvg(p)+'</div>'}).join("");
+  stage.appendChild(row);
+  [["♪","6%","30%","0s"],["♫","88%","24%",".6s"],
+   ["🐾","14%","62%","1.1s"],["♪","82%","58%",".3s"]].forEach(function(n){
+    var s=document.createElement("span");
+    s.className="cat-note";s.textContent=n[0];
+    s.style.left=n[1];s.style.top=n[2];s.style.animationDelay=n[3];
+    stage.appendChild(s);
+  });
+  layer.appendChild(stage);
+}
+function hideCatDance(){
+  var layer=$("catLayer");
+  if(!layer)return;
+  var stage=layer.querySelector(".cat-stage");
+  if(stage)stage.classList.add("leaving");
+  setTimeout(function(){
+    var l=$("catLayer");if(l)l.innerHTML="";
+  },560);
+}
+/* Cat-dance party music, all WebAudio: a bouncy original C-major
+   tune with claps and hats, plus three synthesized meows (sawtooth
+   through a bandpass, pitch swooping up then down). ~5.8s to match
+   the dance. Follows the 🔔 toggle; the YouTube/lounge music is
+   paused by the "party" music mode while the cats are on. */
+function playCatDanceSound(){
+  if(!alertsOn)return;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx)return;
+    if(ctx.state==="suspended")ctx.resume();
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.03,step=0.25;
+    var melody=[72,0,76,79,81,79,76,0,74,76,72,0,79,0,76,74,72,0,76,79,84,81,79];
+    var bassRoots=[48,53,48,55,48,53];
+    melody.forEach(function(m,i){
+      var t=t0+i*step;
+      if(i%4===0||i%4===2){ /* bouncing bass on 1 and 3 */
+        var bo=ctx.createOscillator(),bg=ctx.createGain();
+        bo.type="triangle";
+        bo.frequency.value=midiHz(bassRoots[Math.floor(i/4)]+(i%4===2?12:0));
+        bg.gain.setValueAtTime(0.0001,t);
+        bg.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+        bg.gain.exponentialRampToValueAtTime(0.0001,t+step*1.7);
+        bo.connect(bg);bg.connect(bus);
+        bo.start(t);bo.stop(t+step*1.8);
+      }
+      if(i%2===1){ /* hat tick on the offbeat */
+        var hs=ctx.createBufferSource();hs.buffer=tableNoiseBuf(ctx);
+        var hf=ctx.createBiquadFilter();hf.type="highpass";hf.frequency.value=6500;
+        var hg=ctx.createGain();
+        hg.gain.setValueAtTime(0.05,t);
+        hg.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+        hs.connect(hf);hf.connect(hg);hg.connect(bus);
+        hs.start(t);hs.stop(t+0.07);
+      }
+      if(i%4===2){ /* clap on 2 and 4 */
+        var cs=ctx.createBufferSource();cs.buffer=tableNoiseBuf(ctx);
+        var cf=ctx.createBiquadFilter();cf.type="bandpass";
+        cf.frequency.value=1600;cf.Q.value=1.1;
+        var cg=ctx.createGain();
+        cg.gain.setValueAtTime(0.09,t);
+        cg.gain.exponentialRampToValueAtTime(0.0001,t+0.11);
+        cs.connect(cf);cf.connect(cg);cg.connect(bus);
+        cs.start(t);cs.stop(t+0.14);
+      }
+      if(!m)return;
+      var last=i===melody.length-1;
+      [0,12].forEach(function(off,hi){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type=hi?"sine":"square";
+        osc.frequency.value=midiHz(m+off);
+        var peak=hi?0.028:0.055;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(peak,t+0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+(last?0.85:step*0.92));
+        osc.connect(g);g.connect(bus);
+        osc.start(t);osc.stop(t+(last?0.95:step));
+      });
+    });
+    /* meows: 喵~ swoop up, settle down, little vibrato */
+    [[0.4,660],[2.4,740],[4.4,620]].forEach(function(meow){
+      var t=t0+meow[0],base=meow[1];
+      var osc=ctx.createOscillator();osc.type="sawtooth";
+      osc.frequency.setValueAtTime(base*0.82,t);
+      osc.frequency.exponentialRampToValueAtTime(base*1.45,t+0.13);
+      osc.frequency.exponentialRampToValueAtTime(base*0.78,t+0.42);
+      var lfo=ctx.createOscillator(),lfoG=ctx.createGain();
+      lfo.frequency.value=27;lfoG.gain.value=16;
+      lfo.connect(lfoG);lfoG.connect(osc.frequency);
+      var f=ctx.createBiquadFilter();f.type="bandpass";
+      f.frequency.setValueAtTime(850,t);
+      f.frequency.exponentialRampToValueAtTime(1250,t+0.13);
+      f.frequency.exponentialRampToValueAtTime(700,t+0.42);
+      f.Q.value=2.2;
+      var g=ctx.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.11,t+0.05);
+      g.gain.setValueAtTime(0.11,t+0.24);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.46);
+      osc.connect(f);f.connect(g);g.connect(bus);
+      osc.start(t);osc.stop(t+0.5);
+      lfo.start(t);lfo.stop(t+0.5);
+    });
+  }catch(e){}
+}
 function maybeWinCelebration(){
   if(!view)return;
   var was=lastPhaseSeen;lastPhaseSeen=view.phase;
@@ -7587,21 +8355,48 @@ function maybeWinCelebration(){
   winCelebKey=key;prevWinFlyKey=key;winCollectedHandId=null;
   var now=Date.now();
   var live=!(was===null||was==="ended");
+  var dance=catDanceInfo();
+  var totalHold=WIN_HOLD_MS+(dance?CAT_DANCE_MS:0);
   var holdMs=(view.winHoldUntil||0)-now;
   if(!live&&holdMs<=0)return; /* joined after the hold: no replay */
-  if(live&&holdMs<=0)holdMs=WIN_HOLD_MS; /* older host: hold locally */
-  holdMs=Math.max(live?600:0,Math.min(holdMs,WIN_HOLD_MS+1500));
+  if(live&&holdMs<=0)holdMs=totalHold; /* older host: hold locally */
+  holdMs=Math.max(live?600:0,Math.min(holdMs,totalHold+1500));
   winHoldLocalUntil=now+holdMs;
   showWinBanners(view.winners);
   if(live){playWinSound();speakWinnerSoon(view.handId)}
   var handId=view.handId,winners=view.winners.slice();
+  /* Cat dance runs in the last CAT_DANCE_MS of the hold, after the
+     WIN banner: everyone (host, guests, spectators, solo) watches
+     the cats before the pot is collected and the auto-deal countdown
+     starts. Joining mid-dance lands straight on the cats for the
+     remaining time; joining mid-WIN still gets the full dance. */
+  clearTimeout(catDanceTimer);catDanceTimer=null;
+  if(dance){
+    var winPhaseMs=Math.max(0,Math.min(WIN_HOLD_MS,holdMs-CAT_DANCE_MS));
+    catDanceTimer=setTimeout(function(){
+      catDanceTimer=null;
+      if(!view||view.phase!=="ended"||view.handId!==handId)return;
+      var layer=$("winLayer");
+      if(layer)layer.querySelectorAll(".win-banner").forEach(function(el){
+        el.classList.add("leaving")});
+      setTimeout(function(){
+        var l=$("winLayer");if(l)l.innerHTML="";
+      },620);
+      catDancingLocal=true;
+      showCatDance(dance);
+      if(live)playCatDanceSound();
+      render(); /* party music mode + status text flip to the cats */
+    },winPhaseMs);
+  }
   clearTimeout(winCollectTimer);
   winCollectTimer=setTimeout(function(){
     winCollectTimer=null;winHoldLocalUntil=0;winCollectedHandId=handId;
+    catDancingLocal=false;
     if(!view||view.phase!=="ended"||view.handId!==handId){
       clearWinCelebration();return;
     }
     if(live)flyChipsToWinners(winners);
+    hideCatDance();
     var layer=$("winLayer");
     if(layer)layer.querySelectorAll(".win-banner").forEach(function(el){
       el.classList.add("leaving")});
@@ -7622,6 +8417,7 @@ function autoDealLine(){
   if(!view||view.phase!=="ended"||roomEnded)return"";
   var ad=view.autoDeal||{};
   if(ad.paused)return"\n⏸ 自動發牌已暫停"+(role==="host"?"（按「繼續自動發牌」或「立即開始下一局」）":"，等待房主繼續");
+  if(catDancePhase()==="dance")return"\n🐱 歪爆你啦！貓咪跳舞中，看完才進下一局…";
   if(winHoldRemainingMs()>0)return"\n🏆 WIN！停留一下看清贏家與金額…";
   if(ad.deadline){
     var secs=Math.max(0,Math.ceil((ad.deadline-Date.now())/1000));
@@ -7637,6 +8433,7 @@ function endedTurnMsg(){
   else if(me&&me.chips===0)parts.push("你已輸光，按 Rebuy 補一組才能參加下一局");
   var ad=view.autoDeal||{};
   if(ad.paused)parts.push(role==="host"?"自動發牌已暫停":"等待房主繼續自動發牌");
+  else if(catDancePhase()==="dance")parts.push("🐱 貓咪跳舞中，看完才進下一局，可聊天、丟表情");
   else if(winHoldRemainingMs()>0)parts.push("🏆 WIN 演出停留中，可亮牌、聊天、丟表情或看兔子洞");
   else if(ad.deadline){
     var secs=Math.max(0,Math.ceil((ad.deadline-Date.now())/1000));
@@ -8119,7 +8916,13 @@ function render(){
     var dealable=view.players.filter(function(p){
       return !p.sittingOut&&(p.chips>0||p.isBot)}).length;
     if(view.phase==="lobby"){hb.classList.remove("hidden");hb.textContent="開始牌局";hb.disabled=dealable<2}
-    else if(view.phase==="ended"){hb.classList.remove("hidden");hb.textContent="立即開始下一局";hb.disabled=dealable<2}
+    else if(view.phase==="ended"){
+      hb.classList.remove("hidden");
+      /* the cats must finish dancing before anyone starts the next hand */
+      var dancing=!!catDancePhase();
+      hb.textContent=dancing?"🐱 貓咪跳舞中…":"立即開始下一局";
+      hb.disabled=dancing||dealable<2;
+    }
     else hb.classList.add("hidden");
     var pauseBtn=$("pauseBtn");
     if(view.phase==="ended"&&!roomEnded){
@@ -8282,11 +9085,29 @@ function render(){
   maybeSpeakAction();
   maybeCelebrateBonus();
   maybeWinCelebration();
-  setMusicMode(view.runningOut?"tension":"normal",
-    view.runningOut
-      ?(view.phase==="river"?(squeezing?4:3)
-        :view.phase==="turn"?2:view.phase==="flop"?1:0)
-      :0);
+  /* Battle music starts the moment anyone is all-in (not just at
+     showdown runout), pauses YouTube, and runs until settlement
+     (phase "ended"); then normal mode resumes YouTube only if it
+     was playing before. Extra all-ins never restart it — the mode
+     stays "tension" and only the intensity rises with the all-in
+     count, the pot, and the runout street. */
+  var allInCount=view.players.filter(function(p){
+    return p.inHand&&!p.folded&&p.allIn}).length;
+  var battle=!!view.runningOut||(allInCount>0&&
+    ["preflop","flop","turn","river"].indexOf(view.phase)>=0);
+  var battleLevel=0;
+  if(battle){
+    battleLevel=Math.min(3,Math.max(1,allInCount));
+    if(view.pot>=2*(vst.startChips||1500))battleLevel++;
+    if(view.runningOut){
+      var streetLevel=view.phase==="river"?(squeezing?4:3)
+        :view.phase==="turn"?2:view.phase==="flop"?1:0;
+      battleLevel=Math.max(battleLevel,streetLevel);
+    }
+    battleLevel=Math.min(4,battleLevel);
+  }
+  setMusicMode(battle?"tension"
+    :(catDancePhase()==="dance"?"party":"normal"),battleLevel);
 }
 function pctOrDash(num,den){
   if(!den)return"—";
@@ -8611,6 +9432,8 @@ setInterval(function(){
   if(view&&view.phase==="ended"&&!roomEnded){
     $("phaseText").textContent=(view.resultText||"本局結束")+autoDealLine();
     $("turnMsg").textContent=endedTurnMsg();
+    /* flip party music on/off exactly with the dance window */
+    setMusicMode(catDancePhase()==="dance"?"party":"normal");
   }
 },250);
 $("rebuyBtn").addEventListener("click",sendRebuy);
