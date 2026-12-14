@@ -1008,6 +1008,71 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .coin{display:none}
   .bonus-banner{animation:none}
 }
+
+/* ---------- v18: corner ranks, board flip + river squeeze ----------
+   Card face: rank top-left AND bottom-right (inverted), one big suit in
+   the centre, no corner suits. Fresh board cards flip over in 3D from
+   the card back (flop staggered, turn single); the river is squeezed:
+   the back peels away diagonally from the top-left corner over ~1.9s,
+   gradually uncovering rank then suit, before betting/settlement. */
+.card .corner.br{bottom:5px;right:7px;transform:rotate(180deg)}
+.card.mini .corner.br{bottom:3px;right:4.5px}
+.card.big .corner.br{bottom:7px;right:10px}
+.card .pip.face{inset:21% 20% 17%}
+.card.flip-wrap,.card.squeeze-card{background:none;border:0;box-shadow:none}
+.card.flip-wrap{perspective:640px}
+.flip-inner{position:absolute;inset:0;transform-style:preserve-3d;
+  animation:card-flip .52s cubic-bezier(.25,.7,.3,1) both;will-change:transform}
+.flip-wrap.runout .flip-inner{animation-duration:.68s}
+.card.flip-face{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-face.front{transform:rotateY(0deg)}
+.flip-face.backface{transform:rotateY(180deg)}
+@keyframes card-flip{
+  0%{transform:translateY(-15px) rotateY(180deg) scale(.93)}
+  55%{transform:translateY(-5px) rotateY(74deg) scale(1.03)}
+  100%{transform:translateY(0) rotateY(0deg) scale(1)}}
+.card.squeeze-card{filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+  animation:sq-pop 1.9s cubic-bezier(.3,.6,.3,1) both;will-change:transform}
+.sq-face,.sq-back{position:absolute;inset:0;border-radius:9px;overflow:hidden}
+.sq-face{background:linear-gradient(158deg,#fffef9 0%,#fdfaf0 55%,#f1ead8 100%);
+  border:1px solid #cfc6ab;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75);
+  animation:sq-face 1.9s cubic-bezier(.3,.6,.3,1) both}
+.sq-back{border:1px solid #e8dcc0;transform-origin:88% 92%;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(227,185,89,.32) 0%,rgba(227,185,89,0) 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    linear-gradient(155deg,#93222f 0%,#6d1622 52%,#4c0e18 100%);
+  animation:sq-back 1.9s cubic-bezier(.3,.6,.3,1) both}
+.sq-back::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.85em;color:rgba(245,221,157,.85);text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.sq-back::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(245,221,157,.75);border-radius:6px;pointer-events:none}
+@keyframes sq-face{
+  0%,16%{clip-path:polygon(0 0,2% 0,0 2%,0 2%)}
+  34%{clip-path:polygon(0 0,36% 0,19% 21%,0 40%)}
+  56%{clip-path:polygon(0 0,60% 0,36% 44%,0 68%)}
+  76%{clip-path:polygon(0 0,88% 0,64% 72%,0 97%)}
+  90%,100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes sq-back{
+  0%,16%{clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,0 2%,0 2%);transform:none;opacity:1}
+  34%{clip-path:polygon(36% 0,100% 0,100% 100%,0 100%,0 40%,19% 21%);transform:rotate(1.5deg) translate(1px,-1px);opacity:1}
+  56%{clip-path:polygon(60% 0,100% 0,100% 100%,0 100%,0 68%,36% 44%);transform:rotate(3deg) translate(2px,-1px);opacity:1}
+  76%{clip-path:polygon(88% 0,100% 0,100% 100%,0 100%,0 97%,64% 72%);transform:rotate(5deg) translate(4px,1px);opacity:1}
+  90%{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%,0 100%,100% 100%);transform:rotate(8deg) translate(7px,5px);opacity:1}
+  100%{clip-path:polygon(100% 0,100% 0,100% 100%,0 100%,0 100%,100% 100%);transform:rotate(9deg) translate(8px,6px);opacity:0}}
+@keyframes sq-pop{
+  0%{transform:translateY(-10px) scale(.94)}
+  16%{transform:translateY(0) scale(1)}
+  76%{transform:translateY(0) scale(1.035)}
+  90%{transform:translateY(-3px) scale(1.07)}
+  100%{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .flip-inner,.card.squeeze-card,.sq-face,.sq-back{animation:none}
+  .sq-back{display:none}
+  .sq-face{clip-path:none}
+  .flip-face.backface{display:none}
+}
 </style>
 </head>
 <body>
@@ -1337,7 +1402,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.17</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.18</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1405,15 +1470,47 @@ function fmt(n){return Number(n||0).toLocaleString("zh-Hant")}
 function rankLabel(r){return RANKS[r]||String(r)}
 var SUIT_ZH=["黑桃","紅心","方塊","梅花"];
 function cardKey(c){return c.r+"-"+c.s}
-function cardHtml(card,cls,delay){
-  if(!card) return '<div class="card empty '+(cls||"")+'" aria-hidden="true"></div>';
-  var red=(card.s===1||card.s===2),rank=rankLabel(card.r),suit=SUITS[card.s];
-  var corner='<span class="corner tl" aria-hidden="true">'+rank+'</span>';
+/* Card face (v18): rank in the top-left and bottom-right (inverted)
+   corners, ONE big suit in the centre, no corner suits. J/Q/K keep the
+   crown + big letter + suit frame, with the letter in both corners. */
+function cardInnerHtml(card){
+  var rank=rankLabel(card.r),suit=SUITS[card.s];
+  var corners='<span class="corner tl" aria-hidden="true">'+rank+'</span>'+
+    '<span class="corner br" aria-hidden="true">'+rank+'</span>';
   var pip=card.r>=11&&card.r<=13
     ?'<span class="pip face"><span class="crown" aria-hidden="true">♛</span><b>'+rank+'</b><i>'+suit+'</i></span>'
     :'<span class="pip'+(card.r===14?" ace":"")+'">'+suit+'</span>';
+  return corners+pip;
+}
+function cardHtml(card,cls,delay){
+  if(!card) return '<div class="card empty '+(cls||"")+'" aria-hidden="true"></div>';
+  var red=(card.s===1||card.s===2),rank=rankLabel(card.r);
   return '<div class="card '+(cls||"")+(red?" red":"")+'" role="img" aria-label="'+
-    SUIT_ZH[card.s]+rank+'"'+(delay!=null?' style="animation-delay:'+delay+'ms"':"")+'>'+corner+pip+'</div>';
+    SUIT_ZH[card.s]+rank+'"'+(delay!=null?' style="animation-delay:'+delay+'ms"':"")+'>'+
+    cardInnerHtml(card)+'</div>';
+}
+/* Fresh board card flipping over in 3D from its back. delayMs may be
+   negative when a re-render rebuilds the card mid-flip, so the
+   animation resumes at the right point instead of restarting. */
+function flipCardHtml(card,cls,delayMs,runout){
+  var red=(card.s===1||card.s===2),rank=rankLabel(card.r);
+  return '<div class="card flip-wrap '+(cls||"")+(runout?" runout":"")+'" role="img" aria-label="'+
+    SUIT_ZH[card.s]+rank+'"><div class="flip-inner" style="animation-delay:'+delayMs+'ms">'+
+    '<div class="card flip-face front'+(red?" red":"")+'" aria-hidden="true">'+cardInnerHtml(card)+'</div>'+
+    '<div class="card flip-face backface back" aria-hidden="true"></div>'+
+    '</div></div>';
+}
+/* River squeeze （咪牌）: the back peels diagonally from the top-left
+   corner over ~1.9s, uncovering the corner rank first, then the suit.
+   The aria label stays neutral until the squeeze is over. */
+function squeezeCardHtml(card,delayMs){
+  var red=(card.s===1||card.s===2);
+  return '<div class="card squeeze-card'+(red?" red":"")+'" role="img" aria-label="河牌咪牌中"'+
+    ' style="animation-delay:'+delayMs+'ms">'+
+    '<div class="sq-face" aria-hidden="true" style="animation-delay:'+delayMs+'ms">'+
+    cardInnerHtml(card)+'</div>'+
+    '<div class="sq-back" aria-hidden="true" style="animation-delay:'+delayMs+'ms"></div>'+
+    '</div>';
 }
 function cardBackHtml(cls,delay){
   return '<div class="card back '+(cls||"")+'" aria-hidden="true"'+
@@ -2039,7 +2136,8 @@ function hostStartHand(){
   H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.currentBet=0;H.minRaise=st.bb;
   H.rit=null;H.utgId=null;H.straddleId=null;
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
-  clearTimeout(runoutTimer);clearTimeout(ritTimer);
+  clearTimeout(runoutTimer);clearTimeout(ritTimer);clearTimeout(riverSqueezeTimer);
+  H.riverSqueezePending=false;
   H.players.forEach(function(p){
     p.hole=[];p.folded=false;p.allIn=false;p.bet=0;p.totalBet=0;p.lastAction="";
     p.acted=false;p.canRaise=true;p.timeBankUsed=false;
@@ -2169,10 +2267,37 @@ function advanceStreet(){
   H.currentBet=0;H.minRaise=H.settings.bb;
   if(H.phase==="preflop"){H.phase="flop";H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());hLog("翻牌："+H.board.map(cardText).join(" "));recordAction("翻牌 "+H.board.map(cardText).join(" "))}
   else if(H.phase==="flop"){H.phase="turn";H.board.push(H.deck.pop());hLog("轉牌："+cardText(H.board[3]));recordAction("轉牌 "+cardText(H.board[3]))}
-  else if(H.phase==="turn"){H.phase="river";H.board.push(H.deck.pop());hLog("河牌："+cardText(H.board[4]));recordAction("河牌 "+cardText(H.board[4]))}
+  else if(H.phase==="turn"){
+    H.phase="river";H.board.push(H.deck.pop());
+    holdRiverSqueeze(RIVER_SQUEEZE_HOST_MS);
+    return; /* betting starts only after the squeeze （咪牌） finishes */
+  }
   else if(H.phase==="river"){showdown();return}
   var first=nextSeatPlayer(H.dealerSeat,function(p){return p.inHand&&!p.folded&&!p.allIn});
   beginBetting(first);
+}
+/* River squeeze, host side: the river card is broadcast right away so
+   every client can peel it open (~1.9s), but nobody may act and the
+   log/action record do not name the card until the squeeze is over.
+   The caller broadcasts immediately after advanceStreet(), so toActId
+   is null and the turn clock has not started during the squeeze. */
+var RIVER_SQUEEZE_HOST_MS=2150,riverSqueezeTimer=null;
+function holdRiverSqueeze(ms){
+  setToAct(null);
+  H.riverSqueezePending=true;
+  var hostRef=H,handId=H.handId;
+  clearTimeout(riverSqueezeTimer);
+  riverSqueezeTimer=setTimeout(function(){
+    if(H!==hostRef||H.handId!==handId||!H.riverSqueezePending)return;
+    H.riverSqueezePending=false;
+    hLog("河牌："+cardText(H.board[4]));
+    recordAction("河牌 "+cardText(H.board[4]));
+    if(H.phase!=="river"||H.runningOut){broadcast();return}
+    var first=nextSeatPlayer(H.dealerSeat,function(p){
+      return p.inHand&&!p.folded&&!p.allIn});
+    beginBetting(first);
+    broadcast();
+  },ms);
 }
 /* All-in runout, host-controlled and broadcast at every step so every
    client sees the same sequence: (1) reveal every non-folded player's
@@ -2292,8 +2417,17 @@ function scheduleRunoutStep(){
     else if(H.phase==="turn"){
       H.phase="river";H.board.push(H.deck.pop());
       if(second)second.push(H.deck.pop());
-      hLog(second?"河牌 第一次："+cardText(H.board[4])+"／第二次："+cardText(second[4])
-                 :"河牌："+cardText(H.board[4]));
+      /* River squeeze: clients peel the river(s) open for ~1.9s; the log
+         must not name the card before that, and settlement (next step,
+         3.2-3.6s away) only happens after the squeeze. handNames are
+         updated now but masked client-side while squeezing. */
+      var riverLog=second
+        ?"河牌 第一次："+cardText(H.board[4])+"／第二次："+cardText(second[4])
+        :"河牌："+cardText(H.board[4]);
+      setTimeout(function(){
+        if(H!==hostRef||H.handId!==handId)return;
+        hLog(riverLog);
+      },RIVER_SQUEEZE_HOST_MS);
     }
     activePlayers().forEach(function(p){
       H.handNames[p.id]=second
@@ -3322,6 +3456,10 @@ function resumeHostTimers(prepared){
     var p=hPlayer(H.toActId);
     if(p&&!p.isBot)scheduleActionTimer();
   }
+  /* Saved mid-squeeze (river out, nobody to act, not running out):
+     replay a shorter squeeze, then start river betting as usual. */
+  if(H.phase==="river"&&!H.toActId&&!H.runningOut&&H.board.length===5)
+    holdRiverSqueeze(1400);
   if(H.phase==="ended")scheduleAutoDeal();
 }
 
@@ -4631,16 +4769,31 @@ function playTurnAlert(){
 }
 
 
-/* ================= Chip sounds =================
-   Clay-chip clatter synthesised with WebAudio (filtered noise bursts +
-   short resonant pings), no audio files. Triggered from broadcast state
-   diffs in render(), so every client hears bets/calls/raises/all-ins and
-   the winner collecting the pot. Follows the 🔔 alert toggle. */
-var chipNoiseBuf=null,lastChipSoundAt=0,prevBetState=null;
+/* ================= Chip / coin sounds =================
+   A heap of gold coins clattering, synthesised with WebAudio: many
+   metallic coin clinks (inharmonic sine partials with fast decay)
+   layered over short filtered-noise chip clicks, through a shared
+   compressor so a big cascade never clips or turns harsh. Bigger
+   amounts = more coins over a longer cascade. Triggered from
+   broadcast state diffs in render() (blinds, bets, calls, raises,
+   all-ins) and on pot collection / bonus payout, so every client
+   hears the same thing. Follows the 🔔 alert toggle. */
+var chipNoiseBuf=null,lastChipSoundAt=0,prevBetState=null,chipMaster=null;
+function chipBus(ctx){
+  if(!chipMaster){
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.ratio.value=8;
+    comp.attack.value=0.003;comp.release.value=0.25;
+    var g=ctx.createGain();g.gain.value=0.85;
+    g.connect(comp);comp.connect(ctx.destination);
+    chipMaster=g;
+  }
+  return chipMaster;
+}
 function playChipSound(amount,big){
   if(!alertsOn||!(amount>0))return;
   var nowMs=Date.now();
-  if(nowMs-lastChipSoundAt<70)return;
+  if(nowMs-lastChipSoundAt<60)return;
   lastChipSoundAt=nowMs;
   try{
     var ctx=ensureAudioCtx();
@@ -4650,39 +4803,61 @@ function playChipSound(amount,big){
       var d=chipNoiseBuf.getChannelData(0);
       for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     }
-    var clicks=big?10:(amount>=1000?8:amount>=400?6:amount>=120?5:amount>=40?4:3);
-    var vol=big?0.34:Math.min(0.3,0.13+Math.log10(amount+10)*0.055);
+    var bus=chipBus(ctx);
+    /* 10 chips -> a small handful; 10,000 -> a long coin cascade */
+    var scale=Math.max(0,Math.min(3,Math.log10(amount/10)));
+    var coins=big?30:Math.round(8+scale*7);
+    var span=big?1.05:0.3+scale*0.24;
+    var vol=big?0.16:Math.min(0.15,0.085+scale*0.022);
     var t0=ctx.currentTime+0.01;
-    for(var k=0;k<clicks;k++){
-      var t=t0+k*(0.032+Math.random()*0.03)+(k?Math.random()*0.012:0);
+    for(var k=0;k<coins;k++){
+      /* denser at the start, trailing off like poured coins */
+      var t=t0+Math.pow(Math.random(),1.35)*span;
+      var decay=0.16+Math.random()*0.26;
+      var peak=vol*(0.55+Math.random()*0.7);
+      /* coin clink: two inharmonic partials, bright but short */
+      var f=2500+Math.random()*2300;
+      [[f,1],[f*1.483,0.45],[f*2.09,0.18]].forEach(function(part){
+        var osc=ctx.createOscillator(),og=ctx.createGain();
+        osc.type="sine";osc.frequency.value=part[0];
+        og.gain.setValueAtTime(0.0001,t);
+        og.gain.exponentialRampToValueAtTime(peak*part[1],t+0.004);
+        og.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+        osc.connect(og);og.connect(bus);
+        osc.start(t);osc.stop(t+decay+0.05);
+      });
+      /* clay-chip click under the clink */
       var src=ctx.createBufferSource();src.buffer=chipNoiseBuf;
-      src.playbackRate.value=0.9+Math.random()*0.35;
+      src.playbackRate.value=0.9+Math.random()*0.4;
       var bp=ctx.createBiquadFilter();bp.type="bandpass";
-      bp.frequency.value=2100+Math.random()*1700;bp.Q.value=7;
+      bp.frequency.value=3000+Math.random()*3200;bp.Q.value=1.1;
       var g=ctx.createGain();
-      var peak=vol*(0.65+Math.random()*0.55)*(k===0?1:0.8);
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(peak,t+0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.055+Math.random()*0.03);
-      src.connect(bp);bp.connect(g);g.connect(ctx.destination);
-      src.start(t,Math.random()*0.5);src.stop(t+0.12);
-      var osc=ctx.createOscillator(),og=ctx.createGain();
-      osc.type="triangle";osc.frequency.value=1350+Math.random()*850;
-      og.gain.setValueAtTime(0.0001,t);
-      og.gain.exponentialRampToValueAtTime(peak*0.32,t+0.003);
-      og.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
-      osc.connect(og);og.connect(ctx.destination);
-      osc.start(t);osc.stop(t+0.06);
+      g.gain.exponentialRampToValueAtTime(peak*0.55,t+0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.04+Math.random()*0.03);
+      src.connect(bp);bp.connect(g);g.connect(bus);
+      src.start(t,Math.random()*0.5);src.stop(t+0.1);
     }
-    if(big){ /* low thock as the stack lands */
+    if(big){ /* low thock as the stack lands, plus a shimmer tail */
       var o2=ctx.createOscillator(),g2=ctx.createGain();
       o2.type="sine";o2.frequency.setValueAtTime(210,t0);
-      o2.frequency.exponentialRampToValueAtTime(120,t0+0.14);
+      o2.frequency.exponentialRampToValueAtTime(118,t0+0.16);
       g2.gain.setValueAtTime(0.0001,t0);
-      g2.gain.exponentialRampToValueAtTime(0.16,t0+0.012);
-      g2.gain.exponentialRampToValueAtTime(0.0001,t0+0.18);
-      o2.connect(g2);g2.connect(ctx.destination);
-      o2.start(t0);o2.stop(t0+0.2);
+      g2.gain.exponentialRampToValueAtTime(0.2,t0+0.012);
+      g2.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
+      o2.connect(g2);g2.connect(bus);
+      o2.start(t0);o2.stop(t0+0.25);
+      for(var j=0;j<10;j++){
+        var tt=t0+span+Math.random()*0.45;
+        var o3=ctx.createOscillator(),g3=ctx.createGain();
+        o3.type="sine";
+        o3.frequency.value=3400+Math.random()*2600;
+        g3.gain.setValueAtTime(0.0001,tt);
+        g3.gain.exponentialRampToValueAtTime(0.05,tt+0.005);
+        g3.gain.exponentialRampToValueAtTime(0.0001,tt+0.32);
+        o3.connect(g3);g3.connect(bus);
+        o3.start(tt);o3.stop(tt+0.38);
+      }
     }
   }catch(e){}
 }
@@ -5202,6 +5377,19 @@ var SEAT_POS=[[50,91],[19,82],[12,53],[19,20],[36,9],[64,9],[81,20],[88,53],[81,
 /* Which cards were already on screen, so deal/flip animation plays only
    for newly appearing cards instead of on every re-render. */
 var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
+/* Per-slot board animation state so a re-render mid-flip/mid-squeeze
+   rebuilds the card with a negative animation-delay (resuming where it
+   was) instead of restarting or snapping the face open early. */
+var boardAnim={handId:null,slots:[],slots2:[]};
+var SQUEEZE_MS=1900,squeezeRenderTimer=null,boardSqueezing=false;
+/* last rendered board signatures: when nothing about the board changed,
+   skip rebuilding its DOM so a running flip/squeeze animation is never
+   restarted by an unrelated re-render (chat, bot action, tick) */
+var boardSig={b1:"",b2:"",rabbit:""};
+function reducedMotion(){
+  return !!(window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
 var lastPhaseSeen=null,prevWinFlyKey="";
 /* Straight-flush bonus celebration, driven purely by the public state
    (view.bonus) so host, guests, spectators and solo all see the same
@@ -5276,7 +5464,7 @@ function playCoinSound(){
     if(ctx.state==="suspended")ctx.resume();
     var notes=[1567.98,2093,2637.02,3135.96,3520,4186.01,5274.04];
     var t0=ctx.currentTime+0.03;
-    for(var i=0;i<22;i++){
+    for(var i=0;i<16;i++){
       var t=t0+Math.random()*1.9;
       var osc=ctx.createOscillator(),g=ctx.createGain();
       osc.type="sine";
@@ -5285,7 +5473,7 @@ function playCoinSound(){
       g.gain.setValueAtTime(0.0001,t);
       g.gain.exponentialRampToValueAtTime(0.11,t+0.008);
       g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
-      osc.connect(g);g.connect(ctx.destination);
+      osc.connect(g);g.connect(chipBus(ctx));
       osc.start(t);osc.stop(t+0.4);
     }
   }catch(e){}
@@ -5395,8 +5583,13 @@ function render(){
   /* run-it-twice: second board under the first, both labelled */
   var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
   $("centerBox").classList.toggle("rit",ritTwice);
-  if(animPrev.handId!==view.handId)
+  if(animPrev.handId!==view.handId){
     animPrev={handId:view.handId,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
+    /* keep boardAnim slots across the reset: each slot is tagged with
+       its handId, so a stray reset can never replay a flip/squeeze for
+       a card already animated this hand */
+    boardAnim.handId=view.handId;
+  }
   /* golden highlight on the five cards that make the winning hand */
   var winBoardKeys=[{},{}],winHoleKeys={};
   if(view.phase==="ended"){
@@ -5418,37 +5611,87 @@ function render(){
       });
     });
   }
-  function boardCardsHtml(cards,prevKeys,winKeys){
-    var html="",keys=[];
+  /* Fresh board cards flip over from the back (flop staggered ~170ms,
+     turn single; runout streets a touch slower for suspense). The
+     river is squeezed instead whenever the host is holding betting /
+     settlement for it (toActId null or all-in runout): ~1.9s peel from
+     the corner, and while squeezing every derived readout (equity,
+     outs, hand names, own hand label) still uses the 4-card board so
+     nothing gives the river away early. Joining after the river is
+     already revealed just flips it like any other card. */
+  var squeezing=false;
+  function boardCardsHtml(cards,prevKeys,winKeys,slots){
+    var html="",keys=[],freshIdx=0,now=Date.now(),sigParts=[];
     for(var i=0;i<5;i++){
       var c=cards[i]||null,key=c?cardKey(c):null;
       keys.push(key);
-      var cls=c&&winKeys[key]?"win-card":"";
       var fresh=!!(key&&prevKeys[i]!==key);
-      if(fresh)cls+=(cls?" ":"")+"deal-in"+(view.runningOut?" runout-in":"");
-      /* runout streets flip one card at a time with a suspense stagger */
-      html+=cardHtml(c,cls,fresh?i*(view.runningOut?300:85):null);
+      var slot=slots[i];
+      /* never restart an animation for a card that already has a slot:
+         a stray re-render must not replay the flip/squeeze */
+      if(fresh&&c&&!(slot&&slot.key===key&&slot.handId===view.handId)&&
+         !reducedMotion()&&
+         !(winKeys[key]&&view.phase==="ended")){
+        var squeezeEligible=i===4&&view.phase!=="ended"&&
+          (view.runningOut||view.toActId===null);
+        if(squeezeEligible){
+          slot={key:key,kind:"squeeze",start:now,dur:SQUEEZE_MS,handId:view.handId};
+          clearTimeout(squeezeRenderTimer);
+          squeezeRenderTimer=setTimeout(function(){if(view)render()},
+            SQUEEZE_MS+40);
+        }else{
+          var stagger=freshIdx*(view.runningOut?260:170);
+          slot={key:key,kind:"flip",start:now+stagger,
+            dur:view.runningOut?680:520,handId:view.handId};
+        }
+        slots[i]=slot;
+      }
+      if(c&&slot&&slot.key===key&&slot.handId===view.handId&&
+         now<slot.start+slot.dur){
+        sigParts.push(slot.kind+":"+key);
+        if(slot.kind==="squeeze"){
+          squeezing=true;
+          html+=squeezeCardHtml(c,slot.start-now);
+        }else html+=flipCardHtml(c,"",slot.start-now,view.runningOut);
+        freshIdx++;
+        continue;
+      }
+      if(fresh)freshIdx++;
+      sigParts.push((key||"-")+(c&&winKeys[key]?"*":""));
+      html+=cardHtml(c,c&&winKeys[key]?"win-card":"");
     }
-    return{html:html,keys:keys};
+    return{html:html,keys:keys,sig:view.handId+"|"+sigParts.join(",")};
   }
-  var b1=boardCardsHtml(view.board,animPrev.board,winBoardKeys[0]);
-  $("board").innerHTML=b1.html; animPrev.board=b1.keys;
+  var b1=boardCardsHtml(view.board,animPrev.board,winBoardKeys[0],boardAnim.slots);
+  if(boardSig.b1!==b1.sig){$("board").innerHTML=b1.html;boardSig.b1=b1.sig}
+  animPrev.board=b1.keys;
   $("board1Label").classList.toggle("hidden",!ritTwice);
   $("board2Wrap").classList.toggle("hidden",!ritTwice);
   if(ritTwice){
-    var b2=boardCardsHtml(view.rit.secondBoard,animPrev.board2,winBoardKeys[1]);
-    $("board2").innerHTML=b2.html; animPrev.board2=b2.keys;
-  }else animPrev.board2=[];
+    var b2=boardCardsHtml(view.rit.secondBoard,animPrev.board2,winBoardKeys[1],boardAnim.slots2);
+    if(boardSig.b2!==b2.sig){$("board2").innerHTML=b2.html;boardSig.b2=b2.sig}
+    animPrev.board2=b2.keys;
+  }else{animPrev.board2=[];boardSig.b2=""}
+  /* boards as the readouts may see them right now (river hidden mid-squeeze) */
+  var shownBoard=squeezing?view.board.slice(0,4):view.board;
+  var shownBoard2=ritTwice
+    ?(squeezing?view.rit.secondBoard.slice(0,4):view.rit.secondBoard):null;
+  var riverHold=view.phase==="river"&&view.toActId===null&&!view.runningOut;
+  boardSqueezing=squeezing;
   var rabbitCards=view.rabbitCards||[];
   $("rabbitRow").classList.toggle("hidden",!rabbitCards.length);
   if(rabbitCards.length){
     var prevRabbit=animPrev.rabbit;
+    var rabbitSig=view.handId+"|"+rabbitCards.map(cardKey).join(",");
+    if(boardSig.rabbit!==rabbitSig){boardSig.rabbit=rabbitSig;
     $("rabbitCards").innerHTML=rabbitCards.map(function(c,ri){
       var fresh=prevRabbit[ri]!==cardKey(c);
-      return cardHtml(c,"rabbit"+(fresh?" deal-in":""),fresh?ri*85:null);
-    }).join("");
+      return fresh&&!reducedMotion()
+        ?flipCardHtml(c,"rabbit",ri*170,false)
+        :cardHtml(c,"rabbit");
+    }).join("");}
     animPrev.rabbit=rabbitCards.map(cardKey);
-  }else animPrev.rabbit=[];
+  }else{animPrev.rabbit=[];boardSig.rabbit=""}
   var ritNegotiating=!!(view.rit&&!view.rit.times&&view.runningOut);
   /* all-in equity for revealed contenders, per board when run twice */
   var equityData=null,equityPending=false,equityIds={},outsData=null;
@@ -5457,7 +5700,7 @@ function render(){
       return x.inHand&&!x.folded&&view.revealed&&view.revealed[x.id]});
     if(contenders.length>=2){
       contenders.forEach(function(x){equityIds[x.id]=1});
-      var eqBoards=ritTwice?[view.board,view.rit.secondBoard]:[view.board];
+      var eqBoards=ritTwice?[shownBoard,shownBoard2]:[shownBoard];
       var eq=getEquity(
         contenders.map(function(x){return{id:x.id,hole:view.revealed[x.id].map(cardInt)}}),
         eqBoards.map(function(b){return b.map(cardInt)}));
@@ -5480,7 +5723,8 @@ function render(){
     phaseLine=PHASE_ZH[view.phase]+"　·　第 "+view.handId+" 局";
     if(ritNegotiating)phaseLine+="\n全員 All-in，已攤牌，兩位玩家協商發一次／發兩次…";
     else if(view.runningOut&&ritTwice)phaseLine+="\n全員 All-in，已攤牌，發兩次，依序開兩組公共牌…";
-    else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…";
+    else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…"+(squeezing?"（河牌咪牌中…）":"");
+    else if(riverHold)phaseLine+="\n河牌咪牌中…";
     else{
       var turnP=view.players.find(function(p){return p.id===view.toActId});
       if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（離線中）");
@@ -5536,7 +5780,7 @@ function render(){
     if(view.winners.some(function(w){return w.id===p.id}))badges+='<span class="badge win">贏家</span>';
     if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
     else if(revealed&&view.runningOut)badges+='<span class="badge shown">攤牌</span>';
-    var handName=(view.handNames&&view.handNames[p.id]&&(view.phase==="ended"||view.runningOut))?'<div class="hand-name">'+esc(view.handNames[p.id])+"</div>":"";
+    var handName=(!squeezing&&view.handNames&&view.handNames[p.id]&&(view.phase==="ended"||view.runningOut))?'<div class="hand-name">'+esc(view.handNames[p.id])+"</div>":"";
     var equityHtml="";
     if(equityIds[p.id]){
       if(equityData&&equityData.byId[p.id]){
@@ -5594,10 +5838,10 @@ function render(){
     :"";
   var myHandLabel="";
   if(myHole&&me&&me.inHand){
-    myHandLabel=ritTwice&&view.rit.secondBoard.length>=3
-      ?"第一次："+handLabelFor(myHole,view.board).replace(/^目前牌型：/,"")+
-       "／第二次："+handLabelFor(myHole,view.rit.secondBoard).replace(/^目前牌型：/,"")
-      :handLabelFor(myHole,view.board);
+    myHandLabel=ritTwice&&shownBoard2.length>=3
+      ?"第一次："+handLabelFor(myHole,shownBoard).replace(/^目前牌型：/,"")+
+       "／第二次："+handLabelFor(myHole,shownBoard2).replace(/^目前牌型：/,"")
+      :handLabelFor(myHole,shownBoard);
   }
   var handLabelEl=$("myHandLabel");
   handLabelEl.textContent=myHandLabel;
@@ -5622,6 +5866,7 @@ function render(){
   else if(view.phase==="ended")turnMsg=endedTurnMsg();
   else if(ritNegotiating)turnMsg=(view.rit.playerIds.indexOf(myPlayerId)>=0)
     ?"已攤牌，請選擇發 1 次或發 2 次":"兩位玩家協商發一次／發兩次中";
+  else if(riverHold)turnMsg="河牌咪牌中，咪完才開始行動…";
   else if(view.runningOut)turnMsg=(me&&me.inHand&&!me.folded)
     ?(ritTwice?"已攤牌（發兩次），等待依序開兩組公共牌…":"已攤牌，等待依序開公共牌…")
     :"全員 All-in 已攤牌，觀戰開牌中";
@@ -5858,11 +6103,16 @@ function renderRecords(vst){
   if(!lh){
     box.innerHTML='<div class="muted">還沒有完成的牌局。打完一局後，這裡會顯示上一局的公共牌、每街行動、底池與贏家。</div>';
   }else{
-    var boardCards=lh.board.length?lh.board.map(function(c){return cardHtml(c,"mini")}).join("")
+    /* hand ended mid-squeeze (everyone else folded/stood up): the
+       record must not show the river before the peel finishes */
+    var lhBoard=(boardSqueezing&&lh.handId===view.handId)?lh.board.slice(0,4):lh.board;
+    var lhSecond=(boardSqueezing&&lh.handId===view.handId&&lh.secondBoard)
+      ?lh.secondBoard.slice(0,4):lh.secondBoard;
+    var boardCards=lhBoard.length?lhBoard.map(function(c){return cardHtml(c,"mini")}).join("")
       :'<span class="muted">（翻牌前就結束）</span>';
-    var second=lh.secondBoard
+    var second=lhSecond
       ?'<div>第二次公共牌</div><div class="lh-board">'+
-        lh.secondBoard.map(function(c){return cardHtml(c,"mini")}).join("")+"</div>":"";
+        lhSecond.map(function(c){return cardHtml(c,"mini")}).join("")+"</div>":"";
     var revealedIds=Object.keys(lh.revealed||{});
     var revealedHtml=revealedIds.length?revealedIds.map(function(id){
       var pl=view.players.find(function(x){return x.id===id});
