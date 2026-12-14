@@ -71,6 +71,9 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .center{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;width:min(92%,520px);z-index:2}
 .pot{font-weight:900;font-size:1.05rem;color:#ffe9a8;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-bottom:8px}
 .board{display:flex;gap:6px;justify-content:center}
+.board-label{color:#ffe9a8;font-weight:900;font-size:.82rem;text-shadow:0 1px 4px rgba(0,0,0,.7);margin:5px 0 3px}
+.board.small .card{width:40px;height:57px}
+.board.small .card .r{font-size:.95rem}.board.small .card .s{font-size:1rem}
 .phase{margin-top:9px;color:#dcead9;font-size:.92rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.5;white-space:pre-line}
 .card{width:52px;height:74px;background:#fdfbf4;color:#1c1c1c;border-radius:8px;border:1px solid #c9c2ae;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:5px 6px;
@@ -220,6 +223,12 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .ab-info .turn-msg{font-weight:900;font-size:1.05rem}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1;min-width:104px;min-height:50px;font-size:1.02rem}
+.rit-box{margin-top:12px;border:1px solid #7a5b1e;background:#2b2110;border-radius:12px;padding:12px 14px}
+.rit-box .rit-title{font-weight:900;font-size:1.02rem;color:#f5dd9d}
+.rit-box .rit-status{color:var(--muted);font-size:.9rem;line-height:1.6;margin-top:4px}
+.rit-box .rit-btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.rit-box .rit-btns button{flex:1;min-width:130px;min-height:50px;font-size:1.05rem}
+.rit-box .rit-btns button.selected{background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05;border-color:#a97e24}
 .raise-box{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .raise-box .row{align-items:center}
 .raise-box input[type=range]{flex:2;accent-color:var(--gold);min-height:40px}
@@ -235,6 +244,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
   .seat{width:88px}
   .seat .name{font-size:.78rem}.seat .chips{font-size:.8rem}.seat .meta{font-size:.64rem}
   .card{width:42px;height:60px}.card .r{font-size:.95rem}.card .s{font-size:1.05rem}
+  .board.small .card{width:34px;height:48px}
   .card.mini{width:24px;height:35px}.seat .cards{min-height:35px}
   .card.big{width:56px;height:80px}
   .rules{grid-template-columns:1fr 1fr}
@@ -271,7 +281,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <input id="codeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
       <button id="joinBtn" class="primary">加入房間</button>
     </div>
-    <p class="note">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組 1,500，不能提前補、也不能一次補很多組。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
+    <p class="note">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。Rebuy 只能在籌碼輸光後補一組 1,500，不能提前補、也不能一次補很多組。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。</p>
   </section>
 
   <!-- Game -->
@@ -288,9 +298,14 @@ table.stand th{color:var(--muted);font-size:.78rem}
     <div class="game">
       <div class="table-zone">
         <div class="table" id="table">
-          <div class="center">
+          <div class="center" id="centerBox">
             <div class="pot" id="potText">底池 0</div>
+            <div class="board-label hidden" id="board1Label">第一次</div>
             <div class="board" id="board"></div>
+            <div class="hidden" id="board2Wrap">
+              <div class="board-label">第二次</div>
+              <div class="board small" id="board2"></div>
+            </div>
             <div class="phase" id="phaseText">等待玩家加入…</div>
           </div>
           <div id="seats"></div>
@@ -310,6 +325,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
               <button id="hostMainBtn" class="primary hidden">開始牌局</button>
             </div>
           </div>
+          <div class="rit-box hidden" id="ritBox"></div>
           <div class="actions" id="actions"></div>
           <div class="raise-box hidden" id="raiseBox">
             <div class="row">
@@ -388,7 +404,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.4</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.5</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -534,7 +550,7 @@ var H=null; // host authoritative state
 function newHostState(){
   return{phase:"lobby",handId:0,players:[],board:[],deck:[],dealerSeat:-1,
     sbId:null,bbId:null,currentBet:0,minRaise:BB,toActId:null,log:[],
-    revealed:{},handNames:{},winners:[],resultText:"",runningOut:false};
+    revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null};
 }
 function hLog(msg){H.log.unshift(msg);if(H.log.length>80)H.log.pop()}
 function hPlayer(id){return H.players.find(function(p){return p.id===id})||null}
@@ -545,6 +561,7 @@ function publicState(){
     currentBet:H.currentBet,minRaise:H.minRaise,toActId:H.toActId,
     dealerId:(H.players.find(function(p){return p.seat===H.dealerSeat})||{}).id||null,
     sbId:H.sbId,bbId:H.bbId,log:H.log.slice(0,40),revealed:H.revealed,
+    runningOut:!!H.runningOut,rit:H.rit,
     handNames:H.handNames,winners:H.winners,resultText:H.resultText,
     players:H.players.map(function(p){return{
       id:p.id,name:p.name,chips:p.chips,rebuys:p.rebuys,seat:p.seat,
@@ -614,6 +631,8 @@ function hostStartHand(){
   showBanner("");
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
   H.winners=[];H.resultText="";H.runningOut=false;H.currentBet=0;H.minRaise=BB;
+  H.rit=null;
+  clearTimeout(runoutTimer);clearTimeout(ritTimer);
   H.players.forEach(function(p){
     p.hole=[];p.folded=false;p.allIn=false;p.bet=0;p.totalBet=0;p.lastAction="";
     p.acted=false;p.canRaise=true;p.inHand=p.chips>0;
@@ -645,13 +664,21 @@ function hostStartHand(){
 function needsAction(p){
   return p.inHand&&!p.folded&&!p.allIn&&(!p.acted||p.bet<H.currentBet);
 }
+/* True when no further betting can happen: every non-folded player is
+   all-in, or only one non-folded player still has chips and that player
+   has already matched the current bet (nothing left to call, and nobody
+   left to bet against). If anyone still needs to call, or two or more
+   players can still bet, this is false and play continues normally. */
+function noMoreBetting(){
+  var act=activePlayers();
+  if(act.length<2)return false;
+  var canAct=act.filter(function(p){return !p.allIn});
+  return canAct.length===0||(canAct.length===1&&canAct[0].bet>=H.currentBet);
+}
 function beginBetting(firstCandidate){
   var act=activePlayers();
   if(act.length<=1){endUncontested();return}
-  var canAct=act.filter(function(p){return !p.allIn});
-  if(canAct.length===0||(canAct.length===1&&canAct[0].bet>=H.currentBet)){
-    runOutBoard();return;
-  }
+  if(noMoreBetting()){startAllInRunout();return}
   var startSeat=firstCandidate?(firstCandidate.seat-1+MAX_PLAYERS)%MAX_PLAYERS:H.dealerSeat;
   var nxt=null;
   if(firstCandidate&&needsAction(firstCandidate))nxt=firstCandidate;
@@ -662,6 +689,10 @@ function beginBetting(firstCandidate){
 function afterAction(p){
   var act=activePlayers();
   if(act.length<=1){endUncontested();broadcast();return}
+  /* Check before looking for the next actor and before dealing the next
+     street: once nobody can bet any more, hole cards are revealed first
+     and the remaining board is dealt afterwards, street by street. */
+  if(noMoreBetting()){startAllInRunout();broadcast();return}
   var nxt=nextSeatPlayer(p.seat,needsAction);
   if(nxt){H.toActId=nxt.id;broadcast();return}
   H.toActId=null;
@@ -669,6 +700,7 @@ function afterAction(p){
   broadcast();
 }
 function advanceStreet(){
+  if(noMoreBetting()){startAllInRunout();return}
   H.players.forEach(function(p){p.bet=0;p.acted=false;p.canRaise=true;
     if(p.inHand&&!p.folded&&!p.allIn)p.lastAction=""});
   H.currentBet=0;H.minRaise=BB;
@@ -679,21 +711,119 @@ function advanceStreet(){
   var first=nextSeatPlayer(H.dealerSeat,function(p){return p.inHand&&!p.folded&&!p.allIn});
   beginBetting(first);
 }
-function runOutBoard(){
-  H.toActId=null;
-  if(H.phase==="river"){showdown();return}
-  H.runningOut=true;
-  setTimeout(function(){
-    if(!H||H.phase==="ended"||H.phase==="lobby")return;
+/* All-in runout, host-controlled and broadcast at every step so every
+   client sees the same sequence: (1) reveal every non-folded player's
+   hole cards immediately, before any more board cards; (2) deal the
+   remaining streets one at a time (flop together, then turn, then
+   river) with a pause between streets; (3) only after the river has
+   been shown for a pause, settle the pot(s) in showdown(). While this
+   runs, toActId stays null and the phase is not lobby/ended, so no bet
+   buttons, no next-hand button, and no voluntary show-cards button
+   appear; chat and speech bubbles are unaffected. The caller broadcasts
+   right after startAllInRunout() so the reveal reaches everyone before
+   the first street is dealt. */
+var runoutTimer=null,ritTimer=null;
+var RIT_NEGOTIATE_MS=15000;
+function startAllInRunout(){
+  if(H.runningOut)return;
+  H.toActId=null;H.runningOut=true;
+  var contenders=activePlayers();
+  contenders.forEach(function(p){H.revealed[p.id]=p.hole.slice()});
+  if(H.board.length>=3)contenders.forEach(function(p){
+    H.handNames[p.id]=evalBest(p.hole.concat(H.board)).name});
+  hLog("全員 All-in，先攤牌："+contenders.map(function(p){
+    return p.name+" "+p.hole.map(cardText).join(" ")}).join("、")+"，再依序開公共牌");
+  /* Run-it-twice negotiation: exactly two non-folded players, river not
+     out yet, and at least one of them human (two bots just run it once
+     so a spectating host is not stalled). The board stays frozen while
+     they choose; chat/bubbles keep working so they can talk it over. */
+  if(contenders.length===2&&H.board.length<5&&
+     contenders.some(function(p){return !p.isBot})){
+    H.rit={playerIds:contenders.map(function(p){return p.id}),choices:{},
+      deadline:Date.now()+RIT_NEGOTIATE_MS,times:null,secondBoard:null,
+      boardResults:null};
+    hLog("兩位玩家 All-in：協商發一次或發兩次（雙方都選發兩次才發兩次，15 秒內未決定就發一次）");
+    var hostRef=H,handId=H.handId;
+    clearTimeout(ritTimer);
+    ritTimer=setTimeout(function(){
+      if(H!==hostRef||H.handId!==handId||!H.rit||H.rit.times)return;
+      hLog("協商逾時，發一次");
+      decideRunIt(1);
+      broadcast();
+    },RIT_NEGOTIATE_MS);
+    return; /* caller broadcasts the reveal + negotiation state */
+  }
+  scheduleRunoutStep();
+}
+/* Host-authoritative choice. A bot contender mirrors the human's choice
+   (solo mode: the computer agrees with the player). Both choosing 2
+   runs it twice; any 1 decides immediately for once. */
+function hostRunItChoice(player,times){
+  if(!player||!H.rit||H.rit.times||!H.runningOut)return"目前不在發一次／發兩次協商階段";
+  if(times!==1&&times!==2)return"請選擇發 1 次或發 2 次";
+  if(H.rit.playerIds.indexOf(player.id)<0)return"只有 All-in 的兩位玩家可以選擇";
+  H.rit.choices[player.id]=times;
+  hLog(player.name+" 選擇發 "+times+" 次");
+  var other=hPlayer(H.rit.playerIds.find(function(id){return id!==player.id}));
+  if(other&&other.isBot&&H.rit.choices[other.id]==null){
+    H.rit.choices[other.id]=times;
+    hLog(other.name+" 同意發 "+times+" 次");
+  }
+  var a=H.rit.choices[H.rit.playerIds[0]],b=H.rit.choices[H.rit.playerIds[1]];
+  /* Any single "once" vote settles it right away; "twice" needs both. */
+  if(a===1||b===1)decideRunIt(1);
+  else if(a===2&&b===2)decideRunIt(2);
+  broadcast();
+  return null;
+}
+function decideRunIt(times){
+  clearTimeout(ritTimer);
+  H.rit.times=times;
+  if(times===2){
+    /* Shared prefix: cards already out belong to both boards. The rest
+       is dealt from the same remaining deck, so no card can repeat. */
+    H.rit.secondBoard=H.board.slice();
+    hLog("雙方同意：發兩次，底池平分兩半，每一遍各結算一半");
+  }else hLog("決定發一次，依序開剩下的公共牌");
+  scheduleRunoutStep();
+}
+function scheduleRunoutStep(){
+  var hostRef=H,handId=H.handId;
+  clearTimeout(runoutTimer);
+  runoutTimer=setTimeout(function(){
+    /* Ignore a stale timer if the host left and created a new room, or
+       a new hand has somehow started since this step was scheduled. */
+    if(H!==hostRef||H.handId!==handId||!H.runningOut)return;
+    if(H.phase==="river"){H.runningOut=false;showdown();broadcast();return}
     H.players.forEach(function(p){p.bet=0;p.acted=false;p.canRaise=true});
     H.currentBet=0;H.minRaise=BB;
-    if(H.phase==="preflop"){H.phase="flop";H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());hLog("翻牌："+H.board.map(cardText).join(" "))}
-    else if(H.phase==="flop"){H.phase="turn";H.board.push(H.deck.pop());hLog("轉牌："+cardText(H.board[3]))}
-    else if(H.phase==="turn"){H.phase="river";H.board.push(H.deck.pop());hLog("河牌："+cardText(H.board[4]))}
-    if(H.phase==="river"){H.runningOut=false;showdown()}
+    var second=(H.rit&&H.rit.times===2)?H.rit.secondBoard:null;
+    if(H.phase==="preflop"){
+      H.phase="flop";
+      H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
+      if(second)second.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
+      hLog(second?"翻牌 第一次："+H.board.map(cardText).join(" ")+"／第二次："+second.map(cardText).join(" ")
+                 :"翻牌："+H.board.map(cardText).join(" "));
+    }
+    else if(H.phase==="flop"){
+      H.phase="turn";H.board.push(H.deck.pop());
+      if(second)second.push(H.deck.pop());
+      hLog(second?"轉牌 第一次："+cardText(H.board[3])+"／第二次："+cardText(second[3])
+                 :"轉牌："+cardText(H.board[3]));
+    }
+    else if(H.phase==="turn"){
+      H.phase="river";H.board.push(H.deck.pop());
+      if(second)second.push(H.deck.pop());
+      hLog(second?"河牌 第一次："+cardText(H.board[4])+"／第二次："+cardText(second[4])
+                 :"河牌："+cardText(H.board[4]));
+    }
+    activePlayers().forEach(function(p){
+      H.handNames[p.id]=second
+        ?evalBest(p.hole.concat(H.board)).name+"／"+evalBest(p.hole.concat(second)).name
+        :evalBest(p.hole.concat(H.board)).name});
     broadcast();
-    if(H.runningOut)runOutBoard();
-  },1100);
+    scheduleRunoutStep();
+  },1400);
 }
 function cardText(c){return rankLabel(c.r)+SUITS[c.s]}
 function finishHandCleanup(){
@@ -709,46 +839,94 @@ function endUncontested(){
   H.revealed={};H.handNames={};
   finishHandCleanup();
 }
-function showdown(){
-  var contenders=activePlayers();
-  // reveal all non-folded hole cards to everyone
-  H.revealed={};H.handNames={};
-  var evals={};
-  contenders.forEach(function(p){
-    H.revealed[p.id]=p.hole;
-    var ev=evalBest(p.hole.concat(H.board));
-    evals[p.id]=ev;H.handNames[p.id]=ev.name;
-  });
-  // side pots by contribution levels
+/* Side-pot distribution by contribution levels. sliceAmount maps each
+   level's full slice to the amount settled in this run: identity for a
+   normal showdown; for run-it-twice the first board settles ceil(slice/2)
+   and the second floor(slice/2), so an odd chip goes to the first run
+   and the two halves always add back up to the whole pot. Odd chips
+   inside a split go to the earliest seat after the dealer. */
+function distributePots(evals,sliceAmount){
   var contributors=H.players.filter(function(p){return p.totalBet>0});
   var levels=[...new Set(contributors.map(function(p){return p.totalBet}))].sort(function(a,b){return a-b});
   var prev=0,winnings={};
   levels.forEach(function(level){
     var inLevel=contributors.filter(function(p){return p.totalBet>=level});
-    var slice=(level-prev)*inLevel.length;prev=level;
+    var slice=sliceAmount((level-prev)*inLevel.length);prev=level;
     var eligibleW=inLevel.filter(function(p){return !p.folded});
     if(!eligibleW.length||slice<=0)return;
     var best=null;
     eligibleW.forEach(function(p){if(!best||evals[p.id].cmp(best)>0)best=evals[p.id]});
     var winners=eligibleW.filter(function(p){return evals[p.id].cmp(best)===0});
-    // odd chips go to earliest seat after dealer
     winners.sort(function(a,b){
       return ((a.seat-H.dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)-((b.seat-H.dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)});
     var share=Math.floor(slice/winners.length),rem=slice-share*winners.length;
     winners.forEach(function(p,i){winnings[p.id]=(winnings[p.id]||0)+share+(i<rem?1:0)});
   });
-  H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
+  return winnings;
+}
+function showdown(){
+  var contenders=activePlayers();
+  // reveal all non-folded hole cards to everyone
+  H.revealed={};H.handNames={};
+  contenders.forEach(function(p){H.revealed[p.id]=p.hole});
   var lines=[];
-  contenders.forEach(function(p){
-    lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+H.handNames[p.id]+"）");
-  });
-  H.winners.forEach(function(w){
-    var p=hPlayer(w.id);p.chips+=w.amount;
-    lines.push("★ "+p.name+" 贏得 "+fmt(w.amount));
-  });
+  if(H.rit&&H.rit.times===2&&H.rit.secondBoard){
+    var boards=[H.board,H.rit.secondBoard];
+    var totalWinnings={};
+    H.rit.boardResults=boards.map(function(board,idx){
+      var evals={},names={};
+      contenders.forEach(function(p){
+        var ev=evalBest(p.hole.concat(board));
+        evals[p.id]=ev;names[p.id]=ev.name;
+      });
+      var winnings=distributePots(evals,idx===0
+        ?function(s){return Math.ceil(s/2)}
+        :function(s){return Math.floor(s/2)});
+      Object.keys(winnings).forEach(function(id){
+        totalWinnings[id]=(totalWinnings[id]||0)+winnings[id]});
+      return{board:board.slice(),handNames:names,
+        winners:Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}})};
+    });
+    contenders.forEach(function(p){
+      H.handNames[p.id]=H.rit.boardResults[0].handNames[p.id]+"／"+H.rit.boardResults[1].handNames[p.id];
+    });
+    H.rit.boardResults.forEach(function(res,idx){
+      var label=idx===0?"第一次":"第二次";
+      lines.push("【"+label+"】"+res.board.map(cardText).join(" "));
+      contenders.forEach(function(p){
+        lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+res.handNames[p.id]+"）");
+      });
+      res.winners.forEach(function(w){
+        lines.push("★ "+hPlayer(w.id).name+" "+label+"贏得 "+fmt(w.amount));
+      });
+      hLog(label+"攤牌："+contenders.map(function(p){return p.name+" "+res.handNames[p.id]}).join("、"));
+      res.winners.forEach(function(w){hLog(hPlayer(w.id).name+" "+label+"贏得 "+fmt(w.amount))});
+    });
+    H.winners=Object.keys(totalWinnings).map(function(id){return{id:id,amount:totalWinnings[id]}});
+    H.winners.forEach(function(w){
+      var p=hPlayer(w.id);p.chips+=w.amount;
+      lines.push("★ "+p.name+" 兩遍共贏得 "+fmt(w.amount));
+      hLog(p.name+" 兩遍共贏得 "+fmt(w.amount));
+    });
+  }else{
+    var evals={};
+    contenders.forEach(function(p){
+      var ev=evalBest(p.hole.concat(H.board));
+      evals[p.id]=ev;H.handNames[p.id]=ev.name;
+    });
+    var winnings=distributePots(evals,function(s){return s});
+    H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
+    contenders.forEach(function(p){
+      lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+H.handNames[p.id]+"）");
+    });
+    H.winners.forEach(function(w){
+      var p=hPlayer(w.id);p.chips+=w.amount;
+      lines.push("★ "+p.name+" 贏得 "+fmt(w.amount));
+    });
+    hLog("攤牌："+contenders.map(function(p){return p.name+" "+H.handNames[p.id]}).join("、"));
+    H.winners.forEach(function(w){hLog(hPlayer(w.id).name+" 贏得 "+fmt(w.amount))});
+  }
   H.resultText=lines.join("\n");
-  hLog("攤牌："+contenders.map(function(p){return p.name+" "+H.handNames[p.id]}).join("、"));
-  H.winners.forEach(function(w){hLog(hPlayer(w.id).name+" 贏得 "+fmt(w.amount))});
   finishHandCleanup();
 }
 function hostApplyAction(player,action,amount){
@@ -1025,6 +1203,9 @@ function hostOnGuestData(conn,msg){
   }else if(msg.t==="showCards"){
     var errS=hostShowCards(player);
     if(errS)conn.send({t:"error",message:errS});
+  }else if(msg.t==="runItChoice"){
+    var errR=hostRunItChoice(player,msg.times);
+    if(errR)conn.send({t:"error",message:errR});
   }else if(msg.t==="chat"){
     var err3=hostChat(player,msg.text);
     if(err3)conn.send({t:"chatError",message:err3});
@@ -1141,6 +1322,15 @@ function sendRebuy(){
     $("rebuyBtn").disabled=true; /* block double-clicks; host re-validates, next state render restores */
     hostConn.send({t:"rebuy"});
   }else showBanner("尚未連線到房主。",true);
+}
+function sendRunItChoice(times){
+  if(roomEnded){showBanner("房間已結束，無法選擇。",true);return}
+  if(role==="host"){
+    var err=hostRunItChoice(hPlayer(myPlayerId),times);
+    if(err)showBanner(err,true);else showBanner("");
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"runItChoice",times:times});
+  }else showBanner("尚未連線到房主，無法送出選擇。",true);
 }
 function sendShowCards(){
   if(roomEnded){showBanner("房間已結束，無法亮牌。",true);return}
@@ -1386,15 +1576,34 @@ function render(){
   var boardHtml="";
   for(var i=0;i<5;i++)boardHtml+=cardHtml(view.board[i]||null);
   $("board").innerHTML=boardHtml;
+  /* run-it-twice: second board under the first, both labelled */
+  var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
+  $("board1Label").classList.toggle("hidden",!ritTwice);
+  $("board2Wrap").classList.toggle("hidden",!ritTwice);
+  if(ritTwice){
+    var board2Html="";
+    for(var j=0;j<5;j++)board2Html+=cardHtml(view.rit.secondBoard[j]||null);
+    $("board2").innerHTML=board2Html;
+  }
+  var ritNegotiating=!!(view.rit&&!view.rit.times&&view.runningOut);
+  /* two boards + two result blocks are tall: lift the center stack a
+     little so the last result lines clear the bottom seat */
+  $("centerBox").style.top=ritTwice?"42%":"46%";
+  $("phaseText").style.fontSize=(ritTwice&&view.phase==="ended")?".82rem":"";
 
   var phaseLine="";
   if(view.phase==="lobby")phaseLine="等待玩家加入（"+view.players.length+" 人）\n"+(role==="host"?"至少 2 人入座即可按「開始牌局」，建議 6–9 人":"等待房主開始牌局");
   else if(view.phase==="ended")phaseLine=view.resultText||"本局結束";
   else{
     phaseLine=PHASE_ZH[view.phase]+"　·　第 "+view.handId+" 局";
-    var turnP=view.players.find(function(p){return p.id===view.toActId});
-    if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（離線中）");
-    else if(view.toActId===null)phaseLine+="\nAll-in，正在發完公共牌…";
+    if(ritNegotiating)phaseLine+="\n全員 All-in，已攤牌，兩位玩家協商發一次／發兩次…";
+    else if(view.runningOut&&ritTwice)phaseLine+="\n全員 All-in，已攤牌，發兩次，依序開兩組公共牌…";
+    else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…";
+    else{
+      var turnP=view.players.find(function(p){return p.id===view.toActId});
+      if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（離線中）");
+      else if(view.toActId===null)phaseLine+="\nAll-in，正在發完公共牌…";
+    }
   }
   $("phaseText").textContent=phaseLine;
 
@@ -1424,6 +1633,7 @@ function render(){
     if(!p.connected&&!p.isBot)badges+='<span class="badge off">離線</span>';
     if(view.winners.some(function(w){return w.id===p.id}))badges+='<span class="badge win">贏家</span>';
     if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
+    else if(revealed&&view.runningOut)badges+='<span class="badge shown">攤牌</span>';
     var handName=(view.handNames&&view.handNames[p.id])?"<div>"+esc(view.handNames[p.id])+"</div>":"";
     seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.folded&&!revealed?" folded":"")+
       '" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
@@ -1442,7 +1652,9 @@ function render(){
   else $("myCards").innerHTML=cardBackHtml("big")+cardBackHtml("big");
   var myHandName="";
   if(myHole&&view.board.length>=3&&me&&me.inHand&&!me.folded)
-    myHandName="目前牌型："+evalBest(myHole.concat(view.board)).name;
+    myHandName=ritTwice&&view.rit.secondBoard.length>=3
+      ?"第一次："+evalBest(myHole.concat(view.board)).name+"／第二次："+evalBest(myHole.concat(view.rit.secondBoard)).name
+      :"目前牌型："+evalBest(myHole.concat(view.board)).name;
   $("myInfo").textContent=me?
     ("你的籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次"+(myHandName?"　·　"+myHandName:"")):"";
 
@@ -1458,6 +1670,11 @@ function render(){
       :(broke?"本局結束，你已輸光，可先 Rebuy 一組，等待房主開始下一局":"本局結束，等待房主開始下一局");
     if(me&&me.hasHole&&!(view.revealed&&view.revealed[myPlayerId]))turnMsg+="，也可亮牌給大家看";
   }
+  else if(ritNegotiating)turnMsg=(view.rit.playerIds.indexOf(myPlayerId)>=0)
+    ?"已攤牌，請選擇發 1 次或發 2 次":"兩位玩家協商發一次／發兩次中";
+  else if(view.runningOut)turnMsg=(me&&me.inHand&&!me.folded)
+    ?(ritTwice?"已攤牌（發兩次），等待依序開兩組公共牌…":"已攤牌，等待依序開公共牌…")
+    :"全員 All-in 已攤牌，觀戰開牌中";
   else if(myTurn)turnMsg="輪到你行動！";
   else if(me&&!me.inHand)turnMsg="你未參與本局，下一局自動入局";
   else if(me&&me.folded)turnMsg="你已棄牌，觀戰中";
@@ -1505,6 +1722,32 @@ function render(){
     showBtn.title=alreadyShown?"你的手牌已公開給全桌，不能收回":"把你的兩張手牌翻開給全桌看，亮了不能收回";
   }else showBtn.classList.add("hidden");
 
+  /* run-it-twice negotiation box */
+  var ritBox=$("ritBox");
+  if(ritNegotiating&&!roomEnded){
+    var ritNames=view.rit.playerIds.map(function(id){
+      var p=view.players.find(function(x){return x.id===id});
+      var choice=view.rit.choices[id];
+      return esc(p?p.name:"玩家")+(id===myPlayerId?"（你）":"")+"："+
+        (choice?"已選「發 "+choice+" 次」":"等待選擇…");
+    });
+    var iAmContender=view.rit.playerIds.indexOf(myPlayerId)>=0;
+    var myChoice=view.rit.choices[myPlayerId];
+    var secs=Math.max(0,Math.ceil((view.rit.deadline-Date.now())/1000));
+    ritBox.innerHTML=
+      '<div class="rit-title">兩位玩家 All-in：發一次還是發兩次？（剩 <span id="ritCountdown">'+secs+'</span> 秒）</div>'+
+      '<div class="rit-status">'+ritNames.join("　·　")+
+      '<br>雙方都選「發 2 次」才發兩次（底池平分兩半，每一遍各結算一半）；任一方選「發 1 次」或逾時就發一次。可以用聊天喊話協商。</div>'+
+      (iAmContender
+        ?'<div class="rit-btns"><button data-rit="1"'+(myChoice===1?' class="selected"':"")+'>發 1 次</button>'+
+         '<button data-rit="2"'+(myChoice===2?' class="selected"':"")+'>發 2 次</button></div>'
+        :"");
+    ritBox.classList.remove("hidden");
+  }else{
+    ritBox.classList.add("hidden");
+    ritBox.innerHTML="";
+  }
+
   /* action buttons */
   var actionsHtml="";
   if(myTurn&&me){
@@ -1524,6 +1767,7 @@ function render(){
   else setupRaiseControls(me);
 
   /* standings */
+  var handActive=["preflop","flop","turn","river"].indexOf(view.phase)>=0;
   var rows=view.players.slice().sort(function(a,b){return b.chips-a.chips}).map(function(p){
     var net=p.chips-START_CHIPS*(1+p.rebuys);
     var status=p.isBot?"電腦":(!p.connected?"離線":(p.id===myPlayerId?"你":"在線"));
@@ -1606,6 +1850,8 @@ $("leaveBtn").addEventListener("click",function(){
   resetChat();
   setChatCollapsed(true);
   clearTimeout(botTimer);
+  clearTimeout(runoutTimer);
+  clearTimeout(ritTimer);
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
   $("createBlock").classList.remove("hidden");
@@ -1635,6 +1881,18 @@ $("forceBtn").addEventListener("click",function(){
   var err=hostApplyAction(p,(H.currentBet-p.bet)<=0?"check":"fold");
   if(err)showBanner(err,true);
 });
+$("ritBox").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-rit]");if(!btn)return;
+  sendRunItChoice(Number(btn.dataset.rit));
+});
+/* Tick only the countdown number; a full re-render every second would
+   recreate the choice buttons under the player's finger. The host's
+   15s timer is authoritative for the timeout decision. */
+setInterval(function(){
+  var el=$("ritCountdown");
+  if(el&&view&&view.rit&&!view.rit.times)
+    el.textContent=String(Math.max(0,Math.ceil((view.rit.deadline-Date.now())/1000)));
+},250);
 $("rebuyBtn").addEventListener("click",sendRebuy);
 $("showCardsBtn").addEventListener("click",sendShowCards);
 $("actions").addEventListener("click",function(e){
