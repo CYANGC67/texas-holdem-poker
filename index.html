@@ -114,6 +114,39 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .log div{border-bottom:1px solid rgba(44,64,54,.55);padding:3px 0}
 .mini-btn{min-height:32px;padding:3px 9px;font-size:.8rem;border-radius:8px}
 
+/* ---------- Chat ---------- */
+.chat-panel{padding:0;overflow:hidden}
+.chat-head{width:100%;display:flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:0;
+  padding:14px 16px;text-align:left;font-size:1.05rem}
+.chat-head .chat-title{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:900}
+.chat-head .spacer{flex:1}
+.chat-toggle-label{color:var(--muted);font-size:.85rem;font-weight:700}
+.unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
+  border-radius:999px;background:var(--red);color:#fff;font-size:.78rem;font-weight:900}
+.chat-body{padding:0 14px 14px}
+.chat-msgs{height:238px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+  background:#0f1a15;border:1px solid var(--line);border-radius:12px;padding:10px;scrollbar-width:thin}
+.chat-empty{color:var(--muted);font-size:.88rem;text-align:center;margin:auto;line-height:1.7}
+.chat-msg{max-width:90%;align-self:flex-start;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px 12px 12px 4px;padding:6px 10px 7px}
+.chat-msg.me{align-self:flex-end;background:#3a2f14;border-color:#7a5b1e;border-radius:12px 12px 4px 12px}
+.chat-meta{font-size:.72rem;color:var(--muted);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-meta b{color:var(--gold);font-size:.8rem}
+.chat-text{line-height:1.5;word-break:break-word;white-space:pre-wrap;font-size:.95rem}
+.chat-text.big-emoji{font-size:1.9rem;line-height:1.25}
+.quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick-row button{min-height:38px;padding:5px 8px;border-radius:999px;font-size:.95rem;flex:1 1 28%;white-space:nowrap}
+.emoji-row{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}
+.emoji-row button{min-height:42px;min-width:0;padding:4px 0;font-size:1.3rem;line-height:1;border-radius:10px}
+.chat-input-row{display:flex;gap:8px;margin-top:10px}
+.chat-input-row input{flex:1;min-width:0}
+.chat-input-row button{flex:0 0 auto;min-height:44px}
+.chat-hint{color:#f0c987;font-size:.82rem;min-height:1.2em;margin-top:6px;line-height:1.4}
+#chatJumpBtn{position:relative}
+@media(max-width:900px){
+  .chat-msgs{height:210px}
+}
+
 /* ---------- Action bar ---------- */
 .actionbar{position:sticky;bottom:0;z-index:10;margin-top:14px;background:rgba(18,28,22,.97);border:1px solid var(--line);
   border-radius:16px;padding:14px;box-shadow:0 -10px 30px rgba(0,0,0,.4);
@@ -182,6 +215,7 @@ table.stand th{color:var(--muted);font-size:.78rem}
       <span class="pill">房間碼 <b id="roomCode">—</b></span>
       <span class="pill" id="playerCount">0 / 9 人</span>
       <span class="pill">盲注 10 / 20</span>
+      <button id="chatJumpBtn" class="mini-btn">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
@@ -222,6 +256,43 @@ table.stand th{color:var(--muted);font-size:.78rem}
       </div>
 
       <aside>
+        <div class="panel chat-panel" id="chatPanel">
+          <button class="chat-head" id="chatHeadBtn" aria-expanded="true" aria-controls="chatBody">
+            <span class="chat-title">聊天室</span>
+            <span id="chatUnreadBadge" class="unread-badge hidden"></span>
+            <span class="spacer"></span>
+            <span class="chat-toggle-label" id="chatToggleLabel">收合 ▴</span>
+          </button>
+          <div class="chat-body" id="chatBody">
+            <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+              <div class="chat-empty" id="chatEmpty">還沒有訊息，說句話吧<br>點下面的快捷用語或表情也能直接送出</div>
+            </div>
+            <div class="quick-row" id="quickRow" aria-label="快捷用語">
+              <button data-chat-send="含住">含住</button>
+              <button data-chat-send="處理">處理</button>
+              <button data-chat-send="要抽">要抽</button>
+              <button data-chat-send="跟了">跟了</button>
+              <button data-chat-send="棄了">棄了</button>
+              <button data-chat-send="來啊！">來啊！</button>
+            </div>
+            <div class="emoji-row" id="emojiRow" aria-label="表情">
+              <button data-chat-send="😂" aria-label="送出 😂">😂</button>
+              <button data-chat-send="😎" aria-label="送出 😎">😎</button>
+              <button data-chat-send="😱" aria-label="送出 😱">😱</button>
+              <button data-chat-send="🔥" aria-label="送出 🔥">🔥</button>
+              <button data-chat-send="👏" aria-label="送出 👏">👏</button>
+              <button data-chat-send="💸" aria-label="送出 💸">💸</button>
+              <button data-chat-send="🃏" aria-label="送出 🃏">🃏</button>
+              <button data-chat-send="🤔" aria-label="送出 🤔">🤔</button>
+            </div>
+            <div class="chat-input-row">
+              <input id="chatInput" maxlength="200" placeholder="輸入訊息，Enter 送出…" autocomplete="off" aria-label="聊天訊息">
+              <button id="chatSendBtn" class="primary">送出</button>
+            </div>
+            <div class="chat-hint" id="chatHint"></div>
+          </div>
+        </div>
+
         <div class="panel" id="invitePanel">
           <h2>邀請朋友</h2>
           <div class="invite-link" id="inviteLink">建立房間後會產生連結…</div>
@@ -345,6 +416,10 @@ var view=null;           // public state
 var myHole=null;         // own hole cards (private)
 var roomEnded=false;
 var soloMode=false;
+/* chat state */
+var CHAT_MAX_LEN=200;
+var chatCollapsed=false, chatUnread=0, chatInitDone=false;
+var chatCooldown=false, chatHintTimer=null;
 
 function inviteUrl(){
   // Build the invite link from wherever this page is actually hosted
@@ -376,6 +451,12 @@ function enterGame(){
   }
   if(role==="host"){$("hostTools").classList.remove("hidden");$("hostMainBtn").classList.remove("hidden")}
   else{$("hostTools").classList.add("hidden");$("hostMainBtn").classList.add("hidden")}
+  resetChat();
+  if(!chatInitDone){
+    chatInitDone=true;
+    /* phones start collapsed so the table and bet buttons stay in view */
+    setChatCollapsed(window.matchMedia&&window.matchMedia("(max-width:900px)").matches);
+  }
   render();
 }
 
@@ -837,6 +918,9 @@ function hostOnGuestData(conn,msg){
   }else if(msg.t==="rebuy"){
     var err2=hostRebuy(player);
     if(err2)conn.send({t:"error",message:err2});
+  }else if(msg.t==="chat"){
+    var err3=hostChat(player,msg.text);
+    if(err3)conn.send({t:"chatError",message:err3});
   }
 }
 function hostOnGuestClose(conn){
@@ -919,6 +1003,8 @@ function guestOnData(msg){
   if(msg.t==="welcome"){myPlayerId=msg.playerId;render()}
   else if(msg.t==="state"){view=msg.state;render()}
   else if(msg.t==="hole"){myHole=msg.cards;render()}
+  else if(msg.t==="chat"){appendChatMsg(msg.msg)}
+  else if(msg.t==="chatError"){showChatHint(msg.message)}
   else if(msg.t==="error"){showBanner(msg.message,true)}
   else if(msg.t==="kicked"){
     roomEnded=true;setConn(false,"已被房主移出房間");
@@ -944,6 +1030,140 @@ function sendRebuy(){
   }else showBanner("尚未連線到房主。",true);
 }
 
+/* ================= Chat =================
+   Host-authoritative, same as the game: guests send {t:"chat"} to the
+   host, the host validates (length + rate limit, sender name taken from
+   the seat, never from the client) and broadcasts {t:"chat",msg} to
+   every guest; the host's own messages go through the same path, which
+   also covers solo mode. New joiners only see messages sent after they
+   join. All chat text is rendered with textContent, never innerHTML. */
+function cleanChatText(raw){
+  if(typeof raw!=="string")return "";
+  var text=raw.replace(/[\u0000-\u001F\u007F]/g," ").trim();
+  var chars=Array.from(text);
+  if(chars.length>CHAT_MAX_LEN)text=chars.slice(0,CHAT_MAX_LEN).join("").trim();
+  return text;
+}
+function hostChat(player,rawText){
+  if(!player||player.isBot)return "無法送出訊息";
+  var text=cleanChatText(rawText);
+  if(!text)return null;
+  var now=Date.now();
+  player._chatTimes=(player._chatTimes||[]).filter(function(t){return now-t<5000});
+  if(player._chatTimes.length>=8)return "訊息送太快了，請稍等幾秒再聊";
+  player._chatTimes.push(now);
+  var msg={playerId:player.id,name:player.name,text:text,ts:now};
+  H.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
+  });
+  appendChatMsg(msg);
+  return null;
+}
+function sendChatText(raw){
+  var text=cleanChatText(raw);
+  if(!text)return false;
+  if(roomEnded){showChatHint("房間已結束，無法再傳訊息");return false}
+  if(chatCooldown){showChatHint("送太快了，稍等一下");return false}
+  if(role==="host"){
+    var err=hostChat(hPlayer(myPlayerId),text);
+    if(err){showChatHint(err);return false}
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"chat",text:text});
+  }else{
+    showChatHint("尚未連線到房主，訊息送不出去");
+    return false;
+  }
+  chatCooldown=true;
+  setTimeout(function(){chatCooldown=false},200);
+  showChatHint("");
+  return true;
+}
+function chatTimeText(ts){
+  var d=new Date(ts||Date.now());
+  function pad(n){return (n<10?"0":"")+n}
+  return pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function isEmojiOnly(text){
+  var stripped=text.replace(/[\s\uFE0F\u200D]/g,"");
+  if(!stripped||Array.from(stripped).length>4)return false;
+  return !/[\p{L}\p{N}]/u.test(stripped);
+}
+function appendChatMsg(msg){
+  if(!msg||typeof msg.text!=="string")return;
+  var text=cleanChatText(msg.text);
+  if(!text)return;
+  var box=$("chatMsgs");
+  var empty=$("chatEmpty");
+  if(empty)empty.remove();
+  var isMe=msg.playerId===myPlayerId;
+  var wrap=document.createElement("div");
+  wrap.className="chat-msg"+(isMe?" me":"");
+  var meta=document.createElement("div");
+  meta.className="chat-meta";
+  var nameEl=document.createElement("b");
+  nameEl.textContent=String(msg.name||"玩家").slice(0,24)+(isMe?"（你）":"");
+  meta.appendChild(nameEl);
+  meta.appendChild(document.createTextNode("　"+chatTimeText(msg.ts)));
+  var body=document.createElement("div");
+  body.className="chat-text"+(isEmojiOnly(text)?" big-emoji":"");
+  body.textContent=text;
+  wrap.appendChild(meta);
+  wrap.appendChild(body);
+  box.appendChild(wrap);
+  while(box.children.length>120)box.removeChild(box.firstChild);
+  if(chatCollapsed&&!isMe){
+    chatUnread++;
+    updateChatBadges();
+  }else{
+    scrollChatToBottom();
+  }
+}
+function scrollChatToBottom(){
+  var box=$("chatMsgs");
+  box.scrollTop=box.scrollHeight;
+}
+function updateChatBadges(){
+  var label=chatUnread>99?"99+":String(chatUnread);
+  [$("chatUnreadBadge"),$("chatJumpBadge")].forEach(function(b){
+    b.textContent=chatUnread>0?label:"";
+    b.classList.toggle("hidden",chatUnread<=0);
+  });
+}
+function setChatCollapsed(collapsed){
+  chatCollapsed=!!collapsed;
+  $("chatBody").classList.toggle("hidden",chatCollapsed);
+  $("chatHeadBtn").setAttribute("aria-expanded",String(!chatCollapsed));
+  $("chatToggleLabel").textContent=chatCollapsed?"展開 ▾":"收合 ▴";
+  if(!chatCollapsed){
+    chatUnread=0;
+    updateChatBadges();
+    setTimeout(scrollChatToBottom,0);
+  }
+}
+function resetChat(){
+  var box=$("chatMsgs");
+  box.textContent="";
+  var empty=document.createElement("div");
+  empty.className="chat-empty";
+  empty.id="chatEmpty";
+  empty.appendChild(document.createTextNode("還沒有訊息，說句話吧"));
+  empty.appendChild(document.createElement("br"));
+  empty.appendChild(document.createTextNode("點下面的快捷用語或表情也能直接送出"));
+  box.appendChild(empty);
+  chatUnread=0;
+  chatCooldown=false;
+  updateChatBadges();
+  showChatHint("");
+  $("chatInput").value="";
+}
+function showChatHint(msg){
+  var hint=$("chatHint");
+  if(!hint)return;
+  hint.textContent=msg||"";
+  clearTimeout(chatHintTimer);
+  if(msg)chatHintTimer=setTimeout(function(){hint.textContent=""},3500);
+}
+
 /* ================= Rendering ================= */
 var SEAT_POS=[[50,92],[16,83],[9,54],[16,21],[34,8],[66,8],[84,21],[91,54],[84,83]];
 function myViewPlayer(){
@@ -951,6 +1171,11 @@ function myViewPlayer(){
   return view.players.find(function(p){return p.id===myPlayerId})||null;
 }
 function render(){
+  var chatOff=!!roomEnded;
+  if($("chatInput").disabled!==chatOff){
+    $("chatInput").disabled=chatOff;
+    $("chatSendBtn").disabled=chatOff;
+  }
   if(!view){
     $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("");
     $("myCards").innerHTML=cardBackHtml("big")+cardBackHtml("big");
@@ -1155,6 +1380,7 @@ $("leaveBtn").addEventListener("click",function(){
   try{if(peer)peer.destroy()}catch(e){}
   peer=null;hostConn=null;role=null;H=null;view=null;myHole=null;
   myPlayerId=null;roomCode=null;roomEnded=false;soloMode=false;
+  resetChat();
   clearTimeout(botTimer);
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
@@ -1211,6 +1437,28 @@ $("raiseConfirm").addEventListener("click",function(){
 $("standings").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-remove]");if(!btn)return;
   if(role==="host")hostRemovePlayer(btn.dataset.remove);
+});
+
+/* chat events */
+function submitChatInput(){
+  var input=$("chatInput");
+  if(sendChatText(input.value))input.value="";
+  input.focus();
+}
+$("chatSendBtn").addEventListener("click",submitChatInput);
+$("chatInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.isComposing){e.preventDefault();submitChatInput()}
+});
+[$("quickRow"),$("emojiRow")].forEach(function(row){
+  row.addEventListener("click",function(e){
+    var btn=e.target.closest("button[data-chat-send]");if(!btn)return;
+    sendChatText(btn.dataset.chatSend);
+  });
+});
+$("chatHeadBtn").addEventListener("click",function(){setChatCollapsed(!chatCollapsed)});
+$("chatJumpBtn").addEventListener("click",function(){
+  setChatCollapsed(false);
+  $("chatPanel").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 /* invite link landing */
