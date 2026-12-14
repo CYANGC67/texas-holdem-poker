@@ -614,6 +614,78 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   .turn-tools button{font-size:.9rem;min-height:42px}
   .raise-box{margin-top:9px;padding-top:9px}
 }
+/* ---------- v12 layout: table and dock share the viewport, never overlap ----------
+   The game screen is a fixed-height column: top bar, then a grid whose
+   left cell is itself a column (table flexes, action dock below it in
+   normal flow). The dock is no longer sticky, so it can never slide up
+   over the bottom seat; the table shrinks instead. The right column
+   scrolls internally, so at 1366px nothing is clipped off-screen. */
+.wrap{max-width:1440px;padding:10px 12px 18px}
+#game{display:flex;flex-direction:column;height:calc(100dvh - 20px);min-height:0}
+#game.hidden{display:none!important}
+.topbar{flex:0 0 auto;margin-bottom:8px;padding:6px 0;gap:6px}
+.topbar .pill{padding:5px 9px;font-size:.84rem}
+.topbar button{min-height:36px;padding:6px 11px;font-size:.9rem}
+.topbar .music-vol{width:64px}
+.game{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) 292px;gap:12px}
+.game>aside{min-width:0;min-height:0;height:100%;overflow-y:auto;padding-bottom:72px;scrollbar-width:thin}
+.table-zone{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
+.table{flex:1 1 auto;min-height:0;height:auto;margin:54px 4px 86px}
+.actionbar{position:relative;bottom:auto;flex:0 1 auto;margin-top:0;
+  max-height:54dvh;width:100%}
+.ab-info-zone{padding:9px 12px;gap:12px}
+.card.big{width:72px;font-size:19px;border-radius:11px}
+.ab-actions{padding:8px 12px 10px}
+.actionbar.betting .ab-actions{min-height:0}
+#actions:empty{display:none}
+.preaction{margin-top:0;border-top:0;padding-top:0;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px}
+.pre-title{font-size:.92rem;white-space:nowrap}
+.pre-btns{margin-top:0}
+.pre-btns button{min-height:42px;min-width:0}
+.pre-status{grid-column:1/-1;margin-top:0;min-height:0}
+.pre-status:empty{display:none}
+.version-tag{bottom:calc(var(--actionbar-h,0px) + 8px)}
+/* outs line on a trailing player's seat during the runout */
+.outs{color:#ffd9a8;font-weight:800;font-size:.7rem;line-height:1.45;margin-top:3px;
+  background:rgba(90,40,8,.55);border:1px solid rgba(255,180,90,.45);
+  border-radius:9px;padding:3px 6px;overflow-wrap:anywhere}
+.outs.lead{color:#b9f0c9;background:rgba(10,60,30,.5);border-color:rgba(110,220,150,.4)}
+.outs .chop{color:#cfe0ff}
+/* runout seats carry equity + outs: drop the meta line so the taller
+   box (especially the bottom seat) stays clear of the dock */
+.seat.runout .meta{display:none}
+.seat.runout .box{padding:6px 7px 7px}
+/* slower, more suspenseful flip for runout streets */
+.card.runout-in{animation-duration:.95s}
+@media(max-width:900px){
+  .game{display:block;overflow-y:auto}
+  .table-zone{height:100%}
+  .game>aside{overflow:visible;padding-bottom:84px;margin-top:14px}
+  .table{margin:50px 2px 54px}
+  .chat-panel{right:12px}
+}
+@media(max-width:640px){
+  .wrap{padding:8px 8px 14px}
+  #game{height:calc(100dvh - 16px)}
+  .topbar{gap:5px;margin-bottom:6px}
+  .topbar .pill{padding:4px 8px;font-size:.76rem}
+  .topbar button{min-height:34px;padding:5px 9px;font-size:.84rem}
+  .topbar .music-vol{width:52px}
+  .table{height:auto;min-height:0;margin:48px 2px 52px;border-width:10px}
+  .card.big{width:56px;font-size:15px}
+  .ab-info-zone{padding:8px 10px;gap:10px}
+  .ab-actions{padding:7px 10px 9px}
+  .actionbar.betting .ab-actions{min-height:0}
+  .preaction{grid-template-columns:minmax(0,1fr)}
+  .pre-title{font-size:.86rem}
+  .pre-btns button{min-height:40px}
+  .seat .outs{font-size:.62rem;padding:2px 4px}
+  .seat .name{font-size:.72rem}
+  .avatar{width:17px;height:17px}
+  .chat-panel.collapsed{min-width:128px}
+  .chat-head{padding:10px 12px;font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -635,8 +707,8 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
     </div>
     <div class="music-row">
-      <span>🎷 背景音樂（lounge 爵士，第一次點擊後開始）</span>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關">🎷 音樂開</button><input class="music-vol" type="range" min="0" max="100" step="1" value="35" aria-label="背景音樂音量"></span>
+      <span id="musicStatusText">🎷 背景音樂（lounge 爵士，點一下畫面就開始播放）</span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
     </div>
     <details class="settings-box" id="settingsBox">
       <summary>⚙️ 房間／單機設定（起始籌碼、盲注、人數、ante、straddle、電腦難度）</summary>
@@ -727,7 +799,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
       <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
       <button id="alertToggleBtn" title="輪到你行動時的提示音與手機震動">🔔 提示開</button>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（lounge 爵士，與提示音分開）">🎷 音樂開</button><input class="music-vol" type="range" min="0" max="100" step="1" value="35" aria-label="背景音樂音量"></span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（lounge 爵士，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
@@ -924,7 +996,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.11</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.12</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1780,6 +1852,18 @@ function decideRunIt(times){
   }else hLog("決定發一次，依序開剩下的公共牌");
   scheduleRunoutStep();
 }
+/* Suspense pacing: a long pause after the reveal so everyone can read
+   the hole cards, equity and outs; ~2.8-3.2s between streets, the
+   longest hold before the river, and a beat after the river before
+   settlement. Run-it-twice deals two boards per street, so each step
+   gets a little more time. */
+function runoutDelayMs(){
+  var twice=!!(H.rit&&H.rit.times===2);
+  if(H.phase==="preflop")return twice?3400:3200;   /* reveal -> flop */
+  if(H.phase==="flop")return twice?3200:2900;      /* flop -> turn */
+  if(H.phase==="turn")return twice?4400:4000;      /* turn -> river: longest */
+  return twice?3600:3200;                          /* river -> settlement */
+}
 function scheduleRunoutStep(){
   var hostRef=H,handId=H.handId;
   clearTimeout(runoutTimer);
@@ -1816,7 +1900,7 @@ function scheduleRunoutStep(){
         :evalBest(p.hole.concat(H.board)).name});
     broadcast();
     scheduleRunoutStep();
-  },1400);
+  },runoutDelayMs());
 }
 function cardText(c){return rankLabel(c.r)+SUITS[c.s]}
 function finishHandCleanup(){
@@ -3804,6 +3888,103 @@ function getEquity(contenders,boards){
 }
 function pctText(x){return (x*100).toFixed(1)+"%"}
 
+/* ================= Runout outs =================
+   For every revealed contender who is currently behind on a board,
+   enumerate every remaining card as the next board card and classify
+   it: a win out puts them strictly ahead of everyone, a chop out ties
+   them for best. Exact enumeration (no sampling); known cards are all
+   hole cards plus every board already dealt, so run-it-twice boards
+   are calculated separately against the same depleted deck. */
+var outsCache={key:null,data:null};
+function computeOuts(contenders,boards){
+  var key=contenders.map(function(c){
+      return c.id+":"+c.hole.map(cardKey).join(",")}).join("|")+
+    "#"+boards.map(function(b){return b.map(cardKey).join(",")}).join("/");
+  if(outsCache.key===key&&outsCache.data)return outsCache.data;
+  var known={};
+  contenders.forEach(function(c){c.hole.forEach(function(x){known[cardKey(x)]=1})});
+  boards.forEach(function(b){b.forEach(function(x){known[cardKey(x)]=1})});
+  var deck=[];
+  for(var su=0;su<4;su++)for(var r=2;r<=14;r++){
+    var card={r:r,s:su};
+    if(!known[cardKey(card)])deck.push(card);
+  }
+  var byId={};
+  contenders.forEach(function(c){byId[c.id]=[]});
+  boards.forEach(function(board){
+    if(board.length<3){
+      contenders.forEach(function(c){
+        byId[c.id].push({state:"preflop",win:[],chop:[]})});
+      return;
+    }
+    if(board.length>=5){
+      contenders.forEach(function(c){
+        byId[c.id].push({state:"done",win:[],chop:[]})});
+      return;
+    }
+    var cur=contenders.map(function(c){return evalBest(c.hole.concat(board))});
+    var best=cur[0];
+    cur.forEach(function(ev){if(cmpEv(ev,best)>0)best=ev});
+    var leaders=cur.filter(function(ev){return cmpEv(ev,best)===0}).length;
+    contenders.forEach(function(c,i){
+      if(cmpEv(cur[i],best)===0){
+        byId[c.id].push({state:leaders>1?"tied":"leading",win:[],chop:[]});
+        return;
+      }
+      var win=[],chop=[];
+      deck.forEach(function(next){
+        var nb=board.concat([next]);
+        var mine=evalBest(c.hole.concat(nb));
+        var ahead=true,tied=false;
+        for(var j=0;j<contenders.length;j++){
+          if(j===i)continue;
+          var d=cmpEv(mine,evalBest(contenders[j].hole.concat(nb)));
+          if(d<0){ahead=false;tied=false;break}
+          if(d===0)tied=true;
+        }
+        if(ahead&&!tied)win.push(next);
+        else if(ahead&&tied)chop.push(next);
+      });
+      byId[c.id].push({state:"behind",win:win,chop:chop});
+    });
+  });
+  var data={byId:byId,remaining:deck.length};
+  outsCache={key:key,data:data};
+  return data;
+}
+/* Compact concrete list grouped by rank: A♥♦♣ K♠♥ (every suit shown). */
+function outsCardList(cards){
+  var byRank={};
+  cards.forEach(function(c){
+    (byRank[c.r]=byRank[c.r]||[]).push(c)});
+  return Object.keys(byRank).map(Number).sort(function(a,b){return b-a})
+    .map(function(r){
+      var suits=byRank[r].slice().sort(function(a,b){return a.s-b.s})
+        .map(function(c){return SUITS[c.s]}).join("");
+      return rankLabel(r)+suits;
+    }).join(" ");
+}
+function outsHtmlFor(entry,prefix){
+  if(!entry)return"";
+  var pre=prefix?esc(prefix):"";
+  if(entry.state==="leading")
+    return '<div class="outs lead">'+pre+"領先中</div>";
+  if(entry.state==="tied")
+    return '<div class="outs lead">'+pre+"並列領先</div>";
+  if(entry.state==="preflop")return""; /* next card is a whole flop */
+  if(entry.state!=="behind")return"";
+  if(!entry.win.length&&!entry.chop.length)
+    return '<div class="outs">'+pre+"無 Outs（drawing dead）</div>";
+  var html='<div class="outs">'+pre+
+    (entry.win.length
+      ?"Outs "+entry.win.length+" 張："+esc(outsCardList(entry.win))
+      :"無反超 Outs");
+  if(entry.chop.length)
+    html+='<br><span class="chop">平分 Outs '+entry.chop.length+" 張："+
+      esc(outsCardList(entry.chop))+"</span>";
+  return html+"</div>";
+}
+
 /* ================= Pre-action =================
    Local-only selection while waiting: check/fold, or call locked to
    the current bet at selection time. If someone raises above the
@@ -3880,21 +4061,26 @@ function playTurnAlert(){
   }catch(e){}
 }
 
-/* ================= Background music (lounge jazz) =================
-   Synthesised live with WebAudio: Rhodes-style chord pads, walking bass,
-   brush hats and a sparse melody over a Dm9-G13-Cmaj9-Am9 loop at 72 BPM.
-   No audio files, nothing to download. Starts only after the first user
-   gesture (browser autoplay rules), default volume is low, the toggle and
-   volume are remembered, and it ducks under the all-in showdown. It runs
-   on its own gain bus, separate from the turn-alert beep. */
-var musicOn=true,musicVol=0.35;
+/* ================= Background music =================
+   Synthesised live with WebAudio, no audio files. Normal play: lounge
+   jazz (Rhodes-style pads, walking bass, brush hats, sparse melody over
+   Dm9-G13-Cmaj9-Am9 at 72 BPM). All-in runout: tense heartbeat drums and
+   swelling low strings that quicken bar by bar, switching back after
+   settlement. Browsers block audio before the first gesture, so every
+   pointer/key press retries startMusic() until the context is running
+   and the scheduler is actually scheduling bars; the toggle label
+   always shows the real state （播放中 / 點一下開啟音樂 / 已靜音）.
+   Runs on its own gain bus, separate from the turn-alert beep. */
+var musicOn=true,musicVol=0.55;
 try{
   musicOn=localStorage.getItem("poker_music")!=="off";
   var savedVol=parseFloat(localStorage.getItem("poker_music_vol"));
   if(!isNaN(savedVol))musicVol=Math.max(0,Math.min(1,savedVol));
 }catch(e){}
 var musicMaster=null,musicBus=null,rhythmBus=null,noiseBuf=null;
-var musicTimer=null,musicBar=0,musicNextBar=0,musicDucked=false;
+var musicTimer=null,musicBar=0,musicNextBar=0;
+var musicMode="normal"; /* "normal" lounge | "tension" runout */
+var musicBarsScheduled=0,musicLastBarAt=0;
 var MUSIC_BEAT=60/72,MUSIC_BAR=MUSIC_BEAT*4;
 var MUSIC_CHORDS=[
   {root:38,third:3,tones:[53,57,60,64]},   /* Dm9  */
@@ -3910,8 +4096,14 @@ function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
 function ensureAudioCtx(){
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
-  if(!audioCtx)audioCtx=new AC();
-  if(audioCtx.state==="suspended")audioCtx.resume();
+  if(!audioCtx){
+    audioCtx=new AC();
+    audioCtx.onstatechange=function(){updateMusicUi()};
+  }
+  if(audioCtx.state==="suspended"){
+    var pr=audioCtx.resume();
+    if(pr&&pr.then)pr.then(function(){updateMusicUi()}).catch(function(){});
+  }
   return audioCtx;
 }
 function buildMusicChain(ctx){
@@ -3938,16 +4130,31 @@ function buildMusicChain(ctx){
 }
 function musicTargetGain(){
   if(!musicOn)return 0;
-  return 0.28*Math.pow(musicVol,1.5)*(musicDucked?0.4:1);
+  /* v11 gain was ~0.06 at the default volume: effectively inaudible.
+     This curve gives ~0.26 at the 55% default, clearly audible under
+     the compressor without covering the turn alert. */
+  return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.15:1);
+}
+function isMusicPlaying(){
+  return !!(musicOn&&musicTimer&&audioCtx&&audioCtx.state==="running"&&
+    musicMaster&&musicTargetGain()>0.005&&musicBarsScheduled>0);
+}
+function setMusicMode(mode){
+  if(musicMode===mode)return;
+  musicMode=mode;
+  /* restart the scheduler on the new pattern right away; notes already
+     queued from the old pattern fade within a beat */
+  if(musicTimer&&audioCtx){
+    musicBar=0;
+    musicNextBar=audioCtx.currentTime+0.08;
+    musicScheduleTick();
+  }
+  applyMusicGain(0.35);
+  updateMusicUi();
 }
 function applyMusicGain(tau){
   if(!musicMaster||!audioCtx)return;
   musicMaster.gain.setTargetAtTime(musicTargetGain(),audioCtx.currentTime,tau||0.4);
-}
-function setMusicDuck(duck){
-  if(musicDucked===duck)return;
-  musicDucked=duck;
-  applyMusicGain(0.3);
 }
 function padTone(midi,t,dur){
   var ctx=audioCtx;
@@ -4020,6 +4227,56 @@ function melodyTone(midi,t,lenBeats){
   harm.connect(harmG);harmG.connect(g);
   harm.start(t);harm.stop(t+dur+0.25);
 }
+/* --- tension pattern: heartbeat kick, pulsing low bass, swelling
+       low strings over Dm - Bb - Gm - A, quickening each cycle --- */
+var TENSION_CHORDS=[
+  {root:38,tones:[50,53,57,64]},   /* Dm  */
+  {root:34,tones:[46,50,53,60]},   /* Bb  */
+  {root:43,tones:[55,58,62,67]},   /* Gm  */
+  {root:33,tones:[45,49,52,57]}    /* A   */
+];
+function heartbeat(t,gain){
+  var ctx=audioCtx,osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(72,t);
+  osc.frequency.exponentialRampToValueAtTime(38,t+0.16);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+0.018);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+  osc.connect(g);g.connect(rhythmBus);
+  osc.start(t);osc.stop(t+0.3);
+}
+function lowString(midi,t,dur){
+  var ctx=audioCtx;
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.Q.value=0.8;
+  filter.frequency.setValueAtTime(420,t);
+  filter.frequency.linearRampToValueAtTime(1500,t+dur*0.75);
+  filter.frequency.linearRampToValueAtTime(500,t+dur);
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.055,t+dur*0.55);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.2);
+  filter.connect(g);g.connect(musicBus);
+  [-6,6].forEach(function(cents){
+    var osc=ctx.createOscillator();
+    osc.type="sawtooth";osc.frequency.value=midiHz(midi);osc.detune.value=cents;
+    osc.connect(filter);osc.start(t);osc.stop(t+dur+0.3);
+  });
+}
+function scheduleTensionBar(bar,t){
+  var chord=TENSION_CHORDS[bar%TENSION_CHORDS.length];
+  var cycle=Math.floor(bar/TENSION_CHORDS.length);
+  var dur=Math.max(1.12,1.72-cycle*0.14); /* heartbeat quickens */
+  heartbeat(t,0.85);
+  heartbeat(t+dur*0.22,0.55);
+  heartbeat(t+dur*0.5,0.95);
+  heartbeat(t+dur*0.72,0.6);
+  for(var e=0;e<8;e++)
+    bassTone(chord.root+(e%4===3?3:0),t+e*dur/8);
+  chord.tones.forEach(function(m){lowString(m,t,dur)});
+  return dur;
+}
 function scheduleMusicBar(bar,t){
   var chord=MUSIC_CHORDS[bar];
   chord.tones.forEach(function(m){padTone(m,t,MUSIC_BAR)});
@@ -4034,33 +4291,60 @@ function scheduleMusicBar(bar,t){
 }
 function musicScheduleTick(){
   if(!audioCtx)return;
-  while(musicNextBar<audioCtx.currentTime+0.75){
-    scheduleMusicBar(musicBar,musicNextBar);
-    musicBar=(musicBar+1)%MUSIC_CHORDS.length;
-    musicNextBar+=MUSIC_BAR;
+  while(musicNextBar<audioCtx.currentTime+0.85){
+    musicLastBarAt=musicNextBar;
+    if(musicMode==="tension"){
+      musicNextBar+=scheduleTensionBar(musicBar,musicNextBar);
+      musicBar++;
+    }else{
+      scheduleMusicBar(musicBar,musicNextBar);
+      musicBar=(musicBar+1)%MUSIC_CHORDS.length;
+      musicNextBar+=MUSIC_BAR;
+    }
+    musicBarsScheduled++;
   }
 }
 function startMusic(){
-  if(!musicOn||musicTimer)return;
+  if(!musicOn)return;
   var ctx=ensureAudioCtx();
   if(!ctx)return;
   if(!musicMaster)buildMusicChain(ctx);
-  musicBar=0;
-  musicNextBar=ctx.currentTime+0.09;
-  musicScheduleTick();
-  musicTimer=setInterval(musicScheduleTick,220);
-  applyMusicGain(0.7);
+  if(!musicTimer){
+    musicBar=0;
+    musicNextBar=ctx.currentTime+0.09;
+    musicScheduleTick();
+    musicTimer=setInterval(musicScheduleTick,200);
+  }else if(musicNextBar<ctx.currentTime+0.05){
+    /* scheduler fell behind (tab was asleep / context just resumed):
+       jump the next bar to now instead of bursting old bars */
+    musicNextBar=ctx.currentTime+0.06;
+    musicScheduleTick();
+  }
+  applyMusicGain(0.5);
+  updateMusicUi();
 }
 function stopMusic(){
   if(musicTimer){clearInterval(musicTimer);musicTimer=null}
   applyMusicGain(0.22);
+  updateMusicUi();
 }
 function updateMusicUi(){
+  var playing=isMusicPlaying();
+  var label=!musicOn?"🔇 音樂關（已靜音）"
+    :playing?(musicMode==="tension"?"🔥 緊張音樂播放中":"🎷 音樂播放中")
+    :"👆 點一下開啟音樂";
   document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
-    btn.textContent=musicOn?"🎷 音樂開":"🔇 音樂關";
+    btn.textContent=label;
     btn.setAttribute("aria-pressed",String(musicOn));
-    btn.title="背景音樂"+(musicOn?"開":"關")+"（lounge 爵士，與提示音分開，點一下切換）";
+    btn.title=!musicOn?"背景音樂已靜音，點一下開啟"
+      :playing?"背景音樂播放中"+(musicMode==="tension"?"（All-in 緊張音樂）":"（lounge 爵士）")+"，點一下靜音"
+      :"瀏覽器需要先互動才能播放，點一下開啟背景音樂";
   });
+  var status=$("musicStatusText");
+  if(status)status.textContent=!musicOn
+    ?"🔇 背景音樂已靜音（點右邊按鈕開啟）"
+    :playing?"🎷 背景音樂播放中（lounge 爵士，All-in 跑馬時自動切緊張音樂）"
+    :"🎷 背景音樂已開啟，點一下畫面就開始播放";
   document.querySelectorAll(".music-vol").forEach(function(input){
     input.value=String(Math.round(musicVol*100));
   });
@@ -4181,8 +4465,9 @@ function render(){
       keys.push(key);
       var cls=c&&winKeys[key]?"win-card":"";
       var fresh=!!(key&&prevKeys[i]!==key);
-      if(fresh)cls+=(cls?" ":"")+"deal-in";
-      html+=cardHtml(c,cls,fresh?i*85:null);
+      if(fresh)cls+=(cls?" ":"")+"deal-in"+(view.runningOut?" runout-in":"");
+      /* runout streets flip one card at a time with a suspense stagger */
+      html+=cardHtml(c,cls,fresh?i*(view.runningOut?300:85):null);
     }
     return{html:html,keys:keys};
   }
@@ -4206,7 +4491,7 @@ function render(){
   }else animPrev.rabbit=[];
   var ritNegotiating=!!(view.rit&&!view.rit.times&&view.runningOut);
   /* all-in equity for revealed contenders, per board when run twice */
-  var equityData=null,equityPending=false,equityIds={};
+  var equityData=null,equityPending=false,equityIds={},outsData=null;
   if(view.runningOut){
     var contenders=view.players.filter(function(x){
       return x.inHand&&!x.folded&&view.revealed&&view.revealed[x.id]});
@@ -4217,6 +4502,10 @@ function render(){
         contenders.map(function(x){return{id:x.id,hole:view.revealed[x.id].map(cardInt)}}),
         eqBoards.map(function(b){return b.map(cardInt)}));
       equityData=eq.data||null;equityPending=!!eq.pending;
+      /* outs for whoever is behind right now, per board */
+      outsData=computeOuts(
+        contenders.map(function(x){return{id:x.id,hole:view.revealed[x.id]}}),
+        eqBoards);
     }
   }
   /* two boards + two result blocks are tall: lift the center stack a
@@ -4290,6 +4579,10 @@ function render(){
             (e.tie>0.0005?" · 平分 "+pctText(e.tie):"");
         }).join("<br>")+"</div>";
       }else if(equityPending)equityHtml='<div class="equity">勝率計算中…</div>';
+      if(outsData&&outsData.byId[p.id])
+        equityHtml+=outsData.byId[p.id].map(function(entry,bi){
+          return outsHtmlFor(entry,ritTwice?(bi===0?"第一次 ":"第二次 "):"");
+        }).join("");
     }
     var timerHtml="";
     if(view.toActId===p.id&&turnClock&&turnClock.playerId===p.id){
@@ -4301,7 +4594,7 @@ function render(){
         '<span class="turn-timer-sec">'+secs0+' 秒</span></div>';
     }
     var isWinner=view.winners.some(function(w){return w.id===p.id});
-    seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+
+    seatsHtml+='<div class="seat'+(equityIds[p.id]?" runout":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+
       (isWinner?" winner":"")+(p.folded&&!revealed?" folded":"")+
       (throwPick?" throw-target":"")+
       '" data-player-id="'+esc(p.id)+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">' +
@@ -4562,7 +4855,7 @@ function render(){
   renderRecords(vst);
   $("log").innerHTML=view.log.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
   maybeFlyChipsToWinners();
-  setMusicDuck(!!(view.runningOut||ritNegotiating));
+  setMusicMode(view.runningOut?"tension":"normal");
 }
 function pctOrDash(num,den){
   if(!den)return"—";
@@ -5004,27 +5297,34 @@ $("alertToggleBtn").addEventListener("click",function(){
 updateAlertBtn();
 document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
+    /* On but not yet audible (autoplay still blocked): this tap means
+       "start it", not "turn it off". Only a playing state toggles off. */
+    if(musicOn&&!isMusicPlaying()){startMusic();return}
     musicOn=!musicOn;
-    saveMusicPrefs();updateMusicUi();
+    saveMusicPrefs();
     if(musicOn)startMusic();else stopMusic();
+    updateMusicUi();
   });
 });
 document.querySelectorAll(".music-vol").forEach(function(input){
   input.addEventListener("input",function(){
     musicVol=Math.max(0,Math.min(1,Number(input.value)/100));
-    if(musicVol>0&&!musicOn){musicOn=true;startMusic()}
+    if(musicVol>0&&!musicOn)musicOn=true;
+    if(musicOn)startMusic(); /* dragging the slider is a gesture too */
     saveMusicPrefs();updateMusicUi();applyMusicGain(0.12);
   });
 });
 updateMusicUi();
-/* First tap/keypress anywhere unlocks audio and starts the music
-   (autoplay rules); entering the table also calls startMusic(). */
-document.addEventListener("pointerdown",function(){
+/* Every tap/keypress retries starting the music until it is actually
+   running (autoplay rules); the toggle button is excluded so its own
+   click handler decides on/off. Entering the table also starts it. */
+document.addEventListener("pointerdown",function(e){
+  if(e.target&&e.target.closest&&e.target.closest(".music-toggle-btn"))return;
   if(musicOn)startMusic();
-},{once:true});
+});
 document.addEventListener("keydown",function(){
   if(musicOn)startMusic();
-},{once:true});
+});
 document.addEventListener("visibilitychange",function(){
   if(document.hidden)stopMusic();
   else if(musicOn)startMusic();
