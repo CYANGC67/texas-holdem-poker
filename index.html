@@ -928,6 +928,53 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
   bottom:calc(100% + 4px);margin-bottom:0;z-index:1}
 .seat.slot-0 .cards,.seat.slot-1 .cards,.seat.slot-8 .cards{
   bottom:auto;top:calc(100% + 4px)}
+
+/* ---------- v16: YouTube background-music mini player ----------
+   One visible player panel (倪子岡 - Superman, looping) that JS moves
+   between three in-flow slots: the lobby, the top of the right rail
+   (desktop, sticky so it stays visible while the rail scrolls), and a
+   slim strip under the top bar on phones. In-flow everywhere, so it
+   never covers seats, the info dock, or the action buttons. It can be
+   collapsed to a smaller but still clearly visible size. */
+.yt-slot:empty{display:none}
+.yt-panel{border:1px solid rgba(227,185,89,.45);border-radius:14px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(34,52,42,.95),rgba(16,28,21,.95));
+  box-shadow:0 8px 22px rgba(0,0,0,.4);margin-bottom:11px}
+.yt-head{display:flex;align-items:center;gap:8px;padding:7px 10px}
+.yt-title{font-weight:900;color:#ffe9a8;font-size:.9rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.yt-status{color:var(--muted);font-size:.78rem;font-weight:700;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt-collapse{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:.8rem;border-radius:999px}
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.yt-frame iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+.yt-fallback{padding:12px 14px;color:#ffd9a8;font-size:.88rem;line-height:1.6;font-weight:700}
+#ytSlotLobby .yt-panel{max-width:400px;margin:12px auto 2px}
+#ytSlotAside{position:sticky;top:0;z-index:6}
+#ytSlotAside .yt-head{flex-wrap:wrap}
+#ytSlotAside .yt-status{flex:1 1 100%;order:3}
+#ytSlotStrip{flex:0 0 auto}
+#ytSlotStrip .yt-panel{display:flex;align-items:stretch;margin-bottom:8px}
+#ytSlotStrip .yt-frame{width:208px;flex:0 0 auto}
+#ytSlotStrip .yt-head{flex:1;min-width:0;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:3px;padding:8px 12px}
+#ytSlotStrip .yt-title{white-space:normal;line-height:1.35}
+#ytSlotStrip .yt-status{flex:0 0 auto;white-space:normal}
+.yt-panel.collapsed{width:208px}
+.yt-panel.collapsed .yt-status{display:none}
+#ytSlotStrip .yt-panel.collapsed{width:auto}
+#ytSlotStrip .yt-panel.collapsed .yt-frame{width:168px}
+#ytSlotStrip .yt-panel.collapsed .yt-status{display:block}
+#ytSlotStrip .yt-collapse{align-self:flex-start}
+/* fallback notice replaces the frame: stack instead of squeezing */
+#ytSlotStrip .yt-panel:has(.yt-fallback:not(.hidden)){flex-direction:column}
+#ytSlotStrip .yt-panel:has(.yt-fallback:not(.hidden)) .yt-head{
+  flex-direction:row;align-items:center}
+@media(max-width:640px){
+  #ytSlotStrip .yt-frame{width:168px}
+  #ytSlotStrip .yt-panel.collapsed .yt-frame{width:152px}
+  .yt-title{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -949,8 +996,19 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
     </div>
     <div class="music-row">
-      <span id="musicStatusText">🎷 背景音樂（lounge 爵士，點一下畫面就開始播放）</span>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
+      <span id="musicStatusText">🎵 背景音樂：倪子岡 - Superman（YouTube 小播放器，點一下畫面就開始播放）</span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
+    </div>
+    <div class="yt-slot" id="ytSlotLobby">
+      <div class="yt-panel" id="ytPanel">
+        <div class="yt-head">
+          <span class="yt-title">🎵 倪子岡 - Superman</span>
+          <span class="yt-status" id="ytStatus">載入中…</span>
+          <button class="yt-collapse" id="ytCollapseBtn" aria-expanded="true" title="縮小／放大播放器（縮小後仍看得見）">縮小</button>
+        </div>
+        <div class="yt-frame" id="ytFrameWrap"><div id="ytPlayer"></div></div>
+        <div class="yt-fallback hidden" id="ytFallback">⚠️ YouTube 播放器載入失敗（可能被網路或瀏覽器擋下），已自動改播 lounge 背景音樂，遊戲不受影響。</div>
+      </div>
     </div>
     <details class="settings-box" id="settingsBox">
       <summary>⚙️ 房間／單機設定（起始籌碼、盲注、人數、ante、straddle、電腦難度）</summary>
@@ -1041,9 +1099,11 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
       <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
       <button id="alertToggleBtn" title="輪到你行動時的提示音與手機震動">🔔 提示開</button>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（lounge 爵士，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
+
+    <div class="yt-slot" id="ytSlotStrip"></div>
 
     <div class="game">
       <div class="table-zone">
@@ -1127,6 +1187,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
 
       <aside>
+        <div class="yt-slot" id="ytSlotAside"></div>
         <div class="panel" id="invitePanel">
           <h2>邀請朋友</h2>
           <div class="invite-link" id="inviteLink">建立房間後會產生連結…</div>
@@ -1243,7 +1304,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.15</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.16</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1516,6 +1577,7 @@ function enterGame(){
      the side column, or the action dock; the dock pill and the top
      bar's 💬 聊天 entry (with unread badge) stay always visible. */
   setChatCollapsed(true);
+  placeYtPlayer(); /* move the visible player to the rail / phone strip */
   if(musicOn)startMusic(); /* entering the table is a user gesture */
   render();
 }
@@ -4541,15 +4603,20 @@ function maybePlayBetChips(){
 }
 
 /* ================= Background music =================
-   Synthesised live with WebAudio, no audio files. Normal play: lounge
-   jazz (Rhodes-style pads, walking bass, brush hats, sparse melody over
-   Dm9-G13-Cmaj9-Am9 at 72 BPM). All-in runout: tense heartbeat drums and
-   swelling low strings that quicken bar by bar, switching back after
-   settlement. Browsers block audio before the first gesture, so every
-   pointer/key press retries startMusic() until the context is running
-   and the scheduler is actually scheduling bars; the toggle label
-   always shows the real state （播放中 / 點一下開啟音樂 / 已靜音）.
-   Runs on its own gain bus, separate from the turn-alert beep. */
+   Default BGM (v16): an embedded, always-visible YouTube mini player
+   looping 倪子岡 - Superman (video XKigvhkz-HY) via the IFrame Player
+   API. The existing toggle + volume slider drive that player
+   (play/pause + volume). All-in runout: the YouTube volume ducks to
+   15% while synthesised tension music (heartbeat drums, swelling low
+   strings) plays over it, restoring after settlement. If YouTube
+   fails to load or embedding is blocked, we fall back automatically
+   to the synthesised lounge jazz (Rhodes-style pads, walking bass,
+   brush hats over Dm9-G13-Cmaj9-Am9 at 72 BPM) so the table is never
+   silent or stuck. Browsers block audio before the first gesture, so
+   every pointer/key press retries startMusic(); the toggle label
+   always shows the real state （播放中 / 載入中 / 點一下開啟音樂 /
+   已靜音）. Synth runs on its own gain bus, separate from the
+   turn-alert beep. */
 var musicOn=true,musicVol=0.55;
 try{
   musicOn=localStorage.getItem("poker_music")!=="off";
@@ -4614,21 +4681,33 @@ function musicTargetGain(){
      the compressor without covering the turn alert. */
   return 0.55*Math.pow(musicVol,1.25)*(musicMode==="tension"?1.15:1);
 }
-function isMusicPlaying(){
+function isSynthPlaying(){
   return !!(musicOn&&musicTimer&&audioCtx&&audioCtx.state==="running"&&
     musicMaster&&musicTargetGain()>0.005&&musicBarsScheduled>0);
+}
+function isMusicPlaying(){
+  return ytIsPlaying()||isSynthPlaying();
 }
 function setMusicMode(mode){
   if(musicMode===mode)return;
   musicMode=mode;
-  /* restart the scheduler on the new pattern right away; notes already
-     queued from the old pattern fade within a beat */
-  if(musicTimer&&audioCtx){
-    musicBar=0;
-    musicNextBar=audioCtx.currentTime+0.08;
-    musicScheduleTick();
+  if(musicOn){
+    if(ytFailed){
+      /* fallback lounge <-> tension: restart the scheduler on the new
+         pattern right away; queued notes fade within a beat */
+      if(musicTimer&&audioCtx){
+        musicBar=0;
+        musicNextBar=audioCtx.currentTime+0.08;
+        musicScheduleTick();
+      }else startSynthMusic();
+    }else if(mode==="tension"){
+      startSynthMusic(); /* tension synth over the ducked YouTube */
+    }else{
+      stopSynthMusic(); /* back to YouTube alone */
+    }
   }
   applyMusicGain(0.35);
+  applyYtVolume(true); /* duck for the runout, restore after */
   updateMusicUi();
 }
 function applyMusicGain(tau){
@@ -4783,7 +4862,7 @@ function musicScheduleTick(){
     musicBarsScheduled++;
   }
 }
-function startMusic(){
+function startSynthMusic(){
   if(!musicOn)return;
   var ctx=ensureAudioCtx();
   if(!ctx)return;
@@ -4802,28 +4881,208 @@ function startMusic(){
   applyMusicGain(0.5);
   updateMusicUi();
 }
-function stopMusic(){
+function stopSynthMusic(){
   if(musicTimer){clearInterval(musicTimer);musicTimer=null}
   applyMusicGain(0.22);
   updateMusicUi();
 }
+
+/* ---------- YouTube mini player （倪子岡 - Superman, looping) ---------- */
+var YT_VIDEO_ID="XKigvhkz-HY";
+var ytPlayer=null,ytApiReady=false,ytReady=false,ytFailed=false;
+var ytState=-1; /* YT.PlayerState: -1 unstarted, 0 ended, 1 playing,
+                   2 paused, 3 buffering, 5 cued */
+var ytUserInteracted=false,ytNeedsTap=false;
+var ytProgrammaticPauseAt=0,ytLoadTimer=null,ytPlayCheckTimer=null,ytVolRamp=null;
+function ytIsPlaying(){return !!(ytReady&&ytState===1)}
+function ytTargetVolume(){
+  return Math.round(musicVol*100*(musicMode==="tension"?0.15:1));
+}
+function applyYtVolume(ramp){
+  if(!ytReady||!ytPlayer||!ytPlayer.setVolume)return;
+  var target=ytTargetVolume();
+  clearInterval(ytVolRamp);ytVolRamp=null;
+  try{
+    if(musicVol>0&&ytPlayer.unMute)ytPlayer.unMute();
+    if(!ramp){ytPlayer.setVolume(target);return}
+    var from=ytPlayer.getVolume?ytPlayer.getVolume():target,step=0;
+    ytVolRamp=setInterval(function(){
+      step++;
+      try{ytPlayer.setVolume(Math.round(from+(target-from)*step/6))}catch(e){}
+      if(step>=6){clearInterval(ytVolRamp);ytVolRamp=null}
+    },90);
+  }catch(e){}
+}
+function playYt(){
+  if(!ytReady||!ytPlayer||!ytPlayer.playVideo)return;
+  try{ytPlayer.playVideo()}catch(e){}
+  /* If autoplay is still blocked (no state change to playing), say so
+     clearly instead of pretending: the user can tap the player ▶. */
+  clearTimeout(ytPlayCheckTimer);
+  ytPlayCheckTimer=setTimeout(function(){
+    if(musicOn&&!ytFailed&&!ytIsPlaying()&&ytState!==3){
+      ytNeedsTap=true;updateMusicUi();
+    }
+  },1800);
+}
+function loadYtApi(){
+  if(ytFailed||ytApiReady)return;
+  if(window.YT&&window.YT.Player){ytApiReady=true;createYtPlayer();return}
+  if(!document.getElementById("ytApiScript")){
+    var s=document.createElement("script");
+    s.id="ytApiScript";
+    s.src="https://www.youtube.com/iframe_api";
+    s.onerror=function(){failYt()};
+    document.head.appendChild(s);
+  }
+  clearTimeout(ytLoadTimer);
+  ytLoadTimer=setTimeout(function(){if(!ytReady)failYt()},12000);
+}
+window.onYouTubeIframeAPIReady=function(){
+  ytApiReady=true;
+  createYtPlayer();
+};
+function createYtPlayer(){
+  if(ytFailed||!ytApiReady||ytPlayer)return;
+  var wrap=$("ytFrameWrap");
+  if(!wrap)return;
+  wrap.innerHTML='<div id="ytPlayer"></div>';
+  try{
+    ytPlayer=new YT.Player("ytPlayer",{
+      videoId:YT_VIDEO_ID,
+      playerVars:{autoplay:0,loop:1,playlist:YT_VIDEO_ID,rel:0,
+        playsinline:1,controls:1,fs:0},
+      events:{onReady:onYtReady,onStateChange:onYtState,onError:onYtError}
+    });
+  }catch(e){failYt()}
+}
+function onYtReady(){
+  ytReady=true;
+  clearTimeout(ytLoadTimer);
+  applyYtVolume();
+  if(musicOn&&ytUserInteracted)playYt();
+  updateMusicUi();
+}
+function onYtState(e){
+  ytState=e.data;
+  if(ytState===1){ /* playing (incl. user tapping ▶ on the player) */
+    ytNeedsTap=false;
+    if(!musicOn){musicOn=true;saveMusicPrefs()}
+    applyYtVolume();
+    if(musicMode!=="tension")stopSynthMusic();
+  }else if(ytState===2){ /* paused */
+    if(musicOn&&!document.hidden&&
+       Date.now()-ytProgrammaticPauseAt>1500){
+      /* The user paused via the player's own controls: honour it, so
+         the next table tap does not restart the music behind them. */
+      musicOn=false;saveMusicPrefs();stopSynthMusic();
+    }
+  }else if(ytState===0){ /* ended: loop param should prevent this */
+    if(musicOn&&ytPlayer){
+      try{ytPlayer.seekTo(0,true);ytPlayer.playVideo()}catch(err){}
+    }
+  }
+  updateMusicUi();
+}
+function onYtError(){
+  /* 100 not found / 101+150 embedding disabled / 5 player error */
+  failYt();
+}
+function failYt(){
+  if(ytFailed)return;
+  ytFailed=true;ytReady=false;ytState=-1;
+  clearTimeout(ytLoadTimer);clearTimeout(ytPlayCheckTimer);
+  clearInterval(ytVolRamp);ytVolRamp=null;
+  if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
+  var wrap=$("ytFrameWrap"),fb=$("ytFallback");
+  if(wrap)wrap.classList.add("hidden");
+  if(fb)fb.classList.remove("hidden");
+  if(musicOn)startSynthMusic(); /* automatic lounge fallback */
+  updateMusicUi();
+}
+/* The one visible player panel lives in whichever in-flow slot fits
+   the current screen: lobby / right rail (desktop) / strip under the
+   top bar (phone). Moving an iframe reloads it, so the player is
+   recreated after a move and resumes if music is on. */
+function placeYtPlayer(){
+  var panel=$("ytPanel");
+  if(!panel)return;
+  var inGame=!$("game").classList.contains("hidden");
+  var slot=!inGame?$("ytSlotLobby")
+    :(window.innerWidth<=900?$("ytSlotStrip"):$("ytSlotAside"));
+  if(!slot||panel.parentNode===slot)return;
+  slot.appendChild(panel);
+  if(ytPlayer){
+    try{ytPlayer.destroy()}catch(e){}
+    ytPlayer=null;ytReady=false;ytState=-1;
+    createYtPlayer();
+    if(!ytApiReady)loadYtApi();
+  }
+  updateMusicUi();
+}
+
+/* ---------- Music orchestration (toggle / slider / gestures) ---------- */
+function startMusic(){
+  if(!musicOn)return;
+  if(ytFailed){startSynthMusic();updateMusicUi();return}
+  loadYtApi();
+  if(musicMode==="tension")startSynthMusic();
+  else stopSynthMusic();
+  if(ytReady&&ytUserInteracted)playYt();
+  applyYtVolume();
+  updateMusicUi();
+}
+function stopMusic(){
+  ytProgrammaticPauseAt=Date.now();
+  if(ytReady&&ytPlayer&&ytPlayer.pauseVideo){
+    try{ytPlayer.pauseVideo()}catch(e){}
+  }
+  stopSynthMusic();
+  updateMusicUi();
+}
 function updateMusicUi(){
-  var playing=isMusicPlaying();
-  var label=!musicOn?"🔇 音樂關（已靜音）"
-    :playing?(musicMode==="tension"?"🔥 緊張音樂播放中":"🎷 音樂播放中")
-    :"👆 點一下開啟音樂";
+  var yt=ytIsPlaying(),synth=isSynthPlaying(),playing=yt||synth;
+  var label,status;
+  if(!musicOn){
+    label="🔇 音樂關（已靜音）";
+    status="🔇 背景音樂已靜音（點右邊按鈕開啟）";
+  }else if(ytFailed){
+    label=playing?(musicMode==="tension"?"🔥 緊張音樂播放中":"🎷 lounge 音樂播放中")
+      :"👆 點一下開啟音樂";
+    status=playing?"🎷 YouTube 載入失敗，已改播 lounge 背景音樂"
+      :"🎷 YouTube 載入失敗，將改播 lounge 背景音樂，點一下畫面開始";
+  }else if(musicMode==="tension"&&synth){
+    label="🔥 緊張音樂播放中";
+    status="🔥 All-in 跑馬中：緊張音樂播放，Superman 已降低音量";
+  }else if(yt){
+    label="🎵 音樂播放中";
+    status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，跑馬時自動降低音量）";
+  }else if(!ytReady){
+    label="⏳ 音樂載入中…";
+    status="🎵 背景音樂載入中：倪子岡 - Superman（YouTube 小播放器）";
+  }else if(ytNeedsTap){
+    label="👆 點一下開啟音樂";
+    status="🎵 倪子岡 - Superman 已就緒，點一下畫面或播放器上的 ▶ 開始";
+  }else{
+    label="👆 點一下開啟音樂";
+    status="🎵 背景音樂：倪子岡 - Superman，點一下畫面就開始播放";
+  }
   document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
     btn.textContent=label;
     btn.setAttribute("aria-pressed",String(musicOn));
-    btn.title=!musicOn?"背景音樂已靜音，點一下開啟"
-      :playing?"背景音樂播放中"+(musicMode==="tension"?"（All-in 緊張音樂）":"（lounge 爵士）")+"，點一下靜音"
+    btn.title=!musicOn?"背景音樂已靜音，點一下開啟（倪子岡 - Superman）"
+      :playing?"背景音樂播放中（倪子岡 - Superman），點一下暫停"
       :"瀏覽器需要先互動才能播放，點一下開啟背景音樂";
   });
-  var status=$("musicStatusText");
-  if(status)status.textContent=!musicOn
-    ?"🔇 背景音樂已靜音（點右邊按鈕開啟）"
-    :playing?"🎷 背景音樂播放中（lounge 爵士，All-in 跑馬時自動切緊張音樂）"
-    :"🎷 背景音樂已開啟，點一下畫面就開始播放";
+  var statusEl=$("musicStatusText");
+  if(statusEl)statusEl.textContent=status;
+  var ys=$("ytStatus");
+  if(ys)ys.textContent=!musicOn?"已暫停（靜音）"
+    :ytFailed?"改播 lounge"
+    :yt?(musicMode==="tension"?"播放中（跑馬降低音量）":"播放中 · 循環")
+    :!ytReady?"載入中…"
+    :ytState===3?"緩衝中…"
+    :"已暫停，點 ▶ 播放";
   document.querySelectorAll(".music-vol").forEach(function(input){
     input.value=String(Math.round(musicVol*100));
   });
@@ -5632,6 +5891,7 @@ function leaveToLobby(message){
   clearTimeout(autoDealTimer);autoDealTimer=null;
   $("game").classList.add("hidden");
   $("lobby").classList.remove("hidden");
+  placeYtPlayer(); /* player returns to the lobby slot, still visible */
   restoreLobbyLayout();
   $("createBlock").classList.remove("hidden");
   $("hostTools").classList.add("hidden");
@@ -5864,6 +6124,7 @@ $("alertToggleBtn").addEventListener("click",function(){
 updateAlertBtn();
 document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
+    ytUserInteracted=true;
     /* On but not yet audible (autoplay still blocked): this tap means
        "start it", not "turn it off". Only a playing state toggles off. */
     if(musicOn&&!isMusicPlaying()){startMusic();return}
@@ -5875,21 +6136,36 @@ document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
 });
 document.querySelectorAll(".music-vol").forEach(function(input){
   input.addEventListener("input",function(){
+    ytUserInteracted=true;
     musicVol=Math.max(0,Math.min(1,Number(input.value)/100));
     if(musicVol>0&&!musicOn)musicOn=true;
     if(musicOn)startMusic(); /* dragging the slider is a gesture too */
-    saveMusicPrefs();updateMusicUi();applyMusicGain(0.12);
+    saveMusicPrefs();updateMusicUi();applyMusicGain(0.12);applyYtVolume();
   });
 });
+$("ytCollapseBtn").addEventListener("click",function(){
+  var collapsed=$("ytPanel").classList.toggle("collapsed");
+  this.textContent=collapsed?"放大":"縮小";
+  this.setAttribute("aria-expanded",String(!collapsed));
+});
+var ytResizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(ytResizeTimer);
+  ytResizeTimer=setTimeout(placeYtPlayer,250);
+});
+placeYtPlayer();
+loadYtApi(); /* player loads visibly in the lobby; plays after 1st tap */
 updateMusicUi();
 /* Every tap/keypress retries starting the music until it is actually
    running (autoplay rules); the toggle button is excluded so its own
    click handler decides on/off. Entering the table also starts it. */
 document.addEventListener("pointerdown",function(e){
+  ytUserInteracted=true;
   if(e.target&&e.target.closest&&e.target.closest(".music-toggle-btn"))return;
   if(musicOn)startMusic();
 });
 document.addEventListener("keydown",function(){
+  ytUserInteracted=true;
   if(musicOn)startMusic();
 });
 document.addEventListener("visibilitychange",function(){
