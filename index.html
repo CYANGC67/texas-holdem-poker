@@ -405,6 +405,15 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .equity{color:#ffe9a8;font-weight:900;font-size:.78rem;margin-top:3px;line-height:1.4}
 .hand-label{display:inline-block;margin:3px 0 2px;background:#2b2110;border:1px solid #7a5b1e;
   color:#f5dd9d;border-radius:999px;padding:2px 11px;font-weight:900;font-size:.9rem}
+/* Made-hand sparkle (trips or better, postflop): local-only golden
+   glow on my own hand label, matching the dock-card sparkle. */
+.hand-label.made-glow{border-color:#f5c542;color:#ffe9a8;
+  background:linear-gradient(180deg,#5a4310,#2b2110);
+  box-shadow:0 0 0 2px rgba(245,197,66,.65),0 0 22px rgba(245,197,66,.8);
+  animation:made-label-glow 1s ease-in-out infinite alternate}
+@keyframes made-label-glow{from{box-shadow:0 0 0 2px rgba(245,197,66,.45),0 0 12px rgba(245,197,66,.55)}
+  to{box-shadow:0 0 0 2.5px rgba(255,233,168,.95),0 0 30px rgba(245,197,66,1)}}
+@media(prefers-reduced-motion:reduce){.hand-label.made-glow{animation:none}}
 .turn-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .turn-clock{font-weight:900;font-size:1rem}
 .turn-clock.urgent{color:#ffb3b3}
@@ -1704,7 +1713,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.24</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.25</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6590,6 +6599,65 @@ function playSparkleSound(){
     return true;
   }catch(e){return true}
 }
+/* Made-hand sparkle: postflop, when my current best hand reaches
+   trips or better (level = evalBest cat 3..8, 9 = royal flush), play
+   a sparkle and glow my dock cards + hand label briefly. Computed
+   locally from my hole cards and the SHOWN board only — during the
+   river squeeze the shown board is still 4 cards, so nothing leaks
+   before the peel finishes — and never broadcast: opponents see and
+   hear nothing. Once per level per hand; upgrading (e.g. trips ->
+   full house) sparkles again, grander the stronger the hand. */
+var madeHandState={handId:null,holeKey:"",soundedLevel:0,
+  glowStartedAt:0,glowLevel:0,pendingSince:0};
+var madeGlowTimer=null;
+function playMadeHandSparkle(level){
+  if(!alertsOn)return true; /* glow only, nothing to retry */
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return false; /* retry next render */
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+    var scale=[1046.5,1318.5,1568,2093,2637,3136,4186,5274,6272];
+    var notes=Math.min(scale.length,level+1); /* trips 4 .. royal 9+ */
+    var step=level>=8?0.11:0.09,decay=level>=8?1.5:1.05;
+    for(var i=0;i<notes;i++){
+      var t=t0+i*step,freq=scale[i];
+      [1,2].forEach(function(mult){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type="sine";osc.frequency.value=freq*mult;
+        var peak=(mult===1?0.115:0.036)*(1-i*0.07);
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(peak,t+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+        osc.connect(g);g.connect(bus);
+        osc.start(t);osc.stop(t+decay+0.1);
+      });
+      if(level>=6){ /* soft harmony a third below the run */
+        var ho=ctx.createOscillator(),hg=ctx.createGain();
+        ho.type="triangle";ho.frequency.value=freq*0.5;
+        hg.gain.setValueAtTime(0.0001,t);
+        hg.gain.exponentialRampToValueAtTime(0.045,t+0.02);
+        hg.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+        ho.connect(hg);hg.connect(bus);
+        ho.start(t);ho.stop(t+decay+0.1);
+      }
+    }
+    var tEnd=t0+notes*step;
+    if(level>=7){ /* closing chord; straight flush / royal grandest */
+      [523.25,659.25,783.99,1046.5].forEach(function(freq){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type="sine";osc.frequency.value=freq;
+        g.gain.setValueAtTime(0.0001,tEnd);
+        g.gain.exponentialRampToValueAtTime(level>=8?0.09:0.065,tEnd+0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001,tEnd+(level>=8?2.2:1.6));
+        osc.connect(g);g.connect(bus);
+        osc.start(tEnd);osc.stop(tEnd+2.4);
+      });
+    }
+    cardNoise(ctx,bus,t0,0.5+(level-3)*0.18,5200,9200,2.2,
+      0.028+(level-3)*0.007); /* shimmer grows with the hand */
+    return true;
+  }catch(e){return true}
+}
 /* Diff each player's street bet against the previous broadcast: any
    increase is chips hitting the table (blinds, ante-driven bets, call,
    raise, all-in, straddle). Street resets only decrease bets, so they
@@ -7873,6 +7941,7 @@ function render(){
   $("seats").innerHTML=seatsHtml;
 
   /* my cards + info */
+  var madeGlow=false;
   if(myHole&&me&&me.inHand){
     var holeKey=myHole.map(cardKey).join(",");
     var holeFresh=animPrev.hole!==holeKey;
@@ -7890,13 +7959,59 @@ function render(){
       premiumElapsed=Date.now()-premiumState.startedAt;
     }
     var premiumSparkle=premium&&premiumElapsed<2000;
+    /* made-hand sparkle: trips+ on the shown board (river still
+       masked mid-squeeze), once per level, upgrade re-sparkles;
+       "ended" catches a river hand whose squeeze ran into
+       settlement. Folded hands never trigger. Local only. */
+    var madeElapsed=0;
+    if(madeHandState.handId!==view.handId||madeHandState.holeKey!==holeKey)
+      madeHandState={handId:view.handId,holeKey:holeKey,soundedLevel:0,
+        glowStartedAt:0,glowLevel:0,pendingSince:0};
+    if(!me.folded&&shownBoard.length>=3&&
+       ["flop","turn","river","ended"].indexOf(view.phase)>=0){
+      var madeEv=evalBest(myHole.concat(shownBoard));
+      var madeLevel=(madeEv.cat===8&&madeEv.tie[0]===14)?9:madeEv.cat;
+      if(ritTwice&&shownBoard2&&shownBoard2.length>=3){
+        var madeEv2=evalBest(myHole.concat(shownBoard2));
+        madeLevel=Math.max(madeLevel,
+          (madeEv2.cat===8&&madeEv2.tie[0]===14)?9:madeEv2.cat);
+      }
+      if(madeLevel>=3&&madeLevel>madeHandState.soundedLevel){
+        if(!madeHandState.pendingSince)
+          madeHandState.pendingSince=Date.now();
+        if(playMadeHandSparkle(madeLevel)){
+          madeHandState.soundedLevel=madeLevel;
+          madeHandState.glowLevel=madeLevel;
+          madeHandState.glowStartedAt=Date.now();
+          madeHandState.pendingSince=0;
+          var glowDurMs=2100+(madeLevel-3)*280;
+          clearTimeout(madeGlowTimer);
+          madeGlowTimer=setTimeout(function(){if(view)render()},
+            glowDurMs+60);
+        }
+      }
+    }
+    if(!me.folded&&madeHandState.glowStartedAt){
+      madeElapsed=Date.now()-madeHandState.glowStartedAt;
+      madeGlow=madeElapsed<2100+(madeHandState.glowLevel-3)*280;
+    }
+    if(!me.folded&&madeHandState.pendingSince){
+      /* audio still locked: glow now, sound retries next render */
+      madeGlow=true;
+      madeElapsed=Date.now()-madeHandState.pendingSince;
+    }
+    var madeSparkle=madeGlow&&madeElapsed<2000;
+    var anyGlow=premium||madeGlow;
+    var anySparkle=premiumSparkle||madeSparkle;
+    var sparkleElapsed=Math.min(premiumSparkle?premiumElapsed:1e9,
+      madeSparkle?madeElapsed:1e9);
     $("myCards").innerHTML=myHole.map(function(c,ci){
       var cls="big"+(winHoleKeys[myPlayerId+":"+cardKey(c)]?" win-card":"")+
         (me.folded?" dimmed":"")+
-        (premium?" premium-glow":"")+(premiumSparkle?" premium-sparkle":"")+
-        (!premium&&holeFresh?" deal-in":"");
-      var delay=premiumSparkle?(-premiumElapsed+ci*90)
-        :(!premium&&holeFresh?ci*130:null);
+        (anyGlow?" premium-glow":"")+(anySparkle?" premium-sparkle":"")+
+        (!anyGlow&&holeFresh?" deal-in":"");
+      var delay=anySparkle?(-sparkleElapsed+ci*90)
+        :(!anyGlow&&holeFresh?ci*130:null);
       return cardHtml(c,cls,delay);
     }).join("");
   }
@@ -7915,6 +8030,7 @@ function render(){
   var handLabelEl=$("myHandLabel");
   handLabelEl.textContent=myHandLabel;
   handLabelEl.classList.toggle("hidden",!myHandLabel);
+  handLabelEl.classList.toggle("made-glow",!!madeGlow);
   $("myInfo").textContent=me?
     (me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次")
     :(amSpectator?"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情":"");
