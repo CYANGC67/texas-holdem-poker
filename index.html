@@ -77,50 +77,130 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .game{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
 @media(max-width:900px){.game{grid-template-columns:1fr}}
 .table-zone{min-width:0}
-.table{position:relative;height:min(66vh,620px);min-height:480px;border-radius:50%/46%;
-  background:radial-gradient(ellipse at 50% 42%,#1a6b3a 0%,var(--felt) 55%,var(--felt2) 100%);
-  border:14px solid #4a2f1d;outline:3px solid #2c1c10;
-  box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 24px 50px rgba(0,0,0,.5);margin:52px 4px 58px}
-.table::after{content:"";position:absolute;inset:9% 7%;border:2px solid rgba(255,255,255,.14);border-radius:50%/46%;pointer-events:none}
-.center{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;width:min(92%,520px);z-index:2}
-.pot{font-weight:900;font-size:1.05rem;color:#ffe9a8;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-bottom:8px}
-.board{display:flex;gap:6px;justify-content:center}
-.board-label{color:#ffe9a8;font-weight:900;font-size:.82rem;text-shadow:0 1px 4px rgba(0,0,0,.7);margin:5px 0 3px}
-.board.small .card{width:40px;height:57px}
-.board.small .card .r{font-size:.95rem}.board.small .card .s{font-size:1rem}
-.phase{margin-top:9px;color:#dcead9;font-size:.92rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.5;white-space:pre-line}
-.card{width:52px;height:74px;background:#fdfbf4;color:#1c1c1c;border-radius:8px;border:1px solid #c9c2ae;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:5px 6px;
-  font-weight:900;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.35);flex:0 0 auto}
-.card .r{font-size:1.15rem}.card .s{font-size:1.25rem;align-self:flex-end}
-.card.red{color:#c22e2e}
-.card.empty{background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.25);box-shadow:none}
-.card.back{background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#5e1620 6px 12px);border-color:#e8dcc0}
-.card.mini{width:30px;height:43px;padding:3px 4px;border-radius:5px}
-.card.mini .r{font-size:.78rem}.card.mini .s{font-size:.85rem}
-.card.big{width:64px;height:92px}
-.card.big .r{font-size:1.45rem}.card.big .s{font-size:1.6rem}
+.table{position:relative;height:min(68vh,640px);min-height:500px;border-radius:50%/46%;
+  border:17px solid transparent;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 40%,rgba(255,236,180,.16) 0%,rgba(255,236,180,0) 62%) padding-box,
+    repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 2px,rgba(0,0,0,.016) 2px 4px) padding-box,
+    radial-gradient(ellipse at 50% 42%,#1e7a42 0%,var(--felt) 52%,#0a3820 82%,#062a17 100%) padding-box,
+    linear-gradient(148deg,#7a5230 0%,#4a2f1a 34%,#654222 55%,#33200f 78%,#55371d 100%) border-box;
+  outline:2px solid #1d1208;
+  box-shadow:inset 0 0 90px rgba(0,0,0,.6),inset 0 0 0 3px rgba(227,185,89,.28),
+    0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5);margin:56px 4px 64px}
+.table::before{content:"";position:absolute;inset:4.5% 3.5%;border:1.5px solid rgba(227,185,89,.34);
+  border-radius:50%/46%;pointer-events:none}
+.table::after{content:"";position:absolute;inset:10% 8%;border:1.5px solid rgba(255,255,255,.13);border-radius:50%/46%;pointer-events:none}
+.center{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;width:min(94%,560px);z-index:2}
+.pot{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;
+  font-weight:900;color:#ffe9a8;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+.pot-label{font-size:1rem;letter-spacing:.14em}
+.pot-amt{font-size:1.45rem;line-height:1;font-variant-numeric:tabular-nums;
+  background:rgba(6,14,9,.72);border:1px solid rgba(227,185,89,.6);border-radius:999px;padding:5px 14px 6px;
+  box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.pot-call{font-size:.88rem;color:#dcead9;background:rgba(6,14,9,.55);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px}
+.board{display:flex;gap:7px;justify-content:center}
+.board-label{color:#ffe9a8;font-weight:900;font-size:.84rem;letter-spacing:.1em;text-shadow:0 1px 4px rgba(0,0,0,.7);margin:6px 0 4px}
+.board.small .card{width:47px;font-size:12px}
+.center.rit .board .card{width:50px;font-size:13px}
+.center.rit .board.small .card{width:42px;font-size:11px}
+.phase{display:inline-block;margin-top:11px;color:#eef6e9;font-size:.94rem;font-weight:800;
+  text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.55;white-space:pre-line;
+  background:rgba(6,14,9,.5);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px 16px}
+/* Playing cards: corner index (rank over suit, both corners) + big centre
+   pip; J/Q/K get a framed serif letter, A an oversized pip. Font size on
+   .card drives every inner glyph, so each size class stays proportional. */
+.card{position:relative;width:63px;aspect-ratio:5/7;font-size:16px;flex:0 0 auto;
+  background:linear-gradient(158deg,#fffef9 0%,#fdfaf0 55%,#f1ead8 100%);color:#191d26;
+  border:1px solid #cfc6ab;border-radius:9px;font-weight:900;line-height:1;
+  box-shadow:0 6px 14px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.75)}
+.card.red{color:#bf2233}
+.card .corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;z-index:1}
+.card .corner b{font-family:Georgia,"Times New Roman",serif;font-size:1.12em;font-weight:900;letter-spacing:-.02em}
+.card .corner i{font-style:normal;font-size:.82em;line-height:1}
+.card .corner.tl{top:4px;left:5px}
+.card .corner.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:2.35em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.card .pip.ace{font-size:3.1em}
+.card .pip.face{inset:23% 17% 17%;border:1.5px solid currentColor;border-radius:6px;
+  flex-direction:column;gap:0;background:linear-gradient(160deg,rgba(227,185,89,.2),rgba(227,185,89,.04) 60%,rgba(0,0,0,.05));
+  box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.55)}
+.card .pip.face b{font-family:Georgia,"Times New Roman",serif;font-size:1.45em;font-weight:900;line-height:1}
+.card .pip.face i{font-style:normal;font-size:.95em;line-height:1.05}
+.card.empty{background:rgba(0,0,0,.26);border:2px dashed rgba(255,255,255,.3);box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
+.card.empty::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.7em;color:rgba(255,255,255,.13)}
+.card.back{border-color:#e8dcc0;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(227,185,89,.32) 0%,rgba(227,185,89,0) 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    linear-gradient(155deg,#93222f 0%,#6d1622 52%,#4c0e18 100%)}
+.card.back::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.85em;color:rgba(245,221,157,.85);text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.card.back::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(245,221,157,.75);border-radius:6px;pointer-events:none}
+.card.mini{width:39px;font-size:10.5px;border-radius:6px}
+.card.mini .corner.tl{top:2.5px;left:3.5px}.card.mini .corner.br{bottom:2.5px;right:3.5px}
+.card.mini.back::after{inset:2.5px;border-radius:4px}
+.card.big{width:88px;font-size:22px;border-radius:12px;
+  box-shadow:0 12px 26px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.8)}
+.card.big .corner.tl{top:6px;left:8px}.card.big .corner.br{bottom:6px;right:8px}
+.card.rabbit{width:47px;font-size:12px}
+.card.shown-card{border-color:#c99a35;box-shadow:0 0 0 2px rgba(227,185,89,.55),0 6px 14px rgba(0,0,0,.42)}
+.card.win-card{border-color:#e3b959;transform:translateY(-4px);z-index:2;
+  box-shadow:0 0 0 2.5px #e3b959,0 0 22px rgba(227,185,89,.85),0 10px 20px rgba(0,0,0,.5)}
+.card.dimmed{filter:saturate(.35) brightness(.72)}
+@keyframes card-in{from{opacity:0;transform:translateY(-16px) rotateY(72deg) scale(.9)}
+  to{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+.card.deal-in{animation:card-in .48s cubic-bezier(.2,.8,.3,1) both}
+.card.win-card.deal-in{animation-name:card-in-win}
+@keyframes card-in-win{from{opacity:0;transform:translateY(-16px) rotateY(72deg) scale(.9)}
+  to{opacity:1;transform:translateY(-4px) rotateY(0) scale(1)}}
 
-.seat{position:absolute;transform:translate(-50%,-50%);width:118px;text-align:center;z-index:3}
-.seat .cards{display:flex;justify-content:center;gap:3px;margin-bottom:3px;min-height:43px;align-items:flex-end}
-.seat .box{background:rgba(10,18,14,.92);border:2px solid #38503f;border-radius:12px;padding:5px 6px 6px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
-.seat.turn .box{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,185,89,.35),0 6px 16px rgba(0,0,0,.45)}
-.seat.me .box{border-color:#7fb08c}
-.seat.folded{opacity:.55}
-.seat .name{font-weight:900;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seat .chips{color:var(--chip);font-weight:900;font-size:.9rem}
-.seat .meta{color:var(--muted);font-size:.72rem;line-height:1.45}
-.badge{display:inline-block;border-radius:999px;padding:1px 7px;font-size:.68rem;font-weight:900;margin:1px 1px 0;background:#33463a;color:#d8e6da}
-.badge.dealer{background:#f2ede1;color:#222}
-.badge.blind{background:#31517a;color:#e3efff}
-.badge.allin{background:#8c2b2b;color:#ffe1e1}
+.seat{position:absolute;transform:translate(-50%,-50%);width:134px;text-align:center;z-index:3}
+.seat .cards{display:flex;justify-content:center;gap:4px;margin-bottom:4px;min-height:55px;align-items:flex-end}
+.seat .box{background:linear-gradient(165deg,rgba(30,46,37,.92),rgba(10,19,14,.94));
+  border:1.5px solid rgba(127,176,140,.45);border-radius:15px;padding:7px 8px 8px;
+  box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.seat.turn{z-index:6}
+.seat.turn .box{border-color:var(--gold);animation:turn-breathe 1.6s ease-in-out infinite}
+@keyframes turn-breathe{0%,100%{box-shadow:0 0 0 3px rgba(227,185,89,.35),0 0 18px rgba(227,185,89,.35),0 10px 24px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 5px rgba(227,185,89,.55),0 0 34px rgba(227,185,89,.65),0 10px 24px rgba(0,0,0,.5)}}
+.seat.me .box{border-color:rgba(245,197,66,.75)}
+.seat.winner .box{border-color:var(--gold);background:linear-gradient(165deg,rgba(74,56,18,.95),rgba(26,20,8,.95));
+  animation:winner-glow 1.8s ease-in-out infinite}
+@keyframes winner-glow{0%,100%{box-shadow:0 0 0 3px rgba(227,185,89,.5),0 0 26px rgba(227,185,89,.55),0 10px 24px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 5px rgba(227,185,89,.75),0 0 46px rgba(227,185,89,.9),0 10px 24px rgba(0,0,0,.5)}}
+.seat.folded{opacity:.5;filter:saturate(.55)}
+.seat-head{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.avatar{flex:0 0 auto;width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:.86rem;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);
+  border:2px solid rgba(255,255,255,.55);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.seat.me .avatar{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,185,89,.5),0 3px 8px rgba(0,0,0,.45)}
+.seat.turn .avatar{border-color:var(--gold)}
+.seat .name{font-weight:900;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.seat .chips{color:var(--chip);font-weight:900;font-size:1.06rem;line-height:1.3;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.seat .chips.allin-chips{color:#ffb3b3}
+.chip-dot{width:15px;height:15px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 38% 34%,#ffe9a8,#e3b959 58%,#a97e24);
+  border:2px dashed rgba(255,255,255,.9);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.seat .meta{color:#b7c8ba;font-size:.68rem;line-height:1.45}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:900;margin:2px 1px 0;
+  background:#33463a;color:#d8e6da;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.badge.dealer{background:linear-gradient(180deg,#fffdf4,#e8dfc8);color:#222;border:1px solid #b8a97e}
+.badge.blind{background:linear-gradient(180deg,#3d6396,#2a4a73);color:#e3efff}
+.badge.allin{background:linear-gradient(180deg,#b03a3a,#7e1f1f);color:#ffe1e1;animation:allin-pulse 1.2s ease-in-out infinite}
+@keyframes allin-pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.0)}50%{box-shadow:0 0 12px rgba(214,69,69,.85)}}
 .badge.off{background:#555;color:#eee}
-.badge.win{background:var(--gold);color:#2a1f05}
+.badge.win{background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05}
 .badge.shown{background:#7a5b1e;color:#ffe9a8}
-.bet-chip{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;background:#f5c542;color:#2a1f05;
-  font-weight:900;font-size:.78rem;border-radius:999px;padding:2px 9px;border:2px dashed #a97e24;white-space:nowrap;z-index:4}
-.empty-seat{position:absolute;transform:translate(-50%,-50%);width:74px;height:44px;border:2px dashed rgba(255,255,255,.22);
-  border-radius:12px;color:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:.78rem;z-index:1}
+.empty-seat{position:absolute;transform:translate(-50%,-50%);width:78px;height:46px;
+  border:2px dashed rgba(255,255,255,.26);background:rgba(6,14,9,.35);backdrop-filter:blur(3px);
+  border-radius:14px;color:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;letter-spacing:.2em;z-index:1}
 
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .panel h2{font-size:1.05rem;margin-bottom:10px}
@@ -360,13 +440,26 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
   .topbar{gap:6px}
   .pill{padding:5px 9px;font-size:.8rem}
   #chatJumpBtn{min-height:40px;padding:6px 14px}
-  .table{height:560px;min-height:520px;border-width:9px;border-radius:44%/38%}
-  .seat{width:88px}
-  .seat .name{font-size:.78rem}.seat .chips{font-size:.8rem}.seat .meta{font-size:.64rem}
-  .card{width:42px;height:60px}.card .r{font-size:.95rem}.card .s{font-size:1.05rem}
-  .board.small .card{width:34px;height:48px}
-  .card.mini{width:24px;height:35px}.seat .cards{min-height:35px}
-  .card.big{width:56px;height:80px}
+  .table{height:530px;min-height:505px;border-width:10px;border-radius:44%/38%;margin:48px 2px 56px}
+  .seat{width:94px}
+  .seat .box{padding:5px 5px 6px;border-radius:12px}
+  .avatar{width:19px;height:19px;font-size:.68rem;border-width:1.5px}
+  .seat .name{font-size:.76rem}.seat .chips{font-size:.92rem;gap:4px}.seat .meta{font-size:.64rem}
+  .chip-dot{width:12px;height:12px}
+  .badge{font-size:.64rem;padding:1px 6px}
+  .card{width:min(52px,13.6vw);font-size:13.5px;border-radius:7px}
+  .board{gap:5px}
+  .board.small .card{width:min(40px,10.6vw);font-size:10.5px}
+  .center.rit .board .card{width:min(43px,11.4vw);font-size:11px}
+  .center.rit .board.small .card{width:min(36px,9.6vw);font-size:9.5px}
+  .card.rabbit{width:min(40px,10.6vw);font-size:10.5px}
+  .card.mini{width:31px;font-size:8.8px;border-radius:5px}.seat .cards{min-height:44px;gap:3px}
+  .card.big{width:62px;font-size:16px;border-radius:10px}
+  .ab-info{min-width:148px}
+  .my-cards{gap:6px}
+  .pot-amt{font-size:1.22rem;padding:4px 12px 5px}
+  .pot-label{font-size:.9rem}
+  .phase{font-size:.86rem;padding:5px 12px}
   .rules{grid-template-columns:1fr 1fr}
   .lobby{padding:20px 16px;margin-top:0}
   .lobby h1{font-size:1.7rem}
@@ -380,6 +473,147 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
   .seat .equity{font-size:.68rem}
   .turn-tools button{flex:1}
 }
+/* ---------- v11 visual quality: chip stacks, panels, buttons ---------- */
+body{background:
+  radial-gradient(900px 520px at 50% -8%,rgba(227,185,89,.13) 0%,rgba(227,185,89,0) 55%),
+  radial-gradient(1200px 760px at 50% -10%,#21402f 0%,var(--bg) 62%)}
+button{transition:border-color .15s ease,transform .12s ease,box-shadow .15s ease}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:linear-gradient(180deg,#f6d67e,#dfae42 58%,#c99a35);
+  box-shadow:0 6px 16px rgba(201,154,53,.32),inset 0 1px 0 rgba(255,255,255,.65)}
+button.danger{background:linear-gradient(180deg,#5c2626,#431b1b)}
+.pill{background:linear-gradient(165deg,rgba(34,52,42,.92),rgba(18,30,23,.92));
+  border-color:rgba(127,176,140,.4);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.topbar{background:rgba(11,19,15,.92)}
+.lobby{background:linear-gradient(168deg,#1d2f25 0%,var(--panel) 46%,#111d16 100%);
+  border:1px solid rgba(227,185,89,.42);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.lobby h1{font-size:2.15rem}
+.lobby .suits{font-size:.52em;letter-spacing:.28em;vertical-align:.32em;margin-left:.35em;white-space:nowrap}
+.lobby .suits i{font-style:normal}
+.lobby .suits .sb{color:#e8e2d2}.lobby .suits .sr{color:#e0656f}
+.rule{background:linear-gradient(165deg,rgba(38,58,46,.9),rgba(24,38,30,.9));border-color:rgba(127,176,140,.35)}
+.rule b{font-size:1.28rem;font-variant-numeric:tabular-nums}
+.mode-btn{box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.mode-btn.online{background:linear-gradient(180deg,#2c6e46,#1a4630);border-color:#5c946e;
+  box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+.panel{background:linear-gradient(168deg,#1b2b21 0%,var(--panel) 55%,#121f17 100%);
+  border-color:rgba(127,176,140,.34);
+  box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.panel h2{color:#f5dd9d;letter-spacing:.03em}
+table.stand td:nth-child(2){color:var(--chip);font-weight:900;font-variant-numeric:tabular-nums}
+table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
+.actionbar{background:linear-gradient(168deg,rgba(28,44,34,.98),rgba(15,25,19,.98));
+  border-color:rgba(127,176,140,.4);
+  box-shadow:0 -12px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.actionbar.your-turn{border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(227,185,89,.32),0 -12px 34px rgba(0,0,0,.45)}
+.ab-info .turn-msg{font-size:1.14rem}
+#myInfo{font-size:.98rem;color:#ffe9a8;font-weight:800}
+.hand-label{font-size:.94rem;padding:3px 13px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.my-cards{gap:8px}
+.my-stack{display:flex;align-items:center;gap:8px;background:rgba(6,14,9,.55);
+  border:1px solid rgba(227,185,89,.45);border-radius:14px;padding:7px 12px 7px 10px}
+.my-stack:empty{display:none}
+.my-stack-amt{color:var(--chip);font-weight:900;font-size:1.12rem;font-variant-numeric:tabular-nums;line-height:1.15}
+.my-stack-amt small{display:block;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.12em}
+.actions button{min-height:54px;font-size:1.05rem;border-radius:13px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.actions button[data-act="fold"]{background:linear-gradient(180deg,#6b2a2a,#4a1c1c);border-color:#8c4444}
+.actions button[data-act="check"]{background:linear-gradient(180deg,#2c6e46,#1c4a2f);border-color:#5c946e}
+.actions button[data-act="call"]{background:linear-gradient(180deg,#2f5d8a,#1f4066);border-color:#5b86b3}
+.actions button[data-act="allin"]{background:linear-gradient(180deg,#c0392b,#7e1f1f);border-color:#e08a7a;color:#fff2e8}
+.actions button[data-act="straddle"]{background:linear-gradient(180deg,#5b4390,#3d2c66);border-color:#8a72bd}
+.presets button{min-height:44px;border-radius:11px}
+.modal{background:linear-gradient(168deg,#1e3025,var(--panel) 55%,#121f17)}
+.chat-panel{border-color:rgba(227,185,89,.55)}
+/* Chip stacks: denominations as stacked discs (10 blue, 20 red, 50 orange,
+   100 black, 500 purple, 5 grey, 1 pink), amount always labelled beside. */
+.chip-stack{display:inline-flex;align-items:flex-end;gap:3px;vertical-align:middle}
+.chip-col{display:flex;flex-direction:column}
+.pchip{width:21px;height:21px;border-radius:50%;border:2.5px dashed rgba(255,255,255,.88);
+  box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 0 0 3px rgba(0,0,0,.2),inset 0 2px 3px rgba(255,255,255,.35)}
+.chip-col .pchip+.pchip{margin-top:-14px}
+.pchip.d500{background:radial-gradient(circle at 38% 32%,#b07fd4,#7b3fa0 60%,#552a73)}
+.pchip.d100{background:radial-gradient(circle at 38% 32%,#5a5a63,#26262b 60%,#101013)}
+.pchip.d50{background:radial-gradient(circle at 38% 32%,#f5a95c,#e07b24 60%,#a85412)}
+.pchip.d20{background:radial-gradient(circle at 38% 32%,#e0656f,#c0392b 60%,#82231a)}
+.pchip.d10{background:radial-gradient(circle at 38% 32%,#6fa8dc,#2b6cb0 60%,#1a4a7d)}
+.pchip.d5{background:radial-gradient(circle at 38% 32%,#c3ccd4,#8b959e 60%,#5f686f)}
+.pchip.d1{background:radial-gradient(circle at 38% 32%,#f2b8d0,#d66a9c 60%,#a33f6e)}
+.bet-stack{position:absolute;left:50%;transform:translateX(-50%);bottom:-27px;z-index:5;
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  background:rgba(6,14,9,.9);border:1px solid rgba(227,185,89,.65);border-radius:999px;
+  padding:4px 12px 4px 8px;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.bet-stack .pchip{width:17px;height:17px;border-width:2px}
+.bet-stack .chip-col .pchip+.pchip{margin-top:-11.5px}
+.bet-amt{color:#ffe9a8;font-weight:900;font-size:.98rem;font-variant-numeric:tabular-nums}
+.bet-amt small{color:#b7c8ba;font-size:.7rem;font-weight:800;letter-spacing:.1em;margin-right:4px}
+.fly-chips{position:absolute;left:50%;top:46%;z-index:73;pointer-events:none;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+@media(max-width:640px){
+  .bet-stack{bottom:-23px;gap:5px;padding:3px 9px 3px 6px}
+  .bet-stack .pchip{width:14px;height:14px}
+  .bet-stack .chip-col .pchip+.pchip{margin-top:-9.5px}
+  .bet-amt{font-size:.86rem}
+  .pot .pchip{width:17px;height:17px}
+  .pot .chip-col .pchip+.pchip{margin-top:-11.5px}
+  .my-stack{display:none}
+  .chat-panel.collapsed{min-width:158px}
+  .chat-head{padding:11px 13px}
+  .lobby h1{font-size:1.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .card.deal-in{animation:none}
+  .seat.turn .box,.seat.winner .box,.badge.allin{animation:none}
+  button{transition:none}
+  button:hover:not(:disabled){transform:none}
+}
+/* ---------- Background music controls ---------- */
+.music-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:14px;color:var(--muted);font-weight:700;font-size:.92rem}
+.music-ctl{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(127,176,140,.4);
+  background:linear-gradient(165deg,rgba(34,52,42,.92),rgba(18,30,23,.92));
+  border-radius:999px;padding:3px 12px 3px 3px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.music-toggle-btn{min-height:34px;border-radius:999px;padding:5px 12px;font-size:.88rem}
+.music-vol{width:84px;min-height:34px;padding:0;border:0;background:transparent;accent-color:var(--gold);cursor:pointer}
+/* ---------- Action dock: info zone pinned, action zone reserved ----------
+   The dock is a flex column capped to the viewport: the own-info zone
+   never shrinks or gets covered, and everything actionable (buttons,
+   raise slider, presets, pre-actions, time bank, throw picker) lives in
+   the reserved zone below it, scrolling internally when expanded. */
+.actionbar{padding:0;display:flex;flex-direction:column;overflow:hidden;
+  max-height:calc(100dvh - 96px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.ab-info-zone{flex:0 0 auto;position:relative;z-index:2;padding:12px 14px;
+  background:linear-gradient(165deg,rgba(52,42,16,.55),rgba(20,32,24,.65));
+  border-bottom:1px solid rgba(227,185,89,.4)}
+.ab-actions{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 14px 14px;
+  scrollbar-width:thin}
+.actionbar.betting .ab-actions{min-height:104px}
+.ab-actions .actions{margin-top:2px}
+.ab-actions .throw-bar{margin-top:2px}
+@media(min-width:901px){
+  /* keep the chat dock over the side column, never over the action dock */
+  .chat-panel{width:320px}
+}
+@media(max-width:640px){
+  .actionbar{max-height:calc(100dvh - 84px)}
+  .ab-info-zone{padding:10px 12px}
+  .ab-actions{padding:9px 12px 12px}
+  .actionbar.betting .ab-actions{min-height:126px}
+  .music-vol{width:62px}
+  /* compact dock on phones so the board stays in view while raising */
+  .card.big{width:56px;font-size:15px}
+  #rebuyBtn:disabled{display:none}
+  .actions button{min-height:50px}
+  .presets button{min-height:42px;font-size:.9rem;padding:5px 4px}
+  .turn-tools{margin-top:8px}
+  .turn-tools button{font-size:.9rem;min-height:42px}
+  .raise-box{margin-top:9px;padding-top:9px}
+}
 </style>
 </head>
 <body>
@@ -389,7 +623,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
 
   <!-- Lobby -->
   <section id="lobby" class="lobby">
-    <h1>德州撲克</h1>
+    <h1>德州撲克<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span></h1>
     <p class="sub" id="lobbySub">點開網址就能玩：直接單機跟 5 位電腦玩家對打，或建立房間傳邀請連結給朋友連線。不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字（可不填）</label>
@@ -399,6 +633,10 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
       <div id="createBlock">
         <button id="createBtn" class="mode-btn online"><b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span></button>
       </div>
+    </div>
+    <div class="music-row">
+      <span>🎷 背景音樂（lounge 爵士，第一次點擊後開始）</span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關">🎷 音樂開</button><input class="music-vol" type="range" min="0" max="100" step="1" value="35" aria-label="背景音樂音量"></span>
     </div>
     <details class="settings-box" id="settingsBox">
       <summary>⚙️ 房間／單機設定（起始籌碼、盲注、人數、ante、straddle、電腦難度）</summary>
@@ -489,6 +727,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
       <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
       <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
       <button id="alertToggleBtn" title="輪到你行動時的提示音與手機震動">🔔 提示開</button>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（lounge 爵士，與提示音分開）">🎷 音樂開</button><input class="music-vol" type="range" min="0" max="100" step="1" value="35" aria-label="背景音樂音量"></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
@@ -515,8 +754,12 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
         </div>
 
         <div class="actionbar" id="actionbar">
-          <div class="ab-top">
+          <!-- Own info zone: name, hole cards, hand type, chips, rebuys.
+               Always fully visible at the top of the dock; the action
+               zone below it scrolls internally instead of covering it. -->
+          <div class="ab-top ab-info-zone">
             <div class="my-cards" id="myCards"></div>
+            <div class="my-stack" id="myStack" aria-label="你的籌碼堆"></div>
             <div class="ab-info">
               <div class="turn-msg" id="turnMsg">—</div>
               <div id="myHandLabel" class="hand-label hidden"></div>
@@ -530,6 +773,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
               <button id="hostMainBtn" class="primary hidden">開始牌局</button>
             </div>
           </div>
+          <div class="ab-actions" id="abActions">
           <div class="throw-bar hidden" id="throwBar">
             <div class="throw-title">丟表情到玩家身上</div>
             <div class="throw-emojis" id="throwEmojis" aria-label="選擇要丟的表情"></div>
@@ -558,6 +802,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
             </div>
             <div class="presets" id="raisePresets"></div>
             <div class="muted small" id="raiseHint" style="margin-top:6px"></div>
+          </div>
           </div>
         </div>
       </div>
@@ -679,7 +924,7 @@ table.settle .sub{display:block;color:var(--muted);font-size:.72rem;font-weight:
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.10</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.11</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -745,12 +990,68 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return Number(n||0).toLocaleString("zh-Hant")}
 function rankLabel(r){return RANKS[r]||String(r)}
-function cardHtml(card,cls){
-  if(!card) return '<div class="card empty '+(cls||"")+'"></div>';
-  var red=(card.s===1||card.s===2);
-  return '<div class="card '+(cls||"")+(red?" red":"")+'"><span class="r">'+rankLabel(card.r)+'</span><span class="s">'+SUITS[card.s]+'</span></div>';
+var SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+function cardKey(c){return c.r+"-"+c.s}
+function cardHtml(card,cls,delay){
+  if(!card) return '<div class="card empty '+(cls||"")+'" aria-hidden="true"></div>';
+  var red=(card.s===1||card.s===2),rank=rankLabel(card.r),suit=SUITS[card.s];
+  var corner='<span class="corner tl"><b>'+rank+'</b><i>'+suit+'</i></span>'+
+    '<span class="corner br" aria-hidden="true"><b>'+rank+'</b><i>'+suit+'</i></span>';
+  var pip=card.r>=11&&card.r<=13
+    ?'<span class="pip face"><b>'+rank+'</b><i>'+suit+'</i></span>'
+    :'<span class="pip'+(card.r===14?" ace":"")+'">'+suit+'</span>';
+  return '<div class="card '+(cls||"")+(red?" red":"")+'" role="img" aria-label="'+
+    SUIT_ZH[card.s]+rank+'"'+(delay!=null?' style="animation-delay:'+delay+'ms"':"")+'>'+corner+pip+'</div>';
 }
-function cardBackHtml(cls){return '<div class="card back '+(cls||"")+'"></div>'}
+function cardBackHtml(cls,delay){
+  return '<div class="card back '+(cls||"")+'" aria-hidden="true"'+
+    (delay!=null?' style="animation-delay:'+delay+'ms"':"")+'></div>';
+}
+/* Visual chip stack for an amount: greedy denomination breakdown drawn as
+   stacked discs (largest first, at most maxCols columns, at most 5 discs
+   per column). The exact amount is always labelled next to the stack. */
+var CHIP_DENOMS=[500,100,50,20,10,5,1];
+function chipStackHtml(amount,maxCols){
+  amount=Math.floor(Number(amount)||0);
+  if(amount<=0)return "";
+  var cols=[],rest=amount,title=[];
+  CHIP_DENOMS.forEach(function(d){
+    var n=Math.floor(rest/d); rest-=n*d;
+    if(n>0){cols.push({d:d,n:n});title.push(d+"×"+n)}
+  });
+  cols=cols.slice(0,maxCols||4);
+  return '<span class="chip-stack" title="籌碼面額 '+title.join("、")+'" aria-hidden="true">'+
+    cols.map(function(c){
+      var discs="";
+      for(var i=0;i<Math.min(c.n,5);i++)discs+='<span class="pchip d'+c.d+'"></span>';
+      return '<span class="chip-col">'+discs+'</span>';
+    }).join("")+'</span>';
+}
+function avatarHtml(p){
+  var name=String(p.name||"?").replace(/^電腦・/,"");
+  var ch=Array.from(name)[0]||"?";
+  var hue=0; for(var i=0;i<name.length;i++)hue=(hue*31+name.charCodeAt(i))%360;
+  return '<span class="avatar" aria-hidden="true" style="background:linear-gradient(145deg,hsl('+
+    hue+',46%,44%),hsl('+hue+',52%,27%))">'+esc(ch)+'</span>';
+}
+function cmpEv(a,b){
+  if(a.cat!==b.cat)return a.cat-b.cat;
+  for(var i=0;i<Math.max(a.tie.length,b.tie.length);i++){
+    var d=(a.tie[i]||0)-(b.tie[i]||0); if(d)return d;
+  }
+  return 0;
+}
+/* Best five cards out of hole+board, for the golden winning-hand highlight. */
+function bestFiveCards(hole,board){
+  var cards=hole.concat(board),best=null,bestCards=null,n=cards.length;
+  for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)
+  for(var d=c+1;d<n;d++)for(var e=d+1;e<n;e++){
+    var five=[cards[a],cards[b],cards[c],cards[d],cards[e]];
+    var ev=eval5(five);
+    if(!best||cmpEv(ev,best)>0){best=ev;bestCards=five}
+  }
+  return{cards:bestCards,ev:best};
+}
 function showBanner(msg,isErr,noScroll){
   var b=$("banner"); if(!msg){b.className="banner hidden";b.textContent="";return}
   b.className="banner"+(isErr?" err":""); b.textContent=msg;
@@ -895,6 +1196,7 @@ function enterGame(){
      table and bet buttons stay in view; the dock pill and the sticky
      top bar's 💬 聊天 entry (with unread badge) stay always visible. */
   setChatCollapsed(window.matchMedia&&window.matchMedia("(max-width:900px)").matches);
+  if(musicOn)startMusic(); /* entering the table is a user gesture */
   render();
 }
 
@@ -3578,8 +3880,243 @@ function playTurnAlert(){
   }catch(e){}
 }
 
+/* ================= Background music (lounge jazz) =================
+   Synthesised live with WebAudio: Rhodes-style chord pads, walking bass,
+   brush hats and a sparse melody over a Dm9-G13-Cmaj9-Am9 loop at 72 BPM.
+   No audio files, nothing to download. Starts only after the first user
+   gesture (browser autoplay rules), default volume is low, the toggle and
+   volume are remembered, and it ducks under the all-in showdown. It runs
+   on its own gain bus, separate from the turn-alert beep. */
+var musicOn=true,musicVol=0.35;
+try{
+  musicOn=localStorage.getItem("poker_music")!=="off";
+  var savedVol=parseFloat(localStorage.getItem("poker_music_vol"));
+  if(!isNaN(savedVol))musicVol=Math.max(0,Math.min(1,savedVol));
+}catch(e){}
+var musicMaster=null,musicBus=null,rhythmBus=null,noiseBuf=null;
+var musicTimer=null,musicBar=0,musicNextBar=0,musicDucked=false;
+var MUSIC_BEAT=60/72,MUSIC_BAR=MUSIC_BEAT*4;
+var MUSIC_CHORDS=[
+  {root:38,third:3,tones:[53,57,60,64]},   /* Dm9  */
+  {root:43,third:4,tones:[53,59,64,69]},   /* G13  */
+  {root:36,third:4,tones:[52,55,59,64]},   /* Cmaj9 */
+  {root:45,third:3,tones:[52,57,60,67]}    /* Am9  */
+];
+var MUSIC_MELODY=[ /* [bar, beat, midi, length in beats] */
+  [0,0,69,1.6],[0,2.5,65,0.9],[1,0,67,1.1],[1,2,71,1.7],
+  [2,0,72,2.1],[2,3,69,0.9],[3,0,67,1.6],[3,2.5,64,1.3]
+];
+function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
+function ensureAudioCtx(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function buildMusicChain(ctx){
+  var comp=ctx.createDynamicsCompressor();
+  comp.threshold.value=-20;comp.ratio.value=6;
+  comp.connect(ctx.destination);
+  musicMaster=ctx.createGain();musicMaster.gain.value=0;
+  musicMaster.connect(comp);
+  musicBus=ctx.createGain();musicBus.connect(musicMaster);
+  rhythmBus=ctx.createGain();rhythmBus.connect(musicMaster);
+  /* generated-impulse reverb for the pads/melody */
+  var len=Math.floor(ctx.sampleRate*1.7);
+  var impulse=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(var ch=0;ch<2;ch++){
+    var data=impulse.getChannelData(ch);
+    for(var i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);
+  }
+  var verb=ctx.createConvolver();verb.buffer=impulse;
+  var wet=ctx.createGain();wet.gain.value=0.24;
+  musicBus.connect(verb);verb.connect(wet);wet.connect(musicMaster);
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+  var nd=noiseBuf.getChannelData(0);
+  for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
+}
+function musicTargetGain(){
+  if(!musicOn)return 0;
+  return 0.28*Math.pow(musicVol,1.5)*(musicDucked?0.4:1);
+}
+function applyMusicGain(tau){
+  if(!musicMaster||!audioCtx)return;
+  musicMaster.gain.setTargetAtTime(musicTargetGain(),audioCtx.currentTime,tau||0.4);
+}
+function setMusicDuck(duck){
+  if(musicDucked===duck)return;
+  musicDucked=duck;
+  applyMusicGain(0.3);
+}
+function padTone(midi,t,dur){
+  var ctx=audioCtx;
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.frequency.value=1250;filter.Q.value=0.4;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.085,t+0.45);
+  g.gain.setValueAtTime(0.085,t+dur-0.5);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.25);
+  filter.connect(g);g.connect(musicBus);
+  [-4,4].forEach(function(cents){
+    var osc=ctx.createOscillator();
+    osc.type="triangle";osc.frequency.value=midiHz(midi);osc.detune.value=cents;
+    osc.connect(filter);osc.start(t);osc.stop(t+dur+0.35);
+  });
+  var sub=ctx.createOscillator(),subG=ctx.createGain();
+  sub.type="sine";sub.frequency.value=midiHz(midi);
+  subG.gain.value=0.5;
+  sub.connect(subG);subG.connect(filter);
+  sub.start(t);sub.stop(t+dur+0.35);
+}
+function bassTone(midi,t){
+  var ctx=audioCtx,dur=MUSIC_BEAT*0.96;
+  var osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type="triangle";osc.frequency.value=midiHz(midi);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.42,t+0.025);
+  g.gain.exponentialRampToValueAtTime(0.16,t+dur*0.55);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  osc.connect(g);g.connect(rhythmBus);
+  osc.start(t);osc.stop(t+dur+0.05);
+}
+function brushHat(t,strong){
+  var ctx=audioCtx,dur=strong?0.22:0.06;
+  var src=ctx.createBufferSource();src.buffer=noiseBuf;
+  src.loop=true;
+  var bp=ctx.createBiquadFilter();
+  bp.type="bandpass";bp.frequency.value=6800;bp.Q.value=0.7;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(strong?0.055:0.02,t+(strong?0.07:0.012));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(bp);bp.connect(g);g.connect(rhythmBus);
+  src.start(t,Math.random()*0.5);src.stop(t+dur+0.05);
+}
+function softKick(t){
+  var ctx=audioCtx,osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(105,t);
+  osc.frequency.exponentialRampToValueAtTime(47,t+0.13);
+  g.gain.setValueAtTime(0.16,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
+  osc.connect(g);g.connect(rhythmBus);
+  osc.start(t);osc.stop(t+0.2);
+}
+function melodyTone(midi,t,lenBeats){
+  var ctx=audioCtx,dur=lenBeats*MUSIC_BEAT;
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.13,t+0.04);
+  g.gain.exponentialRampToValueAtTime(0.05,t+dur*0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.15);
+  g.connect(musicBus);
+  var osc=ctx.createOscillator();
+  osc.type="sine";osc.frequency.value=midiHz(midi);
+  osc.connect(g);osc.start(t);osc.stop(t+dur+0.25);
+  var harm=ctx.createOscillator(),harmG=ctx.createGain();
+  harm.type="triangle";harm.frequency.value=midiHz(midi)*2;harmG.gain.value=0.22;
+  harm.connect(harmG);harmG.connect(g);
+  harm.start(t);harm.stop(t+dur+0.25);
+}
+function scheduleMusicBar(bar,t){
+  var chord=MUSIC_CHORDS[bar];
+  chord.tones.forEach(function(m){padTone(m,t,MUSIC_BAR)});
+  var bassLine=[0,chord.third,7,10];
+  bassLine.forEach(function(off,i){bassTone(chord.root+off,t+i*MUSIC_BEAT)});
+  softKick(t);softKick(t+2*MUSIC_BEAT);
+  brushHat(t+MUSIC_BEAT,true);brushHat(t+3*MUSIC_BEAT,true);
+  for(var e=0;e<4;e++)brushHat(t+(e+0.5)*MUSIC_BEAT,false);
+  MUSIC_MELODY.forEach(function(n){
+    if(n[0]===bar)melodyTone(n[2],t+n[1]*MUSIC_BEAT,n[3]);
+  });
+}
+function musicScheduleTick(){
+  if(!audioCtx)return;
+  while(musicNextBar<audioCtx.currentTime+0.75){
+    scheduleMusicBar(musicBar,musicNextBar);
+    musicBar=(musicBar+1)%MUSIC_CHORDS.length;
+    musicNextBar+=MUSIC_BAR;
+  }
+}
+function startMusic(){
+  if(!musicOn||musicTimer)return;
+  var ctx=ensureAudioCtx();
+  if(!ctx)return;
+  if(!musicMaster)buildMusicChain(ctx);
+  musicBar=0;
+  musicNextBar=ctx.currentTime+0.09;
+  musicScheduleTick();
+  musicTimer=setInterval(musicScheduleTick,220);
+  applyMusicGain(0.7);
+}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  applyMusicGain(0.22);
+}
+function updateMusicUi(){
+  document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
+    btn.textContent=musicOn?"🎷 音樂開":"🔇 音樂關";
+    btn.setAttribute("aria-pressed",String(musicOn));
+    btn.title="背景音樂"+(musicOn?"開":"關")+"（lounge 爵士，與提示音分開，點一下切換）";
+  });
+  document.querySelectorAll(".music-vol").forEach(function(input){
+    input.value=String(Math.round(musicVol*100));
+  });
+}
+function saveMusicPrefs(){
+  try{
+    localStorage.setItem("poker_music",musicOn?"on":"off");
+    localStorage.setItem("poker_music_vol",String(musicVol));
+  }catch(e){}
+}
+
 /* ================= Rendering ================= */
 var SEAT_POS=[[50,92],[16,83],[9,54],[16,21],[34,8],[66,8],[84,21],[91,54],[84,83]];
+/* Which cards were already on screen, so deal/flip animation plays only
+   for newly appearing cards instead of on every re-render. */
+var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
+var lastPhaseSeen=null,prevWinFlyKey="";
+function maybeFlyChipsToWinners(){
+  if(!view)return;
+  var was=lastPhaseSeen; lastPhaseSeen=view.phase;
+  if(view.phase!=="ended"||!view.winners||!view.winners.length){
+    if(view.phase!=="ended")prevWinFlyKey="";
+    return;
+  }
+  var key=view.handId+":"+view.winners.map(function(w){return w.id+"="+w.amount}).join(",");
+  if(key===prevWinFlyKey)return;
+  prevWinFlyKey=key;
+  if(was===null||was==="ended")return; /* joined after the hand: no replay */
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var table=$("table"),layer=$("throws");
+  if(!table||!layer||!layer.animate&&!document.body.animate)return;
+  var tr=table.getBoundingClientRect();
+  if(!tr.width)return;
+  view.winners.forEach(function(w,wi){
+    var seatEl=null;
+    document.querySelectorAll(".seat").forEach(function(el){
+      if(el.dataset.playerId===w.id)seatEl=el;
+    });
+    if(!seatEl)return;
+    var sr=seatEl.getBoundingClientRect();
+    var dx=(sr.left+sr.width/2)-(tr.left+tr.width/2);
+    var dy=(sr.top+sr.height/2)-(tr.top+tr.height*0.46);
+    for(var k=0;k<3;k++){
+      var el=document.createElement("div");
+      el.className="fly-chips";
+      el.innerHTML=chipStackHtml(Math.max(10,Math.round(w.amount/3)),3);
+      layer.appendChild(el);
+      var anim=el.animate([
+        {transform:"translate(-50%,-50%) scale(1.05)",opacity:1},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.78)",opacity:.92}
+      ],{duration:880,delay:280+wi*160+k*120,easing:"cubic-bezier(.25,.7,.3,1)",fill:"forwards"});
+      anim.onfinish=(function(node){return function(){node.remove()}})(el);
+      setTimeout((function(node){return function(){node.remove()}})(el),2400);
+    }
+  });
+}
 function myViewPlayer(){
   if(!view)return null;
   return view.players.find(function(p){return p.id===myPlayerId})||null;
@@ -3593,6 +4130,7 @@ function render(){
   if(!view){
     $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("");
     $("myCards").innerHTML=cardBackHtml("big")+cardBackHtml("big");
+    $("myStack").innerHTML="";
     return;
   }
   var me=myViewPlayer();
@@ -3607,23 +4145,65 @@ function render(){
     (view.players.length<6&&vst.maxPlayers>=6?"（建議 6–9 人）":"");
   $("blindsPill").textContent="盲注 "+fmt(vst.sb)+" / "+fmt(vst.bb)+
     (vst.anteOn?"　·　ante "+fmt(vst.ante):"")+(vst.straddleOn?"　·　straddle":"");
-  $("potText").textContent="底池 "+fmt(view.pot)+(view.currentBet>0?"　·　目前下注 "+fmt(view.currentBet):"");
-  var boardHtml="";
-  for(var i=0;i<5;i++)boardHtml+=cardHtml(view.board[i]||null);
-  $("board").innerHTML=boardHtml;
+  $("potText").innerHTML='<span class="pot-label">底池</span>'+chipStackHtml(view.pot,4)+
+    '<span class="pot-amt">'+fmt(view.pot)+'</span>'+
+    (view.currentBet>0?'<span class="pot-call">目前下注 '+fmt(view.currentBet)+'</span>':"");
   /* run-it-twice: second board under the first, both labelled */
   var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
+  $("centerBox").classList.toggle("rit",ritTwice);
+  if(animPrev.handId!==view.handId)
+    animPrev={handId:view.handId,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
+  /* golden highlight on the five cards that make the winning hand */
+  var winBoardKeys=[{},{}],winHoleKeys={};
+  if(view.phase==="ended"){
+    [view.board,ritTwice?view.rit.secondBoard:null].forEach(function(bd,bi){
+      if(!bd||bd.length<5)return;
+      var cont=view.players.filter(function(p){
+        return p.inHand&&!p.folded&&view.revealed&&view.revealed[p.id]});
+      if(!cont.length)return;
+      var scored=cont.map(function(p){
+        return{p:p,bf:bestFiveCards(view.revealed[p.id],bd)}});
+      var best=scored[0].bf.ev;
+      scored.forEach(function(sc){if(cmpEv(sc.bf.ev,best)>0)best=sc.bf.ev});
+      scored.forEach(function(sc){
+        if(cmpEv(sc.bf.ev,best)!==0)return;
+        sc.bf.cards.forEach(function(c){
+          winBoardKeys[bi][cardKey(c)]=1;
+          winHoleKeys[sc.p.id+":"+cardKey(c)]=1;
+        });
+      });
+    });
+  }
+  function boardCardsHtml(cards,prevKeys,winKeys){
+    var html="",keys=[];
+    for(var i=0;i<5;i++){
+      var c=cards[i]||null,key=c?cardKey(c):null;
+      keys.push(key);
+      var cls=c&&winKeys[key]?"win-card":"";
+      var fresh=!!(key&&prevKeys[i]!==key);
+      if(fresh)cls+=(cls?" ":"")+"deal-in";
+      html+=cardHtml(c,cls,fresh?i*85:null);
+    }
+    return{html:html,keys:keys};
+  }
+  var b1=boardCardsHtml(view.board,animPrev.board,winBoardKeys[0]);
+  $("board").innerHTML=b1.html; animPrev.board=b1.keys;
   $("board1Label").classList.toggle("hidden",!ritTwice);
   $("board2Wrap").classList.toggle("hidden",!ritTwice);
   if(ritTwice){
-    var board2Html="";
-    for(var j=0;j<5;j++)board2Html+=cardHtml(view.rit.secondBoard[j]||null);
-    $("board2").innerHTML=board2Html;
-  }
+    var b2=boardCardsHtml(view.rit.secondBoard,animPrev.board2,winBoardKeys[1]);
+    $("board2").innerHTML=b2.html; animPrev.board2=b2.keys;
+  }else animPrev.board2=[];
   var rabbitCards=view.rabbitCards||[];
   $("rabbitRow").classList.toggle("hidden",!rabbitCards.length);
-  if(rabbitCards.length)
-    $("rabbitCards").innerHTML=rabbitCards.map(function(c){return cardHtml(c)}).join("");
+  if(rabbitCards.length){
+    var prevRabbit=animPrev.rabbit;
+    $("rabbitCards").innerHTML=rabbitCards.map(function(c,ri){
+      var fresh=prevRabbit[ri]!==cardKey(c);
+      return cardHtml(c,"rabbit"+(fresh?" deal-in":""),fresh?ri*85:null);
+    }).join("");
+    animPrev.rabbit=rabbitCards.map(cardKey);
+  }else animPrev.rabbit=[];
   var ritNegotiating=!!(view.rit&&!view.rit.times&&view.runningOut);
   /* all-in equity for revealed contenders, per board when run twice */
   var equityData=null,equityPending=false,equityIds={};
@@ -3675,8 +4255,19 @@ function render(){
     var isMe=p.id===myPlayerId;
     var revealed=view.revealed&&view.revealed[p.id];
     var cardsHtml="";
-    if(revealed)cardsHtml=revealed.map(function(c){return cardHtml(c,"mini")}).join("");
-    else if(isMe&&myHole&&p.inHand)cardsHtml=myHole.map(function(c){return cardHtml(c,"mini")}).join("");
+    if(revealed){
+      var revKey=revealed.map(cardKey).join(",");
+      var revFresh=animPrev.revealed[p.id]!==revKey;
+      animPrev.revealed[p.id]=revKey;
+      cardsHtml=revealed.map(function(c,ci){
+        var cls="mini "+(winHoleKeys[p.id+":"+cardKey(c)]?"win-card":"shown-card")+
+          (revFresh?" deal-in":"");
+        return cardHtml(c,cls,revFresh?ci*110:null);
+      }).join("");
+    }
+    else if(isMe&&myHole&&p.inHand)
+      cardsHtml=myHole.map(function(c){
+        return cardHtml(c,"mini"+(p.folded?" dimmed":""))}).join("");
     else if(p.inHand&&!p.folded&&["preflop","flop","turn","river"].indexOf(view.phase)>=0)
       cardsHtml=cardBackHtml("mini")+cardBackHtml("mini");
     var badges="";
@@ -3709,24 +4300,40 @@ function render(){
         '<div class="turn-timer-track"><div class="turn-timer-fill" style="width:'+pct0+'%"></div></div>'+
         '<span class="turn-timer-sec">'+secs0+' 秒</span></div>';
     }
-    seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.folded&&!revealed?" folded":"")+
+    var isWinner=view.winners.some(function(w){return w.id===p.id});
+    seatsHtml+='<div class="seat'+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+
+      (isWinner?" winner":"")+(p.folded&&!revealed?" folded":"")+
       (throwPick?" throw-target":"")+
       '" data-player-id="'+esc(p.id)+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">' +
       '<div class="cards">'+cardsHtml+'</div>'+
-      '<div class="box"><div class="name">'+esc(p.name)+(isMe?"（你）":"")+'</div>'+
-      '<div class="chips">'+fmt(p.chips)+'</div>'+
-      '<div class="meta">'+(p.isBot?"電腦・"+(BOT_LEVELS[p.difficulty]||"普通")+"　":"")+
-      'Rebuy '+p.rebuys+' 次'+(p.timeBankUsed?' · 時間銀行已用':'')+(p.lastAction?"<br>"+esc(p.lastAction):"")+'</div>'+
+      '<div class="box"><div class="seat-head">'+avatarHtml(p)+
+      '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div></div>'+
+      '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
+      '<div class="meta">'+(p.isBot?"電腦・"+(BOT_LEVELS[p.difficulty]||"普通")+" · Rebuy×"+p.rebuys
+        :"Rebuy "+p.rebuys+" 次")+(p.timeBankUsed?' · 時間銀行已用':'')+(p.lastAction?"<br>"+esc(p.lastAction):"")+'</div>'+
       handName+equityHtml+timerHtml+'<div>'+badges+'</div></div>'+
-      (p.bet>0?'<div class="bet-chip">下注 '+fmt(p.bet)+'</div>':"")+
+      (p.bet>0?'<div class="bet-stack">'+chipStackHtml(p.bet,3)+
+        '<span class="bet-amt"><small>下注</small>'+fmt(p.bet)+'</span></div>':"")+
       '</div>';
   }
   $("seats").innerHTML=seatsHtml;
 
   /* my cards + info */
-  if(myHole&&me&&me.inHand)$("myCards").innerHTML=myHole.map(function(c){return cardHtml(c,"big")}).join("");
+  if(myHole&&me&&me.inHand){
+    var holeKey=myHole.map(cardKey).join(",");
+    var holeFresh=animPrev.hole!==holeKey;
+    animPrev.hole=holeKey;
+    $("myCards").innerHTML=myHole.map(function(c,ci){
+      var cls="big"+(winHoleKeys[myPlayerId+":"+cardKey(c)]?" win-card":"")+
+        (me.folded?" dimmed":"")+(holeFresh?" deal-in":"");
+      return cardHtml(c,cls,holeFresh?ci*130:null);
+    }).join("");
+  }
   else if(amSpectator&&!me)$("myCards").innerHTML='<div style="font-size:2.4rem;line-height:1;padding:8px 4px" aria-hidden="true">👀</div>';
   else $("myCards").innerHTML=cardBackHtml("big")+cardBackHtml("big");
+  $("myStack").innerHTML=me
+    ?chipStackHtml(me.chips,4)+'<div class="my-stack-amt"><small>你的籌碼</small>'+fmt(me.chips)+'</div>'
+    :"";
   var myHandLabel="";
   if(myHole&&me&&me.inHand){
     myHandLabel=ritTwice&&view.rit.secondBoard.length>=3
@@ -3738,7 +4345,7 @@ function render(){
   handLabelEl.textContent=myHandLabel;
   handLabelEl.classList.toggle("hidden",!myHandLabel);
   $("myInfo").textContent=me?
-    ("你的籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次")
+    (me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次")
     :(amSpectator?"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情":"");
 
   var myTurn=view.toActId===myPlayerId&&!roomEnded;
@@ -3786,6 +4393,7 @@ function render(){
   /* pre-action: cancel when it no longer applies or a raise passes the
      locked call amount; execute shortly after my turn begins */
   var bettingPhase=["preflop","flop","turn","river"].indexOf(view.phase)>=0;
+  $("actionbar").classList.toggle("betting",bettingPhase);
   if(preAction&&(!me||!me.inHand||me.folded||me.allIn||!bettingPhase||
      view.runningOut||roomEnded||preAction.handId!==view.handId))
     clearPreAction("");
@@ -3953,6 +4561,8 @@ function render(){
   }).join("");
   renderRecords(vst);
   $("log").innerHTML=view.log.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
+  maybeFlyChipsToWinners();
+  setMusicDuck(!!(view.runningOut||ritNegotiating));
 }
 function pctOrDash(num,den){
   if(!den)return"—";
@@ -4392,6 +5002,33 @@ $("alertToggleBtn").addEventListener("click",function(){
   if(alertsOn)playTurnAlert(); /* also unlocks audio inside the tap */
 });
 updateAlertBtn();
+document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    musicOn=!musicOn;
+    saveMusicPrefs();updateMusicUi();
+    if(musicOn)startMusic();else stopMusic();
+  });
+});
+document.querySelectorAll(".music-vol").forEach(function(input){
+  input.addEventListener("input",function(){
+    musicVol=Math.max(0,Math.min(1,Number(input.value)/100));
+    if(musicVol>0&&!musicOn){musicOn=true;startMusic()}
+    saveMusicPrefs();updateMusicUi();applyMusicGain(0.12);
+  });
+});
+updateMusicUi();
+/* First tap/keypress anywhere unlocks audio and starts the music
+   (autoplay rules); entering the table also calls startMusic(). */
+document.addEventListener("pointerdown",function(){
+  if(musicOn)startMusic();
+},{once:true});
+document.addEventListener("keydown",function(){
+  if(musicOn)startMusic();
+},{once:true});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)stopMusic();
+  else if(musicOn)startMusic();
+});
 /* Browsers only allow audio after a user gesture; warm it up on the
    first tap so the first "your turn" beep is not swallowed. */
 document.addEventListener("pointerdown",function(){
