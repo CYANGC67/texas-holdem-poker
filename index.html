@@ -121,8 +121,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
   font-size:1.28em;font-weight:900;letter-spacing:-.02em;line-height:1}
 .card .corner.tl{top:5px;left:7px}
 .card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:2.7em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.card .pip.ace{font-size:3.25em}
+  font-size:2.02em;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.card .pip.ace{font-size:2.42em}
 /* Face cards: crown + big letter + suit inside a clean frame. The
    font-size reset is essential: .pip sets 2.35em for the centre suit,
    and without it the letter/suit below multiplied to ~3.4x/2.2x the
@@ -130,9 +130,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .card .pip.face{inset:20% 19% 14%;font-size:1em;border:1.5px solid currentColor;border-radius:6px;
   flex-direction:column;gap:0;background:linear-gradient(160deg,rgba(227,185,89,.22),rgba(227,185,89,.05) 60%,rgba(0,0,0,.05));
   box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.55)}
-.card .pip.face .crown{font-size:.62em;line-height:.95;opacity:.8}
-.card .pip.face b{font-family:Georgia,"Times New Roman",serif;font-size:1.62em;font-weight:900;line-height:.95}
-.card .pip.face i{font-style:normal;font-size:1.08em;line-height:1}
+.card .pip.face .crown{font-size:.5em;line-height:1;opacity:.75;margin-bottom:.05em}
+.card .pip.face i{font-style:normal;font-size:1.86em;line-height:1}
 .card.empty{background:rgba(0,0,0,.26);border:2px dashed rgba(255,255,255,.3);box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
 .card.empty::before{content:"♠";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:1.7em;color:rgba(255,255,255,.13)}
@@ -1018,7 +1017,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
 .card .corner.br{bottom:5px;right:7px;transform:rotate(180deg)}
 .card.mini .corner.br{bottom:3px;right:4.5px}
 .card.big .corner.br{bottom:7px;right:10px}
-.card .pip.face{inset:21% 20% 17%}
+.card .pip.face{inset:23% 22% 19%}
 .card.flip-wrap,.card.squeeze-card{background:none;border:0;box-shadow:none}
 .card.flip-wrap{perspective:640px}
 .flip-inner{position:absolute;inset:0;transform-style:preserve-3d;
@@ -1402,7 +1401,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       <div class="chat-hint" id="chatHint"></div>
     </div>
   </div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.18</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.19</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -1470,15 +1469,16 @@ function fmt(n){return Number(n||0).toLocaleString("zh-Hant")}
 function rankLabel(r){return RANKS[r]||String(r)}
 var SUIT_ZH=["黑桃","紅心","方塊","梅花"];
 function cardKey(c){return c.r+"-"+c.s}
-/* Card face (v18): rank in the top-left and bottom-right (inverted)
-   corners, ONE big suit in the centre, no corner suits. J/Q/K keep the
-   crown + big letter + suit frame, with the letter in both corners. */
+/* Card face (v19): rank in the top-left and bottom-right (inverted)
+   corners, one modest suit in the centre, no corner suits. J/Q/K show
+   the suit (not a big letter) in the centre frame under a small crown;
+   the J/Q/K letter itself lives in both corners. */
 function cardInnerHtml(card){
   var rank=rankLabel(card.r),suit=SUITS[card.s];
   var corners='<span class="corner tl" aria-hidden="true">'+rank+'</span>'+
     '<span class="corner br" aria-hidden="true">'+rank+'</span>';
   var pip=card.r>=11&&card.r<=13
-    ?'<span class="pip face"><span class="crown" aria-hidden="true">♛</span><b>'+rank+'</b><i>'+suit+'</i></span>'
+    ?'<span class="pip face"><span class="crown" aria-hidden="true">♛</span><i>'+suit+'</i></span>'
     :'<span class="pip'+(card.r===14?" ace":"")+'">'+suit+'</span>';
   return corners+pip;
 }
@@ -4769,15 +4769,18 @@ function playTurnAlert(){
 }
 
 
-/* ================= Chip / coin sounds =================
-   A heap of gold coins clattering, synthesised with WebAudio: many
-   metallic coin clinks (inharmonic sine partials with fast decay)
-   layered over short filtered-noise chip clicks, through a shared
-   compressor so a big cascade never clips or turns harsh. Bigger
-   amounts = more coins over a longer cascade. Triggered from
-   broadcast state diffs in render() (blinds, bets, calls, raises,
-   all-ins) and on pot collection / bonus payout, so every client
-   hears the same thing. Follows the 🔔 alert toggle. */
+/* ================= Clay-chip + card sounds =================
+   Bets sound like clay poker chips clattering on the table, not gold
+   coins: many short filtered-noise clacks (fast decay, no metallic
+   ringing partials) plus a low thock when a big stack lands, through
+   a shared compressor so a big cascade never clips. Bigger amounts =
+   more clacks over a longer cascade. Triggered from broadcast state
+   diffs in render() (blinds, bets, calls, raises, all-ins) and on pot
+   collection, so every client hears the same thing. Board cards get
+   a paper flip swish/snap; the river squeeze gets a slow peel
+   friction sound ending in a flip snap. All follow the 🔔 toggle.
+   (The straight-flush bonus keeps its gold-coin pings in
+   playCoinSound(), layered over the chip clatter.) */
 var chipNoiseBuf=null,lastChipSoundAt=0,prevBetState=null,chipMaster=null;
 function chipBus(ctx){
   if(!chipMaster){
@@ -4790,6 +4793,14 @@ function chipBus(ctx){
   }
   return chipMaster;
 }
+function tableNoiseBuf(ctx){
+  if(!chipNoiseBuf){
+    chipNoiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+    var d=chipNoiseBuf.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  return chipNoiseBuf;
+}
 function playChipSound(amount,big){
   if(!alertsOn||!(amount>0))return;
   var nowMs=Date.now();
@@ -4798,68 +4809,107 @@ function playChipSound(amount,big){
   try{
     var ctx=ensureAudioCtx();
     if(!ctx||ctx.state!=="running")return;
-    if(!chipNoiseBuf){
-      chipNoiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
-      var d=chipNoiseBuf.getChannelData(0);
-      for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    }
-    var bus=chipBus(ctx);
-    /* 10 chips -> a small handful; 10,000 -> a long coin cascade */
+    var buf=tableNoiseBuf(ctx),bus=chipBus(ctx);
+    /* 10 chips -> a small handful of clacks; 10,000 -> a long cascade */
     var scale=Math.max(0,Math.min(3,Math.log10(amount/10)));
-    var coins=big?30:Math.round(8+scale*7);
-    var span=big?1.05:0.3+scale*0.24;
-    var vol=big?0.16:Math.min(0.15,0.085+scale*0.022);
+    var clacks=big?26:Math.round(6+scale*6);
+    var span=big?0.95:0.22+scale*0.2;
+    var vol=big?0.26:Math.min(0.25,0.16+scale*0.03);
     var t0=ctx.currentTime+0.01;
-    for(var k=0;k<coins;k++){
-      /* denser at the start, trailing off like poured coins */
-      var t=t0+Math.pow(Math.random(),1.35)*span;
-      var decay=0.16+Math.random()*0.26;
-      var peak=vol*(0.55+Math.random()*0.7);
-      /* coin clink: two inharmonic partials, bright but short */
-      var f=2500+Math.random()*2300;
-      [[f,1],[f*1.483,0.45],[f*2.09,0.18]].forEach(function(part){
-        var osc=ctx.createOscillator(),og=ctx.createGain();
-        osc.type="sine";osc.frequency.value=part[0];
-        og.gain.setValueAtTime(0.0001,t);
-        og.gain.exponentialRampToValueAtTime(peak*part[1],t+0.004);
-        og.gain.exponentialRampToValueAtTime(0.0001,t+decay);
-        osc.connect(og);og.connect(bus);
-        osc.start(t);osc.stop(t+decay+0.05);
-      });
-      /* clay-chip click under the clink */
-      var src=ctx.createBufferSource();src.buffer=chipNoiseBuf;
-      src.playbackRate.value=0.9+Math.random()*0.4;
+    function clack(t,peak){
+      /* one clay chip hitting the table / other chips: a short
+         band-passed noise burst with a fast decay, no ringing */
+      var src=ctx.createBufferSource();src.buffer=buf;
+      src.playbackRate.value=0.9+Math.random()*0.35;
       var bp=ctx.createBiquadFilter();bp.type="bandpass";
-      bp.frequency.value=3000+Math.random()*3200;bp.Q.value=1.1;
-      var g=ctx.createGain();
+      bp.frequency.value=2300+Math.random()*1900;bp.Q.value=1.35;
+      var g=ctx.createGain(),dur=0.035+Math.random()*0.03;
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(peak*0.55,t+0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.04+Math.random()*0.03);
+      g.gain.exponentialRampToValueAtTime(peak,t+0.0025);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
       src.connect(bp);bp.connect(g);g.connect(bus);
-      src.start(t,Math.random()*0.5);src.stop(t+0.1);
+      src.start(t,Math.random()*0.5);src.stop(t+dur+0.03);
+      /* soft body thock under some clacks (chip stack body) */
+      if(Math.random()<0.4){
+        var o=ctx.createOscillator(),og=ctx.createGain();
+        o.type="triangle";
+        o.frequency.setValueAtTime(300+Math.random()*90,t);
+        o.frequency.exponentialRampToValueAtTime(175,t+0.055);
+        og.gain.setValueAtTime(0.0001,t);
+        og.gain.exponentialRampToValueAtTime(peak*0.32,t+0.004);
+        og.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+        o.connect(og);og.connect(bus);
+        o.start(t);o.stop(t+0.09);
+      }
     }
-    if(big){ /* low thock as the stack lands, plus a shimmer tail */
+    for(var k=0;k<clacks;k++){
+      /* denser at the start, trailing off as the chips settle */
+      var t=t0+Math.pow(Math.random(),1.3)*span;
+      var peak=vol*(0.55+Math.random()*0.7);
+      clack(t,peak);
+      /* a chip bouncing once more before it settles */
+      if(Math.random()<0.45)clack(t+0.02+Math.random()*0.028,peak*0.45);
+    }
+    if(big){ /* low thock as the whole stack lands */
       var o2=ctx.createOscillator(),g2=ctx.createGain();
-      o2.type="sine";o2.frequency.setValueAtTime(210,t0);
-      o2.frequency.exponentialRampToValueAtTime(118,t0+0.16);
+      o2.type="sine";o2.frequency.setValueAtTime(195,t0);
+      o2.frequency.exponentialRampToValueAtTime(108,t0+0.16);
       g2.gain.setValueAtTime(0.0001,t0);
       g2.gain.exponentialRampToValueAtTime(0.2,t0+0.012);
       g2.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
       o2.connect(g2);g2.connect(bus);
       o2.start(t0);o2.stop(t0+0.25);
-      for(var j=0;j<10;j++){
-        var tt=t0+span+Math.random()*0.45;
-        var o3=ctx.createOscillator(),g3=ctx.createGain();
-        o3.type="sine";
-        o3.frequency.value=3400+Math.random()*2600;
-        g3.gain.setValueAtTime(0.0001,tt);
-        g3.gain.exponentialRampToValueAtTime(0.05,tt+0.005);
-        g3.gain.exponentialRampToValueAtTime(0.0001,tt+0.32);
-        o3.connect(g3);g3.connect(bus);
-        o3.start(tt);o3.stop(tt+0.38);
-      }
     }
   }catch(e){}
+}
+/* Paper-card sounds: a filtered-noise swish whose band sweeps up as
+   the card turns, then a short snap as it lands flat. Flip sounds
+   scheduled for the same instant (run-it-twice boards) are deduped. */
+var lastFlipSoundAt=0,lastSqueezeSoundAt=0;
+function cardNoise(ctx,bus,t,dur,f0,f1,q,peak){
+  var src=ctx.createBufferSource();src.buffer=tableNoiseBuf(ctx);
+  var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=q;
+  bp.frequency.setValueAtTime(f0,t);
+  bp.frequency.exponentialRampToValueAtTime(Math.max(60,f1),t+dur);
+  var g=ctx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(peak,t+dur*0.32);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(bp);bp.connect(g);g.connect(bus);
+  src.start(t,Math.random()*0.5);src.stop(t+dur+0.03);
+}
+function playCardFlipSound(delayMs){
+  if(!alertsOn)return;
+  var target=Date.now()+(delayMs||0);
+  if(Math.abs(target-lastFlipSoundAt)<70)return;
+  lastFlipSoundAt=target;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return;
+    var bus=chipBus(ctx);
+    var t0=ctx.currentTime+0.01+(delayMs||0)/1000;
+    cardNoise(ctx,bus,t0,0.16,720,2450,0.9,0.14);       /* swish */
+    cardNoise(ctx,bus,t0+0.115,0.05,3300,2150,1.2,0.2); /* snap */
+  }catch(e){}
+}
+/* River squeeze （咪牌）: ~1.6s of slow peel friction with tiny paper
+   crackles, ending in the flip snap as the card opens fully. */
+function playSqueezeSound(){
+  if(!alertsOn)return;
+  var nowMs=Date.now();
+  if(nowMs-lastSqueezeSoundAt<1200)return;
+  lastSqueezeSoundAt=nowMs;
+  try{
+    var ctx=ensureAudioCtx();
+    if(ctx&&ctx.state==="running"){
+      var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+      cardNoise(ctx,bus,t0,1.62,640,1780,1.1,0.07);
+      for(var i=0;i<7;i++)
+        cardNoise(ctx,bus,t0+0.25+i*0.19+Math.random()*0.08,0.045,
+          1900+Math.random()*1400,1400,2,0.045);
+    }
+  }catch(e){}
+  playCardFlipSound(1680);
 }
 /* Diff each player's street bet against the previous broadcast: any
    increase is chips hitting the table (blinds, ante-driven bets, call,
@@ -5636,6 +5686,7 @@ function render(){
           (view.runningOut||view.toActId===null);
         if(squeezeEligible){
           slot={key:key,kind:"squeeze",start:now,dur:SQUEEZE_MS,handId:view.handId};
+          playSqueezeSound();
           clearTimeout(squeezeRenderTimer);
           squeezeRenderTimer=setTimeout(function(){if(view)render()},
             SQUEEZE_MS+40);
@@ -5643,6 +5694,7 @@ function render(){
           var stagger=freshIdx*(view.runningOut?260:170);
           slot={key:key,kind:"flip",start:now+stagger,
             dur:view.runningOut?680:520,handId:view.handId};
+          playCardFlipSound(stagger);
         }
         slots[i]=slot;
       }
@@ -5686,9 +5738,11 @@ function render(){
     if(boardSig.rabbit!==rabbitSig){boardSig.rabbit=rabbitSig;
     $("rabbitCards").innerHTML=rabbitCards.map(function(c,ri){
       var fresh=prevRabbit[ri]!==cardKey(c);
-      return fresh&&!reducedMotion()
-        ?flipCardHtml(c,"rabbit",ri*170,false)
-        :cardHtml(c,"rabbit");
+      if(fresh&&!reducedMotion()){
+        playCardFlipSound(ri*170);
+        return flipCardHtml(c,"rabbit",ri*170,false);
+      }
+      return cardHtml(c,"rabbit");
     }).join("");}
     animPrev.rabbit=rabbitCards.map(cardKey);
   }else{animPrev.rabbit=[];boardSig.rabbit=""}
