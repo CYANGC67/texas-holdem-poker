@@ -161,7 +161,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .card.win-card.deal-in{animation-name:card-in-win}
 @keyframes card-in-win{from{opacity:0;transform:translateY(-16px) rotateY(72deg) scale(.9)}
   to{opacity:1;transform:translateY(-4px) rotateY(0) scale(1)}}
-/* Premium starting hand (preflop-equity top 10): ONLY on my own dock
+/* Premium starting hand (preflop-equity top 20): ONLY on my own dock
    cards, purely local — opponents see the same card backs as always,
    nothing about it is broadcast. ~2s of golden sparkle, then a soft
    halo for the rest of the hand (until fold / hand end). */
@@ -229,6 +229,39 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 @keyframes allin-pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.0)}50%{box-shadow:0 0 12px rgba(214,69,69,.85)}}
 .badge.off{background:#555;color:#eee}
 .badge.win{background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05}
+/* Winner celebration: a big gold 3D "WIN" pops in on the felt in front
+   of each winner's seat (split pots get one per winner) and holds
+   ~3.5s with the result before the pot is collected. The layer sits
+   outside #seats (like chat bubbles) so seat re-renders during the
+   hold — show cards, rabbit hunt, chat — never restart the pop. */
+.win-layer{position:absolute;inset:0;z-index:71;pointer-events:none;overflow:visible}
+.win-banner{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;
+  animation:win-pop .75s cubic-bezier(.18,1.6,.36,1) both}
+.win-banner .win-word{display:block;font-size:clamp(34px,6.2vw,56px);font-weight:900;font-style:italic;
+  letter-spacing:.06em;line-height:1;
+  background:linear-gradient(100deg,#8a6414 0%,#d9a93f 22%,#fff3c4 42%,#f5c542 58%,#b8860b 78%,#ffe9a8 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.5px rgba(107,77,14,.85);
+  filter:drop-shadow(0 2px 0 #8a6414) drop-shadow(0 4px 0 rgba(90,64,10,.9))
+    drop-shadow(0 10px 16px rgba(0,0,0,.55));
+  animation:win-shine 1.15s linear infinite}
+.win-banner .win-amt{display:inline-block;margin-top:5px;padding:2px 12px;border-radius:999px;
+  background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05;font-weight:900;font-size:.95rem;
+  border:1px solid #a97e24;box-shadow:0 6px 16px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.win-banner.leaving{animation:none;opacity:0;transition:opacity .55s ease}
+@keyframes win-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-7deg)}
+  55%{opacity:1;transform:translate(-50%,-60%) scale(1.18) rotate(2deg)}
+  75%{transform:translate(-50%,-50%) scale(.94) rotate(-1deg)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes win-shine{from{background-position:110% 0}to{background-position:-110% 0}}
+@media(max-width:640px){
+  .win-banner .win-word{font-size:clamp(28px,9vw,40px)}
+  .win-banner .win-amt{font-size:.82rem;padding:1px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .win-banner,.win-banner .win-word{animation:none}
+  .win-banner.leaving{transition:none}
+}
 .badge.shown{background:#7a5b1e;color:#ffe9a8}
 .empty-seat{position:absolute;transform:translate(-50%,-50%);width:78px;height:46px;
   border:2px dashed rgba(255,255,255,.26);background:rgba(6,14,9,.35);backdrop-filter:blur(3px);
@@ -1385,7 +1418,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
       </div>
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
-    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後約 5 秒自動發下一局（房主可按「立即開始下一局」跳過倒數，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。進房後頂欄有「💡 許願池」，大家都能留言給房主，留言會保存在房主的瀏覽器，下次開房還看得到。頂欄「🎤 加入語音」可跟全桌語音對話（預設不開麥，按了才請求權限，不錄音）。頂欄「📊 勝率表」可看 13×13 所有起手牌組合的翻牌前勝率（可切換對 1／3／5 位隨機對手，你的手牌會金框標出）；聊天室快捷列還有「這些垃圾永遠贏不了我」貼圖，點一下就送出給全桌看。</p>
+    <p class="note" id="lobbyNote">攤牌時，所有未棄牌玩家的底牌都會翻開給全桌看；如果全員 All-in、不會再有下注，會先直接攤牌，再一條街一條街開剩下的公共牌；只剩兩位玩家 All-in 且河牌未開時，攤牌後可協商發一次或發兩次（雙方都同意才發兩次，底池平分兩半各結算一遍）。棄牌者的底牌不會自動公開，但本局結束後每位拿到手牌的玩家可選擇「亮牌給大家看」，亮了不能收回。攤牌有人是同花順（含皇家同花順）會觸發獎金：天空掉金幣，同花順玩家 +3,000，本局其他有發牌的玩家每人 +1,500（額外發放，不從底池扣）。Rebuy 只能在籌碼輸光後補一組（金額依房間設定，預設 1,500），不能提前補、也不能一次補很多組。每人每次行動有 30 秒倒數，逾時自動過牌（不能過牌就棄牌），每局可按一次「+15 秒時間銀行」；還沒輪到自己時可預選「過牌／棄牌」或「跟注」，輪到時自動執行。All-in 攤牌後，每位攤牌玩家座位旁會顯示勝率，隨公共牌更新。大家棄牌提前結束時，結算後可按「看下一張（兔子洞）」逐街翻開本來會開的牌。聊天旁可丟 🍅💣 等表情到玩家身上；右側「紀錄／統計」可看上一局回顧與每人 VPIP／PFR。連線透過 PeerJS 公開 signaling 與 WebRTC，少數嚴格 NAT／行動網路可能連不上，可換 Wi-Fi 或請房主重建房間再試。打完按上方「🧾 結算」可產生每人淨損益、Rebuy 次數與最少次數轉帳清單，一鍵複製貼到 LINE 群組。房主重新整理或誤關頁面後，回到大廳可按「恢復房間」用同一個房間碼繼續（存檔只存在房主瀏覽器、12 小時有效，朋友不用換連結）；客人斷線會自動重連回原座位，重新整理後點原邀請連結也會回到原座位。每局結束後贏家座位前會跳出金色 WIN 並停留約 3.5 秒看清贏家與金額，收池後倒數約 3 秒自動發下一局（房主可按「立即開始下一局」跳過，或暫停自動發牌）；不想打時可按「站起」，保留座位與籌碼但不發牌、不下盲注，按「回座」從下一局重新加入。進房後頂欄有「💡 許願池」，大家都能留言給房主，留言會保存在房主的瀏覽器，下次開房還看得到。頂欄「🎤 加入語音」可跟全桌語音對話（預設不開麥，按了才請求權限，不錄音）。頂欄「📊 勝率表」可看 13×13 所有起手牌組合的翻牌前勝率（可切換對 1／3／5 位隨機對手，你的手牌會金框標出）；聊天室快捷列還有「這些垃圾永遠贏不了我」貼圖，點一下就送出給全桌看。</p>
   </section>
 
   <!-- Game -->
@@ -1429,6 +1462,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
           <div id="seats"></div>
           <div id="bubbles" class="bubbles" aria-hidden="true"></div>
           <div id="throws" class="throws" aria-hidden="true"></div>
+          <div id="winLayer" class="win-layer" aria-hidden="true"></div>
         </div>
 
         <div class="actionbar" id="actionbar">
@@ -1670,7 +1704,7 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
     <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.14.22</div>
+<div class="version-tag" aria-hidden="true">v2026.12.14.24</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -2248,6 +2282,7 @@ function newHostState(settings){
     settings:st,
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
+    winHoldUntil:null,finalPot:0,finalBets:{},
     announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
     autoDeal:{paused:false,deadline:null,reason:null},
@@ -2276,6 +2311,7 @@ function publicState(){
     turnRemainingMs:H.turnDeadline?Math.max(0,H.turnDeadline-Date.now()):null,
     turnDurationMs:H.turnDurationMs,
     handNames:H.handNames,winners:H.winners,resultText:H.resultText,bonus:H.bonus||null,
+    winHoldUntil:H.winHoldUntil||null,finalPot:H.finalPot||0,finalBets:H.finalBets||{},
     settings:H.settings,utgId:H.utgId,straddleId:H.straddleId,
     rabbitCards:H.rabbitCards,rabbitAvailable:!!H.rabbitAvailable,
     lastHand:H.lastHand,
@@ -2361,13 +2397,15 @@ function autoDealReason(){
   if(n>=2)return null;
   return "可發牌人數不足（目前 "+n+" 人）：站起中或籌碼輸光未 Rebuy 的玩家不會被發牌，人數夠了會自動開始";
 }
-/* Auto-deal: ~5s after a hand ends the next hand is dealt by itself
-   (solo included). During the countdown players can still show cards,
-   rabbit-hunt, chat, throw, rebuy and sit out / return; any of those
-   table-changing actions restarts the countdown via scheduleAutoDeal.
+/* Auto-deal: after a hand ends, the WIN celebration holds ~3.5s so
+   everyone can read the winner and amount, then a ~3s countdown deals
+   the next hand by itself (solo included). During the hold and the
+   countdown players can still show cards, rabbit-hunt, chat, throw,
+   rebuy and sit out / return; table-changing actions restart the
+   countdown via scheduleAutoDeal, but never push it past the hold.
    The host may start immediately or pause auto-deal entirely. When
    fewer than 2 players can be dealt in, we wait and say why. */
-var AUTO_DEAL_MS=5000,autoDealTimer=null;
+var AUTO_DEAL_MS=3000,WIN_HOLD_MS=3500,autoDealTimer=null;
 function scheduleAutoDeal(){
   clearTimeout(autoDealTimer);autoDealTimer=null;
   if(!H)return;
@@ -2377,7 +2415,9 @@ function scheduleAutoDeal(){
   var reason=autoDealReason();
   if(reason){H.autoDeal.deadline=null;H.autoDeal.reason=reason;return}
   H.autoDeal.reason=null;
-  H.autoDeal.deadline=Date.now()+AUTO_DEAL_MS;
+  /* the countdown starts only after the WIN hold expires */
+  var base=Math.max(Date.now(),H.winHoldUntil||0);
+  H.autoDeal.deadline=base+AUTO_DEAL_MS;
   var hostRef=H,handId=H.handId;
   autoDealTimer=setTimeout(function(){
     if(H!==hostRef||H.phase!=="ended"||H.handId!==handId)return;
@@ -2385,7 +2425,7 @@ function scheduleAutoDeal(){
     if(autoDealReason()){scheduleAutoDeal();broadcast();return}
     hLog("自動發下一局");
     hostStartHand();
-  },AUTO_DEAL_MS);
+  },Math.max(0,H.autoDeal.deadline-Date.now()));
 }
 function hostToggleAutoDealPause(){
   if(!H)return;
@@ -2415,6 +2455,7 @@ function hostStartHand(){
   showBanner("");
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
   H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.currentBet=0;H.minRaise=st.bb;
+  H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
   H.rit=null;H.utgId=null;H.straddleId=null;
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
   clearTimeout(runoutTimer);clearTimeout(ritTimer);clearTimeout(riverSqueezeTimer);
@@ -2749,6 +2790,15 @@ function scheduleRunoutStep(){
 function cardText(c){return rankLabel(c.r)+SUITS[c.s]}
 function finishHandCleanup(){
   clearTimeout(flopHoldTimer);H.flopHoldPending=false;
+  /* WIN hold: snapshot the pot and the final street's bets before they
+     are zeroed, so every client keeps the chips on the felt while the
+     gold WIN banner plays; the pot is collected (chip-fly animation)
+     only after the hold, and the auto-deal countdown starts after it
+     too. Showdown and everyone-folded endings both land here. */
+  H.finalPot=potTotal();
+  H.finalBets={};
+  H.players.forEach(function(p){if(p.bet>0)H.finalBets[p.id]=p.bet});
+  H.winHoldUntil=(H.winners&&H.winners.length)?Date.now()+WIN_HOLD_MS:null;
   H.phase="ended";setToAct(null);H.runningOut=false;H.currentBet=0;
   H.players.forEach(function(p){p.bet=0;p.totalBet=0});
   /* "sit out after this hand" takes effect now, before the auto-deal
@@ -3576,6 +3626,14 @@ function deserializeHostSave(raw,now){
   });
   st.handNames=(st.handNames&&typeof st.handNames==="object")?st.handNames:{};
   st.winners=Array.isArray(st.winners)?st.winners:[];
+  st.winHoldUntil=(typeof st.winHoldUntil==="number"&&st.winHoldUntil>now)
+    ?Math.min(st.winHoldUntil,now+3500):null;
+  st.finalPot=Math.max(0,Math.floor(Number(st.finalPot)||0));
+  st.finalBets=(st.finalBets&&typeof st.finalBets==="object")?st.finalBets:{};
+  Object.keys(st.finalBets).forEach(function(id){
+    var v=Math.max(0,Math.floor(Number(st.finalBets[id])||0));
+    if(v>0&&ids[id])st.finalBets[id]=v;else delete st.finalBets[id];
+  });
   if(st.bonus&&typeof st.bonus==="object"&&Array.isArray(st.bonus.payouts)){
     st.bonus={handId:Math.max(0,Math.floor(Number(st.bonus.handId)||0)),
       payouts:st.bonus.payouts.filter(function(x){return x&&typeof x.id==="string"})
@@ -6160,12 +6218,14 @@ function playTurnAlert(){
 }
 
 
-/* ================= Clay-chip + card sounds =================
-   Bets sound like clay poker chips clattering on the table, not gold
-   coins: many short filtered-noise clacks (fast decay, no metallic
-   ringing partials) plus a low thock when a big stack lands, through
-   a shared compressor so a big cascade never clips. Bigger amounts =
-   more clacks over a longer cascade. Triggered from broadcast state
+/* ================= Plastic-chip + card sounds =================
+   Bets sound like plastic poker chips clattering and being raked
+   together on the felt (synthesised in the spirit of a plastic-chip
+   sound effect, no sampled audio): many bright, crisp collisions
+   with a short hollow ping, gathered in little clusters with felt
+   sweeps between them, through a shared compressor so a big
+   cascade never clips. Bigger amounts = more chips, denser and
+   longer. Triggered from broadcast state
    diffs in render() (blinds, bets, calls, raises, all-ins) and on pot
    collection, so every client hears the same thing. Board cards get
    a paper flip swish/snap; the river squeeze gets a slow peel
@@ -6201,62 +6261,84 @@ function playChipSound(amount,big){
     var ctx=ensureAudioCtx();
     if(!ctx||ctx.state!=="running")return;
     var buf=tableNoiseBuf(ctx),bus=chipBus(ctx);
-    /* 10 chips -> a small handful of clacks; 10,000 -> a long cascade */
+    /* 10 chips -> a small handful; 10,000 -> a long dense cascade;
+       pot collection (big) is the fullest rake of all */
     var scale=Math.max(0,Math.min(3,Math.log10(amount/10)));
-    var clacks=big?26:Math.round(6+scale*6);
-    var span=big?0.95:0.22+scale*0.2;
-    var vol=big?0.26:Math.min(0.25,0.16+scale*0.03);
+    var clacks=big?42:Math.round(10+scale*7);
+    var span=big?1.25:0.38+scale*0.3;
+    var vol=big?0.19:Math.min(0.18,0.13+scale*0.02);
     var t0=ctx.currentTime+0.01;
     function clack(t,peak){
-      /* one clay chip hitting the table / other chips: a short
-         band-passed noise burst with a fast decay, no ringing */
+      /* one plastic chip hitting the felt / other chips: a bright
+         high band-passed click with a very fast decay */
       var src=ctx.createBufferSource();src.buffer=buf;
-      src.playbackRate.value=0.9+Math.random()*0.35;
+      src.playbackRate.value=1+Math.random()*0.4;
       var bp=ctx.createBiquadFilter();bp.type="bandpass";
-      bp.frequency.value=2300+Math.random()*1900;bp.Q.value=1.35;
-      var g=ctx.createGain(),dur=0.035+Math.random()*0.03;
+      bp.frequency.value=3400+Math.random()*3600;bp.Q.value=2.2;
+      var g=ctx.createGain(),dur=0.025+Math.random()*0.028;
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(peak,t+0.0025);
+      g.gain.exponentialRampToValueAtTime(peak,t+0.0015);
       g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
       src.connect(bp);bp.connect(g);g.connect(bus);
       src.start(t,Math.random()*0.5);src.stop(t+dur+0.03);
-      /* soft body thock under some clacks (chip stack body) */
-      if(Math.random()<0.4){
-        var o=ctx.createOscillator(),og=ctx.createGain();
-        o.type="triangle";
-        o.frequency.setValueAtTime(300+Math.random()*90,t);
-        o.frequency.exponentialRampToValueAtTime(175,t+0.055);
-        og.gain.setValueAtTime(0.0001,t);
-        og.gain.exponentialRampToValueAtTime(peak*0.32,t+0.004);
-        og.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
-        o.connect(og);og.connect(bus);
-        o.start(t);o.stop(t+0.09);
+      /* short hollow plastic ping riding on the click */
+      var o=ctx.createOscillator(),og=ctx.createGain();
+      o.type="sine";
+      o.frequency.value=4200+Math.random()*2800;
+      og.gain.setValueAtTime(0.0001,t);
+      og.gain.exponentialRampToValueAtTime(peak*0.16,t+0.002);
+      og.gain.exponentialRampToValueAtTime(0.0001,t+0.045);
+      o.connect(og);og.connect(bus);
+      o.start(t);o.stop(t+0.06);
+      /* occasional softer body knock as a stack settles */
+      if(Math.random()<0.25){
+        var o2=ctx.createOscillator(),og2=ctx.createGain();
+        o2.type="triangle";
+        o2.frequency.setValueAtTime(520+Math.random()*140,t);
+        o2.frequency.exponentialRampToValueAtTime(330,t+0.045);
+        og2.gain.setValueAtTime(0.0001,t);
+        og2.gain.exponentialRampToValueAtTime(peak*0.18,t+0.003);
+        og2.gain.exponentialRampToValueAtTime(0.0001,t+0.055);
+        o2.connect(og2);og2.connect(bus);
+        o2.start(t);o2.stop(t+0.07);
       }
     }
-    for(var k=0;k<clacks;k++){
-      /* denser at the start, trailing off as the chips settle */
-      var t=t0+Math.pow(Math.random(),1.3)*span;
-      var peak=vol*(0.55+Math.random()*0.7);
-      clack(t,peak);
-      /* a chip bouncing once more before it settles */
-      if(Math.random()<0.45)clack(t+0.02+Math.random()*0.028,peak*0.45);
+    /* chips land in clusters, then get raked together: clacks bunch
+       around a few gathering moments across the span instead of
+       spreading out evenly, with a felt sweep under each rake */
+    var clusters=big?5:3+Math.round(scale);
+    for(var c=0;c<clusters;c++){
+      var ct=t0+span*(c+0.15)/(clusters+0.3);
+      cardNoise(ctx,bus,ct,0.2,1700,4300,0.9,big?0.055:0.042);
     }
-    if(big){ /* low thock as the whole stack lands */
-      var o2=ctx.createOscillator(),g2=ctx.createGain();
-      o2.type="sine";o2.frequency.setValueAtTime(195,t0);
-      o2.frequency.exponentialRampToValueAtTime(108,t0+0.16);
-      g2.gain.setValueAtTime(0.0001,t0);
-      g2.gain.exponentialRampToValueAtTime(0.2,t0+0.012);
-      g2.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
-      o2.connect(g2);g2.connect(bus);
-      o2.start(t0);o2.stop(t0+0.25);
+    for(var k=0;k<clacks;k++){
+      var u=k/Math.max(1,clacks-1);
+      var centre=(Math.floor(u*clusters)+0.5)/clusters;
+      var t=t0+span*Math.max(0,Math.min(1,
+        centre+(Math.random()-0.5)*(0.85/clusters)));
+      var peak=vol*(0.5+Math.random()*0.6);
+      clack(t,peak);
+      /* a chip bouncing / skidding once more before it settles */
+      if(Math.random()<0.4)clack(t+0.018+Math.random()*0.03,peak*0.5);
+    }
+    if(big){ /* the whole pile lands and is pulled in */
+      var o3=ctx.createOscillator(),g3=ctx.createGain();
+      o3.type="sine";o3.frequency.setValueAtTime(210,t0);
+      o3.frequency.exponentialRampToValueAtTime(120,t0+0.16);
+      g3.gain.setValueAtTime(0.0001,t0);
+      g3.gain.exponentialRampToValueAtTime(0.16,t0+0.012);
+      g3.gain.exponentialRampToValueAtTime(0.0001,t0+0.22);
+      o3.connect(g3);g3.connect(bus);
+      o3.start(t0);o3.stop(t0+0.25);
     }
   }catch(e){}
 }
 /* Paper-card sounds: a filtered-noise swish whose band sweeps up as
-   the card turns, then a short snap as it lands flat. Flip sounds
-   scheduled for the same instant (run-it-twice boards) are deduped. */
-var lastFlipSoundAt=0,lastSqueezeSoundAt=0;
+   the card turns, then a short snap as it lands flat. Every card that
+   flips face-up gets its own sound: flips landing at the same instant
+   (run-it-twice boards, multi-player showdowns) are queued ~150ms
+   apart instead of being deduped away, so each card is heard. */
+var flipSoundNextAt=0,lastSqueezeSoundAt=0;
 function cardNoise(ctx,bus,t,dur,f0,f1,q,peak){
   var src=ctx.createBufferSource();src.buffer=tableNoiseBuf(ctx);
   var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=q;
@@ -6271,35 +6353,114 @@ function cardNoise(ctx,bus,t,dur,f0,f1,q,peak){
 }
 function playCardFlipSound(delayMs){
   if(!alertsOn)return;
-  var target=Date.now()+(delayMs||0);
-  if(Math.abs(target-lastFlipSoundAt)<70)return;
-  lastFlipSoundAt=target;
   try{
     var ctx=ensureAudioCtx();
     if(!ctx||ctx.state!=="running")return;
+    var now=Date.now(),target=now+Math.max(0,delayMs||0);
+    var scheduled=Math.max(target,flipSoundNextAt);
+    /* a far-future slot (river-squeeze ending) must not push an
+       unrelated later flip seconds out of sync with its animation */
+    if(scheduled-target>900)scheduled=target;
+    flipSoundNextAt=scheduled+150;
     var bus=chipBus(ctx);
-    var t0=ctx.currentTime+0.01+(delayMs||0)/1000;
-    cardNoise(ctx,bus,t0,0.16,720,2450,0.9,0.14);       /* swish */
-    cardNoise(ctx,bus,t0+0.115,0.05,3300,2150,1.2,0.2); /* snap */
+    var t0=ctx.currentTime+0.01+(scheduled-now)/1000;
+    cardNoise(ctx,bus,t0,0.16,720,2450,0.9,0.24);       /* swish */
+    cardNoise(ctx,bus,t0+0.115,0.05,3300,2150,1.2,0.36); /* snap */
   }catch(e){}
+}
+/* Dealing: one paper slide-and-land per card, two rounds around the
+   table in seat order from the dealer's left, so the whole table
+   hears the deal go around. My own two cards also get a flip sound
+   just after they land in the sequence (they turn face-up for me).
+   Triggered by the handId change in the broadcast state, so host,
+   guests, spectators and solo all hear the same sequence. */
+function playDealSequence(count,myIndex){
+  if(!alertsOn||count<2)return;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return;
+    var total=count*2;
+    var interval=Math.max(65,Math.min(120,Math.round(900/total)));
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+    for(var k=0;k<total;k++){
+      var t=t0+k*interval/1000,round=k<count?0:1;
+      /* slight deterministic pitch step per seat so consecutive cards
+         do not sound identical; second round a touch brighter */
+      var f0=(round?2050:1850)+((k%count)*37)%180;
+      cardNoise(ctx,bus,t,0.13,f0,620,0.85,0.17);            /* slide */
+      cardNoise(ctx,bus,t+0.085,0.045,2600,1750,1.15,0.13);  /* land */
+    }
+    if(myIndex>=0){
+      playCardFlipSound(myIndex*interval+70);
+      playCardFlipSound((myIndex+count)*interval+70);
+    }
+  }catch(e){}
+}
+var prevDealKey=null,prevRevealState=null;
+function soundRoomKey(){
+  return (soloMode?"solo":(roomCode||""))+"|"+view.handId;
+}
+/* A new handId in preflop = cards are being dealt right now. Joining
+   or reconnecting mid-hand (phase past preflop) stays silent, and
+   re-renders of the same hand never replay the sequence. */
+function maybePlayDealSound(){
+  if(!view)return;
+  var key=soundRoomKey(),prev=prevDealKey;
+  prevDealKey=key;
+  if(prev===key||view.phase!=="preflop")return;
+  var dealt=view.players.filter(function(p){return p.inHand});
+  if(dealt.length<2)return;
+  var dealer=view.players.find(function(p){return p.id===view.dealerId});
+  var order=dealt.slice().sort(function(a,b){return a.seat-b.seat});
+  if(dealer)order=order.filter(function(p){return p.seat>dealer.seat})
+    .concat(order.filter(function(p){return p.seat<=dealer.seat}));
+  var myIndex=-1;
+  order.forEach(function(p,i){if(p.id===myPlayerId)myIndex=i});
+  playDealSequence(order.length,myIndex);
+}
+/* Any hole cards newly revealed to the table flip with sound, two
+   flips per player in seat order: voluntary show-cards, all-in
+   showdown reveal and normal showdown all land here because they
+   all publish through view.revealed (my own cards included, so the
+   player who shows hears it too). Already-revealed cards never
+   replay on re-render or at settlement. */
+function maybePlayRevealSounds(){
+  if(!view)return;
+  var key=soundRoomKey(),revealed=view.revealed||{},keys={};
+  Object.keys(revealed).forEach(function(id){
+    keys[id]=revealed[id].map(cardKey).join(",");
+  });
+  var prev=prevRevealState;
+  prevRevealState={key:key,keys:keys};
+  var prevKeys=(prev&&prev.key===key)?prev.keys:{};
+  var fresh=view.players.filter(function(p){
+    return keys[p.id]&&prevKeys[p.id]!==keys[p.id]}).length;
+  fresh+=Object.keys(keys).filter(function(id){
+    return prevKeys[id]!==keys[id]&&
+      !view.players.some(function(p){return p.id===id})}).length;
+  for(var i=0;i<fresh*2;i++)playCardFlipSound(i*150);
 }
 /* River squeeze （咪牌）: ~2.7s of slow peel friction with tiny paper
    crackles, ending in the flip snap as the card opens fully. */
 function playSqueezeSound(){
   if(!alertsOn)return;
   var nowMs=Date.now();
-  if(nowMs-lastSqueezeSoundAt<1200)return;
-  lastSqueezeSoundAt=nowMs;
-  try{
-    var ctx=ensureAudioCtx();
-    if(ctx&&ctx.state==="running"){
-      var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
-      cardNoise(ctx,bus,t0,2.72,560,1720,1.1,0.07);
-      for(var i=0;i<11;i++)
-        cardNoise(ctx,bus,t0+0.35+i*0.22+Math.random()*0.09,0.045,
-          1900+Math.random()*1400,1400,2,0.045);
-    }
-  }catch(e){}
+  /* run-it-twice squeezes two rivers at once: one peel layer is
+     enough, but each river still gets its own ending flip */
+  var peel=nowMs-lastSqueezeSoundAt>=1200;
+  if(peel){
+    lastSqueezeSoundAt=nowMs;
+    try{
+      var ctx=ensureAudioCtx();
+      if(ctx&&ctx.state==="running"){
+        var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+        cardNoise(ctx,bus,t0,2.72,560,1720,1.1,0.1);
+        for(var i=0;i<11;i++)
+          cardNoise(ctx,bus,t0+0.35+i*0.22+Math.random()*0.09,0.045,
+            1900+Math.random()*1400,1400,2,0.065);
+      }
+    }catch(e){}
+  }
   playCardFlipSound(2820);
 }
 /* Fold sound: two hole cards sliding face-down across the felt — a
@@ -6386,24 +6547,25 @@ function maybeSpeakAction(){
   lastAnnounceSeq=view.announceSeq;
   speakAction(view.announceKind);
 }
-/* Premium starting hand: top 10 of the preflop equity table (EQ1,
-   vs one random hand — AA KK QQ JJ TT 99 88 AKs AQs 77). Computed
+/* Premium starting hand: top 20 of the preflop equity table (EQ1,
+   vs one random hand — AA KK QQ JJ TT 99 88 AKs AQs 77 AJs AKo ATs
+   AQo KQs AJo 66 ATo A9s KJs). Computed
    locally from my own hole cards only; never broadcast, so opponents
    see and hear nothing. Sparkle sound once per hand, glow in the
    dock until fold / hand end. */
-var top10Hands=null;
+var top20Hands=null;
 var premiumState={handId:null,holeKey:"",startedAt:0,sounded:false};
 function isPremiumHand(){
-  if(!top10Hands){
+  if(!top20Hands){
     var cells=[];
     for(var i=0;i<13;i++)for(var j=0;j<13;j++)
       cells.push({label:eqHandLabel(i,j),v:EQ1[i][j]});
     cells.sort(function(a,b){return b.v-a.v});
-    top10Hands={};
-    cells.slice(0,10).forEach(function(c){top10Hands[c.label]=1});
+    top20Hands={};
+    cells.slice(0,20).forEach(function(c){top20Hands[c.label]=1});
   }
   var cell=myEqCell();
-  return !!(cell&&top10Hands[cell.label]);
+  return !!(cell&&top20Hands[cell.label]);
 }
 function playSparkleSound(){
   if(!alertsOn)return true; /* glow only, nothing to retry */
@@ -7191,24 +7353,134 @@ function playCoinSound(){
     }
   }catch(e){}
 }
-function maybeFlyChipsToWinners(){
-  if(!view)return;
-  var was=lastPhaseSeen; lastPhaseSeen=view.phase;
-  if(view.phase!=="ended"||!view.winners||!view.winners.length){
-    if(view.phase!=="ended")prevWinFlyKey="";
-    return;
-  }
-  var key=view.handId+":"+view.winners.map(function(w){return w.id+"="+w.amount}).join(",");
-  if(key===prevWinFlyKey)return;
-  prevWinFlyKey=key;
-  if(was===null||was==="ended")return; /* joined after the hand: no replay */
-  playChipSound(view.winners.reduce(function(a,w){return a+w.amount},0),true);
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+/* Winner celebration, driven by the broadcast state so host, guests,
+   spectators and solo all see it together: a big gold WIN pops in on
+   the felt in front of every winner's seat (showdown or everyone else
+   folded; split pots get one each) with a fanfare and a spoken
+   "Winner!", the cards and chips stay put for the ~3.5s hold, and
+   only then do the pot chips fly to the winners. Joining or restoring
+   mid-hold shows the banner silently; joining after it does not
+   replay anything. Follows the 🔔 toggle; reduced motion gets a
+   static banner. */
+var winCelebKey="",winCollectTimer=null,winHoldLocalUntil=0,winCollectedHandId=null;
+function winHoldRemainingMs(){
+  if(!view||view.phase!=="ended")return 0;
+  if(view.handId===winCollectedHandId)return 0; /* collection already ran */
+  var until=Math.max(view.winHoldUntil||0,winHoldLocalUntil||0);
+  return Math.max(0,until-Date.now());
+}
+function clearWinCelebration(){
+  clearTimeout(winCollectTimer);winCollectTimer=null;winHoldLocalUntil=0;
+  var layer=$("winLayer");if(layer)layer.innerHTML="";
+}
+function showWinBanners(winners){
+  var layer=$("winLayer");
+  if(!layer)return;
+  layer.innerHTML="";
+  var me=myViewPlayer(),mySeat=me?me.seat:0;
+  var list=winners.filter(function(w){return w.amount>0});
+  if(!list.length)list=winners;
+  list.forEach(function(w){
+    var pl=view.players.find(function(x){return x.id===w.id});
+    if(!pl)return;
+    var slot=(pl.seat-mySeat+MAX_PLAYERS)%MAX_PLAYERS;
+    var pos=SEAT_POS[slot];
+    /* in front of the seat: pulled from the seat toward table centre */
+    var x=pos[0]+(50-pos[0])*0.34, y=pos[1]+(46-pos[1])*0.34;
+    var el=document.createElement("div");
+    el.className="win-banner";
+    el.style.left=x+"%";el.style.top=y+"%";
+    var word=document.createElement("span");
+    word.className="win-word";word.textContent="WIN";
+    el.appendChild(word);
+    if(w.amount>0){
+      var amt=document.createElement("span");
+      amt.className="win-amt";amt.textContent="+"+fmt(w.amount);
+      el.appendChild(amt);
+    }
+    layer.appendChild(el);
+  });
+}
+/* Victory fanfare: brass-style C-E-G-C arpeggio with a sparkle run and
+   a soft cheer swell, all WebAudio. Follows the 🔔 toggle; the winner
+   also gets a short vibration on their own phone. */
+function playWinSound(){
+  if(!alertsOn)return;
+  try{
+    if(view&&view.winners&&navigator.vibrate&&
+       view.winners.some(function(w){return w.id===myPlayerId}))
+      navigator.vibrate([70,40,70,40,160]);
+  }catch(e){}
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx)return;
+    if(ctx.state==="suspended")ctx.resume();
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+    var filter=ctx.createBiquadFilter();
+    filter.type="lowpass";filter.frequency.value=2600;filter.Q.value=0.6;
+    filter.connect(bus);
+    [[523.25,0,0.17],[659.25,0.13,0.17],[783.99,0.26,0.17],
+     [1046.5,0.39,0.66]].forEach(function(n){
+      [1,0.5].forEach(function(mult,hi){
+        var osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.type=hi?"triangle":"sawtooth";
+        osc.frequency.value=n[0]*mult;
+        var t=t0+n[1],dur=n[2],peak=hi?0.05:0.085;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(peak,t+0.025);
+        g.gain.setValueAtTime(peak,t+Math.max(0.03,dur-0.08));
+        g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.14);
+        osc.connect(g);g.connect(filter);
+        osc.start(t);osc.stop(t+dur+0.22);
+      });
+    });
+    [1567.98,2093,2637.02,3135.96].forEach(function(f,i){
+      var t=t0+0.42+i*0.09;
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="sine";osc.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.045,t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      osc.connect(g);g.connect(bus);
+      osc.start(t);osc.stop(t+0.62);
+    });
+    /* soft cheer swell under the fanfare */
+    var src=ctx.createBufferSource();src.buffer=tableNoiseBuf(ctx);
+    var nf=ctx.createBiquadFilter();
+    nf.type="bandpass";nf.frequency.value=900;nf.Q.value=0.5;
+    var ng=ctx.createGain();
+    ng.gain.setValueAtTime(0.0001,t0);
+    ng.gain.exponentialRampToValueAtTime(0.028,t0+0.35);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t0+1.35);
+    src.connect(nf);nf.connect(ng);ng.connect(bus);
+    src.start(t0);src.stop(t0+1.45);
+  }catch(e){}
+}
+/* Spoken "Winner!" shortly after the fanfare starts, so a just-spoken
+   "Fold" is not cut off mid-word. Same gates as action announcements. */
+function speakWinnerSoon(handId){
+  setTimeout(function(){
+    if(!alertsOn||!speechUnlocked||!window.speechSynthesis)return;
+    if(!view||view.phase!=="ended"||view.handId!==handId)return;
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance("Winner!");
+      u.lang="en-US";u.rate=1;u.pitch=1.05;u.volume=0.95;
+      if(speechVoice)u.voice=speechVoice;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  },850);
+}
+/* Pot collection: chips fly from the centre to each winner with the
+   big chip-clatter, played only after the WIN hold. */
+function flyChipsToWinners(winners){
+  playChipSound(winners.reduce(function(a,w){return a+w.amount},0),true);
+  if(reducedMotion())return;
   var table=$("table"),layer=$("throws");
   if(!table||!layer||!layer.animate&&!document.body.animate)return;
   var tr=table.getBoundingClientRect();
   if(!tr.width)return;
-  view.winners.forEach(function(w,wi){
+  winners.forEach(function(w,wi){
     var seatEl=null;
     document.querySelectorAll(".seat").forEach(function(el){
       if(el.dataset.playerId===w.id)seatEl=el;
@@ -7225,11 +7497,51 @@ function maybeFlyChipsToWinners(){
       var anim=el.animate([
         {transform:"translate(-50%,-50%) scale(1.05)",opacity:1},
         {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(.78)",opacity:.92}
-      ],{duration:880,delay:280+wi*160+k*120,easing:"cubic-bezier(.25,.7,.3,1)",fill:"forwards"});
+      ],{duration:880,delay:wi*160+k*120,easing:"cubic-bezier(.25,.7,.3,1)",fill:"forwards"});
       anim.onfinish=(function(node){return function(){node.remove()}})(el);
       setTimeout((function(node){return function(){node.remove()}})(el),2400);
     }
   });
+}
+function maybeWinCelebration(){
+  if(!view)return;
+  var was=lastPhaseSeen;lastPhaseSeen=view.phase;
+  if(view.phase!=="ended"||!view.winners||!view.winners.length){
+    if(view.phase!=="ended"){
+      prevWinFlyKey="";winCelebKey="";winCollectedHandId=null;
+      clearWinCelebration();
+    }
+    return;
+  }
+  var key=view.handId+":"+view.winners.map(function(w){
+    return w.id+"="+w.amount}).join(",");
+  if(key===winCelebKey)return;
+  winCelebKey=key;prevWinFlyKey=key;winCollectedHandId=null;
+  var now=Date.now();
+  var live=!(was===null||was==="ended");
+  var holdMs=(view.winHoldUntil||0)-now;
+  if(!live&&holdMs<=0)return; /* joined after the hold: no replay */
+  if(live&&holdMs<=0)holdMs=WIN_HOLD_MS; /* older host: hold locally */
+  holdMs=Math.max(live?600:0,Math.min(holdMs,WIN_HOLD_MS+1500));
+  winHoldLocalUntil=now+holdMs;
+  showWinBanners(view.winners);
+  if(live){playWinSound();speakWinnerSoon(view.handId)}
+  var handId=view.handId,winners=view.winners.slice();
+  clearTimeout(winCollectTimer);
+  winCollectTimer=setTimeout(function(){
+    winCollectTimer=null;winHoldLocalUntil=0;winCollectedHandId=handId;
+    if(!view||view.phase!=="ended"||view.handId!==handId){
+      clearWinCelebration();return;
+    }
+    if(live)flyChipsToWinners(winners);
+    var layer=$("winLayer");
+    if(layer)layer.querySelectorAll(".win-banner").forEach(function(el){
+      el.classList.add("leaving")});
+    setTimeout(function(){
+      var l=$("winLayer");if(l)l.innerHTML="";
+    },620);
+    render(); /* held pot / bet stacks clear as collection starts */
+  },holdMs);
 }
 function myViewPlayer(){
   if(!view)return null;
@@ -7242,6 +7554,7 @@ function autoDealLine(){
   if(!view||view.phase!=="ended"||roomEnded)return"";
   var ad=view.autoDeal||{};
   if(ad.paused)return"\n⏸ 自動發牌已暫停"+(role==="host"?"（按「繼續自動發牌」或「立即開始下一局」）":"，等待房主繼續");
+  if(winHoldRemainingMs()>0)return"\n🏆 WIN！停留一下看清贏家與金額…";
   if(ad.deadline){
     var secs=Math.max(0,Math.ceil((ad.deadline-Date.now())/1000));
     return"\n⏳ 下一局 "+secs+" 秒後自動開始";
@@ -7256,6 +7569,7 @@ function endedTurnMsg(){
   else if(me&&me.chips===0)parts.push("你已輸光，按 Rebuy 補一組才能參加下一局");
   var ad=view.autoDeal||{};
   if(ad.paused)parts.push(role==="host"?"自動發牌已暫停":"等待房主繼續自動發牌");
+  else if(winHoldRemainingMs()>0)parts.push("🏆 WIN 演出停留中，可亮牌、聊天、丟表情或看兔子洞");
   else if(ad.deadline){
     var secs=Math.max(0,Math.ceil((ad.deadline-Date.now())/1000));
     parts.push("下一局 "+secs+" 秒後自動開始"+(role==="host"?"，可按「立即開始下一局」":""));
@@ -7294,8 +7608,10 @@ function render(){
     (view.players.length<6&&vst.maxPlayers>=6?"（建議 6–9 人）":"");
   $("blindsPill").textContent="盲注 "+fmt(vst.sb)+" / "+fmt(vst.bb)+
     (vst.anteOn?"　·　ante "+fmt(vst.ante):"")+(vst.straddleOn?"　·　straddle":"");
-  $("potText").innerHTML='<span class="pot-label">底池</span>'+chipStackHtml(view.pot,4)+
-    '<span class="pot-amt">'+fmt(view.pot)+'</span>'+
+  var heldPot=(view.phase==="ended"&&winHoldRemainingMs()>0&&view.finalPot>0)
+    ?view.finalPot:view.pot;
+  $("potText").innerHTML='<span class="pot-label">底池</span>'+chipStackHtml(heldPot,4)+
+    '<span class="pot-amt">'+fmt(heldPot)+'</span>'+
     "";
   /* run-it-twice: second board under the first, both labelled */
   var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
@@ -7346,24 +7662,28 @@ function render(){
       var slot=slots[i];
       /* never restart an animation for a card that already has a slot:
          a stray re-render must not replay the flip/squeeze */
-      if(fresh&&c&&!(slot&&slot.key===key&&slot.handId===view.handId)&&
-         !reducedMotion()&&
-         !(winKeys[key]&&view.phase==="ended")){
+      if(fresh&&c&&!(slot&&slot.key===key&&slot.handId===view.handId)){
         var squeezeEligible=i===4&&view.phase!=="ended"&&
           (view.runningOut||view.toActId===null);
-        if(squeezeEligible){
+        if(squeezeEligible&&!reducedMotion()){
           slot={key:key,kind:"squeeze",start:now,dur:SQUEEZE_MS,handId:view.handId};
           playSqueezeSound();
           clearTimeout(squeezeRenderTimer);
           squeezeRenderTimer=setTimeout(function(){if(view)render()},
             SQUEEZE_MS+40);
+          slots[i]=slot;
         }else{
+          /* the flip sound plays even when the animation itself is
+             suppressed (reduced motion, or a winning card first seen
+             at settlement): the card still turned face-up */
           var stagger=freshIdx*(view.runningOut?260:170);
-          slot={key:key,kind:"flip",start:now+stagger,
-            dur:view.runningOut?680:520,handId:view.handId};
           playCardFlipSound(stagger);
+          if(!reducedMotion()&&!(winKeys[key]&&view.phase==="ended")){
+            slot={key:key,kind:"flip",start:now+stagger,
+              dur:view.runningOut?680:520,handId:view.handId};
+            slots[i]=slot;
+          }
         }
-        slots[i]=slot;
       }
       if(c&&slot&&slot.key===key&&slot.handId===view.handId&&
          now<slot.start+slot.dur){
@@ -7404,11 +7724,13 @@ function render(){
     var prevRabbit=animPrev.rabbit;
     var rabbitSig=view.handId+"|"+rabbitCards.map(cardKey).join(",");
     if(boardSig.rabbit!==rabbitSig){boardSig.rabbit=rabbitSig;
+    var rabbitFreshIdx=0;
     $("rabbitCards").innerHTML=rabbitCards.map(function(c,ri){
       var fresh=prevRabbit[ri]!==cardKey(c);
-      if(fresh&&!reducedMotion()){
-        playCardFlipSound(ri*170);
-        return flipCardHtml(c,"rabbit",ri*170,false);
+      if(fresh){
+        var rStagger=rabbitFreshIdx++*170;
+        playCardFlipSound(rStagger);
+        if(!reducedMotion())return flipCardHtml(c,"rabbit",rStagger,false);
       }
       return cardHtml(c,"rabbit");
     }).join("");}
@@ -7528,6 +7850,8 @@ function render(){
         '<span class="turn-timer-sec">'+secs0+' 秒</span></div>';
     }
     var isWinner=view.winners.some(function(w){return w.id===p.id});
+    var betAmt=p.bet>0?p.bet:((view.phase==="ended"&&winHoldRemainingMs()>0&&
+      view.finalBets)?(view.finalBets[p.id]||0):0);
     var vm=voiceMember(p.id);
     var vSpeaking=!!(vm&&voiceSpeaking[p.id]&&!vm.muted);
     seatsHtml+='<div class="seat slot-'+slot+(equityIds[p.id]?" runout":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.sittingOut?" sitout":"")+(vSpeaking?" voice-speaking":"")+
@@ -7542,8 +7866,8 @@ function render(){
         (vm.muted?"🔇":"🎤")+"</span>":"")+'</div>'+
       '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
       handName+equityHtml+timerHtml+'<div class="badges-row">'+badges+'</div></div>'+
-      (p.bet>0?'<div class="bet-stack" aria-label="下注 '+fmt(p.bet)+'">'+chipStackHtml(p.bet,2)+
-        '<span class="bet-amt">'+fmt(p.bet)+'</span></div>':"")+
+      (betAmt>0?'<div class="bet-stack" aria-label="下注 '+fmt(betAmt)+'">'+chipStackHtml(betAmt,2)+
+        '<span class="bet-amt">'+fmt(betAmt)+'</span></div>':"")+
       '</div>';
   }
   $("seats").innerHTML=seatsHtml;
@@ -7835,11 +8159,13 @@ function render(){
   }).join("");
   renderRecords(vst);
   $("log").innerHTML=view.log.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
+  maybePlayDealSound();
+  maybePlayRevealSounds();
   maybePlayBetChips();
   maybePlayFoldSound();
   maybeSpeakAction();
   maybeCelebrateBonus();
-  maybeFlyChipsToWinners();
+  maybeWinCelebration();
   setMusicMode(view.runningOut?"tension":"normal",
     view.runningOut
       ?(view.phase==="river"?(squeezing?4:3)
