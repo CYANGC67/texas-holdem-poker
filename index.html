@@ -3979,6 +3979,35 @@ body.perf-mode .badge.king-challenge{box-shadow:none}
 }
 body.perf-mode .seat.defending .box,body.perf-mode .eye-duel .avatar,
 body.perf-mode .eye-duel .ed-vs{animation:none}
+/* ---------- v63: table thermometer moved outside the left edge of
+   the table as a vertical strip, so it never covers the board or
+   seats. The table reserves the left margin the strip sits in. --- */
+.table{margin-left:56px}
+.table-temp{position:absolute;left:-54px;top:50%;transform:translateY(-50%);
+  z-index:6;flex-direction:column;gap:6px;margin:0;width:44px;
+  padding:10px 4px;border-radius:14px;background:rgba(6,14,9,.78);
+  border:1px solid rgba(255,217,104,.38);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.table-temp .tt-label{font-size:1rem;line-height:1}
+.table-temp .tt-track{width:11px;height:168px;display:flex;align-items:flex-end}
+.table-temp .tt-fill{width:100%;height:18%;
+  background:linear-gradient(0deg,#57b7ff,#ffd968,#ff8c42,#ff4d4d);
+  background-size:100% 168px;transition:height .7s cubic-bezier(.22,.8,.3,1)}
+.table-temp .tt-val{text-align:center;line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.table-temp .tt-val small{display:block;font-size:.68rem;font-weight:800;
+  color:#ffe9a8}
+@media(max-width:900px){
+  .table{margin-left:44px}
+  .table-temp{left:-42px;width:36px;padding:8px 2px;gap:5px}
+  .table-temp .tt-track{height:128px}
+  .table-temp .tt-fill{background-size:100% 128px}
+  .table-temp .tt-val small{font-size:.62rem}
+}
+@media(max-height:500px){
+  .table-temp .tt-track{height:96px}
+  .table-temp .tt-fill{background-size:100% 96px}
+}
+@media(prefers-reduced-motion:reduce){.table-temp .tt-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -4174,14 +4203,9 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.62</h2>
+<h2>最新更新 v2026.12.15.63</h2>
 <ul>
-<li>🐱 貓貓集點：每次歪爆集一隻貓，集滿 5 隻解鎖貓咪頭像框；大廳頭像框下方看得到集點進度（本機累計，含在資料備份裡）。</li>
-<li>💬 垃圾話排行榜：本場丟表情、快捷用語、語音快捷都計次，結算頒「垃圾話王」並列出排行（LINE 文字也含）。</li>
-<li>🌡️ 牌桌溫度：底池越大、下注越兇、All-in 越多溫度越高，公共牌下方溫度計即時顯示。</li>
-<li>👑 衛冕者光環：上一場錦標賽冠軍下一場座位帶金光光環與「衛冕者」標記，被淘汰或新冠軍產生後消失。</li>
-<li>🧲 磁鐵籌碼：贏家收池時籌碼像被磁鐵吸住一樣加速飛向贏家座位，到達時座位亮一圈金光。</li>
-<li>👀 眼神對決：All-in 跑馬時主要雙方頭像放大在牌桌上方對視，附即時勝率，不擋公共牌與 Outs。</li>
+<li>🌡️ 牌桌溫度計移到牌桌左邊外面，改成直立窄條，不再擋公共牌與牌桌內容；手機版同樣在左側，不擋座位與操作區。</li>
 </ul>
     </div>
   </section>
@@ -4256,8 +4280,8 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
               <div class="rabbit-cards" id="rabbitCards"></div>
             </div>
             <div class="phase" id="phaseText">等待玩家加入…</div>
-            <div class="table-temp hidden" id="tableTemp" aria-label="牌桌溫度"><span class="tt-label" aria-hidden="true">🌡️</span><span class="tt-track" aria-hidden="true"><span class="tt-fill" id="tableTempFill"></span></span><span class="tt-val" id="tableTempVal"></span></div>
           </div>
+          <div class="table-temp hidden" id="tableTemp" aria-label="牌桌溫度"><span class="tt-label" aria-hidden="true">🌡️</span><span class="tt-track" aria-hidden="true"><span class="tt-fill" id="tableTempFill"></span></span><span class="tt-val" id="tableTempVal"></span></div>
           <div class="eye-duel hidden" id="eyeDuel" aria-hidden="true"></div>
           <svg id="streakDuelLayer" class="streak-duel-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div id="seats"></div>
@@ -4775,7 +4799,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.62</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.63</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4791,7 +4815,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.62";
+var APP_VERSION="v2026.12.15.63";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -20030,11 +20054,15 @@ potAmtHtml(heldPot,view.handId);
     tempEl.classList.toggle("hot",tempInfo.level===3);
     tempEl.classList.toggle("blazing",tempInfo.level>=4);
     var tempFill=$("tableTempFill");
-    if(tempFill)tempFill.style.width=tempInfo.temp+"%";
+    if(tempFill){tempFill.style.width="100%";
+      tempFill.style.height=tempInfo.temp+"%";}
     var tempVal=$("tableTempVal");
     var tempText="牌桌溫度 "+tempInfo.temp+"° "+tempInfo.label;
-    if(tempVal&&tempVal.textContent!==tempText)
-      tempVal.textContent=tempText;
+    tempEl.setAttribute("aria-label",tempText);
+    tempEl.title=tempText;
+    if(tempVal&&tempVal.dataset.t!==tempText){
+      tempVal.dataset.t=tempText;
+      tempVal.innerHTML=tempInfo.temp+"°<small>"+tempInfo.label+"</small>";}
   }
   /* run-it-twice: second board under the first, both labelled */
   var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
