@@ -2457,6 +2457,77 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
 /* Luck index in the stats table (v41) */
 .luck-hot{color:#ffd76a;font-weight:900}
 .luck-cold{color:#9fc7e8;font-weight:900}
+/* Card-back designs (v42): personal preference, this device only.
+   The lobby preview swatches share the same design rules. */
+.cardback-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cardback-row .theme-label{font-weight:700;color:var(--muted);font-size:.9rem}
+.cardback-row button{display:inline-flex;align-items:center;gap:7px;min-height:48px;
+  padding:5px 12px 5px 7px;border-radius:12px;font-weight:800}
+.cardback-row button.selected{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.5)}
+.cb-preview{position:relative;display:inline-block;width:27px;aspect-ratio:5/7;
+  border-radius:5px;border:1px solid #e8dcc0;flex:0 0 auto;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,rgba(227,185,89,.32) 0%,rgba(227,185,89,0) 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0 2px,rgba(0,0,0,0) 2px 9px),
+    linear-gradient(155deg,#93222f 0%,#6d1622 52%,#4c0e18 100%)}
+.cb-preview::before{content:"♠";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:15px;
+  color:rgba(245,221,157,.9);text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.cb-preview::after{content:"";position:absolute;inset:2.5px;
+  border:1.5px solid rgba(245,221,157,.75);border-radius:4px;pointer-events:none}
+body[data-cardback="blue"] .card.back,body[data-cardback="blue"] .sq-back,
+.cb-preview[data-cb="blue"]{border-color:#cfe2f5;
+  background:radial-gradient(circle at 50% 50%,rgba(190,220,255,.35) 0%,rgba(190,220,255,0) 46%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 2px,rgba(0,0,0,0) 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.1) 0 2px,rgba(0,0,0,0) 2px 9px),
+    linear-gradient(155deg,#2f66b3 0%,#1a4480 52%,#0e2c55 100%)}
+body[data-cardback="blue"] .card.back::before,
+body[data-cardback="blue"] .sq-back::before,
+.cb-preview[data-cb="blue"]::before{color:rgba(220,238,255,.92)}
+body[data-cardback="blue"] .card.back::after,
+body[data-cardback="blue"] .sq-back::after,
+.cb-preview[data-cb="blue"]::after{border-color:rgba(190,220,255,.8)}
+body[data-cardback="blackgold"] .card.back,
+body[data-cardback="blackgold"] .sq-back,
+.cb-preview[data-cb="blackgold"]{border-color:#c99a35;
+  background:radial-gradient(circle at 50% 50%,rgba(227,185,89,.42) 0%,rgba(227,185,89,0) 48%),
+    repeating-linear-gradient(45deg,rgba(227,185,89,.14) 0 2px,rgba(0,0,0,0) 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(227,185,89,.14) 0 2px,rgba(0,0,0,0) 2px 9px),
+    linear-gradient(155deg,#333338 0%,#17171b 55%,#060607 100%)}
+body[data-cardback="blackgold"] .card.back::before,
+body[data-cardback="blackgold"] .sq-back::before,
+.cb-preview[data-cb="blackgold"]::before{color:#f0cd72}
+body[data-cardback="blackgold"] .card.back::after,
+body[data-cardback="blackgold"] .sq-back::after,
+.cb-preview[data-cb="blackgold"]::after{border-color:rgba(227,185,89,.9)}
+body[data-cardback="cat"] .card.back,body[data-cardback="cat"] .sq-back,
+.cb-preview[data-cb="cat"]{border-color:#f3d9e2;
+  background:radial-gradient(circle at 22% 24%,rgba(255,255,255,.28) 0 7%,rgba(255,255,255,0) 8%),
+    radial-gradient(circle at 78% 70%,rgba(255,255,255,.24) 0 7%,rgba(255,255,255,0) 8%),
+    radial-gradient(circle at 50% 50%,rgba(255,214,232,.4) 0%,rgba(255,214,232,0) 52%),
+    linear-gradient(155deg,#a34a72 0%,#74304f 55%,#4c1e35 100%)}
+body[data-cardback="cat"] .card.back::before,
+body[data-cardback="cat"] .sq-back::before,
+.cb-preview[data-cb="cat"]::before{content:"🐱";font-size:1.45em;text-shadow:none}
+.cb-preview[data-cb="cat"]::before{font-size:16px}
+body[data-cardback="cat"] .card.back::after,
+body[data-cardback="cat"] .sq-back::after,
+.cb-preview[data-cb="cat"]::after{border-color:rgba(255,214,232,.85)}
+/* Opponent notes (v42): private, this browser only */
+.note-ico{flex:0 0 auto;font-size:.82em;line-height:1}
+.note-tags-line{color:#f0cd72;font-weight:800}
+.note-tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.note-tag-row button{min-height:44px;padding:5px 14px;border-radius:999px;font-weight:900}
+.note-tag-row button.selected{border-color:var(--gold);
+  background:rgba(227,185,89,.22);box-shadow:0 0 0 2px rgba(227,185,89,.5)}
+#noteText{width:100%;min-height:96px;border-radius:12px;border:1px solid var(--line);
+  background:#0f1a15;color:var(--text);padding:11px 12px;font:inherit;
+  font-size:.95rem;line-height:1.6;resize:vertical}
+/* Session biggest pot (v42) */
+.biggest-pot-line{margin:10px 0 2px;padding:9px 13px;border-radius:12px;
+  font-weight:900;color:#ffe9a8;background:rgba(74,56,18,.45);
+  border:1.5px solid rgba(227,185,89,.65)}
 </style>
 </head>
 <body>
@@ -2478,6 +2549,13 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <button type="button" data-theme-pick="green">🟢 綠絨布</button>
       <button type="button" data-theme-pick="blue">🔵 藍絨布</button>
       <button type="button" data-theme-pick="red">🔴 紅絨布</button>
+    </div>
+    <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
+      <span class="theme-label">🎴 牌背</span>
+      <button type="button" data-cardback-pick="red"><span class="cb-preview" data-cb="red" aria-hidden="true"></span>經典紅</button>
+      <button type="button" data-cardback-pick="blue"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span>藍</button>
+      <button type="button" data-cardback-pick="blackgold"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span>黑金</button>
+      <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪🐱</button>
     </div>
     <div id="gameModeBlock">
       <div class="game-mode-label">選擇玩法</div>
@@ -2588,6 +2666,9 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
         <div>
           <label class="check-label" for="setStraddleOn" id="setStraddleLabel"><input type="checkbox" id="setStraddleOn">開啟 straddle（UTG 可下 2 倍大盲，4 人以上）</label>
         </div>
+        <div>
+          <label class="check-label" for="setSevenTwoOn" id="setSevenTwoLabel"><input type="checkbox" id="setSevenTwoOn">開啟 7-2 獎勵（現金桌：用 7-2 贏底池並亮牌，本局其他有發牌者每人付 1 大盲；預設關）</label>
+        </div>
       </div>
       <div class="settings-err" id="settingsErr" aria-live="polite"></div>
       <p class="note" id="settingsNote" style="margin-top:4px">設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle。</p>
@@ -2610,14 +2691,13 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.41</h2>
+<h2>最新更新 v2026.12.15.42</h2>
 <ul>
-<li>💩 頭像新增大便：大廳頭像多了一個 💩 可選，座位、聊天、結算全桌都看得到；電腦玩家也會隨機用到。</li>
-<li>⏱ 行動倒數可調：房主建立房間（或單機）時可在設定選行動倒數 15／30／60 秒（預設 30 秒不變），並寫進邀請連結，朋友點進來就看得到。</li>
-<li>⚡ 發牌／跑馬速度：設定可選正常／快速（預設正常），快速時 All-in 跑馬每街停頓、電腦思考與自動發下一局都變快，一樣寫進邀請連結。</li>
-<li>🍀 幸運值統計：紀錄每位真人玩家 All-in 時的預期勝率與實際結果，紀錄／統計裡顯示幸運指數（運氣爆棚／正常／被歪爆），結算 LINE 文字會帶一句本場最幸運與最衰的人。</li>
-<li>🤖 電腦垃圾話：電腦玩家偶爾在關鍵時刻冒聊天氣泡——All-in「來啊！」、贏大底池「謝謝老闆」、被歪爆「那不可能！」，低頻率不洗版。</li>
-<li>🎉 贏家慶祝表情：贏下底池後可在 WIN 演出期間點一個慶祝表情（🎉🔥😎💩🐱），全桌在你的座位旁看到放大動畫；不點就照常進下一局。</li>
+<li>🃏 7-2 獎勵（房主可選，預設關）：現金桌開啟後，用 7-2（任意花色）贏下底池並亮牌，本局其他有發牌的玩家每人額外付你 1 個大盲（籌碼不足付到 0 為止），聊天室會公布；寫進邀請連結，錦標賽不適用。</li>
+<li>🎴 牌背花色選擇：大廳可選經典紅／藍／黑金／貓咪🐱 四種牌背，存在這台裝置，只影響你自己看到的牌背。</li>
+<li>📝 對手筆記：點玩家座位或名單旁的「📝 筆記」可寫私人筆記與標籤（很鬆、愛詐唬…），只存你的瀏覽器、別人看不到；下次遇到同名玩家，座位旁會出現 📝 提醒你。</li>
+<li>💰 本場最大底池：紀錄／統計與結算會顯示本場最大底池的金額、贏家與第幾局，LINE 結算文字也會帶一句。</li>
+<li>🎭 詐唬大師成就：用爛牌讓全桌棄牌贏下底池，再主動亮牌給大家看，就解鎖「🎭 詐唬大師」徽章，結算會顯示、解鎖當下跳提示。</li>
 </ul>
     </div>
   </section>
@@ -2800,6 +2880,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <div class="settle-meta" id="settleMeta"></div>
       <div class="settle-warn hidden" id="settleWarn"></div>
  <div class="settle-mvp hidden" id="settleMvp"></div>
+ <div class="biggest-pot-line hidden" id="settleBiggestPot"></div>
       <h3 id="settleHumansTitle">每位真人玩家</h3>
       <div id="settleHumans"></div>
       <div id="settleBots"></div>
@@ -2996,9 +3077,23 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <div id="rankList"></div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="modal">
+      <h2 id="noteTitle">📝 對手筆記</h2>
+      <div class="settle-meta" id="noteSub">只存在你的瀏覽器，別人看不到；下次遇到同名玩家會自動顯示。</div>
+      <div class="note-tag-row" id="noteTagRow" role="group" aria-label="快捷標籤"></div>
+      <label for="noteText">筆記內容</label>
+      <textarea id="noteText" maxlength="300" placeholder="例如：河牌很愛詐唬、只用強牌加注、輸錢會上頭…" aria-label="筆記內容"></textarea>
+      <div class="settle-actions">
+        <button id="noteSaveBtn" class="primary">儲存筆記</button>
+        <button id="noteDeleteBtn" class="danger hidden">刪除筆記</button>
+        <button id="noteCloseBtn">取消</button>
+      </div>
+    </div>
+  </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.41</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.42</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3016,7 +3111,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
-var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
+var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
 /* Tournament blind-level speed (v38): host picks 3/5/7/10 minutes,
    default stays the original 7. Anything else falls back to 7. */
 var LEVEL_MINUTES_CHOICES=[3,5,7,10];
@@ -3071,7 +3166,8 @@ function sanitizeSettings(raw){
   var st={gameMode:o.gameMode==="tournament"?"tournament":"cash",
     startChips:num(o.startChips,d.startChips),sb:num(o.sb,d.sb),bb:num(o.bb,d.bb),
     maxPlayers:num(o.maxPlayers,d.maxPlayers),anteOn:!!o.anteOn,ante:num(o.ante,d.ante),
-    straddleOn:!!o.straddleOn,levelMinutes:sanitizeLevelMinutes(o.levelMinutes),
+    straddleOn:!!o.straddleOn,sevenTwoOn:!!o.sevenTwoOn,
+    levelMinutes:sanitizeLevelMinutes(o.levelMinutes),
     actionSeconds:sanitizeActionSeconds(o.actionSeconds),pace:sanitizePace(o.pace)};
   if(st.sb<1)st.sb=d.sb;
   if(st.bb<=st.sb)st.bb=st.sb*2;
@@ -3080,8 +3176,8 @@ function sanitizeSettings(raw){
   if(st.ante<1)st.ante=st.sb;
   if(st.ante>st.bb*5)st.ante=st.bb*5;
   /* Tournament is a clean freezeout: cash-table chip extras (ante,
-     straddle, rebuy, straight-flush dividend) do not apply. */
-  if(st.gameMode==="tournament"){st.anteOn=false;st.straddleOn=false}
+     straddle, rebuy, straight-flush dividend, 7-2 bonus) do not apply. */
+  if(st.gameMode==="tournament"){st.anteOn=false;st.straddleOn=false;st.sevenTwoOn=false}
   return st;
 }
 function settingsError(st){
@@ -3102,12 +3198,13 @@ function settingsText(st){
     return "🏆 錦標賽　·　起始籌碼 "+fmt(st.startChips)+
       "　·　起始盲注 "+fmt(st.sb)+" / "+fmt(st.bb)+
       "　·　每 "+st.levelMinutes+" 分鐘升一級盲注　·　最多 "+st.maxPlayers+" 人"+
-      "　·　不可 Rebuy（輸光淘汰）　·　無 ante／straddle／同花順分紅"+paceText;
+      "　·　不可 Rebuy（輸光淘汰）　·　無 ante／straddle／同花順分紅／7-2 獎勵"+paceText;
   }
   return "💵 現金桌　·　起始籌碼 "+fmt(st.startChips)+"　·　盲注 "+fmt(st.sb)+" / "+fmt(st.bb)+
     "　·　最多 "+st.maxPlayers+" 人"+
     (st.anteOn?"　·　ante "+fmt(st.ante)+"（每局每人）":"　·　無 ante")+
     (st.straddleOn?"　·　可 straddle（UTG 2 倍大盲）":"　·　無 straddle")+
+    (st.sevenTwoOn?"　·　🃏 7-2 獎勵開（用 7-2 贏＋亮牌，本局其他有發牌者每人付 1 大盲）":"")+
     "　·　Rebuy 一組 "+fmt(st.startChips)+paceText;
 }
 /* Tournament blind ladder. Level 1 is exactly the host's starting
@@ -3156,6 +3253,13 @@ function fmt(n){return Number(n||0).toLocaleString("zh-Hant")}
 function rankLabel(r){return RANKS[r]||String(r)}
 var SUIT_ZH=["黑桃","紅心","方塊","梅花"];
 function cardKey(c){return c.r+"-"+c.s}
+/* 7-2 hole cards, any suits (v42 bonus hand). */
+function isSevenTwo(cards){
+  if(!cards||cards.length!==2)return false;
+  var a=cards[0],b=cards[1];
+  if(!a||!b)return false;
+  return (a.r===7&&b.r===2)||(a.r===2&&b.r===7);
+}
 /* Card face (v19): rank in the top-left and bottom-right (inverted)
    corners, one modest suit in the centre, no corner suits. J/Q/K show
    the suit (not a big letter) in the centre frame under a small crown;
@@ -3401,6 +3505,67 @@ function renderAvatarRow(){
       '>'+a+'</button>';
   }).join("");
 }
+/* Card-back design (v42): personal preference on this device only;
+   it recolours every card back on MY screen and is never broadcast. */
+var CARD_BACK_CHOICES=["red","blue","blackgold","cat"];
+var myCardBack="red";
+try{
+  var savedCardBack=localStorage.getItem("poker_card_back");
+  if(CARD_BACK_CHOICES.indexOf(savedCardBack)>=0)myCardBack=savedCardBack;
+}catch(e){}
+function applyCardBack(v){
+  myCardBack=CARD_BACK_CHOICES.indexOf(v)>=0?v:"red";
+  if(document.body)document.body.dataset.cardback=myCardBack;
+  document.querySelectorAll("[data-cardback-pick]").forEach(function(b){
+    var on=b.dataset.cardbackPick===myCardBack;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  try{localStorage.setItem("poker_card_back",myCardBack)}catch(e){}
+}
+/* Opponent notes (v42): private notes + quick tags keyed by player
+   name, stored only in this browser. Nothing here is ever sent to
+   the host or other players; the seat 📝 icon is a local reminder. */
+var NOTE_TAGS=["很鬆","很緊","愛詐唬","愛跟注","愛加注","只打強牌","慢打高手","情緒化"];
+var NOTE_STORE_KEY="poker_notes_v1";
+function sanitizeNotes(raw){
+  var out={};
+  if(!raw||typeof raw!=="object")return out;
+  Object.keys(raw).slice(0,200).forEach(function(name){
+    var key=String(name).slice(0,40);
+    var v=raw[name];
+    if(!key||!v||typeof v!=="object")return;
+    var tags=Array.isArray(v.tags)
+      ?v.tags.filter(function(t){return NOTE_TAGS.indexOf(t)>=0}):[];
+    tags=[...new Set(tags)];
+    var text=typeof v.text==="string"?v.text.slice(0,300):"";
+    if(tags.length||text.trim())out[key]={tags:tags,text:text};
+  });
+  return out;
+}
+var playerNotes={};
+try{playerNotes=sanitizeNotes(JSON.parse(
+  localStorage.getItem(NOTE_STORE_KEY)||"null"))}catch(e){}
+function noteFor(name){return playerNotes[name]||null}
+function hasNote(name){
+  var n=noteFor(name);
+  return !!(n&&(n.tags.length||(n.text&&n.text.trim())));
+}
+function persistNotes(){
+  try{localStorage.setItem(NOTE_STORE_KEY,JSON.stringify(playerNotes))}catch(e){}
+}
+function savePlayerNote(name,tags,text){
+  name=String(name||"").slice(0,40);
+  if(!name)return null;
+  var clean=sanitizeNotes((function(){var o={};o[name]={tags:tags,text:text};return o})());
+  if(clean[name])playerNotes[name]=clean[name];
+  else delete playerNotes[name];
+  persistNotes();
+  return playerNotes[name]||null;
+}
+function deletePlayerNote(name){
+  if(playerNotes[name]){delete playerNotes[name];persistNotes()}
+}
 var prevToActId=null, prevRitAlertKey="", audioCtx=null;
 /* disconnect-recovery client state */
 var guestSession=null;   /* {code,name,mode,token,attempt,everConnected,stopped,timer,attemptSeq} */
@@ -3433,7 +3598,8 @@ function inviteUrl(){
     st.straddleOn?1:0,isTournamentSettings(st)?1:0,
     sanitizeLevelMinutes(st.levelMinutes),
     sanitizeActionSeconds(st.actionSeconds),
-    sanitizePace(st.pace)==="fast"?1:0].join(".");
+    sanitizePace(st.pace)==="fast"?1:0,
+    st.sevenTwoOn?1:0].join(".");
   return base+"?room="+code+"&mode="+(isTournamentSettings(st)?"tournament":"cash")+
     "&s="+packed+"#room="+code;
 }
@@ -3652,7 +3818,7 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     var key=(e.isBot?"bot:":"human:")+e.id;
     if(!merged[key]){
       merged[key]={id:String(e.id),name:String(e.name||"玩家"),isBot:!!e.isBot,
-        avatar:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,
+        avatar:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,
           luckHands:0,luckExpected:0,luckActual:0},
         chips:0,rawChips:0,refund:0,buyIn:0,rebuys:0,departed:false,stints:0};
       list.push(merged[key]);
@@ -3664,7 +3830,7 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     if(e.name)m.name=String(e.name);
     if(validAvatar(e.avatar))m.avatar=validAvatar(e.avatar);
     if(e.stats&&typeof e.stats==="object"){
-      ["wins","sf","cat","voteHits"].forEach(function(k){
+      ["wins","sf","cat","bluffs","voteHits"].forEach(function(k){
         m.stats[k]+=Math.max(0,Math.floor(Number(e.stats[k])||0))});
       ["bestStreak","biggestPot"].forEach(function(k){
         m.stats[k]=Math.max(m.stats[k],
@@ -3711,6 +3877,8 @@ function achievementKeys(stats,startChips){
     out.push({key:"sf",label:"🌈 同花順"+(st.sf>1?"×"+st.sf:""),toast:"同花順"});
   if((st.cat||0)>=1)
     out.push({key:"cat",label:"🐱 歪爆王"+(st.cat>1?"×"+st.cat:""),toast:"歪爆王"});
+  if((st.bluffs||0)>=1)
+    out.push({key:"bluff",label:"🎭 詐唬大師"+(st.bluffs>1?"×"+st.bluffs:""),toast:"🎭 詐唬大師"});
   if((st.biggestPot||0)>=(startChips||1500)*2)
     out.push({key:"bigPot",label:"💰 大底池 "+fmt(st.biggestPot),toast:"大底池"});
   if((st.voteHits||0)>=1)
@@ -3760,6 +3928,15 @@ function luckSummaryLine(entries){
   if(scored.length===1||best===worst)
     return "🍀 幸運值："+who(best);
   return "🍀 本場最幸運："+who(best)+"；最衰："+who(worst);
+}
+/* Session biggest pot (v42): host-tracked {amount,handId,winnerNames};
+   one LINE-ready sentence for stats / settlement. */
+function biggestPotLine(bp){
+  if(!bp||!(bp.amount>0))return null;
+  var names=(bp.winnerNames&&bp.winnerNames.length)
+    ?bp.winnerNames.join("、"):"贏家";
+  return "💰 本場最大底池："+fmt(bp.amount)+"（第 "+(bp.handId||"?")+
+    " 局，"+names+" 贏得）";
 }
 /* Chip leader crown: the unique-or-tied chip maximum wears 👑,
 except when everybody is tied (fresh table) or nobody has chips.
@@ -3982,6 +4159,8 @@ function buildTournamentSettlement(){
   });
   var luckLineT=luckSummaryLine(rows);
   if(luckLineT){lines.push("");lines.push(luckLineT)}
+  var bpLineT=biggestPotLine(view.biggestPot);
+  if(bpLineT){if(!luckLineT)lines.push("");lines.push(bpLineT)}
   if(t.finished&&t.champion){
     lines.push("");
     lines.push("🏆 冠軍："+t.champion.name);
@@ -4030,6 +4209,8 @@ if(!calc.humans.length)lines.push("（沒有真人玩家）");
   });
   var luckLine=luckSummaryLine(calc.humans);
   if(luckLine){lines.push("");lines.push(luckLine)}
+  var bpLine=biggestPotLine(view.biggestPot);
+  if(bpLine){if(!luckLine)lines.push("");lines.push(bpLine)}
   lines.push("");
   lines.push("【轉帳清單（最少 "+calc.transfers.length+" 次）】");
   if(!calc.transfers.length)lines.push("無需轉帳，大家剛好打平。");
@@ -4108,6 +4289,10 @@ return (m.avatar?m.avatar+" ":"")+m.name+"（淨贏 "+signedFmt(m.net)+"）";
 }).join("、");
 mvpBox.classList.remove("hidden");
 }else{mvpBox.textContent="";mvpBox.classList.add("hidden")}
+  var bpBox=$("settleBiggestPot");
+  var bpText=biggestPotLine(view.biggestPot);
+  if(bpText){bpBox.textContent=bpText;bpBox.classList.remove("hidden")}
+  else{bpBox.textContent="";bpBox.classList.add("hidden")}
 $("settleRematchBtn").classList.toggle("hidden",
 !(snap.tournament&&view.tournament&&view.tournament.finished&&role==="host"));
   var botsBox=$("settleBots");
@@ -4171,6 +4356,7 @@ function newHostState(settings){
     settings:st,blinds:{sb:st.sb,bb:st.bb},tournament:newTournamentState(st),
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
+    sevenTwo:null,biggestPot:null,
     winHoldUntil:null,finalPot:0,finalBets:{},catDance:null,
     announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
@@ -4239,6 +4425,7 @@ function publicState(){
     turnRemainingMs:H.turnDeadline?Math.max(0,H.turnDeadline-nowMs):null,
     turnDurationMs:H.turnDurationMs,
     handNames:H.handNames,winners:H.winners,resultText:H.resultText,bonus:H.bonus||null,
+    sevenTwo:H.sevenTwo||null,biggestPot:H.biggestPot||null,
     winHoldRemainingMs:H.winHoldUntil?Math.max(0,H.winHoldUntil-nowMs):null,
     finalPot:H.finalPot||0,finalBets:H.finalBets||{},
     catDance:H.catDance||null,
@@ -4310,7 +4497,7 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar){
     removePending:false,
     eliminated:false,place:null,entrant:false,handStartChips:0,
     inHand:false,bet:0,totalBet:0,lastAction:"",acted:false,canRaise:true,timeBankUsed:false,
-    stats:{hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0},
+    stats:{hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0},
     _vpipCounted:false,_pfrCounted:false};
   H.players.push(p); H.players.sort(function(a,b){return a.seat-b.seat});
   hLog(p.name+" 入座（起始籌碼 "+fmt(H.settings.startChips)+
@@ -4491,6 +4678,7 @@ H.sbId=null;H.bbId=null;H.utgId=null;H.straddleId=null;
 H.currentBet=0;H.toActId=null;H.turnDeadline=null;H.turnDurationMs=0;
 H.revealed={};H.handNames={};H.winners=[];H.resultText="";
 H.runningOut=false;H.rit=null;H.bonus=null;H.vote=null;H.catDance=null;
+H.sevenTwo=null;H.biggestPot=null;
 H.luckPending=null;H.celebrated={};
 H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
 H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;
@@ -4505,7 +4693,7 @@ p.lastAction="";p.acted=false;p.canRaise=true;p.timeBankUsed=false;
 p.sittingOut=false;p.sitOutPending=false;p.removePending=false;
 p.eliminated=false;p.place=null;p.entrant=false;
 p.handStartChips=p.chips;
-p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,
+p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,
 biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0};
 p._vpipCounted=false;p._pfrCounted=false;
 });
@@ -4729,7 +4917,7 @@ function hostStartHand(){
   showBanner("");
   if(!H.blinds)H.blinds={sb:st.sb,bb:st.bb};
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
-  H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.currentBet=0;H.minRaise=H.blinds.bb;
+  H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.sevenTwo=null;H.currentBet=0;H.minRaise=H.blinds.bb;
   H.winHoldUntil=null;H.finalPot=0;H.finalBets={};H.catDance=null;
   H.rit=null;H.utgId=null;H.straddleId=null;H.vote=null;
   if(!H.chipHistory||!H.chipHistory.length)
@@ -5279,6 +5467,7 @@ function recordLastHand(pot){
     winners:H.winners.map(function(w){var pl=hPlayer(w.id);
       return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount}}),
     bonus:H.bonus?JSON.parse(JSON.stringify(H.bonus)):null,
+    sevenTwo:H.sevenTwo?JSON.parse(JSON.stringify(H.sevenTwo)):null,
     actions:H.handActions.slice(),
     revealed:JSON.parse(JSON.stringify(H.revealed||{})),
     handNames:Object.assign({},H.handNames),
@@ -5301,6 +5490,14 @@ function recordLastHand(pot){
   H.players.forEach(function(pl){
     if(pl.inHand&&!winnerIds[pl.id])pl.stats.streak=0;
   });
+  /* Session biggest pot (v42): the largest pot settled this session,
+     with its winner(s) and hand number. Ties keep the earlier hand. */
+  if(pot>0&&H.winners.length&&(!H.biggestPot||pot>H.biggestPot.amount)){
+    H.biggestPot={amount:pot,handId:H.handId,
+      winnerIds:H.winners.map(function(w){return w.id}),
+      winnerNames:H.winners.map(function(w){
+        var pl=hPlayer(w.id);return pl?pl.name:"玩家"})};
+  }
 }
 function endUncontested(){
   var winner=activePlayers()[0];
@@ -5309,6 +5506,15 @@ function endUncontested(){
     H.resultText=winner.name+" 贏得底池 "+fmt(pot)+"（其他玩家棄牌，不需亮牌）";
     hLog(H.resultText);recordAction(H.resultText);}
   H.revealed={};H.handNames={};H.catDance=null; /* no showdown, no cats */
+  /* A bot who wins uncontested with 7-2 (bonus rule on) shows and
+     collects, same as a human who taps 亮牌 — otherwise humans would
+     never pay bots. Human winners choose for themselves. */
+  if(winner&&winner.isBot&&sevenTwoQualifies(winner)){
+    H.revealed[winner.id]=winner.hole.slice();
+    var stLines=collectSevenTwoBonus(winner);
+    if(stLines.length)
+      H.resultText=H.resultText+"\n"+stLines.join("\n");
+  }
   /* rabbit hunt: the hand ended early with board cards still to come */
   H.rabbitAvailable=H.board.length<5;
   H.rabbitCards=[];
@@ -5407,6 +5613,52 @@ function awardStraightFlushBonus(sfList){
     (others.length?"；其他有發牌的 "+others.length+" 人每人 +"+fmt(SF_SHARE):"");
   hostSystemChat(chatText);
   return lines;
+}
+/* 7-2 bonus (v42, host-authoritative, cash only, host opt-in):
+   a winner who took (part of) the pot with 7-2 and shows the hand —
+   automatically at showdown, or by voluntarily showing after everyone
+   folded — collects 1 big blind from every OTHER player dealt into
+   this hand. Payers are charged from their stack, capped at what they
+   have left (pay down to 0, never negative), so settlement stays
+   zero-sum: chips move, buy-ins do not change. A dealt-in player who
+   already left the table pays from their departed settlement record.
+   Guarded per hand + winner so a refresh/restore or a double show can
+   never collect twice. */
+function sevenTwoQualifies(player){
+  return !!(H&&H.settings&&H.settings.sevenTwoOn&&!H.tournament&&player&&
+    isSevenTwo(player.hole)&&
+    (H.winners||[]).some(function(w){return w.id===player.id&&w.amount>0}));
+}
+function collectSevenTwoBonus(winner){
+  if(!sevenTwoQualifies(winner))return[];
+  if(!H.sevenTwo||H.sevenTwo.handId!==H.handId)
+    H.sevenTwo={handId:H.handId,paidIds:[],payouts:[]};
+  if(H.sevenTwo.paidIds.indexOf(winner.id)>=0)return[];
+  H.sevenTwo.paidIds.push(winner.id);
+  var bb=(H.blinds||H.settings).bb;
+  var seatedIds={};H.players.forEach(function(pl){seatedIds[pl.id]=1});
+  var payers=H.players.filter(function(pl){
+    return pl.inHand&&pl.id!==winner.id});
+  (H.departedPlayers||[]).forEach(function(d){
+    if(d.id!==winner.id&&!seatedIds[d.id]&&
+       d.handIdAtRemoval===H.handId&&(d.totalBet>0))
+      payers.push(d);
+  });
+  var total=0,short=[];
+  payers.forEach(function(pl){
+    var pay=Math.min(bb,Math.max(0,Math.floor(Number(pl.chips)||0)));
+    pl.chips-=pay;winner.chips+=pay;total+=pay;
+    H.sevenTwo.payouts.push({fromId:pl.id,fromName:pl.name,
+      toId:winner.id,toName:winner.name,amount:pay});
+    if(pay<bb)short.push(pl.name+" 籌碼不足只付 "+fmt(pay));
+  });
+  var line="🃏 7-2 獎勵！"+winner.name+" 用 7-2 贏下底池並亮牌，本局其他有發牌的 "+
+    payers.length+" 人每人付 1 大盲（"+fmt(bb)+"），共 +"+fmt(total)+
+    (short.length?"（"+short.join("、")+"）":"");
+  hLog(line);
+  H.handActions.push({street:"ended",text:line});
+  hostSystemChat(line,"🃏 7-2 獎勵");
+  return[line];
 }
 /* 「歪爆你啦」trash hands: the bottom 15% of the 169 starting-hand
    combos by preflop equity vs one random hand (EQ1, the same data
@@ -5538,6 +5790,12 @@ function showdown(){
   }
   lines=lines.concat(awardStraightFlushBonus(
     Object.keys(sfMap).map(function(id){return sfMap[id]})));
+  /* 7-2 winners are already revealed at showdown: collect now, before
+     the last-hand record and chip snapshot are taken. */
+  H.winners.forEach(function(w){
+    var pl=hPlayer(w.id);
+    if(pl)lines=lines.concat(collectSevenTwoBonus(pl));
+  });
   lines=lines.concat(maybeCatDance(soleWinIds));
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
@@ -5678,6 +5936,32 @@ function hostShowCards(player){
   var line=player.name+" 亮牌："+player.hole.map(cardText).join(" ")+(handName?"（"+handName+"）":"");
   H.resultText=H.resultText?H.resultText+"\n"+line:line;
   hLog(line);
+  /* Voluntary show after winning uncontested: 7-2 bonus collection
+     and/or the 🎭 詐唬大師 achievement (trash hand, everyone folded,
+     shown on purpose). A showdown winner is already revealed and
+     never reaches here, so sole-winner + voluntary show can only be
+     an everyone-folded ending. */
+  var extraLines=collectSevenTwoBonus(player);
+  var soleWinner=(H.winners||[]).length===1&&
+    H.winners[0].id===player.id&&H.winners[0].amount>0;
+  if(soleWinner&&isTrashHand(player.hole)){
+    if(!player.stats)player.stats={};
+    player.stats.bluffs=(player.stats.bluffs||0)+1;
+    var bluffLine="🎭 詐唬大師！"+player.name+" 用爛牌 "+
+      holeHandLabel(player.hole)+" 讓全桌棄牌，亮牌秀給大家看！";
+    hLog(bluffLine);
+    H.handActions.push({street:"ended",text:bluffLine});
+    hostSystemChat(bluffLine,"🎭 詐唬大師");
+    extraLines.push(bluffLine);
+  }
+  if(extraLines.length){
+    H.resultText=H.resultText+"\n"+extraLines.join("\n");
+    if(H.lastHand&&H.lastHand.handId===H.handId){
+      H.lastHand.resultText=H.resultText;
+      H.lastHand.sevenTwo=H.sevenTwo
+        ?JSON.parse(JSON.stringify(H.sevenTwo)):null;
+    }
+  }
   broadcast();
   return null;
 }
@@ -6352,8 +6636,8 @@ function deserializeHostSave(raw,now){
     pl.timeBankUsed=!!pl.timeBankUsed;
     pl.lastAction=String(pl.lastAction||"");
     if(!pl.stats||typeof pl.stats!=="object")
-      pl.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0};
-    ["hands","vpip","pfr","wins","streak","bestStreak","sf","cat","biggestPot","voteHits","luckHands"].forEach(function(k){
+      pl.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0};
+    ["hands","vpip","pfr","wins","streak","bestStreak","sf","cat","bluffs","biggestPot","voteHits","luckHands"].forEach(function(k){
       pl.stats[k]=Math.max(0,Math.floor(Number(pl.stats[k])||0));
     });
     pl.stats.luckExpected=Math.max(0,Math.min(10000,Number(pl.stats.luckExpected)||0));
@@ -6459,6 +6743,29 @@ function deserializeHostSave(raw,now){
           handName:String(x.handName||"").slice(0,12)}})};
     if(!st.bonus.payouts.length)st.bonus=null;
   }else st.bonus=null;
+  if(st.sevenTwo&&typeof st.sevenTwo==="object"&&
+     Array.isArray(st.sevenTwo.payouts)){
+    st.sevenTwo={handId:Math.max(0,Math.floor(Number(st.sevenTwo.handId)||0)),
+      paidIds:Array.isArray(st.sevenTwo.paidIds)
+        ?st.sevenTwo.paidIds.filter(function(x){return typeof x==="string"}).slice(0,9):[],
+      payouts:st.sevenTwo.payouts
+        .filter(function(x){return x&&typeof x.fromId==="string"&&typeof x.toId==="string"})
+        .slice(0,72).map(function(x){return{fromId:x.fromId,
+          fromName:String(x.fromName||"玩家").slice(0,24),toId:x.toId,
+          toName:String(x.toName||"玩家").slice(0,24),
+          amount:Math.max(0,Math.floor(Number(x.amount)||0))}})};
+  }else st.sevenTwo=null;
+  if(st.biggestPot&&typeof st.biggestPot==="object"&&
+     Math.floor(Number(st.biggestPot.amount)||0)>0){
+    st.biggestPot={
+      amount:Math.floor(Number(st.biggestPot.amount)||0),
+      handId:Math.max(0,Math.floor(Number(st.biggestPot.handId)||0)),
+      winnerIds:Array.isArray(st.biggestPot.winnerIds)
+        ?st.biggestPot.winnerIds.filter(function(x){return typeof x==="string"}).slice(0,9):[],
+      winnerNames:Array.isArray(st.biggestPot.winnerNames)
+        ?st.biggestPot.winnerNames.map(function(x){
+            return String(x||"玩家").slice(0,24)}).slice(0,9):[]};
+  }else st.biggestPot=null;
   st.announceSeq=Math.max(0,Math.floor(Number(st.announceSeq)||0));
   st.announceKind=["check","call","bet","raise","allin","fold"].indexOf(st.announceKind)>=0
     ?st.announceKind:null;
@@ -11126,7 +11433,8 @@ function tournamentPillText(){
   if(!viewIsTournament()){
     return "盲注 "+fmt(vst.sb)+" / "+fmt(vst.bb)+
       (vst.anteOn?"　·　ante "+fmt(vst.ante):"")+
-      (vst.straddleOn?"　·　straddle":"");
+      (vst.straddleOn?"　·　straddle":"")+
+      (vst.sevenTwoOn?"　·　🃏 7-2 獎勵":"");
   }
   var t=view.tournament||{};
   var blinds=view.blinds||vst;
@@ -12529,6 +12837,11 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
       '<div class="cards">'+cardsHtml+'</div>'+
       '<div class="box">'+flairHtml+'<div class="seat-head">'+avatarHtml(p)+
       '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
+      (!isMe&&hasNote(p.name)
+        ?'<span class="note-ico" role="img" aria-label="你有這位玩家的私人筆記" title="私人筆記：'+
+          esc((noteFor(p.name).tags.join("、")+
+            (noteFor(p.name).text?" "+noteFor(p.name).text:"")).slice(0,80))+'">📝</span>'
+        :"")+
       (vm?'<span class="voice-ico'+(vm.muted?" muted":"")+(vSpeaking?" speaking":"")+
         '" data-voice-ico="'+esc(p.id)+'" title="'+(vm.muted?"語音已靜音":"語音中")+'">'+
         (vm.muted?"🔇":"🎤")+"</span>":"")+'</div>'+
@@ -12888,8 +13201,17 @@ hb.disabled=view.players.length<1;
   if(view.phase==="ended"&&me&&me.hasHole&&!roomEnded){
     showBtn.classList.remove("hidden");
     showBtn.disabled=alreadyShown;
-    showBtn.textContent=alreadyShown?"已亮牌":"亮牌給大家看";
-    showBtn.title=alreadyShown?"你的手牌已公開給全桌，不能收回":"把你的兩張手牌翻開給全桌看，亮了不能收回";
+    var iWon=(view.winners||[]).some(function(w){
+      return w.id===myPlayerId&&w.amount>0});
+    var soleWin=(view.winners||[]).length===1&&iWon;
+    if(alreadyShown)showBtn.textContent="已亮牌";
+    else if(iWon&&vst.sevenTwoOn&&myHole&&isSevenTwo(myHole))
+      showBtn.textContent="🃏 亮牌領 7-2 獎勵！";
+    else if(soleWin&&myHole&&isTrashHand(myHole))
+      showBtn.textContent="🎭 亮牌秀詐唬！";
+    else showBtn.textContent="亮牌給大家看";
+    showBtn.title=alreadyShown?"你的手牌已公開給全桌，不能收回"
+      :"把你的兩張手牌翻開給全桌看，亮了不能收回（用 7-2 贏＋亮牌可領獎勵；爛牌逼退全桌＋亮牌解鎖🎭詐唬大師）";
   }else showBtn.classList.add("hidden");
 
   /* run-it-twice negotiation box */
@@ -13032,8 +13354,15 @@ hb.disabled=view.players.length<1;
       else if(role==="host"&&pl&&pl.id!==myPlayerId&&!pl.connected&&
          !tourney.started&&!(handActive&&pl.inHand&&!pl.folded))
         removeBtn=' <button class="mini-btn danger" data-remove="'+esc(pl.id)+'">移除</button>';
+      var noteBtnT=r.id!==myPlayerId
+        ?' <button class="mini-btn" data-note-name="'+esc(r.name)+'">'+
+          (hasNote(r.name)?"📝 已筆記":"📝 筆記")+"</button>":"";
+      var noteTagsT=hasNote(r.name)&&noteFor(r.name).tags.length
+        ?'<div class="muted small note-tags-line">📝 '+
+          esc(noteFor(r.name).tags.join("、"))+"</div>":"";
       return "<tr><td>"+esc(r.placeLabel)+"</td><td>"+esc(r.name)+
-        '<div class="muted small">'+esc(status)+removeBtn+"</div></td>"+
+        '<div class="muted small">'+esc(status)+removeBtn+noteBtnT+"</div>"+
+        noteTagsT+"</td>"+
         "<td>"+fmt(r.chips)+"</td></tr>";
     }).join("");
     $("standings").innerHTML='<table class="stand"><tr><th>名次</th><th>玩家</th><th>籌碼</th></tr>'+
@@ -13052,7 +13381,14 @@ hb.disabled=view.players.length<1;
       else if(role==="host"&&p.id!==myPlayerId&&!p.connected&&
          !(handActive&&p.inHand&&!p.folded))
         removeBtn=' <button class="mini-btn danger" data-remove="'+esc(p.id)+'">移除</button>';
-      return "<tr><td>"+esc(p.name)+'<div class="muted small">'+esc(status)+removeBtn+"</div></td>"+
+      var noteBtn=p.id!==myPlayerId
+        ?' <button class="mini-btn" data-note-name="'+esc(p.name)+'">'+
+          (hasNote(p.name)?"📝 已筆記":"📝 筆記")+"</button>":"";
+      var noteTags=hasNote(p.name)&&noteFor(p.name).tags.length
+        ?'<div class="muted small note-tags-line">📝 '+
+          esc(noteFor(p.name).tags.join("、"))+"</div>":"";
+      return "<tr><td>"+esc(p.name)+'<div class="muted small">'+esc(status)+removeBtn+noteBtn+"</div>"+
+        noteTags+"</td>"+
         "<td>"+fmt(p.chips)+"</td><td>"+p.rebuys+" 次</td>"+
         '<td class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fmt(net)+"</td></tr>";
     }).join("");
@@ -13205,11 +13541,18 @@ function renderRecords(vst){
         ?"<div>🎉 同花順獎金："+lh.bonus.payouts.map(function(x){
             return esc(x.name)+(x.kind==="sf"?"（"+esc(x.handName||"同花順")+"）":"")+
               " +"+fmt(x.amount)}).join("、")+"</div>":"")+
+      (lh.sevenTwo&&lh.sevenTwo.payouts&&lh.sevenTwo.payouts.length
+        ?"<div>🃏 7-2 獎勵："+lh.sevenTwo.payouts.map(function(x){
+            return esc(x.fromName)+" → "+esc(x.toName)+" "+fmt(x.amount)
+          }).join("、")+"</div>":"")+
       '<div style="margin-top:6px"><b>已公開手牌</b>'+revealedHtml+"</div>"+
       '<div class="lh-actions">'+(acts||'<div class="muted">無行動紀錄</div>')+"</div>"+replayHtml+
       '<button class="mini-btn" data-copy-last-hand="1" style="margin-top:8px">📋 複製上一局回顧（貼 LINE）</button>';
   }
   $("chipChartBox").innerHTML=chipChartHtml();
+  var bpHtml='<div class="biggest-pot-line" style="margin:0 0 10px">'+
+    esc(biggestPotLine(view.biggestPot)||
+      "💰 本場最大底池：還沒有完成的牌局")+"</div>";
   if(viewIsTournament()){
     var tRows2=tournamentRows();
     var statById={};
@@ -13224,7 +13567,7 @@ function renderRecords(vst){
         "<td>"+luckCellHtml(st2,r.isBot)+"</td>"+
         "<td>"+fmt(r.chips)+"</td></tr>";
     }).join("");
-    $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>籌碼</th></tr>'+tStatRows+"</table>";
+    $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>籌碼</th></tr>'+tStatRows+"</table>";
     return;
   }
   var rows=view.players.slice().sort(function(a,b){return b.chips-a.chips}).map(function(pl){
@@ -13239,7 +13582,7 @@ function renderRecords(vst){
       '<td class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fmt(net)+"</td>"+
       "<td>"+pl.rebuys+"</td></tr>";
   }).join("");
-  $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
+  $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
 }
 function updateRaiseHint(){
   var me=myViewPlayer();
@@ -13322,26 +13665,28 @@ function setGameMode(mode){
   $("modeTournamentSub").textContent=
     "不可 Rebuy・"+lobbyLevelMinutes()+" 分鐘升盲・淘汰到冠軍";
   $("modeSummary").textContent=tourney
-    ?"🏆 錦標賽：不可 Rebuy，輸光即淘汰轉旁觀；每 "+lobbyLevelMinutes()+" 分鐘升一級盲注（可在下方設定改 3／5／7／10 分鐘），一直打到冠軍出現。現金桌的同花順分紅、ante、straddle 不適用；開賽後新加入者只能旁觀，站起仍扣盲注。"
-    :"💵 現金桌：原本玩法不變，輸光可 Rebuy 一組，同花順有獎金分紅，打完用結算表算轉帳。";
+    ?"🏆 錦標賽：不可 Rebuy，輸光即淘汰轉旁觀；每 "+lobbyLevelMinutes()+" 分鐘升一級盲注（可在下方設定改 3／5／7／10 分鐘），一直打到冠軍出現。現金桌的同花順分紅、ante、straddle、7-2 獎勵不適用；開賽後新加入者只能旁觀，站起仍扣盲注。"
+    :"💵 現金桌：原本玩法不變，輸光可 Rebuy 一組，同花順有獎金分紅，打完用結算表算轉帳。7-2 獎勵可在下方設定開啟（預設關）。";
   if(!$("lobby").classList.contains("invite")){
     $("soloBtn").innerHTML=soloButtonHtml();
     $("createBtn").innerHTML=createButtonHtml();
   }
   $("settingsSummary").textContent=tourney
     ?"⚙️ 錦標賽／單機設定（起始籌碼、起始盲注、人數、升盲速度、行動秒數、速度、電腦難度）"
-    :"⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、電腦難度）";
+    :"⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、7-2 獎勵、電腦難度）";
   $("setChipsLabel").textContent=tourney?"起始籌碼（不可 Rebuy）":"起始籌碼（Rebuy 一組同額）";
   $("settingsNote").textContent=tourney
-    ?"設定會套用到你建立的錦標賽房間與單機錦標賽，並寫進邀請連結。預設起始籌碼 1,500、起始盲注 10/20，之後每 "+lobbyLevelMinutes()+" 分鐘依盲注表上升（升盲速度可選 3／5／7／10 分鐘）；ante 與 straddle 在錦標賽不適用。"
-    :"設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle。";
+    ?"設定會套用到你建立的錦標賽房間與單機錦標賽，並寫進邀請連結。預設起始籌碼 1,500、起始盲注 10/20，之後每 "+lobbyLevelMinutes()+" 分鐘依盲注表上升（升盲速度可選 3／5／7／10 分鐘）；ante、straddle 與 7-2 獎勵在錦標賽不適用。"
+    :"設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle／7-2 獎勵。";
   $("setAnteOn").disabled=tourney;
   $("setAnte").disabled=tourney;
   $("setStraddleOn").disabled=tourney;
+  $("setSevenTwoOn").disabled=tourney;
   $("setLevelMinutes").disabled=!tourney;
   $("setLevelLabel").style.opacity=tourney?"":".45";
   $("setAnteLabel").style.opacity=tourney?".45":"";
   $("setStraddleLabel").style.opacity=tourney?".45":"";
+  $("setSevenTwoLabel").style.opacity=tourney?".45":"";
   refreshRulesPreview();
 }
 
@@ -13354,6 +13699,7 @@ function readSettingsFormRaw(){
     maxPlayers:Number($("setMax").value),
     anteOn:$("setAnteOn").checked,ante:Number($("setAnte").value),
     straddleOn:$("setStraddleOn").checked,
+    sevenTwoOn:$("setSevenTwoOn").checked,
     levelMinutes:Number($("setLevelMinutes").value),
     actionSeconds:Number($("setActionSeconds").value),
     pace:$("setPace").value};
@@ -13364,6 +13710,7 @@ function readSettingsForm(){
     startChips:Math.floor(raw.startChips),sb:Math.floor(raw.sb),bb:Math.floor(raw.bb),
     maxPlayers:Math.floor(raw.maxPlayers),anteOn:raw.anteOn,
     ante:Math.floor(raw.ante),straddleOn:raw.straddleOn,
+    sevenTwoOn:!!raw.sevenTwoOn,
     levelMinutes:sanitizeLevelMinutes(raw.levelMinutes),
     actionSeconds:sanitizeActionSeconds(raw.actionSeconds),
     pace:sanitizePace(raw.pace)};
@@ -13403,6 +13750,7 @@ function loadSavedSettings(){
   $("setAnteOn").checked=st.anteOn;$("setAnte").value=st.ante;
   if(st.anteOn)$("setAnte").dataset.touched="1";
   $("setStraddleOn").checked=st.straddleOn;
+  $("setSevenTwoOn").checked=st.sevenTwoOn;
   $("setLevelMinutes").value=String(st.levelMinutes);
   $("setActionSeconds").value=String(st.actionSeconds);
   $("setPace").value=st.pace;
@@ -13424,10 +13772,11 @@ function refreshRulesPreview(){
   var err=settingsError({gameMode:raw.gameMode,
     startChips:Math.floor(raw.startChips),sb:Math.floor(raw.sb),
     bb:Math.floor(raw.bb),maxPlayers:Math.floor(raw.maxPlayers),
-    anteOn:raw.anteOn,ante:Math.floor(raw.ante),straddleOn:raw.straddleOn});
+    anteOn:raw.anteOn,ante:Math.floor(raw.ante),straddleOn:raw.straddleOn,
+    sevenTwoOn:!!raw.sevenTwoOn});
   $("settingsErr").textContent=err||"";
 }
-["setChipsSel","setChipsCustom","setSb","setBb","setMax","setAnteOn","setAnte","setStraddleOn","setBotLevel","setLevelMinutes","setActionSeconds","setPace"]
+["setChipsSel","setChipsCustom","setSb","setBb","setMax","setAnteOn","setAnte","setStraddleOn","setSevenTwoOn","setBotLevel","setLevelMinutes","setActionSeconds","setPace"]
 .forEach(function(id){
   $(id).addEventListener("change",function(){
     refreshRulesPreview();saveSettingsForm();
@@ -13959,6 +14308,13 @@ if(seatEl.classList.contains("runout-compact")){
 outsPopPlayerId=(outsPopPlayerId===seatEl.dataset.playerId)
 ?null:seatEl.dataset.playerId;
 render();
+return;
+}
+/* otherwise tapping an opponent's seat opens my private note editor */
+if(view&&seatEl.dataset.playerId!==myPlayerId){
+var seatPlayer=view.players.find(function(x){
+return x.id===seatEl.dataset.playerId});
+if(seatPlayer)openNoteEditor(seatPlayer.name);
 }
 });
 $("outsPop").addEventListener("click",function(e){
@@ -14014,6 +14370,8 @@ $("raiseConfirm").addEventListener("click",function(){
   $("raiseRange").dataset.turnSig="";
 });
 $("standings").addEventListener("click",function(e){
+  var noteBtn=e.target.closest("button[data-note-name]");
+  if(noteBtn){openNoteEditor(noteBtn.dataset.noteName);return}
   var kickBtn=e.target.closest("button[data-kick-bot]");
   if(kickBtn){if(role==="host")hostKickBot(kickBtn.dataset.kickBot);return}
   var btn=e.target.closest("button[data-remove]");if(!btn)return;
@@ -14035,6 +14393,7 @@ document.addEventListener("keydown",function(e){
   if($("game").classList.contains("hidden"))return;
   if(!$("settleModal").classList.contains("hidden")||
      !$("championModal").classList.contains("hidden")||
+     !$("noteModal").classList.contains("hidden")||
      !$("closeRoomModal").classList.contains("hidden")||eqOpen||rankOpen)return;
   var key=(e.key||"").toLowerCase();
   var act=key==="f"?"fold":key==="r"?"raiseToggle":key==="a"?"allin":null;
@@ -14120,6 +14479,72 @@ document.querySelectorAll("[data-theme-pick]").forEach(function(btn){
 });
 $("themeBtn").addEventListener("click",function(){
   applyTheme(myTheme==="green"?"blue":myTheme==="blue"?"red":"green");
+});
+/* card-back picker (v42) */
+applyCardBack(myCardBack);
+document.querySelectorAll("[data-cardback-pick]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    applyCardBack(btn.dataset.cardbackPick)});
+});
+/* opponent-note editor (v42): local only, never sent anywhere */
+var noteEditName=null,noteEditTags=[];
+function renderNoteTagRow(){
+  $("noteTagRow").innerHTML=NOTE_TAGS.map(function(t){
+    var on=noteEditTags.indexOf(t)>=0;
+    return '<button type="button" data-note-tag="'+esc(t)+'"'+
+      (on?' class="selected" aria-pressed="true"':' aria-pressed="false"')+
+      ">"+esc(t)+"</button>";
+  }).join("");
+}
+function openNoteEditor(name){
+  if(!name)return;
+  noteEditName=name;
+  var n=noteFor(name);
+  noteEditTags=n?n.tags.slice():[];
+  $("noteTitle").textContent="📝 "+name+" 的筆記";
+  $("noteText").value=n?n.text:"";
+  $("noteDeleteBtn").classList.toggle("hidden",!hasNote(name));
+  renderNoteTagRow();
+  $("noteModal").classList.remove("hidden");
+  $("chatPanel").style.visibility="hidden";
+  try{$("noteText").focus({preventScroll:true})}catch(e){}
+}
+function closeNoteEditor(){
+  $("noteModal").classList.add("hidden");
+  $("chatPanel").style.visibility="";
+  noteEditName=null;noteEditTags=[];
+}
+$("noteTagRow").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-note-tag]");if(!btn)return;
+  var t=btn.dataset.noteTag,i=noteEditTags.indexOf(t);
+  if(i>=0)noteEditTags.splice(i,1);else noteEditTags.push(t);
+  renderNoteTagRow();
+});
+$("noteSaveBtn").addEventListener("click",function(){
+  if(!noteEditName)return;
+  var name=noteEditName;
+  var saved=savePlayerNote(name,noteEditTags,$("noteText").value);
+  closeNoteEditor();
+  showBanner(saved
+    ?"📝 已儲存對「"+name+"」的私人筆記（只存在你的瀏覽器）"
+    :"📝 「"+name+"」的筆記已清空",false,true);
+  render();
+});
+$("noteDeleteBtn").addEventListener("click",function(){
+  if(!noteEditName)return;
+  var name=noteEditName;
+  deletePlayerNote(name);
+  closeNoteEditor();
+  showBanner("📝 已刪除對「"+name+"」的私人筆記",false,true);
+  render();
+});
+$("noteCloseBtn").addEventListener("click",closeNoteEditor);
+$("noteModal").addEventListener("click",function(e){
+  if(e.target===$("noteModal"))closeNoteEditor();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("noteModal").classList.contains("hidden"))
+    closeNoteEditor();
 });
 document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -14531,7 +14956,7 @@ syncDockOffset();
     inviteGameMode=modeParam==="tournament"?"tournament":"cash";
     if(packed){
       var parts=packed.split(".").map(Number);
-      if(parts.length>=6&&parts.length<=10&&parts.every(function(n){return isFinite(n)})){
+      if(parts.length>=6&&parts.length<=11&&parts.every(function(n){return isFinite(n)})){
         if(parts.length>=7&&parts[6]===1)inviteGameMode="tournament";
         var ist=sanitizeSettings({gameMode:inviteGameMode,
           startChips:parts[0],sb:parts[1],bb:parts[2],
@@ -14539,7 +14964,8 @@ syncDockOffset();
           straddleOn:parts[5]===1,
           levelMinutes:parts.length>=8?parts[7]:7,
           actionSeconds:parts.length>=9?parts[8]:30,
-          pace:parts.length>=10&&parts[9]===1?"fast":"normal"});
+          pace:parts.length>=10&&parts[9]===1?"fast":"normal",
+          sevenTwoOn:parts.length>=11&&parts[10]===1});
         inviteGameMode=ist.gameMode;
         var ir=$("inviteRules");
         ir.textContent="本房規則："+settingsText(ist)+
