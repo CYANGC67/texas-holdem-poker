@@ -4008,6 +4008,46 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
   .table-temp .tt-fill{background-size:100% 96px}
 }
 @media(prefers-reduced-motion:reduce){.table-temp .tt-fill{transition:none}}
+/* ---------- v64: eye duel moved to the black top-right corner,
+   shrunk. Desktop/tablet: a compact horizontal pill in the black
+   strip above the table's right edge, below the top bar — clear of
+   the top seats' cards/plates (which end well left of it), the
+   board, outs tags and the dock. Phones: the strip is too narrow
+   and the top seats' hole cards reach into it, so it becomes a
+   narrow vertical mini-card hugging the top-right corner outside
+   the felt ellipse — right of the top seats' cards and plates,
+   above the corner seat, clear of board/outs/dock. ------------ */
+/* top is offset from the table's padding box, so it includes the
+   felt border width (17px desktop, 8px phones) */
+.eye-duel{left:auto;right:2px;top:-25px;transform:none;gap:5px;
+  padding:3px 8px;border-radius:14px;max-width:calc(100% - 4px)}
+.eye-duel .ed-side{gap:5px}
+.eye-duel .ed-name,.eye-duel .ed-pct{display:block}
+.eye-duel br{display:none}
+.eye-duel .avatar{width:28px;height:28px;font-size:.95rem;border-width:2px}
+.eye-duel .ed-name{font-size:.7rem;line-height:1.1;max-width:44px}
+.eye-duel .ed-pct{font-size:.8rem;line-height:1.1}
+.eye-duel .ed-vs{font-size:.78rem}
+@media(max-width:1200px){
+  .eye-duel{gap:4px;padding:3px 7px}
+  .eye-duel .ed-side{gap:4px}
+  .eye-duel .avatar{width:24px;height:24px;font-size:.82rem}
+  .eye-duel .ed-name{font-size:.66rem;max-width:34px}
+  .eye-duel .ed-pct{font-size:.74rem}
+  .eye-duel .ed-vs{font-size:.7rem}
+}
+@media(max-width:768px) and (orientation:portrait),
+  (orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .eye-duel{flex-direction:column;align-items:stretch;gap:2px;
+    right:0;top:-31px;padding:3px 5px;border-radius:12px}
+  .eye-duel .ed-side,.eye-duel .ed-side.right{flex-direction:row;
+    text-align:left;gap:3px}
+  .eye-duel .avatar{width:17px;height:17px;font-size:.62rem;
+    border-width:1.5px}
+  .eye-duel .ed-name{font-size:.54rem;line-height:1.05;max-width:24px}
+  .eye-duel .ed-pct{font-size:.65rem;line-height:1.05}
+  .eye-duel .ed-vs{font-size:.6rem;line-height:1.1;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -4203,9 +4243,9 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.63</h2>
+<h2>最新更新 v2026.12.15.64</h2>
 <ul>
-<li>🌡️ 牌桌溫度計移到牌桌左邊外面，改成直立窄條，不再擋公共牌與牌桌內容；手機版同樣在左側，不擋座位與操作區。</li>
+<li>👀 眼神對決移到右上角黑色處並縮小：桌面在頂欄下方、牌桌右上方的黑色區，手機貼右上角小卡，不擋座位、公共牌、outs 與操作區；一樣挑勝率前二、勝率即時更新。</li>
 </ul>
     </div>
   </section>
@@ -4799,7 +4839,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.63</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.64</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4815,7 +4855,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.63";
+var APP_VERSION="v2026.12.15.64";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -19923,10 +19963,12 @@ function versionDiffLabel(person){
   if(v===APP_VERSION)return"";
   return v?("版本 "+v+"（與房主不同）"):"版本較舊（與房主不同）";
 }
-/* Eye duel (v62): during an all-in runout the two main
-   contenders' avatars face off at the top of the table with
-   live win %. Purely visual; sits clear of the board and the
-   seat outs tags. Rebuilt only when the pairing changes so
+/* Eye duel (v62, moved v64): during an all-in runout the two
+   main contenders' avatars face off in the black top-right
+   corner (compact pill above the table on desktop, narrow
+   vertical mini-card on phones) with live win %. Purely
+   visual; sits clear of seats, board, outs tags and the dock.
+   Rebuilt only when the pairing changes so
    the stare animation never restarts mid-street; percentages
    update in place. */
 function renderEyeDuel(pair){
