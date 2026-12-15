@@ -2032,6 +2032,11 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
      rules are reset so plates sit exactly on their layout points */
   #seats .seat{width:min(78px,21vw);transform:translate(-50%,-50%)}
   .empty-seat{display:none}
+  /* v46: no dock seat panel any more — while seat picking is open
+     (waiting room / intermission break) the empty seats show on the
+     felt so phones can tap them; during play they stay hidden. */
+  .empty-seat.seat-pick-open{display:flex;width:54px;height:32px;
+    font-size:.66rem;border-radius:10px;letter-spacing:0}
   .seat .box{padding:3px 6px 4px;border-radius:10px}
   .seat-head{gap:4px}
   .avatar{width:16px;height:16px;font-size:.6rem;border-width:1.5px}
@@ -2723,11 +2728,9 @@ body[data-cardback="newyear"] .sq-back::after,
 .fav-item .fav-sub{color:var(--muted);font-size:.84rem;line-height:1.55;margin-top:3px;word-break:break-word}
 .fav-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .fav-btns button{flex:1 1 auto;min-height:42px}
-.seat-pick-box{border:1px dashed rgba(227,185,89,.7);border-radius:14px;
-  padding:9px 12px;margin-bottom:10px;background:rgba(74,56,18,.28)}
-.seat-pick-title{font-weight:900;color:#ffe9a8}
-.seat-pick-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.seat-pick-btns button{flex:1 1 92px;min-height:46px;border-radius:11px;font-weight:900}
+.empty-seat.seat-locked{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.22);
+  background:rgba(6,14,9,.3)}
+.empty-seat.seat-locked:hover,.empty-seat.seat-locked:focus-visible{background:rgba(6,14,9,.55)}
 .settle-pred{margin:10px 0 2px;padding:9px 13px;border-radius:12px;
   background:rgba(61,44,102,.45);border:1.5px solid rgba(190,170,255,.6);
   font-weight:900;color:#e9e2ff;line-height:1.6}
@@ -2909,12 +2912,11 @@ body[data-cardback="newyear"] .sq-back::after,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.45</h2>
+<h2>最新更新 v2026.12.15.46</h2>
 <ul>
-<li>🏆 朋友排行榜改認裝置、不認名字：每台裝置有一個持久的玩家 ID（存在瀏覽器裡、不含個人資訊），加入房間／單機時會帶給房主；排行榜以裝置 ID 累計，改名字只更新顯示名稱（附曾用名小字）、紀錄沿用不分家。同名但不同裝置是不同人，不會混在一起。</li>
-<li>📝 對手筆記也改認裝置：朋友改名後，你給他的私人筆記還在。舊版以名字存的排行榜紀錄與筆記，第一次結算／查看時會依名字自動併入該裝置，不會重複計算。</li>
-<li>⚠️ 清除瀏覽器資料、換瀏覽器或換裝置會是新身分，排行榜與筆記不會跟過去；朋友排行榜只存在這台裝置（房主與自己各存一份）。</li>
-<li>🎄🧧 節慶牌桌與牌背：牌桌顏色新增 🎄 聖誕（深綠絨布＋紅金邊、雪花燈串點綴）與 🧧 新年（紅金絨布、燈籠祥雲點綴），牌背新增 🎄 聖誕樹與 🧧 福字兩款；大廳可選、牌局中按牌桌顏色鈕也能輪換，存本機只影響自己畫面，裝飾不擋資訊與按鈕。</li>
+<li>💺 換座位改點桌上空位：拿掉側欄「選座位／換座位」面板，想換位直接點牌桌上的空位就好（手機直式在可換座時也會顯示空位）。</li>
+<li>🔒 朋友桌開賽後鎖定座位：等待室（開賽前）可以自由選座／換座；牌局開始後不能再換，點空位會提示，避免位置一直亂掉。錦標賽同樣開賽後鎖定，淘汰者不能換入座。</li>
+<li>☕ 新增「中場休息」按鈕（房主）：按下進入休息（行動倒數與升盲計時凍結、聊天照常），這時全部人都可以點桌上空位換座，籌碼與紀錄不變；房主按「結束休息」恢復牌局，座位再次鎖定。</li>
 </ul>
     </div>
   </section>
@@ -2936,14 +2938,14 @@ body[data-cardback="newyear"] .sq-back::after,
       <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">🎤 加入語音</button>
       <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
       <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">🎚️ 聲音</button>
-      <button id="hostPauseBtn" class="hidden" title="房主暫停／恢復牌局：行動倒數與升盲計時凍結，全桌休息，聊天照常">⏸ 房主暫停</button>
+      <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
       <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年，只影響你的畫面）">🎨 綠絨布</button>
       <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
     <div class="tournament-bar hidden" id="tournamentBar" aria-live="polite"></div>
-    <div class="pause-banner hidden" id="pauseBanner" role="status">⏸ 休息中<small>房主暫停了牌局：行動倒數與升盲計時都凍結，聊天照常。房主按「▶ 恢復牌局」就繼續。</small></div>
+    <div class="pause-banner hidden" id="pauseBanner" role="status">☕ 中場休息<small>行動倒數與升盲計時都凍結，聊天照常。現在可以點桌上空位換座（籌碼與紀錄不變）；房主按「▶ 結束休息」就恢復牌局並鎖定座位。</small></div>
     <div class="yt-slot" id="ytSlotStrip"></div>
 
     <div class="game">
@@ -2991,7 +2993,7 @@ body[data-cardback="newyear"] .sq-back::after,
               <button id="showCardsBtn" class="hidden">亮牌給大家看</button>
               <button id="sitDownBtn" class="primary hidden">入座加入牌局</button>
               <button id="pauseBtn" class="hidden">⏸ 暫停自動發牌</button>
-              <button id="hostPauseBtn2" class="hidden" title="房主暫停／恢復牌局：行動倒數與升盲計時凍結，全桌休息，聊天照常">⏸ 房主暫停</button>
+              <button id="hostPauseBtn2" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
               <button id="hostMainBtn" class="primary hidden">開始牌局</button>
             </div>
           </div>
@@ -3005,7 +3007,6 @@ body[data-cardback="newyear"] .sq-back::after,
           <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="ready-box hidden" id="readyBox"></div>
           <div class="vote-box hidden" id="voteBox"></div>
-          <div class="seat-pick-box hidden" id="seatPickBox"></div>
           <div class="rit-box hidden" id="ritBox"></div>
           <div class="sitout-choice hidden" id="sitOutChoice">
             <span class="sc-title">站起方式：</span>
@@ -3353,7 +3354,7 @@ body[data-cardback="newyear"] .sq-back::after,
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.45</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.46</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6148,8 +6149,9 @@ function hostToggleAutoDealPause(){
   scheduleAutoDeal();
   broadcast();
 }
-/* Host pause (v44): the host may freeze the whole table (cash or
-   tournament) for a break. Every host deadline is stored as a
+/* Intermission break (v44 host pause, renamed v46): the host may
+   freeze the whole table (cash or tournament) for a break; while it
+   lasts everyone may tap an empty seat to move (v46). Every host deadline is stored as a
    remaining-ms snapshot and every timer is cleared; on resume the
    deadlines are re-anchored and the timers rescheduled, so the
    action clock, blind level clock, runout, negotiation, vote window,
@@ -6183,9 +6185,9 @@ function hostTogglePause(){
      tournamentClockTimer,eliminatedConvertTimer,
      pendingBotRemovalTimer].forEach(function(t){clearTimeout(t)});
     botTimer=null;botTimerKey=null;
-    hLog("⏸ 房主暫停牌局，全桌休息中（行動倒數與升盲計時凍結）");
-    hostSystemChat("⏸ 休息中：房主暫停了牌局，聊天照常，房主恢復後繼續。",
-      "⏸ 房主暫停");
+    hLog("☕ 房主按了中場休息，全桌休息中（行動倒數與升盲計時凍結，現在可點空位換座）");
+    hostSystemChat("☕ 中場休息：倒數凍結，聊天照常，現在可以點桌上空位換座；房主按「結束休息」後恢復牌局並鎖定座位。",
+      "☕ 中場休息");
     broadcast();
     return;
   }
@@ -6213,8 +6215,8 @@ function hostTogglePause(){
   if(H.runningOut&&info.runoutRemainingMs!=null)
     H.runoutDeadline=shift(info.runoutRemainingMs);
   H.paused=false;H.pauseInfo=null;
-  hLog("▶ 房主恢復牌局，繼續！");
-  hostSystemChat("▶ 牌局恢復，繼續！","⏸ 房主暫停");
+  hLog("▶ 房主結束休息，牌局恢復，座位鎖定");
+  hostSystemChat("▶ 結束休息，牌局恢復，座位鎖定。","☕ 中場休息");
   scheduleTournamentClock();
   if(H.rit&&!H.rit.times&&H.runningOut)
     scheduleRitTimer(info.ritRemainingMs!=null
@@ -6238,15 +6240,25 @@ function hostTogglePause(){
   schedulePendingBotRemovals();
   broadcast();
 }
-/* Seat pick / change (v44), host-authoritative: click an empty seat
-   to sit there (spectators) or move there (seated players). Between
-   hands the move is immediate; mid-hand it is reserved and applied
-   when the hand ends, chips and records untouched. Tournament play
-   locks seats once it starts. */
+/* Seat change (v44, rules tightened v46), host-authoritative: tap an
+   empty seat on the felt to move there. The waiting room (before the
+   first hand / tournament start) is free; once play starts seats are
+   LOCKED so positions stop shuffling — the only way to move after
+   that is the host's ☕ 中場休息 break, during which everyone may
+   move. Between hands the move is immediate; a break taken mid-hand
+   reserves the seat and applies it when the hand ends, chips and
+   records untouched. Eliminated tournament players never move back
+   into a seat. */
+function seatChangeAllowedHost(){
+  if(!H)return false;
+  if(H.tournament&&H.tournament.finished)return false;
+  if(H.paused)return true; /* 中場休息: everyone may move */
+  if(H.tournament)return !H.tournament.started;
+  return H.phase==="lobby"&&H.handId===0;
+}
 function hostChangeSeat(player,seat){
   if(!player||player.isBot)return"找不到玩家";
-  if(H.tournament&&(H.tournament.started||H.tournament.finished))
-    return"錦標賽開賽後不可換座";
+  if(player.eliminated)return"已淘汰，不能換座入座";
   if(!Number.isInteger(seat)||seat<0||seat>=H.settings.maxPlayers)
     return"請點一個空位";
   if(seat===player.seat){
@@ -6257,6 +6269,10 @@ function hostChangeSeat(player,seat){
     }
     return null;
   }
+  if(!seatChangeAllowedHost())
+    return (H.tournament&&H.tournament.finished)
+      ?"錦標賽已結束，不能換座"
+      :"牌局進行中不能換座，房主按「☕ 中場休息」後可換";
   if(!seatIsFree(seat,player.id))
     return"該座位已被占用或有人預約，請選其他空位";
   if(H.phase==="lobby"||H.phase==="ended"){
@@ -6279,10 +6295,9 @@ function processSeatChanges(){
   H.players.forEach(function(pl){
     if(pl.seatChangeTo==null)return;
     var target=pl.seatChangeTo;pl.seatChangeTo=null;
-    if(H.tournament&&(H.tournament.started||H.tournament.finished)){
-      hLog(pl.name+" 換座取消：錦標賽開賽後不可換座");
-      return;
-    }
+    /* a reservation exists only if it was made while moving was
+       allowed (waiting room / intermission break), so apply it even
+       if the break has since ended */
     var taken=H.players.some(function(x){
       return x!==pl&&x.seat===target});
     if(taken){
@@ -6381,7 +6396,7 @@ function hostCancelReady(){
 }
 function hostStartHand(){
   if(H.paused){
-    showBanner("⏸ 休息中：房主暫停了牌局，按「▶ 恢復牌局」後才能開始下一局。",true);
+    showBanner("☕ 中場休息中：按「▶ 結束休息」後才能開始下一局（休息中可點空位換座）。",true);
     return;
   }
   if(H.phase!=="lobby"&&H.phase!=="ended")return;
@@ -7414,7 +7429,7 @@ function hostCanStraddle(player){
     player.bet===0&&player.chips>bb*2&&!player.folded&&!player.allIn);
 }
 function hostApplyAction(player,action,amount){
-  if(H.paused)return"⏸ 休息中：房主暫停了牌局，恢復後才能行動";
+  if(H.paused)return"☕ 中場休息中：房主按「結束休息」恢復後才能行動";
   if(player&&player.eliminated)return"你已淘汰，現在是旁觀身分";
   if(player&&H.tournament&&player.sittingOut&&action!=="fold")
     return"你站起中，盲注照扣且輪到會自動棄牌；按「回座」後才能行動";
@@ -7806,6 +7821,7 @@ function hostRemovePlayer(id){
    stack. They join from the next hand. */
 function hostSitDown(sp,seat){
   if(!sp)return"找不到旁觀者";
+  if(sp.eliminatedPlace)return"已淘汰，不能再入座";
   if(H.tournament&&(H.tournament.started||H.tournament.finished))
     return"錦標賽已開始，新加入者只能旁觀，不能中途入座";
   if(H.phase!=="lobby"&&H.phase!=="ended")return"牌局進行中，等本局結束後才能入座";
@@ -13472,13 +13488,45 @@ function isPortraitPhone(){
    for the players actually seated, or null off portrait phones.
    Derived from the current view so seat rendering, chat bubbles,
    WIN banners and throws all agree on where everybody sits. */
+/* Client mirror of seatChangeAllowedHost (v46): waiting room free,
+   locked once play starts, open again during the host's break. */
+function viewSeatChangeAllowed(){
+  if(!view||roomEnded)return false;
+  var t=viewTournament();
+  if(t&&t.finished)return false;
+  if(view.paused)return true;
+  if(t)return !t.started;
+  return view.phase==="lobby"&&!view.handId;
+}
+/* May I tap an empty seat right now (move, or sit down as spectator)?
+   Drives the empty seats showing on portrait phones (v46). */
+function seatPickOpenForMe(){
+  if(!view||roomEnded)return false;
+  var me=myViewPlayer();
+  if(me)return viewSeatChangeAllowed()&&!me.eliminated;
+  if(!amSpectator)return false;
+  var t=viewTournament();
+  return !(t&&t.started)&&
+    (view.phase==="lobby"||view.phase==="ended");
+}
 function portraitSeatLayout(){
   if(!isPortraitPhone()||!view||!view.players||!view.players.length)
     return null;
   var me=myViewPlayer(),mySeat=me?me.seat:0;
-  var slots=view.players.map(function(p){
-    return ((p.seat-mySeat)%MAX_PLAYERS+MAX_PLAYERS)%MAX_PLAYERS;
-  }).sort(function(a,b){return a-b});
+  var slots;
+  if(seatPickOpenForMe()){
+    /* seat picking is open: lay out every physical seat (players and
+       empty seats alike) so the empties are visible and tappable */
+    var maxP=(view.settings||{}).maxPlayers||MAX_PLAYERS;
+    slots=[];
+    for(var si=0;si<maxP;si++)
+      slots.push(((si-mySeat)%MAX_PLAYERS+MAX_PLAYERS)%MAX_PLAYERS);
+    slots.sort(function(a,b){return a-b});
+  }else{
+    slots=view.players.map(function(p){
+      return ((p.seat-mySeat)%MAX_PLAYERS+MAX_PLAYERS)%MAX_PLAYERS;
+    }).sort(function(a,b){return a-b});
+  }
   var layout=SEAT_LAYOUT_PORTRAIT[Math.min(slots.length,9)];
   if(!layout)return null;
   var map={};
@@ -14199,7 +14247,7 @@ function autoDealLine(){
   var tt=viewTournament();
   if(tt&&tt.finished&&tt.champion)
     return "\n🏆 錦標賽結束，冠軍是 "+tt.champion.name+"！";
-  if(view.paused)return"\n⏸ 休息中：房主暫停了牌局";
+  if(view.paused)return"\n☕ 中場休息中：可點空位換座，房主按「結束休息」後繼續";
   var ad=view.autoDeal||{};
   if(ad.paused)return"\n⏸ 自動發牌已暫停"+(role==="host"?"（按「繼續自動發牌」或「立即開始下一局」）":"，等待房主繼續");
   if(catDancePhase()==="dance")return"\n🐱 歪爆你啦！貓咪跳舞中，看完才進下一局…";
@@ -14224,7 +14272,7 @@ function endedTurnMsg(){
   else if(me&&me.chips===0&&tt2)parts.push("你已輸光，錦標賽不可 Rebuy");
   else if(me&&me.chips===0)parts.push("你已輸光，按 Rebuy 補一組才能參加下一局");
   var ad=view.autoDeal||{};
-  if(view.paused)parts.push("休息中，房主暫停了牌局");
+  if(view.paused)parts.push("中場休息中，可點空位換座");
   else if(ad.paused)parts.push(role==="host"?"自動發牌已暫停":"等待房主繼續自動發牌");
   else if(catDancePhase()==="dance")parts.push("🐱 貓咪跳舞中，看完才進下一局，可聊天、丟表情");
   else if(winHoldRemainingMs()>0)parts.push("🏆 WIN 演出停留中，可亮牌、聊天、丟表情或看兔子洞");
@@ -14469,11 +14517,11 @@ function render(){
   $("pauseBanner").classList.toggle("hidden",!view.paused);
   var hpBtn=$("hostPauseBtn");
   hpBtn.classList.toggle("hidden",role!=="host"||roomEnded);
-  hpBtn.textContent=view.paused?"▶ 恢復牌局":"⏸ 房主暫停";
+  hpBtn.textContent=view.paused?"▶ 結束休息":"☕ 中場休息";
   hpBtn.classList.toggle("paused-on",!!view.paused);
   hpBtn.title=view.paused
-    ?"恢復牌局：倒數與計時從凍結處繼續"
-    :"房主暫停／恢復牌局：行動倒數與升盲計時凍結，全桌休息，聊天照常";
+    ?"結束休息：恢復牌局，倒數與計時從凍結處繼續，座位再次鎖定"
+    :"中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座";
   var hpBtn2=$("hostPauseBtn2");
   hpBtn2.classList.toggle("hidden",role!=="host"||roomEnded);
   hpBtn2.textContent=hpBtn.textContent;
@@ -14701,17 +14749,25 @@ var mySeat=me?me.seat:0;
     var pos=seatPos(slot);
     var p=view.players.find(function(x){return x.seat===seatIdx});
     if(!p){
-      if(seatIdx<vst.maxPlayers&&!(tourney&&tourney.started)){
+      if(seatIdx<vst.maxPlayers){
         var reservedBy=view.players.find(function(x){
           return x.seatChangeTo===seatIdx});
-        var canPick=!roomEnded&&!reservedBy&&
-          (!!me||(amSpectator&&!me));
-        if(canPick)
-          seatsHtml+='<button type="button" class="empty-seat seat-pick slot-'+slot+
+        /* v46: tap the empty seat itself — no dock panel. Open while
+           waiting / on break; locked during play (tap explains why);
+           spectators tap to sit where joining is allowed. */
+        var pickOpen=!roomEnded&&!reservedBy&&seatPickOpenForMe();
+        var pickLocked=!roomEnded&&!reservedBy&&!pickOpen&&
+          ((!!me&&!me.eliminated)||(amSpectator&&!me));
+        if(pickOpen||pickLocked)
+          seatsHtml+='<button type="button" class="empty-seat seat-pick '+
+            (pickOpen?"seat-pick-open":"seat-locked")+' slot-'+slot+
             '" data-seat-pick="'+seatIdx+'" style="left:'+pos[0]+'%;top:'+pos[1]+
-            '%" title="點我坐到 '+(seatIdx+1)+' 號位'+
-            (me&&["preflop","flop","turn","river"].indexOf(view.phase)>=0
-              ?"（本局結束後移動）":"")+'">💺 '+(seatIdx+1)+' 號位</button>';
+            '%" title="'+(pickOpen
+              ?"點我坐到 "+(seatIdx+1)+" 號位"+
+                (me&&["preflop","flop","turn","river"].indexOf(view.phase)>=0
+                  ?"（本局結束後移動）":"")
+              :"牌局進行中不能換座，房主按「☕ 中場休息」後可換")+
+            '">💺 '+(seatIdx+1)+' 號位</button>';
         else
           seatsHtml+='<div class="empty-seat'+(reservedBy?" seat-reserved":"")+
             ' slot-'+slot+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">'+
@@ -14955,8 +15011,8 @@ renderOutsPop(runoutPopData);
   var turnMsg="";
   if(roomEnded)turnMsg="房間已結束";
   else if(view.paused)turnMsg=role==="host"
-    ?"⏸ 休息中：你暫停了牌局，按上方「▶ 恢復牌局」繼續（聊天照常）"
-    :"⏸ 休息中：房主暫停了牌局，倒數凍結，聊天照常";
+    ?"☕ 中場休息中：大家可點空位換座，按上方「▶ 結束休息」恢復牌局（聊天照常）"
+    :"☕ 中場休息中：倒數凍結、聊天照常，現在可點桌上空位換座";
   else if(amSpectator&&!me){
     var mySpec=(view.spectators||[]).find(function(x){return x.id===myPlayerId});
     if(tourney&&tourney.finished&&tourney.champion)
@@ -15296,39 +15352,6 @@ hb.disabled=view.players.length<1;
     voteBox.innerHTML="";
   }
 
-  /* seat pick / change (v44): dock row of empty seats, so phones
-     (which hide empty seats on the felt) can pick too */
-  var seatPickBox=$("seatPickBox");
-  var emptySeats=[];
-  for(var si=0;si<vst.maxPlayers;si++){
-    if(!view.players.some(function(x){return x.seat===si})&&
-       !view.players.some(function(x){return x.seatChangeTo===si}))
-      emptySeats.push(si);
-  }
-  var canPickSeat=!roomEnded&&emptySeats.length&&
-    !(tourney&&tourney.started)&&
-    (!!me||(amSpectator&&!me));
-  if(canPickSeat){
-    var midHand=["preflop","flop","turn","river"].indexOf(view.phase)>=0;
-    var myPending=me&&me.seatChangeTo!=null?me.seatChangeTo:null;
-    seatPickBox.innerHTML='<div class="seat-pick-title">💺 '+
-      (me?"選座位／換座位":"選一個座位入座")+'</div>'+
-      '<div class="vote-sub">'+(me
-        ?(midHand
-          ?"點空位申請換座，本局結束後移動，籌碼與紀錄不變"+
-            (myPending!=null?"；你已預約 "+(myPending+1)+" 號位":"")
-          :"點空位馬上換過去，籌碼與紀錄不變")
-        :(midHand?"本局結束後才能入座，先選好位置等下一局"
-          :"點空位入座，起始籌碼 "+fmt(vst.startChips)))+'</div>'+
-      '<div class="seat-pick-btns">'+emptySeats.map(function(si2){
-        return '<button type="button" data-seat-pick="'+si2+'"'+
-          (amSpectator&&!me&&midHand?" disabled":"")+'>💺 '+
-          (si2+1)+' 號位</button>'}).join("")+'</div>';
-    seatPickBox.classList.remove("hidden");
-  }else{
-    seatPickBox.classList.add("hidden");
-    seatPickBox.innerHTML="";
-  }
 
   /* winner celebration picker: only this hand's winners, during the
      WIN hold / ended phase; picking is optional and never delays
@@ -16075,7 +16098,6 @@ function clearSessionRecords(){
   $("pauseBanner").classList.add("hidden");
   $("hostPauseBtn").classList.add("hidden");
   $("hostPauseBtn2").classList.add("hidden");
-  $("seatPickBox").classList.add("hidden");$("seatPickBox").innerHTML="";
   $("voteBox").classList.add("hidden");$("voteBox").innerHTML="";
 $("readyBox").classList.add("hidden");$("readyBox").innerHTML="";
 $("missionList").innerHTML="";
@@ -16417,11 +16439,14 @@ function onSeatPickClick(e){
   var btn=e.target.closest("button[data-seat-pick]");
   if(!btn||btn.disabled)return true;
   var seat=Number(btn.dataset.seatPick);
-  if(amSpectator&&!myViewPlayer())sendSitDown(seat);
+  var me=myViewPlayer();
+  if(amSpectator&&!me)sendSitDown(seat);
+  else if(me&&me.eliminated)showBanner("已淘汰，不能換座入座",true);
+  else if(!viewSeatChangeAllowed())
+    showBanner("牌局進行中不能換座，房主按「☕ 中場休息」後可換",true);
   else sendSeatChange(seat);
   return true;
 }
-$("seatPickBox").addEventListener("click",onSeatPickClick);
 $("sitOutBtn").addEventListener("click",function(){
   var me=myViewPlayer();
   if(!me||!view)return;
