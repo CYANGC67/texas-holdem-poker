@@ -2325,6 +2325,77 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
   .ach-toast{animation:none}
   .ach-toast.leaving{transition:none}
 }
+
+/* ---------- v39: compact runout outs, crown/streak, quick phrases, MVP ---------- */
+.seat .box{position:relative}
+.seat-flair{position:absolute;z-index:7;pointer-events:none;line-height:1;
+filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+.seat-flair.crown{top:-12px;right:-8px;font-size:20px;transform:rotate(14deg)}
+.seat-flair.streak{top:-11px;left:-9px;font-size:.7rem;font-weight:900;color:#fff;
+background:linear-gradient(180deg,#f0762a,#c2431b);border:1.5px solid #ffb37a;
+border-radius:999px;padding:2px 7px;font-variant-numeric:tabular-nums}
+@media(max-width:768px){
+.seat-flair.crown{top:-10px;right:-6px;font-size:16px}
+.seat-flair.streak{top:-9px;left:-7px;font-size:.62rem;padding:1px 5px}
+}
+/* Compact runout tag (4+ all-in, or any phone): hand type + win % on
+one line, outs COUNT on the next; the full outs list opens in a
+popover on tap, so neighbouring tags can never cover each other,
+the board or hole cards. Full mode (few contenders, desktop)
+keeps every out listed on the seat as before. */
+.runout-tag.compact{cursor:pointer;max-width:128px;padding:2px 8px 3px}
+.runout-tag .rt-sub{display:flex;align-items:center;justify-content:center;gap:4px;
+white-space:nowrap;font-size:.62rem;color:#6d5a2e;margin-top:1px}
+.runout-tag .rt-outs-count{padding:0 6px;border-radius:999px;
+background:rgba(184,134,11,.18);color:#7c5200;font-size:.62rem;line-height:1.6}
+.runout-tag .rt-more{color:#a08c5a;font-size:.58rem}
+.seat.runout-compact{cursor:pointer}
+.seat.runout-compact .badges-row{display:none}
+.seat.outs-open .box{border-color:var(--gold);
+box-shadow:0 0 0 2px rgba(227,185,89,.65),0 10px 24px rgba(0,0,0,.5)}
+@media(max-width:768px){
+.runout-tag.compact{max-width:96px;padding:1px 5px 2px}
+.runout-tag .rt-sub{font-size:.56rem;gap:3px}
+.runout-tag .rt-outs-count{font-size:.56rem;padding:0 5px}
+.runout-tag .rt-more{font-size:.52rem}
+}
+/* Full-outs popover: one player's complete list, readable, closable. */
+.outs-pop{position:fixed;left:50%;transform:translateX(-50%);z-index:96;
+bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+width:min(370px,calc(100vw - 20px));max-height:62vh;overflow:auto;
+background:linear-gradient(180deg,#fffdf5,#f3e9cf);color:#2a2110;
+border:1.5px solid #b3a37e;border-radius:16px;padding:11px 13px 12px;
+box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.outs-pop-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.outs-pop-title{font-weight:900;font-size:1rem;min-width:0;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outs-pop-head .spacer{flex:1}
+.outs-pop-close{flex:0 0 auto;min-height:40px;padding:4px 14px;border-radius:999px;
+background:#2a2110;color:#ffe9a8;border:1px solid #2a2110;font-weight:900}
+.outs-pop .runout-tag{left:auto;transform:none;width:auto;max-width:none;
+margin-top:6px;padding:5px 10px 7px;font-size:.8rem;box-shadow:none}
+.outs-pop .out-card{min-width:27px;font-size:.74rem}
+.outs-pop .outs-label{font-size:.68rem}
+.outs-pop-note{color:#6d5a2e;font-size:.8rem;font-weight:700;line-height:1.55;margin-top:7px}
+/* Custom quick phrases editor (chat panel) */
+.quick-tools{display:flex;justify-content:flex-end;margin-top:6px}
+.quick-tools button{min-height:36px;padding:3px 12px;border-radius:999px;font-size:.85rem}
+.quick-edit{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.quick-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick-edit label{font-size:.78rem;color:var(--muted);font-weight:800;display:block}
+.quick-edit input{width:100%;margin-top:3px;min-height:42px}
+.quick-edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick-edit-actions button{flex:1 1 30%;min-height:44px;border-radius:10px}
+.quick-edit-hint{color:var(--muted);font-size:.78rem;line-height:1.55;margin-top:7px}
+@media(max-width:480px){.quick-edit-grid{grid-template-columns:1fr}}
+/* Session MVP in settlement */
+.settle-mvp{margin:10px 0 2px;padding:9px 13px;border-radius:12px;font-weight:900;
+color:#2a1f05;background:linear-gradient(165deg,#ffe9a8,#f5c542);
+border:1.5px solid #a97e24;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.mvp-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;
+background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#2a1f05;
+border:1px solid #a97e24;font-size:.72rem;font-weight:900;white-space:nowrap}
+table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
 </style>
 </head>
 <body>
@@ -2463,16 +2534,15 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-      <h2>最新更新 v2026.12.15.38</h2>
-      <ul>
-        <li>✨ 質感打磨：牌桌中央柔光＋邊緣暗角、行動座位呼吸光更細緻、底池數字跳動計數、贏家籌碼弧線飛入、發牌／翻牌動畫曲線更自然、按鈕按壓回饋（尊重減少動畫設定）。</li>
-        <li>🎚️ 聲音混音器：牌桌上方「🎚️ 聲音」展開小面板，音樂／音效／語音播報各自開關＋音量，設定會記住。</li>
-        <li>🎯 All-in 預測投票：全員 All-in 攤牌跑馬時，旁觀者與已棄牌玩家可預測誰會贏，座位旁顯示票數；猜中會在聊天室公布並累計本場猜中次數（統計與成就徽章）。</li>
-        <li>📈 籌碼走勢圖：紀錄／統計裡新增每位真人玩家籌碼隨局數變化的折線圖。</li>
-        <li>🏅 成就解鎖提示：達成徽章當下跳出提示＋音效（只顯示在自己畫面）。</li>
-        <li>🏆 錦標賽升盲速度可選：房主設定 3／5／7／10 分鐘（預設 7 不變），寫進邀請連結，大廳與牌桌都會顯示。</li>
-        <li>🃏 牌型大小說明：上方「🃏 牌型」按鈕列出牌型由大到小，附範例牌面。</li>
-      </ul>
+<h2>最新更新 v2026.12.15.39</h2>
+<ul>
+<li>🎯 All-in 跑馬 outs 不再互擋：4 人以上 All-in 或手機時，座位標籤自動變緊湊，只顯示牌型＋勝率＋outs 數量；點該玩家座位展開完整 outs 清單浮窗，再點一次關閉（內容規則不變：outs 全部顯示，整花色用花色符號代表）。人數少、電腦版維持完整顯示；發兩次兩組標籤也不重疊。</li>
+<li>👑 籌碼領先者皇冠：目前籌碼最多的人座位旁顯示小皇冠，即時更新（平手都顯示，開局全員相同籌碼時不顯示）。</li>
+<li>🔥 連勝火焰：連贏 3 局以上座位旁出現火焰＋連勝數，輸掉就消失。</li>
+<li>✏️ 自訂快捷用語：聊天室快捷列可編輯自己的 6 句話，存本機下次記住，預設維持原本六句，也可一鍵恢復預設。</li>
+<li>🔁 錦標賽再來一場：冠軍產生後房主可按「再來一場」，同房間同玩家直接重開新錦標賽（淘汰者回座、籌碼重置、名次清零），不用重建房間重傳連結。</li>
+<li>⭐ 本場 MVP：結算表標示淨贏最多者，複製到 LINE 的文字也一起顯示。</li>
+</ul>
     </div>
   </section>
 
@@ -2650,6 +2720,7 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
       <h2 id="settleTitle">🧾 結算表</h2>
       <div class="settle-meta" id="settleMeta"></div>
       <div class="settle-warn hidden" id="settleWarn"></div>
+ <div class="settle-mvp hidden" id="settleMvp"></div>
       <h3 id="settleHumansTitle">每位真人玩家</h3>
       <div id="settleHumans"></div>
       <div id="settleBots"></div>
@@ -2661,7 +2732,8 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
       <div class="settle-actions">
         <button id="settleCopyBtn" class="primary">📋 複製結算文字</button>
         <button id="settleShareBtn" class="hidden">分享…</button>
-        <button id="settleRefreshBtn">依目前籌碼重新計算</button>
+        <button id="settleRematchBtn" class="primary hidden">🔁 再來一場（同房間重開錦標賽）</button>
+ <button id="settleRefreshBtn">依目前籌碼重新計算</button>
         <button id="settleCloseBtn">關閉</button>
       </div>
       <div class="settle-actions hidden" id="settleEndRow">
@@ -2684,7 +2756,8 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
       <textarea id="championText" readonly aria-label="錦標賽名次文字，可全選手動複製"></textarea>
       <div class="settle-status" id="championStatus" aria-live="polite"></div>
       <div class="settle-actions">
-        <button id="championCopyBtn" class="primary">📋 複製名次結果</button>
+        <button id="championRematchBtn" class="primary hidden">🔁 再來一場（同房間重開）</button>
+ <button id="championCopyBtn" class="primary">📋 複製名次結果</button>
         <button id="championShareBtn" class="hidden">分享…</button>
         <button id="championCloseBtn">關閉，看牌桌</button>
       </div>
@@ -2719,8 +2792,18 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
         <button data-chat-send="要抽">要抽</button>
         <button data-chat-send="那不可能">那不可能</button>
         <button data-chat-send="棄了">棄了</button>
-        <button data-chat-send="想騙喔">想騙喔</button>
-      </div>
+ <button data-chat-send="想騙喔">想騙喔</button>
+</div>
+<div class="quick-tools"><button id="quickEditBtn" aria-expanded="false" aria-controls="quickEditPanel">✏️ 編輯快捷用語</button></div>
+<div class="quick-edit hidden" id="quickEditPanel">
+<div class="quick-edit-grid" id="quickEditGrid"></div>
+<div class="quick-edit-actions">
+<button id="quickSaveBtn" class="primary">儲存</button>
+<button id="quickResetBtn">恢復預設六句</button>
+<button id="quickCancelBtn">取消</button>
+</div>
+<div class="quick-edit-hint" id="quickEditHint">編輯你自己的 6 句快捷用語，儲存後存在這台裝置，下次開啟自動帶入。留空的那句會用預設句。</div>
+</div>
       <div class="emoji-row" id="emojiRow" aria-label="表情">
         <button data-chat-send="😂" aria-label="送出 😂">😂</button>
         <button data-chat-send="😎" aria-label="送出 😎">😎</button>
@@ -2835,7 +2918,8 @@ button:active:not(:disabled){transform:translateY(1px) scale(.975);filter:bright
     </div>
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.38</div>
+ <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.39</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3426,6 +3510,15 @@ function solveTransfers(rows){
   var solved=search(bal0);
   return{transfers:solved.transfers,finalBalances:solved.finalBalances,botNet:botNet};
 }
+/* Session MVP: highest net (chips minus total buy-in). Ties share
+the title; nobody is MVP while the best net is not positive
+(lobby / everyone even), so the badge never shows pre-game. */
+function mvpEntries(list){
+var best=0;
+(list||[]).forEach(function(m){if(m.net>best)best=m.net});
+if(best<=0)return[];
+return list.filter(function(m){return m.net===best});
+}
 function computeSettlement(entries,startChips,handActive,currentHandId){
   var merged={},list=[];
   (entries||[]).forEach(function(e){
@@ -3467,7 +3560,8 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     if(left!==0)residuals.push({id:m.id,name:m.name,amount:Math.abs(left),
       direction:left<0?"payResidual":"receiveResidual"});
   });
-  return{humans:humans,bots:bots,transfers:solved.transfers,residuals:residuals,
+  return{humans:humans,bots:bots,mvp:mvpEntries(list),
+transfers:solved.transfers,residuals:residuals,
     botNet:bots.reduce(function(a,b){return a+b.net},0),
     humanNet:humans.reduce(function(a,b){return a+b.net},0),
     totalNet:list.reduce(function(a,b){return a+b.net},0),
@@ -3497,6 +3591,20 @@ function achievementKeys(stats,startChips){
     out.push({key:"voteHit",
       label:"🎯 神預測"+(st.voteHits>1?"×"+st.voteHits:""),toast:"神預測"});
   return out;
+}
+/* Chip leader crown: the unique-or-tied chip maximum wears 👑,
+except when everybody is tied (fresh table) or nobody has chips.
+Pure so the rule is unit-testable. */
+function chipLeaderIds(players){
+var out={};
+if(!players||players.length<2)return out;
+var best=0;
+players.forEach(function(pl){if((pl.chips||0)>best)best=pl.chips||0});
+if(best<=0)return out;
+var leaders=players.filter(function(pl){return (pl.chips||0)===best});
+if(leaders.length>=players.length)return out;
+leaders.forEach(function(pl){out[pl.id]=1});
+return out;
 }
 function achievementBadges(stats,startChips){
   return achievementKeys(stats,startChips).map(function(a){return a.label});
@@ -3622,13 +3730,18 @@ function buildSettlement(){
   lines.push("設定："+settingsText(vst));
   if(handActive)lines.push("⚠️ 本局未結束，以下以退回本局投入（"+fmt(calc.refundTotal)+"）後的籌碼計算，建議本局結束後再結算。");
   lines.push("");
-  lines.push("【每人淨損益】");
-  if(!calc.humans.length)lines.push("（沒有真人玩家）");
+lines.push("【每人淨損益】");
+if(calc.mvp&&calc.mvp.length)
+lines.push("⭐ 本場 MVP："+calc.mvp.map(function(m){
+return (m.avatar?m.avatar+" ":"")+m.name+"（"+signedFmt(m.net)+"）";
+}).join("、"));
+if(!calc.humans.length)lines.push("（沒有真人玩家）");
   calc.humans.forEach(function(m){
     var badges=achievementBadges(m.stats,vst.startChips);
     lines.push((m.avatar?m.avatar+" ":"")+m.name+(m.departed?"（已離開）":"")+
       "："+signedFmt(m.net)+
       "（籌碼 "+fmt(m.chips)+"／總買入 "+fmt(m.buyIn)+"／Rebuy "+m.rebuys+" 次）"+
+      (isMvpEntry(calc,m)?"【⭐ 本場 MVP】":"")+
       (badges.length?"【"+badges.join("・")+"】":""));
   });
   lines.push("");
@@ -3644,7 +3757,8 @@ function buildSettlement(){
       var badges=achievementBadges(m.stats,vst.startChips);
       lines.push((m.avatar?m.avatar+" ":"")+m.name+"："+signedFmt(m.net)+
         "（籌碼 "+fmt(m.chips)+"／總買入 "+fmt(m.buyIn)+"／Rebuy "+m.rebuys+" 次）"+
-        (badges.length?"【"+badges.join("・")+"】":""));
+      (isMvpEntry(calc,m)?"【⭐ 本場 MVP】":"")+
+      (badges.length?"【"+badges.join("・")+"】":""));
     });
     if(calc.residuals.length){
       lines.push("與電腦的差額（不需真人轉帳，真人不會多付或少收超過自己的淨損益）：");
@@ -3666,10 +3780,16 @@ function buildSettlement(){
   return{calc:calc,meta:meta,warn:warn,text:lines.join("\n"),
     dateText:settleDateText(now),handActive:handActive};
 }
-function settleTableHtml(rows,startChips){
+function isMvpEntry(calc,m){
+return!!(calc&&calc.mvp&&calc.mvp.some(function(x){
+return x.id===m.id&&!!x.isBot===!!m.isBot}));
+}
+function settleTableHtml(rows,startChips,calc){
   if(!rows.length)return '<div class="muted">（沒有真人玩家）</div>';
-  var body=rows.map(function(m){
-    return "<tr><td>"+(m.avatar?esc(m.avatar)+" ":"")+esc(m.name)+
+ var body=rows.map(function(m){
+var mvp=isMvpEntry(calc,m);
+return "<tr"+(mvp?' class="mvp-row"':"")+"><td>"+(m.avatar?esc(m.avatar)+" ":"")+esc(m.name)+
+(mvp?'<span class="mvp-badge">⭐ 本場 MVP</span>':"")+
       (m.departed?'<span class="sub">已離開</span>':"")+
       achievementBadgesHtml(m.stats,startChips)+
       (m.refund?'<span class="sub">含退回本局投入 '+fmt(m.refund)+"</span>":"")+"</td>"+
@@ -3694,12 +3814,21 @@ function renderSettlement(){
   var warn=$("settleWarn");
   warn.textContent=snap.warn;warn.classList.toggle("hidden",!snap.warn);
   $("settleHumans").innerHTML=snap.tournament
-    ?tournamentRankTableHtml(snap.rows):settleTableHtml(snap.calc.humans,(view.settings||DEFAULT_SETTINGS).startChips);
+    ?tournamentRankTableHtml(snap.rows):settleTableHtml(snap.calc.humans,(view.settings||DEFAULT_SETTINGS).startChips,snap.calc);
+var mvpBox=$("settleMvp");
+if(!snap.tournament&&snap.calc.mvp&&snap.calc.mvp.length){
+mvpBox.textContent="⭐ 本場 MVP："+snap.calc.mvp.map(function(m){
+return (m.avatar?m.avatar+" ":"")+m.name+"（淨贏 "+signedFmt(m.net)+"）";
+}).join("、");
+mvpBox.classList.remove("hidden");
+}else{mvpBox.textContent="";mvpBox.classList.add("hidden")}
+$("settleRematchBtn").classList.toggle("hidden",
+!(snap.tournament&&view.tournament&&view.tournament.finished&&role==="host"));
   var botsBox=$("settleBots");
   if(snap.tournament)botsBox.innerHTML="";
   else if(snap.calc.bots.length){
     botsBox.innerHTML="<h3>電腦玩家（不參與實際轉帳）</h3>"+
-      settleTableHtml(snap.calc.bots,(view.settings||DEFAULT_SETTINGS).startChips)+
+      settleTableHtml(snap.calc.bots,(view.settings||DEFAULT_SETTINGS).startChips,snap.calc)+
       '<p class="note" style="margin-top:8px">電腦淨損益合計 '+signedFmt(snap.calc.botNet)+
       "。轉帳清單只在真人之間計算：贏家不會收到超過自己贏的、輸家不會付出超過自己輸的；"+
       "與電腦之間的差額會另外列在轉帳清單下方，不需要真人補齊。</p>";
@@ -4042,6 +4171,77 @@ function startTournamentIfNeeded(){
   scheduleTournamentClock();
   return true;
 }
+/* Rematch (v39): after a champion is crowned the host reopens a
+fresh tournament in the SAME room — seated players stay, eliminated
+humans who are still spectating return to seats, eliminated bots
+come back, stacks reset, places/stats clear. Guests keep the same
+invite link; nobody rebuilds the room. */
+function hostRematchTournament(){
+if(!H||!H.tournament||!H.tournament.finished)
+return"錦標賽還沒結束，冠軍產生後才能再來一場";
+if(["preflop","flop","turn","river"].indexOf(H.phase)>=0)
+return"本局還沒結束，等結算後再開新錦標賽";
+var returningSpecs=H.spectators.filter(function(x){
+return x.eliminatedPlace!=null});
+var seatedIds={};H.players.forEach(function(p){seatedIds[p.id]=1});
+var returningBots=(H.tournament.eliminated||[]).filter(function(x){
+return x.isBot&&!seatedIds[x.id]});
+var total=H.players.length+returningSpecs.length+returningBots.length;
+if(total<2)return"至少需要 2 位玩家才能再來一場";
+if(total>H.settings.maxPlayers)
+return"人數超過上限（最多 "+H.settings.maxPlayers+" 人），無法全員回座";
+clearTimeout(autoDealTimer);autoDealTimer=null;
+clearTimeout(eliminatedConvertTimer);eliminatedConvertTimer=null;
+clearTimeout(tournamentClockTimer);tournamentClockTimer=null;
+/* reset the room to a fresh tournament lobby, same settings */
+H.phase="lobby";H.handId=0;H.board=[];H.deck=[];H.dealerSeat=-1;
+H.sbId=null;H.bbId=null;H.utgId=null;H.straddleId=null;
+H.currentBet=0;H.toActId=null;H.turnDeadline=null;H.turnDurationMs=0;
+H.revealed={};H.handNames={};H.winners=[];H.resultText="";
+H.runningOut=false;H.rit=null;H.bonus=null;H.vote=null;H.catDance=null;
+H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
+H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;
+H.departedPlayers=[];H.chipHistory=[];
+H.autoDeal={paused:false,deadline:null,reason:null};
+H.blinds={sb:H.settings.sb,bb:H.settings.bb};
+H.tournament=newTournamentState(H.settings);
+H.players.forEach(function(p){
+p.chips=H.settings.startChips;p.rebuys=0;p.hole=[];
+p.folded=false;p.allIn=false;p.inHand=false;p.bet=0;p.totalBet=0;
+p.lastAction="";p.acted=false;p.canRaise=true;p.timeBankUsed=false;
+p.sittingOut=false;p.sitOutPending=false;p.removePending=false;
+p.eliminated=false;p.place=null;p.entrant=false;
+p.handStartChips=p.chips;
+p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,
+biggestPot:0,voteHits:0};
+p._vpipCounted=false;p._pfrCounted=false;
+});
+returningSpecs.forEach(function(sp){
+H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
+var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar);
+if(!p){H.spectators.push(sp);return}
+p.voicePeerId=sp.voicePeerId||null;
+p.voiceMuted=!!sp.voiceMuted;p.voiceSpeaking=!!sp.voiceSpeaking;
+if(p.id===myPlayerId){amSpectator=false;myHole=null}
+if(p.conn&&p.connected){
+try{p.conn.send({t:"welcome",playerId:p.id,spectator:false,name:p.name,
+message:"🔁 房主開啟再來一場：你已回座，籌碼重置為 "+
+fmt(H.settings.startChips)+"，新錦標賽即將開始！"})}catch(e){}
+}
+});
+returningBots.forEach(function(x){
+hostAddPlayer(x.id,x.name,null,true,"normal",null,x.avatar);
+});
+var line="🔁 再來一場：同房間重開錦標賽，"+H.players.length+
+" 人回座，籌碼重置為 "+fmt(H.settings.startChips)+
+"，名次清零。房主按「開始錦標賽」開賽。";
+hLog(line);
+hostSystemChat(line,"🏆 錦標賽");
+showBanner(line);
+broadcastVoiceRoster();
+broadcast();
+return null;
+}
 function declareTournamentChampion(champ){
   var t=H.tournament;
   if(!t||t.finished||!champ)return;
@@ -4206,7 +4406,7 @@ function hostStartHand(){
   if(H.tournament&&H.tournament.finished){
     showBanner("🏆 錦標賽已結束，冠軍是 "+
       (H.tournament.champion?H.tournament.champion.name:"—")+
-      "。可按「🏆 名次」複製結果，或離開房間開新局。",true);
+      "。可按「🔁 再來一場」同房間重開，或按「🏆 名次」複製結果。",true);
     return;
   }
   /* cat dance must finish first: even the host's 立即開始 waits */
@@ -9069,7 +9269,7 @@ function runoutHandLabel(hole,board){
     return{text:"順子聽牌",suit:-1};
   return{text:ev.name,suit:-1};
 }
-function runoutTagHtml(hole,board,entry,approx,boardNo,outs){
+function runoutTagHtml(hole,board,entry,approx,boardNo,outs,compact){
   var label=runoutHandLabel(hole,board);
   var suitHtml=label.suit>=0
     ?'<span class="rt-suit'+(label.suit===1||label.suit===2?" red":"")+
@@ -9101,14 +9301,62 @@ function runoutTagHtml(hole,board,entry,approx,boardNo,outs){
         'aria-hidden="true">無</span></div>');
       aria+="，無 Outs";
     }
-    outsHtml=rows.join("");
-  }
-  return '<div class="runout-tag" role="img" aria-label="'+esc(aria)+'">'+
+ outsHtml=rows.join("");
+}
+if(compact){
+/* Tight tag: hand type + win % + outs count only. The complete
+list (same content rules) opens in the popover on tap. */
+var countText;
+if(outs&&outs.entry&&outs.entry.show){
+var oe2=outs.entry;
+countText=(oe2.win.length||oe2.chop.length)
+?"Outs "+oe2.win.length+(oe2.showChop&&oe2.chop.length
+?"・平分 "+oe2.chop.length:"")
+:"Outs 無";
+}else if(outs&&outs.entry)countText="領先中";
+else countText=board.length<3?"翻牌前":"河牌已開";
+return '<div class="runout-tag compact" role="img" aria-label="'+
+esc(aria+"，點座位看完整 Outs")+'">'+
+'<div class="rt-head">'+
+(boardNo?'<span class="rt-board" aria-hidden="true">'+boardNo+"</span>":"")+
+'<span aria-hidden="true">'+esc(label.text)+"</span>"+suitHtml+
+'<span class="rt-pct" aria-hidden="true">'+pct+"</span></div>"+
+'<div class="rt-sub" aria-hidden="true">'+
+'<span class="rt-outs-count">'+esc(countText)+"</span>"+
+'<span class="rt-more">點看 ▾</span></div></div>';
+}
+return '<div class="runout-tag" role="img" aria-label="'+esc(aria)+'">'+
     '<div class="rt-head">'+
     (boardNo?'<span class="rt-board" aria-hidden="true">'+boardNo+"</span>":"")+
     '<span aria-hidden="true">'+esc(label.text)+"</span>"+suitHtml+
     '<span class="rt-pct" aria-hidden="true">'+pct+"</span></div>"+
     outsHtml+"</div>";
+}
+
+/* ================= Outs popover (v39) =================
+Compact runout tags keep only the outs count on the seat; tapping
+a contender's seat opens that player's COMPLETE outs list here
+(same content rules: every out listed, a whole-suit group as one
+suit symbol), tapping the seat again or ✕ closes it. */
+var outsPopPlayerId=null;
+function renderOutsPop(data){
+var pop=$("outsPop");
+if(!pop)return;
+if(!data||!outsPopPlayerId||!data.players[outsPopPlayerId]){
+if(!data)outsPopPlayerId=null;
+pop.classList.add("hidden");pop.innerHTML="";return;
+}
+var info=data.players[outsPopPlayerId];
+var holeText=(info.hole||[]).map(cardText).join(" ");
+pop.innerHTML='<div class="outs-pop-head">'+
+'<span class="outs-pop-title">'+esc(info.name)+" 的 Outs"+
+(holeText?"　"+esc(holeText):"")+'</span><span class="spacer"></span>'+
+'<button class="outs-pop-close" data-outs-close="1">✕ 關閉</button></div>'+
+info.boards.map(function(b){
+return runoutTagHtml(info.hole,b.board,b.entry,b.approx,b.boardNo,b.outs,false);
+}).join("")+
+'<div class="outs-pop-note">再點一次該玩家座位，或按 ✕ 關閉。</div>';
+pop.classList.remove("hidden");
 }
 
 /* ================= Pre-action =================
@@ -10419,7 +10667,8 @@ function updateTournamentBar(){
   if(t.finished&&t.champion){
     html='<span class="tb-main">🏆 錦標賽冠軍：'+esc(t.champion.name)+'</span>'+
       '<span>參賽 '+entrants+' 人</span><span>不可 Rebuy</span>'+
-      '<span>按「🏆 名次」可複製完整名次</span>';
+      '<span>按「🏆 名次」可複製完整名次</span>'+
+(role==="host"?'<span>房主可按「🔁 再來一場」同房間重開</span>':"");
   }else if(!t.started){
     html='<span class="tb-main">🏆 錦標賽等待開賽</span>'+
       '<span>Level 1 盲注 '+fmt(blinds.sb)+" / "+fmt(blinds.bb)+'</span>'+
@@ -10457,8 +10706,9 @@ function renderChampionModal(){
   $("championRanks").innerHTML=tournamentRankTableHtml(snap.rows);
   $("championText").value=snap.text;
   $("championStatus").textContent="";
-  $("championShareBtn").classList.toggle("hidden",!navigator.share);
-  return true;
+ $("championShareBtn").classList.toggle("hidden",!navigator.share);
+$("championRematchBtn").classList.toggle("hidden",role!=="host");
+return true;
 }
 function openChampionModal(){
   if(!renderChampionModal())return;
@@ -11611,8 +11861,9 @@ function render(){
   /* all-in equity + outs for revealed contenders, per board when
      run twice; both read the shown boards, so a river still being
      squeezed stays unknown to the numbers (no leak) */
-  var equityData=null,equityIds={},outsData=null;
-  if(view.runningOut){
+ var equityData=null,equityIds={},outsData=null;
+var runoutCompact=false,runoutPopData=null;
+if(view.runningOut){
     var contenders=view.players.filter(function(x){
       return x.inHand&&!x.folded&&view.revealed&&view.revealed[x.id]});
     if(contenders.length>=2){
@@ -11621,9 +11872,28 @@ function render(){
       var eqContenders=contenders.map(function(x){
         return{id:x.id,hole:view.revealed[x.id].map(cardInt)}});
       var eqBoardInts=eqBoards.map(function(b){return b.map(cardInt)});
-      var eq=getEquity(eqContenders,eqBoardInts);
-      equityData=eq.data||null;
-      outsData=getRunoutOuts(eqContenders,eqBoardInts);
+ var eq=getEquity(eqContenders,eqBoardInts);
+equityData=eq.data||null;
+outsData=getRunoutOuts(eqContenders,eqBoardInts);
+/* v39: many contenders (or any phone) would stack full outs
+panels over each other, so tags go compact and the full
+list moves to a tap-to-open popover. */
+runoutCompact=contenders.length>=4||!!(window.matchMedia&&
+window.matchMedia("(max-width:768px), (orientation:landscape) and (max-height:500px) and (max-width:950px)").matches);
+runoutPopData={compact:runoutCompact,players:{}};
+contenders.forEach(function(x){
+runoutPopData.players[x.id]={name:x.name,hole:view.revealed[x.id],
+boards:eqBoards.map(function(b,bi){
+return{board:b,
+entry:equityData&&equityData.byId[x.id]
+?equityData.byId[x.id][bi]:null,
+approx:!!(equityData&&equityData.approx),
+boardNo:ritTwice?bi+1:0,
+outs:outsData&&outsData[bi]
+?{entry:outsData[bi].byId[x.id],
+remainingBySuit:outsData[bi].remainingBySuit}:null};
+})};
+});
     }
   }
   /* two boards + two result blocks are tall: lift the center stack a
@@ -11656,8 +11926,9 @@ function render(){
   }
   $("phaseText").textContent=phaseLine;
 
-  /* seats, rotated so I am at the bottom */
-  var mySeat=me?me.seat:0;
+ /* seats, rotated so I am at the bottom */
+var leaderIds=chipLeaderIds(view.players);
+var mySeat=me?me.seat:0;
   var seatsHtml="";
   for(var slot=0;slot<MAX_PLAYERS;slot++){
     var seatIdx=(mySeat+slot)%MAX_PLAYERS;
@@ -11719,8 +11990,8 @@ function render(){
         var o=outsData&&outsData[bi]
           ?{entry:outsData[bi].byId[p.id],
             remainingBySuit:outsData[bi].remainingBySuit}:null;
-        return runoutTagHtml(revealed,b,e,
-          !!(equityData&&equityData.approx),ritTwice?bi+1:0,o);
+ return runoutTagHtml(revealed,b,e,
+!!(equityData&&equityData.approx),ritTwice?bi+1:0,o,runoutCompact);
       }).join("");
     }
     var voteLine="";
@@ -11744,12 +12015,19 @@ function render(){
       view.finalBets)?(view.finalBets[p.id]||0):0);
     var vm=voiceMember(p.id);
     var vSpeaking=!!(vm&&voiceSpeaking[p.id]&&!vm.muted);
-    seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.sittingOut?" sitout":"")+(vSpeaking?" voice-speaking":"")+
+    var streakN=(p.stats&&p.stats.streak)||0;
+var flairHtml=(leaderIds[p.id]
+?'<span class="seat-flair crown" role="img" aria-label="籌碼領先者" title="籌碼領先者">👑</span>':"")+
+(streakN>=3
+?'<span class="seat-flair streak" role="img" aria-label="連勝 '+streakN+' 局" title="連勝 '+streakN+' 局">🔥'+streakN+"</span>":"");
+seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout":"")+
+(equityIds[p.id]&&runoutCompact?" runout-compact":"")+
+(outsPopPlayerId===p.id?" outs-open":"")+(view.toActId===p.id?" turn":"")+(isMe?" me":"")+(p.sittingOut?" sitout":"")+(vSpeaking?" voice-speaking":"")+
       (isWinner?" winner":"")+(p.eliminated?" eliminated":"")+(p.folded&&!revealed?" folded":"")+
       (throwPick?" throw-target":"")+
       '" data-player-id="'+esc(p.id)+'" style="left:'+pos[0]+'%;top:'+pos[1]+'%">' +
       '<div class="cards">'+cardsHtml+'</div>'+
-      '<div class="box"><div class="seat-head">'+avatarHtml(p)+
+      '<div class="box">'+flairHtml+'<div class="seat-head">'+avatarHtml(p)+
       '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
       (vm?'<span class="voice-ico'+(vm.muted?" muted":"")+(vSpeaking?" speaking":"")+
         '" data-voice-ico="'+esc(p.id)+'" title="'+(vm.muted?"語音已靜音":"語音中")+'">'+
@@ -11760,8 +12038,9 @@ function render(){
         '<span class="bet-amt">'+fmt(betAmt)+'</span></div>':"")+
       '</div>';
   }
-  $("seats").className="players-"+view.players.length;
-  $("seats").innerHTML=seatsHtml;
+ $("seats").className="players-"+view.players.length;
+$("seats").innerHTML=seatsHtml;
+renderOutsPop(runoutPopData);
 
   /* my cards + info */
   var madeGlow=false;
@@ -11965,11 +12244,11 @@ function render(){
       ?view.players.filter(function(p){return p.chips>0&&!p.eliminated}).length
       :view.players.filter(function(p){
         return !p.sittingOut&&(p.chips>0||p.isBot)}).length;
-    if(tourney&&tourney.finished){
-      hb.classList.remove("hidden");
-      hb.textContent="🏆 錦標賽結束";
-      hb.disabled=true;
-    }
+ if(tourney&&tourney.finished){
+hb.classList.remove("hidden");
+hb.textContent="🔁 再來一場（同房間重開錦標賽）";
+hb.disabled=view.players.length<1;
+}
     else if(view.phase==="lobby"){hb.classList.remove("hidden");
       hb.textContent=tourney?"開始錦標賽":"開始牌局";hb.disabled=dealable<2}
     else if(view.phase==="ended"){
@@ -12838,7 +13117,25 @@ $("leaveBtn").addEventListener("click",function(){
   },4000);
 });
 $("hostMainBtn").addEventListener("click",function(){
-  if(role==="host")hostStartHand();
+if(role!=="host")return;
+if(H&&H.tournament&&H.tournament.finished){
+var err=hostRematchTournament();
+if(err)showBanner(err,true);
+return;
+}
+hostStartHand();
+});
+$("championRematchBtn").addEventListener("click",function(){
+if(role!=="host")return;
+var err=hostRematchTournament();
+if(err){$("championStatus").textContent=err;return}
+closeChampionModal();
+});
+$("settleRematchBtn").addEventListener("click",function(){
+if(role!=="host")return;
+var err=hostRematchTournament();
+if(err){$("settleStatus").textContent=err;return}
+closeSettlement();
 });
 $("addBotBtn").addEventListener("click",function(){
   if(role!=="host"||!H)return;
@@ -13026,9 +13323,18 @@ $("throwTargets").addEventListener("click",function(e){
   doThrow(btn.dataset.throwTarget);
 });
 $("seats").addEventListener("click",function(e){
-  if(!throwPick)return;
-  var seatEl=e.target.closest("[data-player-id]");if(!seatEl)return;
-  doThrow(seatEl.dataset.playerId);
+var seatEl=e.target.closest("[data-player-id]");if(!seatEl)return;
+if(throwPick){doThrow(seatEl.dataset.playerId);return}
+if(seatEl.classList.contains("runout-compact")){
+outsPopPlayerId=(outsPopPlayerId===seatEl.dataset.playerId)
+?null:seatEl.dataset.playerId;
+render();
+}
+});
+$("outsPop").addEventListener("click",function(e){
+if(e.target.closest("[data-outs-close]")){
+outsPopPlayerId=null;render();
+}
 });
 $("showCardsBtn").addEventListener("click",sendShowCards);
 $("voteBox").addEventListener("click",function(e){
@@ -13366,6 +13672,67 @@ window.addEventListener("pagehide",function(){
 window.addEventListener("beforeunload",saveHostRoom);
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden")saveHostRoom();
+});
+
+/* Custom quick phrases (v39): six editable phrases stored on this
+device; defaults are the original six. Empty slots fall back to
+the default for that slot. */
+var DEFAULT_QUICK_PHRASES=["含住","處理","要抽","那不可能","棄了","想騙喔"];
+var QUICK_PHRASES_KEY="poker_quick_phrases";
+function sanitizeQuickPhrases(arr){
+if(!Array.isArray(arr))return DEFAULT_QUICK_PHRASES.slice();
+return DEFAULT_QUICK_PHRASES.map(function(def,i){
+var v=typeof arr[i]==="string"?arr[i].trim().slice(0,30):"";
+return v||def;
+});
+}
+function loadQuickPhrases(){
+try{
+return sanitizeQuickPhrases(
+JSON.parse(localStorage.getItem(QUICK_PHRASES_KEY)||"null"));
+}catch(e){return DEFAULT_QUICK_PHRASES.slice()}
+}
+function saveQuickPhrases(phrases){
+var clean=sanitizeQuickPhrases(phrases);
+try{localStorage.setItem(QUICK_PHRASES_KEY,JSON.stringify(clean))}catch(e){}
+return clean;
+}
+function renderQuickPhrases(phrases){
+$("quickRow").innerHTML=(phrases||loadQuickPhrases()).map(function(text){
+return '<button data-chat-send="'+esc(text)+'">'+esc(text)+"</button>";
+}).join("");
+}
+function fillQuickEditor(phrases){
+$("quickEditGrid").innerHTML=phrases.map(function(text,i){
+return '<div><label for="quickInput'+i+'">快捷 '+(i+1)+"</label>"+
+'<input id="quickInput'+i+'" maxlength="30" value="'+esc(text)+
+'" autocomplete="off"></div>';
+}).join("");
+}
+function setQuickEditorOpen(open){
+$("quickEditPanel").classList.toggle("hidden",!open);
+$("quickEditBtn").setAttribute("aria-expanded",String(open));
+if(open)fillQuickEditor(loadQuickPhrases());
+}
+renderQuickPhrases();
+$("quickEditBtn").addEventListener("click",function(){
+setQuickEditorOpen($("quickEditPanel").classList.contains("hidden"));
+});
+$("quickSaveBtn").addEventListener("click",function(){
+var values=DEFAULT_QUICK_PHRASES.map(function(_,i){
+var input=$("quickInput"+i);return input?input.value:"";
+});
+renderQuickPhrases(saveQuickPhrases(values));
+setQuickEditorOpen(false);
+showChatHint("✅ 快捷用語已儲存，下次開啟會自動帶入。");
+});
+$("quickResetBtn").addEventListener("click",function(){
+renderQuickPhrases(saveQuickPhrases(DEFAULT_QUICK_PHRASES));
+fillQuickEditor(DEFAULT_QUICK_PHRASES);
+$("quickEditHint").textContent="已恢復預設六句："+DEFAULT_QUICK_PHRASES.join("、")+"。";
+});
+$("quickCancelBtn").addEventListener("click",function(){
+setQuickEditorOpen(false);
 });
 
 /* chat events */
