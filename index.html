@@ -258,6 +258,31 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 @keyframes allin-pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.0)}50%{box-shadow:0 0 12px rgba(214,69,69,.85)}}
 .badge.off{background:#555;color:#eee}
 .badge.win{background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05}
+/* v40 position tags: BTN gold and unmistakable, blinds blue, the rest
+   quiet slate so the table reads at a glance without shouting */
+.badge.pos{background:rgba(20,34,26,.88);color:#cfe3d2;border:1px solid rgba(207,227,210,.45);letter-spacing:.02em}
+.badge.pos-blind{background:linear-gradient(180deg,#3d6396,#2a4a73);color:#e3efff;border:1px solid rgba(179,212,255,.55)}
+.badge.pos-btn{background:linear-gradient(180deg,#ffe9a8,#e3b959 55%,#c99a2e);color:#2a1f05;
+  border:1px solid #fff0c0;box-shadow:0 0 10px rgba(245,197,66,.55),0 2px 5px rgba(0,0,0,.4)}
+.odds-hint{display:inline-block;margin:3px 0 2px;background:#10261c;border:1px solid #2e7d5b;
+  color:#b9f0d4;border-radius:999px;padding:3px 12px;font-size:.86rem;font-weight:800;
+  font-variant-numeric:tabular-nums}
+.odds-hint b{color:#ffe9a8}
+.replay-box{margin-top:10px;border:1px solid rgba(227,185,89,.4);border-radius:12px;
+  padding:10px 12px;background:rgba(0,0,0,.22)}
+.replay-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.replay-step{color:#b7c8ba;font-size:.8rem;font-variant-numeric:tabular-nums}
+.replay-players{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.replay-player{display:flex;align-items:center;gap:5px;background:rgba(20,34,26,.85);
+  border:1px solid rgba(207,227,210,.3);border-radius:999px;padding:2px 9px 2px 4px;
+  font-size:.8rem;font-weight:800}
+.replay-player.folded{opacity:.42}
+.replay-player.winner{border-color:#f5c542;color:#ffe9a8;box-shadow:0 0 8px rgba(245,197,66,.45)}
+.replay-player .rp-cards{display:inline-flex;gap:2px}
+.replay-text{font-weight:800;min-height:1.4em}
+.replay-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.replay-btns button{flex:1 1 auto;min-height:40px}
+.replay-btns button:disabled{opacity:.4}
 /* Winner celebration: a big gold 3D "WIN" pops in on the felt in front
    of each winner's seat (split pots get one per winner) and holds
    ~3.5s with the result before the pot is collected. The layer sits
@@ -1099,7 +1124,10 @@ table.stand td,table.settle td,table.stats td{font-variant-numeric:tabular-nums}
 .ab-info-zone{flex-wrap:nowrap;align-items:center;padding:8px 12px;gap:12px}
 .ab-info{min-width:0}
 .ab-info .turn-msg{font-size:1rem;line-height:1.4}
-#myInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.84rem}
+/* wraps instead of truncating: position + effective stack (v40) must
+   stay readable on narrow phones */
+#myInfo{white-space:normal;overflow:visible;text-overflow:clip;
+  font-size:.84rem;line-height:1.45}
 .turn-clock{font-size:.9rem;color:#ffd9a8;margin-left:10px;white-space:nowrap}
 .turn-clock:empty{display:none}
 .ab-side{display:grid;grid-template-columns:repeat(3,minmax(118px,1fr));
@@ -2396,6 +2424,13 @@ border:1.5px solid #a97e24;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#2a1f05;
 border:1px solid #a97e24;font-size:.72rem;font-weight:900;white-space:nowrap}
 table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
+/* v40: during an all-in runout the badges row hides to keep outs tags
+   clear (v39), but the position tag stays — it is the one label
+   players look for at showdown. Other badges remain hidden. */
+.seat.runout .badges-row,.seat.runout-compact .badges-row{display:block}
+.seat.runout .badges-row .badge:not(.pos):not(.pos-btn):not(.pos-blind),
+.seat.runout-compact .badges-row .badge:not(.pos):not(.pos-btn):not(.pos-blind)
+  {display:none}
 </style>
 </head>
 <body>
@@ -2534,14 +2569,13 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.39</h2>
+<h2>最新更新 v2026.12.15.40</h2>
 <ul>
-<li>🎯 All-in 跑馬 outs 不再互擋：4 人以上 All-in 或手機時，座位標籤自動變緊湊，只顯示牌型＋勝率＋outs 數量；點該玩家座位展開完整 outs 清單浮窗，再點一次關閉（內容規則不變：outs 全部顯示，整花色用花色符號代表）。人數少、電腦版維持完整顯示；發兩次兩組標籤也不重疊。</li>
-<li>👑 籌碼領先者皇冠：目前籌碼最多的人座位旁顯示小皇冠，即時更新（平手都顯示，開局全員相同籌碼時不顯示）。</li>
-<li>🔥 連勝火焰：連贏 3 局以上座位旁出現火焰＋連勝數，輸掉就消失。</li>
-<li>✏️ 自訂快捷用語：聊天室快捷列可編輯自己的 6 句話，存本機下次記住，預設維持原本六句，也可一鍵恢復預設。</li>
-<li>🔁 錦標賽再來一場：冠軍產生後房主可按「再來一場」，同房間同玩家直接重開新錦標賽（淘汰者回座、籌碼重置、名次清零），不用重建房間重傳連結。</li>
-<li>⭐ 本場 MVP：結算表標示淨贏最多者，複製到 LINE 的文字也一起顯示。</li>
+<li>🎯 每局位置全標注：每位玩家座位旁顯示位置小標籤——BTN（Button 莊家，金色醒目）、SB 小盲、BB 大盲、UTG、UTG+1、MP、HJ、CO，依實際人數正確對應（2 人單挑時莊家兼小盲標 BTN/SB）；位置隨每局莊家輪替，站起／淘汰不發牌者不標。自己的位置也會顯示在底部資訊區。</li>
+<li>🎲 跟注賠率提示：輪到你面對下注時，底部顯示需跟注金額、底池、賠率與所需勝率（例如「跟注 200 · 底池 600 · 賠率 3.0:1 · 需 25% 勝率」），幫你快速決策。</li>
+<li>📏 有效籌碼：底部資訊區顯示你與當前對手的有效籌碼與 BB 數（例如 75BB），一眼看出這手牌最多能打多深。</li>
+<li>▶ 上一局重播：紀錄／統計裡可逐步重播上一局——每一步行動、公共牌逐街出現、上一步／下一步慢慢看；未亮的手牌全程保持蓋牌，只在最後一步顯示已公開的手牌與贏家。</li>
+<li>⏱ 本場資訊：頂欄顯示本場進行時間與已打局數。</li>
 </ul>
     </div>
   </section>
@@ -2553,6 +2587,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <span class="pill">房間碼 <b id="roomCode">—</b></span>
       <span class="pill" id="playerCount">0 / 9 人</span>
       <span class="pill" id="blindsPill">盲注 10 / 20</span>
+      <span class="pill" id="sessionPill" title="本場進行時間與已完成的局數">⏱ 0:00 · 已打 0 局</span>
       <button id="settleBtn" class="primary">🧾 結算</button>
       <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
       <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
@@ -2604,6 +2639,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
             <div class="ab-info">
               <div><span class="turn-msg" id="turnMsg">—</span><span class="turn-clock" id="turnClockText"></span></div>
               <div id="myHandLabel" class="hand-label hidden"></div>
+              <div id="oddsHint" class="odds-hint hidden" aria-live="polite"></div>
               <div class="muted small" id="myInfo"></div>
             </div>
             <div class="ab-side">
@@ -2919,7 +2955,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.39</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.40</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3365,7 +3401,7 @@ function tournamentRemainingMs(){
 /* Anchors for host deadlines that arrive as remaining-ms (WIN hold,
    run-it-twice negotiation, auto-deal countdown): each client counts
    down on its own clock, immune to host/guest clock skew (v37). */
-var winHoldAnchor=null,ritAnchor=null,autoDealAnchor=null;
+var winHoldAnchor=null,ritAnchor=null,autoDealAnchor=null,sessionAnchor=null;
 function noteServerClocks(state){
   var now=Date.now();
   winHoldAnchor=(state&&state.winHoldRemainingMs!=null)
@@ -3374,6 +3410,24 @@ function noteServerClocks(state){
     ?{handId:state.handId,until:now+state.rit.deadlineRemainingMs}:null;
   autoDealAnchor=(state&&state.autoDeal&&state.autoDeal.remainingMs!=null)
     ?{handId:state.handId,until:now+state.autoDeal.remainingMs}:null;
+  /* session elapsed arrives as a duration, anchored to our own clock */
+  if(state&&state.sessionElapsedMs!=null)
+    sessionAnchor={elapsed:state.sessionElapsedMs,at:now};
+}
+function sessionElapsedNow(){
+  if(sessionAnchor)return sessionAnchor.elapsed+(Date.now()-sessionAnchor.at);
+  return (view&&view.sessionElapsedMs)||0;
+}
+function sessionPillText(){
+  if(!view)return"⏱ 0:00 · 已打 0 局";
+  var done=(view.phase==="lobby"||view.phase==="ended")
+    ?(view.handId||0):Math.max(0,(view.handId||1)-1);
+  return "⏱ "+formatSessionMs(sessionElapsedNow())+" · 已打 "+done+" 局";
+}
+function updateSessionPill(){
+  var el=$("sessionPill");if(!el)return;
+  var text=sessionPillText();
+  if(el.textContent!==text)el.textContent=text;
 }
 function ritRemainingMs(){
   if(!view||!view.rit||view.rit.times)return null;
@@ -3605,6 +3659,119 @@ var leaders=players.filter(function(pl){return (pl.chips||0)===best});
 if(leaders.length>=players.length)return out;
 leaders.forEach(function(pl){out[pl.id]=1});
 return out;
+}
+/* v40 positions: labels clockwise from the Button for each table size.
+   Heads-up the Button posts the small blind, so it is labelled BTN/SB.
+   5-handed the seat after UTG is the cutoff; 6-max adds MP; 9-max adds
+   UTG+1 and MP+1. Pure functions so they can be unit-tested. */
+var POSITION_LABELS={
+  2:["BTN/SB","BB"],
+  3:["BTN","SB","BB"],
+  4:["BTN","SB","BB","UTG"],
+  5:["BTN","SB","BB","UTG","CO"],
+  6:["BTN","SB","BB","UTG","MP","CO"],
+  7:["BTN","SB","BB","UTG","MP","HJ","CO"],
+  8:["BTN","SB","BB","UTG","UTG+1","MP","HJ","CO"],
+  9:["BTN","SB","BB","UTG","UTG+1","MP","MP+1","HJ","CO"]};
+var POSITION_ZH={"BTN":"莊家位","BTN/SB":"莊家兼小盲","SB":"小盲","BB":"大盲",
+  "UTG":"槍口位","UTG+1":"槍口位+1","MP":"中間位","MP+1":"中間位+1",
+  "HJ":"劫位","CO":"關煞位"};
+function positionLabelsFor(count){
+  return POSITION_LABELS[count]||null;
+}
+/* players: the dealt-in players (id+seat). Returns {id:label} ordered
+   clockwise from the dealer seat; {} when fewer than 2 are dealt in. */
+function computePositions(players,dealerSeat){
+  var out={};
+  if(!players||players.length<2||dealerSeat==null||dealerSeat<0)return out;
+  var labels=positionLabelsFor(players.length);
+  if(!labels)return out;
+  var ordered=players.slice().sort(function(a,b){
+    return ((a.seat-dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)-
+           ((b.seat-dealerSeat+MAX_PLAYERS)%MAX_PLAYERS)});
+  ordered.forEach(function(p,i){out[p.id]=labels[i]});
+  return out;
+}
+function positionBadgeHtml(label){
+  if(!label)return"";
+  var cls=(label==="BTN"||label==="BTN/SB")?"badge pos-btn"
+    :(label==="SB"||label==="BB")?"badge pos-blind":"badge pos";
+  var text=label==="BTN"?"BTN 莊家":label==="BTN/SB"?"BTN/SB 莊家"
+    :label==="SB"?"SB 小盲":label==="BB"?"BB 大盲":label;
+  return '<span class="'+cls+'" title="位置：'+label+"（"+
+    (POSITION_ZH[label]||label)+'）">'+text+"</span>";
+}
+/* Pot odds for a call: required equity = call / (pot + call), where pot
+   already includes every bet made so far this hand. */
+function callOddsInfo(pot,toCall,myChips){
+  if(!(toCall>0)||!(myChips>0))return null;
+  var pay=Math.min(toCall,myChips);
+  if(pay<=0)return null;
+  return{pay:pay,pot:pot,allIn:pay<toCall,
+    ratio:pay>0?pot/pay:0,
+    requiredPct:pay/(pot+pay)*100};
+}
+/* Effective stack vs the deepest opponent still in the hand: the most
+   either side can win/lose from here, in chips and big blinds. Stacks
+   count chips behind plus this street's bet. */
+function effectiveStackInfo(me,players,bb){
+  if(!me||!players||!(bb>0))return null;
+  var mine=(me.chips||0)+(me.bet||0),deepest=0,found=false;
+  players.forEach(function(p){
+    if(p.id===me.id||!p.inHand||p.folded)return;
+    found=true;
+    var stack=(p.chips||0)+(p.bet||0);
+    if(stack>deepest)deepest=stack;
+  });
+  if(!found)return null;
+  var eff=Math.min(mine,deepest);
+  return{chips:eff,bbCount:eff/bb};
+}
+function formatSessionMs(ms){
+  var total=Math.max(0,Math.floor((ms||0)/1000));
+  var h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;
+  var mm=(h>0&&m<10?"0":"")+m,ss=(sec<10?"0":"")+sec;
+  return (h>0?h+":":"")+mm+":"+ss;
+}
+/* Replay steps for the last hand: an opening step plus one per recorded
+   action, each carrying the board as it stood after that action. New
+   records snapshot the board per action; older ones fall back to the
+   street (preflop 0, flop 3, turn 4, river/ended 5). */
+function replayBoardForStreet(lh,street){
+  var n=street==="preflop"?0:street==="flop"?3:street==="turn"?4:5;
+  return (lh.board||[]).slice(0,n);
+}
+function replayStepsFor(lh){
+  if(!lh)return[];
+  var count=(lh.participants&&lh.participants.length)||0;
+  var steps=[{street:"preflop",
+    text:"發牌開始"+(count?"（"+count+" 人）":""),board:[],pot:0}];
+  (lh.actions||[]).forEach(function(a){
+    steps.push({street:a.street,text:a.text,
+      board:Array.isArray(a.board)?a.board.slice()
+        :replayBoardForStreet(lh,a.street),
+      pot:(a.pot!=null?a.pot:null)});
+  });
+  return steps;
+}
+/* Who has folded by a given replay step, parsed from the public action
+   texts ("名字 棄牌"). Longest names first so a name that prefixes
+   another cannot steal the match. */
+function replayFoldedIds(lh,steps,stepIdx){
+  var folded={};
+  if(!lh||!lh.participants)return folded;
+  var parts=lh.participants.slice().sort(function(a,b){
+    return b.name.length-a.name.length});
+  for(var i=1;i<=stepIdx&&i<steps.length;i++){
+    var text=steps[i].text||"";
+    for(var j=0;j<parts.length;j++){
+      if(text===parts[j].name+" 棄牌"||
+         text===parts[j].name+" 棄牌（站起）"){
+        folded[parts[j].id]=1;break;
+      }
+    }
+  }
+  return folded;
 }
 function achievementBadges(stats,startChips){
   return achievementKeys(stats,startChips).map(function(a){return a.label});
@@ -3881,7 +4048,7 @@ function newTournamentState(st){
 function newHostState(settings){
   var st=sanitizeSettings(settings||DEFAULT_SETTINGS);
   return{phase:"lobby",handId:0,players:[],spectators:[],departedPlayers:[],
-    startedAt:Date.now(),board:[],deck:[],dealerSeat:-1,
+    startedAt:Date.now(),board:[],deck:[],dealerSeat:-1,positions:{},
     settings:st,blinds:{sb:st.sb,bb:st.bb},tournament:newTournamentState(st),
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
@@ -3893,7 +4060,11 @@ function newHostState(settings){
     handActions:[],lastHand:null,rabbitCards:[],rabbitAvailable:false};
 }
 function hSpectator(id){return H.spectators.find(function(x){return x.id===id})||null}
-function recordAction(text){H.handActions.push({street:H.phase,text:text})}
+/* Each recorded action snapshots the board and pot as they stand right
+   after it, so the last-hand replay can step through the hand exactly
+   as it unfolded. Only public information is ever recorded. */
+function recordAction(text){H.handActions.push({street:H.phase,text:text,
+  board:H.board.slice(),pot:potTotal()})}
 function hLog(msg){H.log.unshift(msg);if(H.log.length>80)H.log.pop()}
 function hPlayer(id){return H.players.find(function(p){return p.id===id})||null}
 function activePlayers(){return H.players.filter(function(p){return p.inHand&&!p.folded})}
@@ -3955,6 +4126,8 @@ function publicState(){
     settings:H.settings,blinds:H.blinds||{sb:H.settings.sb,bb:H.settings.bb},
     tournament:publicTournamentState(),
     utgId:H.utgId,straddleId:H.straddleId,
+    positions:H.positions||{},
+    sessionElapsedMs:Math.max(0,nowMs-(H.startedAt||nowMs)),
     rabbitCards:H.rabbitCards,rabbitAvailable:!!H.rabbitAvailable,
     lastHand:H.lastHand,
     vote:H.vote?{handId:H.vote.handId,contenders:H.vote.contenders.slice(),
@@ -4466,6 +4639,9 @@ function hostStartHand(){
   var dealer=nextSeatPlayer(H.dealerSeat,function(p){return p.inHand});
   H.dealerSeat=dealer.seat;
   var inHand=H.players.filter(function(p){return p.inHand});
+  /* Position labels for this hand, fixed at deal time so a mid-hand
+     departure can never relabel everyone else. */
+  H.positions=computePositions(inHand,dealer.seat);
   var sb,bb,first;
   if(inHand.length===2){
     sb=dealer; bb=nextSeatPlayer(dealer.seat,function(p){return p.inHand});
@@ -4751,6 +4927,7 @@ function startAllInRunout(){
     H.handNames[p.id]=evalBest(p.hole.concat(H.board)).name});
   hLog("全員 All-in，先攤牌："+contenders.map(function(p){
     return p.name+" "+p.hole.map(cardText).join(" ")}).join("、")+"，再依序開公共牌");
+  recordAction("全員 All-in，攤牌");
   /* Run-it-twice negotiation: exactly two non-folded players, river not
      out yet, and at least one of them human (two bots just run it once
      so a spectating host is not stalled). The board stays frozen while
@@ -4835,14 +5012,16 @@ function scheduleRunoutStep(){
       H.phase="flop";
       H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
       if(second)second.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
-      hLog(second?"翻牌 第一次："+H.board.map(cardText).join(" ")+"／第二次："+second.map(cardText).join(" ")
-                 :"翻牌："+H.board.map(cardText).join(" "));
+      var flopLog=second?"翻牌 第一次："+H.board.map(cardText).join(" ")+"／第二次："+second.map(cardText).join(" ")
+                 :"翻牌："+H.board.map(cardText).join(" ");
+      hLog(flopLog);recordAction(flopLog);
     }
     else if(H.phase==="flop"){
       H.phase="turn";H.board.push(H.deck.pop());
       if(second)second.push(H.deck.pop());
-      hLog(second?"轉牌 第一次："+cardText(H.board[3])+"／第二次："+cardText(second[3])
-                 :"轉牌："+cardText(H.board[3]));
+      var turnLog=second?"轉牌 第一次："+cardText(H.board[3])+"／第二次："+cardText(second[3])
+                 :"轉牌："+cardText(H.board[3]);
+      hLog(turnLog);recordAction(turnLog);
     }
     else if(H.phase==="turn"){
       H.phase="river";H.board.push(H.deck.pop());
@@ -4854,6 +5033,10 @@ function scheduleRunoutStep(){
       var riverLog=second
         ?"河牌 第一次："+cardText(H.board[4])+"／第二次："+cardText(second[4])
         :"河牌："+cardText(H.board[4]);
+      /* the action record is only exposed after the hand ends, so it
+         can name the river now; the public log still waits out the
+         squeeze */
+      recordAction(riverLog);
       setTimeout(function(){
         if(H!==hostRef||H.handId!==handId)return;
         hLog(riverLog);
@@ -4914,7 +5097,10 @@ function recordLastHand(pot){
     bonus:H.bonus?JSON.parse(JSON.stringify(H.bonus)):null,
     actions:H.handActions.slice(),
     revealed:JSON.parse(JSON.stringify(H.revealed||{})),
-    handNames:Object.assign({},H.handNames)};
+    handNames:Object.assign({},H.handNames),
+    positions:Object.assign({},H.positions||{}),
+    participants:H.players.filter(function(p){return p.inHand})
+      .map(function(p){return{id:p.id,name:p.name,seat:p.seat}})};
   /* Achievement counters (v37): wins, win streak, biggest pot won.
      Only players dealt into the hand gain/lose streak; sitting out
      neither extends nor breaks it. */
@@ -10691,6 +10877,7 @@ function updateTournamentBar(){
   bar.innerHTML=html;
   bar.classList.remove("hidden");
   $("blindsPill").textContent=tournamentPillText();
+  updateSessionPill();
 }
 function renderChampionModal(){
   if(!view||!viewIsTournament())return false;
@@ -11474,6 +11661,17 @@ function maybeWinCelebration(){
     render(); /* held pot / bet stacks clear as collection starts */
   },holdMs);
 }
+/* This hand's position labels: host-computed at deal time; derived
+   locally only for states from an older host/save without them. */
+function viewPositions(){
+  if(!view||view.phase==="lobby")return{};
+  if(view.positions&&Object.keys(view.positions).length)
+    return view.positions;
+  var dealer=view.players.find(function(p){return p.id===view.dealerId});
+  if(!dealer)return{};
+  return computePositions(
+    view.players.filter(function(p){return p.inHand}),dealer.seat);
+}
 function myViewPlayer(){
   if(!view)return null;
   return view.players.find(function(p){return p.id===myPlayerId})||null;
@@ -11714,6 +11912,7 @@ function render(){
       (view.players.length<6&&vst.maxPlayers>=6?"（建議 6–9 人）":"");
   }
   $("blindsPill").textContent=tournamentPillText();
+  updateSessionPill();
   updateTournamentBar();
   $("settleBtn").textContent=tourney?"🏆 名次":"🧾 結算";
   $("settleBtn2").textContent=tourney?"🏆 名次／複製到 LINE":"🧾 結算／複製到 LINE";
@@ -11928,6 +12127,7 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
 
  /* seats, rotated so I am at the bottom */
 var leaderIds=chipLeaderIds(view.players);
+var positionsNow=viewPositions();
 var mySeat=me?me.seat:0;
   var seatsHtml="";
   for(var slot=0;slot<MAX_PLAYERS;slot++){
@@ -11963,9 +12163,11 @@ var mySeat=me?me.seat:0;
     else if(p.inHand&&!p.folded&&["preflop","flop","turn","river"].indexOf(view.phase)>=0)
       cardsHtml=cardBackHtml("mini")+cardBackHtml("mini");
     var badges="";
-    if(view.dealerId===p.id&&view.phase!=="lobby")badges+='<span class="badge dealer">莊家 D</span>';
-    if(view.sbId===p.id&&view.phase!=="lobby")badges+='<span class="badge blind">小盲</span>';
-    if(view.bbId===p.id&&view.phase!=="lobby")badges+='<span class="badge blind">大盲</span>';
+    /* position tag (BTN gold / blinds blue / others slate) sits in the
+       badges row, clear of the crown/flame flair and the outs tag;
+       only dealt-in players are labelled */
+    if(p.inHand&&view.phase!=="lobby")
+      badges+=positionBadgeHtml(positionsNow[p.id]);
     if(view.straddleId===p.id&&view.phase!=="lobby")badges+='<span class="badge blind">Straddle</span>';
     if(p.allIn&&p.inHand)badges+='<span class="badge allin">ALL-IN</span>';
     if(!p.connected&&!p.isBot)badges+='<span class="badge off">離線</span>';
@@ -12133,12 +12335,21 @@ renderOutsPop(runoutPopData);
   handLabelEl.textContent=myHandLabel;
   handLabelEl.classList.toggle("hidden",!myHandLabel);
   handLabelEl.classList.toggle("made-glow",!!madeGlow);
+  var myPosLabel=(me&&me.inHand&&view.phase!=="lobby")
+    ?positionsNow[myPlayerId]:null;
+  var effInfo=(me&&me.inHand&&!me.folded&&
+      ["preflop","flop","turn","river"].indexOf(view.phase)>=0)
+    ?effectiveStackInfo(me,view.players,(view.blinds||vst).bb):null;
+  var myExtra=(myPosLabel
+      ?"　·　你的位置："+myPosLabel+"（"+(POSITION_ZH[myPosLabel]||"")+"）":"")+
+    (effInfo&&effInfo.chips>0?"　·　有效籌碼 "+fmt(effInfo.chips)+"（"+
+      (Math.round(effInfo.bbCount*10)/10)+"BB）":"");
   $("myInfo").textContent=me?
     (tourney
       ?(me.name+"（你）　·　籌碼 "+fmt(me.chips)+
         (me.eliminated?"　·　已淘汰第 "+(me.place||"?")+" 名"
-          :"　·　🏆 Level "+(tourney.level||1)+"　·　剩餘 "+(tourney.aliveCount||0)+" 人"))
-      :(me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次"))
+          :"　·　🏆 Level "+(tourney.level||1)+"　·　剩餘 "+(tourney.aliveCount||0)+" 人")+myExtra)
+      :(me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次"+myExtra))
     :(amSpectator
       ?(tourney?"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情；錦標賽開賽後不能中途入座"
         :"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情")
@@ -12190,6 +12401,22 @@ renderOutsPop(runoutPopData);
     turnMsg=tp?("等待 "+tp.name+" 行動…"):"發牌中…";
   }
   $("turnMsg").textContent=turnMsg;
+
+  /* pot-odds hint: only on my turn facing a bet; uses public numbers
+     (pot + amount to call), never anyone's hole cards */
+  var oddsEl=$("oddsHint");
+  var odds=(myTurn&&me&&!me.eliminated)
+    ?callOddsInfo(view.pot,view.currentBet-me.bet,me.chips):null;
+  if(odds){
+    oddsEl.innerHTML="🎲 跟注 <b>"+fmt(odds.pay)+"</b>"+
+      (odds.allIn?"（All-in）":"")+" · 底池 <b>"+fmt(odds.pot)+
+      "</b> · 賠率 <b>"+(Math.round(odds.ratio*10)/10)+":1</b> · 需 <b>"+
+      (Math.round(odds.requiredPct*10)/10)+"% 勝率</b>";
+    oddsEl.classList.remove("hidden");
+  }else{
+    oddsEl.innerHTML="";
+    oddsEl.classList.add("hidden");
+  }
 
   /* turn alert: sound + vibration when action reaches me (or when I
      must choose run-it-once/twice), unless the player turned it off */
@@ -12567,6 +12794,61 @@ function pctOrDash(num,den){
   if(!den)return"—";
   return Math.round(num/den*100)+"%";
 }
+/* Last-hand replay (v40): step through the recorded public actions.
+   Hole cards stay face-down until the final step, where only cards
+   that were actually revealed are shown. */
+var replayHandId=null,replayStep=0;
+function replayBoxHtml(lh,streetZh){
+  var steps=replayStepsFor(lh);
+  if(steps.length<2)return"";
+  if(replayHandId!==lh.handId){replayHandId=lh.handId;replayStep=0}
+  replayStep=Math.max(0,Math.min(steps.length-1,replayStep));
+  var step=steps[replayStep];
+  var isLast=replayStep===steps.length-1;
+  /* same squeeze mask as the summary above: never name the river early */
+  var board=step.board;
+  if(boardSqueezing&&lh.handId===view.handId)board=board.slice(0,4);
+  var boardHtml="";
+  for(var i=0;i<5;i++)
+    boardHtml+=board[i]?cardHtml(board[i],"mini"):cardHtml(null,"mini");
+  var folded=replayFoldedIds(lh,steps,replayStep);
+  var winnerIds={};
+  (lh.winners||[]).forEach(function(w){winnerIds[w.id]=1});
+  var parts=(lh.participants||[]).slice();
+  var allLabels=positionLabelsFor(parts.length)||[];
+  parts.sort(function(a,b){
+    var ia=lh.positions?allLabels.indexOf(lh.positions[a.id]):-1;
+    var ib=lh.positions?allLabels.indexOf(lh.positions[b.id]):-1;
+    return (ia<0?99:ia)-(ib<0?99:ib)});
+  var playersHtml=parts.map(function(pt){
+    var rev=isLast&&lh.revealed&&lh.revealed[pt.id];
+    var cards=rev?rev.map(function(c){return cardHtml(c,"mini")}).join("")
+      :cardBackHtml("mini")+cardBackHtml("mini");
+    var lbl=lh.positions?lh.positions[pt.id]:null;
+    return '<span class="replay-player'+(folded[pt.id]?" folded":"")+
+      (isLast&&winnerIds[pt.id]?" winner":"")+'">'+
+      '<span class="rp-cards">'+cards+"</span>"+
+      (lbl?positionBadgeHtml(lbl):"")+esc(pt.name)+
+      (isLast&&lh.handNames&&lh.handNames[pt.id]
+        ?"（"+esc(lh.handNames[pt.id])+"）":"")+"</span>";
+  }).join("");
+  return '<div class="replay-box"><div class="replay-head">'+
+    "<b>▶ 上一局重播</b>"+
+    '<span class="replay-step">步驟 '+(replayStep+1)+" / "+steps.length+
+    " · "+(streetZh[step.street]||step.street)+
+    (step.pot!=null?" · 底池 "+fmt(step.pot):"")+"</span></div>"+
+    '<div class="lh-board">'+boardHtml+"</div>"+
+    (playersHtml?'<div class="replay-players">'+playersHtml+"</div>":"")+
+    '<div class="replay-text">'+esc(step.text)+
+    (isLast&&lh.resultText&&step.text!==lh.resultText
+      ?'<div class="muted small">'+esc(lh.resultText)+"</div>":"")+"</div>"+
+    '<div class="replay-btns">'+
+    '<button data-replay="start"'+(replayStep===0?" disabled":"")+">⏮ 開頭</button>"+
+    '<button data-replay="prev"'+(replayStep===0?" disabled":"")+">◀ 上一步</button>"+
+    '<button data-replay="next"'+(isLast?" disabled":"")+">下一步 ▶</button>"+
+    '<button data-replay="end"'+(isLast?" disabled":"")+">結尾 ⏭</button>"+
+    "</div></div>";
+}
 function renderRecords(vst){
   if(!recordsOpen)return; /* filled when expanded; render() runs often */
   var lh=view.lastHand;
@@ -12594,6 +12876,7 @@ function renderRecords(vst){
     var streetZh={preflop:"翻牌前",flop:"翻牌圈",turn:"轉牌圈",river:"河牌圈",ended:"結算"};
     var acts=(lh.actions||[]).map(function(a){
       return "<div>【"+(streetZh[a.street]||a.street)+"】"+esc(a.text)+"</div>"}).join("");
+    var replayHtml=replayBoxHtml(lh,streetZh);
     box.innerHTML="<b>上一局回顧（第 "+lh.handId+" 局）</b>"+
       '<div class="lh-board">'+boardCards+"</div>"+second+
       "<div>底池 "+fmt(lh.pot)+"　·　贏家："+
@@ -12603,7 +12886,7 @@ function renderRecords(vst){
             return esc(x.name)+(x.kind==="sf"?"（"+esc(x.handName||"同花順")+"）":"")+
               " +"+fmt(x.amount)}).join("、")+"</div>":"")+
       '<div style="margin-top:6px"><b>已公開手牌</b>'+revealedHtml+"</div>"+
-      '<div class="lh-actions">'+(acts||'<div class="muted">無行動紀錄</div>')+"</div>"+
+      '<div class="lh-actions">'+(acts||'<div class="muted">無行動紀錄</div>')+"</div>"+replayHtml+
       '<button class="mini-btn" data-copy-last-hand="1" style="margin-top:8px">📋 複製上一局回顧（貼 LINE）</button>';
   }
   $("chipChartBox").innerHTML=chipChartHtml();
@@ -13191,6 +13474,7 @@ setInterval(function(){
   if(el&&view&&view.rit&&!view.rit.times)
     el.textContent=String(Math.max(0,Math.ceil((ritRemainingMs()||0)/1000)));
   updateTurnClockUi();
+  if(view)updateSessionPill();
   if(view&&viewIsTournament())updateTournamentBar();
   if(view&&view.phase==="ended"&&!roomEnded){
     $("phaseText").textContent=(view.resultText||"本局結束")+autoDealLine();
@@ -13254,6 +13538,17 @@ function buildLastHandText(){
   return lines.join("\n");
 }
 $("lastHandBox").addEventListener("click",function(e){
+  var rBtn=e.target.closest("button[data-replay]");
+  if(rBtn&&view&&view.lastHand){
+    var total=replayStepsFor(view.lastHand).length;
+    var act=rBtn.dataset.replay;
+    if(act==="start")replayStep=0;
+    else if(act==="prev")replayStep=Math.max(0,replayStep-1);
+    else if(act==="next")replayStep=Math.min(total-1,replayStep+1);
+    else if(act==="end")replayStep=total-1;
+    render();
+    return;
+  }
   var btn=e.target.closest("button[data-copy-last-hand]");if(!btn)return;
   var text=buildLastHandText();if(!text)return;
   function done(){
