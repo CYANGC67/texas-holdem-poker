@@ -4915,6 +4915,40 @@ body.perf-mode .seat-flair.pray{animation:none}
   .taunt-pop{opacity:1}
 }
 
+
+/* ===== v70: dress-up buttons + pop-up picker menu. Lobby keeps
+   one row of buttons with current-choice previews; each picker
+   grid lives in #dressModal, opened on tap, auto-closes on pick.
+   Modal body scrolls inside the viewport on phones. ===== */
+.dress-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:8px;margin:6px 0 2px}
+.dress-btn{display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:0;min-height:88px;padding:9px 6px 8px;border-radius:14px;
+  font-weight:800}
+.dress-name{font-size:.86rem;color:var(--muted);white-space:nowrap}
+.dress-preview{display:flex;align-items:center;justify-content:center;
+  min-height:40px;max-width:100%}
+.dress-preview .theme-preview{width:56px;height:34px;border-width:4px}
+.dress-preview .cb-preview{width:26px}
+.dress-preview .dress-avatar{font-size:1.9rem;line-height:1}
+.dress-preview .avatar{width:40px;height:40px;font-size:1.35rem}
+.dress-preview .dress-none{font-size:1.3rem;color:var(--muted);line-height:1}
+.dress-cur{font-size:.82rem;line-height:1.25;text-align:center;
+  word-break:break-word}
+#dressModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dress-head{display:flex;align-items:center;gap:10px}
+.dress-head h2{flex:1;min-width:0;margin:0}
+#dressCloseBtn{flex:0 0 auto;min-width:68px;min-height:44px}
+.dress-body{overflow-y:auto;-webkit-overflow-scrolling:touch;
+  margin-top:8px;padding:2px 2px 4px;min-height:0}
+.dress-section .pick-head{margin-top:2px}
+@media(max-width:560px){
+  .dress-bar{grid-template-columns:repeat(3,1fr)}
+  .dress-btn{min-height:84px;padding:8px 4px}
+  .dress-preview .theme-preview{width:48px;height:30px}
+  .dress-cur{font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -4929,68 +4963,22 @@ body.perf-mode .seat-flair.pray{animation:none}
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
-    <label id="avatarLabel">頭像 <span class="pick-note">全桌都看得到，記在本機</span></label>
-    <div class="avatar-row" id="avatarRow" role="group" aria-labelledby="avatarLabel"></div>
-    <label id="titleLabel">稱號</label>
-    <div class="title-row" id="titleRow" role="group" aria-labelledby="titleLabel"></div>
-    <label id="frameLabel">頭像框</label>
-    <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
+    <div class="pick-head"><span class="theme-label">換裝</span><span class="pick-note">點按鈕打開選單，選好自動關閉</span></div>
+    <div class="dress-bar" role="group" aria-label="換裝">
+      <button type="button" class="dress-btn" data-dress-open="avatar" aria-haspopup="dialog" aria-label="換頭像"><span class="dress-name">頭像 ▾</span><span class="dress-preview" id="dressPreviewAvatar" aria-hidden="true"></span><span class="dress-cur" id="dressCurAvatar"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="title" aria-haspopup="dialog" aria-label="換稱號"><span class="dress-name">稱號 ▾</span><span class="dress-preview" id="dressPreviewTitle" aria-hidden="true"></span><span class="dress-cur" id="dressCurTitle"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="frame" aria-haspopup="dialog" aria-label="換頭像框"><span class="dress-name">頭像框 ▾</span><span class="dress-preview" id="dressPreviewFrame" aria-hidden="true"></span><span class="dress-cur" id="dressCurFrame"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="theme" aria-haspopup="dialog" aria-label="換牌桌造型"><span class="dress-name">牌桌 ▾</span><span class="dress-preview" id="dressPreviewTheme" aria-hidden="true"></span><span class="dress-cur" id="dressCurTheme"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="cardback" aria-haspopup="dialog" aria-label="換牌背"><span class="dress-name">牌背 ▾</span><span class="dress-preview" id="dressPreviewCardback" aria-hidden="true"></span><span class="dress-cur" id="dressCurCardback"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="btnstyle" aria-haspopup="dialog" aria-label="換按鈕造型"><span class="dress-name">按鈕 ▾</span><span class="dress-preview" id="dressPreviewBtnstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurBtnstyle"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="chipstyle" aria-haspopup="dialog" aria-label="換籌碼造型"><span class="dress-name">籌碼 ▾</span><span class="dress-preview" id="dressPreviewChipstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurChipstyle"></span></button>
+    </div>
     <div class="cat-collection" id="catCollection" aria-live="polite">🐱 貓貓集點：歪爆集貓，集滿 5 隻解鎖貓咪頭像框。</div>
     <div class="trophy-lobby" id="trophyLobby" aria-live="polite">獎盃 ×0</div>
     <div class="weekly-report" id="weeklyReport" aria-live="polite">📅 本週戰報：本週還沒打，打完一場結算後自動記錄。</div>
     <div class="backup-remind hidden" id="backupRemind" role="status">
       <span>💾 你有成就／獎盃等紀錄，超過 7 天沒備份了。匯出備份存起來，換手機或換網址都不會遺失。</span>
       <span class="backup-remind-btns"><button type="button" id="backupRemindExportBtn" class="primary">一鍵匯出備份</button><button type="button" id="backupRemindCloseBtn">關閉</button></span>
-    </div>
-    <div class="pick-head"><span class="theme-label">牌桌造型</span><span class="pick-note">只影響你的畫面，記在本機</span></div>
-    <div class="theme-row" role="group" aria-label="牌桌造型（只影響你的畫面）">
-      <button type="button" data-theme-pick="green" aria-pressed="false"><span class="theme-preview" data-tp="green" aria-hidden="true"></span><span class="pick-label">綠絨布</span></button>
-      <button type="button" data-theme-pick="blue" aria-pressed="false"><span class="theme-preview" data-tp="blue" aria-hidden="true"></span><span class="pick-label">藍絨布</span></button>
-      <button type="button" data-theme-pick="red" aria-pressed="false"><span class="theme-preview" data-tp="red" aria-hidden="true"></span><span class="pick-label">紅絨布</span></button>
-      <button type="button" data-theme-pick="sakura" aria-pressed="false"><span class="theme-preview" data-tp="sakura" aria-hidden="true"></span><span class="pick-label">櫻花粉</span></button>
-      <button type="button" data-theme-pick="starry" aria-pressed="false"><span class="theme-preview" data-tp="starry" aria-hidden="true"></span><span class="pick-label">星空紫</span></button>
-      <button type="button" data-theme-pick="forest" aria-pressed="false"><span class="theme-preview" data-tp="forest" aria-hidden="true"></span><span class="pick-label">森林木紋</span></button>
-      <button type="button" data-theme-pick="desert" aria-pressed="false"><span class="theme-preview" data-tp="desert" aria-hidden="true"></span><span class="pick-label">沙漠金</span></button>
-      <button type="button" data-theme-pick="ice" aria-pressed="false"><span class="theme-preview" data-tp="ice" aria-hidden="true"></span><span class="pick-label">冰雪白</span></button>
-      <button type="button" data-theme-pick="esports" aria-pressed="false"><span class="theme-preview" data-tp="esports" aria-hidden="true"></span><span class="pick-label">電競黑紅</span></button>
-      <button type="button" data-theme-pick="christmas" aria-pressed="false"><span class="theme-preview" data-tp="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
-      <button type="button" data-theme-pick="newyear" aria-pressed="false"><span class="theme-preview" data-tp="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
-      <button type="button" data-theme-pick="vegas" aria-pressed="false"><span class="theme-preview" data-tp="vegas" aria-hidden="true"></span><span class="pick-label">拉斯維加斯霓虹</span></button>
-      <button type="button" data-theme-pick="ocean" aria-pressed="false"><span class="theme-preview" data-tp="ocean" aria-hidden="true"></span><span class="pick-label">海洋</span></button>
-      <button type="button" data-theme-pick="blackgold" aria-pressed="false"><span class="theme-preview" data-tp="blackgold" aria-hidden="true"></span><span class="pick-label">黑金賭場</span></button>
-    </div>
-    <div class="pick-head"><span class="theme-label">牌背</span><span class="pick-note">只影響你看到的牌背，記在本機</span></div>
-    <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
-      <button type="button" data-cardback-pick="red" aria-pressed="false"><span class="cb-preview" data-cb="red" aria-hidden="true"></span><span class="pick-label">經典紅</span></button>
-      <button type="button" data-cardback-pick="blue" aria-pressed="false"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span><span class="pick-label">藍</span></button>
-      <button type="button" data-cardback-pick="blackgold" aria-pressed="false"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span><span class="pick-label">黑金</span></button>
-      <button type="button" data-cardback-pick="sakura" aria-pressed="false"><span class="cb-preview" data-cb="sakura" aria-hidden="true"></span><span class="pick-label">櫻花</span></button>
-      <button type="button" data-cardback-pick="starry" aria-pressed="false"><span class="cb-preview" data-cb="starry" aria-hidden="true"></span><span class="pick-label">星空</span></button>
-      <button type="button" data-cardback-pick="skull" aria-pressed="false"><span class="cb-preview" data-cb="skull" aria-hidden="true"></span><span class="pick-label">骷髏</span></button>
-      <button type="button" data-cardback-pick="crown" aria-pressed="false"><span class="cb-preview" data-cb="crown" aria-hidden="true"></span><span class="pick-label">皇冠</span></button>
-      <button type="button" data-cardback-pick="flame" aria-pressed="false"><span class="cb-preview" data-cb="flame" aria-hidden="true"></span><span class="pick-label">火焰</span></button>
-      <button type="button" data-cardback-pick="wave" aria-pressed="false"><span class="cb-preview" data-cb="wave" aria-hidden="true"></span><span class="pick-label">海洋波浪</span></button>
-      <button type="button" data-cardback-pick="geo" aria-pressed="false"><span class="cb-preview" data-cb="geo" aria-hidden="true"></span><span class="pick-label">幾何線條</span></button>
-      <button type="button" data-cardback-pick="paw" aria-pressed="false"><span class="cb-preview" data-cb="paw" aria-hidden="true"></span><span class="pick-label">貓掌</span></button>
-      <button type="button" data-cardback-pick="cat" aria-pressed="false"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span><span class="pick-label">貓咪</span></button>
-      <button type="button" data-cardback-pick="christmas" aria-pressed="false"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
-      <button type="button" data-cardback-pick="newyear" aria-pressed="false"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
-    </div>
-    <div class="pick-head"><span class="theme-label">按鈕造型</span><span class="pick-note">操作按鈕外觀，只影響你的畫面，記在本機</span></div>
-    <div class="theme-row" role="group" aria-label="按鈕造型（只影響你的畫面）">
-      <button type="button" data-btnstyle-pick="classic" aria-pressed="false"><span class="bs-preview" data-btnstyle="classic" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">經典</span></button>
-      <button type="button" data-btnstyle-pick="neon" aria-pressed="false"><span class="bs-preview" data-btnstyle="neon" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">霓虹</span></button>
-      <button type="button" data-btnstyle-pick="wood" aria-pressed="false"><span class="bs-preview" data-btnstyle="wood" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">木紋</span></button>
-      <button type="button" data-btnstyle-pick="metal" aria-pressed="false"><span class="bs-preview" data-btnstyle="metal" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">金屬</span></button>
-      <button type="button" data-btnstyle-pick="candy" aria-pressed="false"><span class="bs-preview" data-btnstyle="candy" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">糖果色</span></button>
-    </div>
-    <div class="pick-head"><span class="theme-label">籌碼造型</span><span class="pick-note">只影響你看到的籌碼，記在本機</span></div>
-    <div class="theme-row" role="group" aria-label="籌碼造型（只影響你的畫面）">
-      <button type="button" data-chipstyle-pick="classic" aria-pressed="false"><span class="chip-preview" data-chipstyle="classic" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">經典</span></button>
-      <button type="button" data-chipstyle-pick="gold" aria-pressed="false"><span class="chip-preview" data-chipstyle="gold" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">金幣</span></button>
-      <button type="button" data-chipstyle-pick="gem" aria-pressed="false"><span class="chip-preview" data-chipstyle="gem" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">寶石</span></button>
-      <button type="button" data-chipstyle-pick="paw" aria-pressed="false"><span class="chip-preview" data-chipstyle="paw" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">貓掌</span></button>
-      <button type="button" data-chipstyle-pick="skull" aria-pressed="false"><span class="chip-preview" data-chipstyle="skull" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">骷髏</span></button>
     </div>
     <div class="pref-row" style="margin-top:12px"><button type="button" id="prefBtnLobby">個人設定（字體／四色牌／效能／快捷下注／備份）</button></div>
     <div class="fortune-box" id="fortuneBox">
@@ -5140,13 +5128,10 @@ body.perf-mode .seat-flair.pray{animation:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.69</h2>
+<h2>最新更新 v2026.12.15.70</h2>
 <ul>
-<li>🎨 按鈕造型＋籌碼造型：大廳可選霓虹／木紋／金屬／糖果色操作按鈕，與金幣／寶石／貓掌／骷髏籌碼，記在本機、只影響你的畫面。</li>
-<li>😈 嘲諷按鈕：別人贏下底池時，一鍵對贏家喊「再來啊」大字＋音效，全桌都看得到（有冷卻，不洗版）。</li>
-<li>🙏 祈禱按鈕：All-in 跑馬時按住祈禱，你的座位發光＋心跳聲，全桌看得到你有多緊張。</li>
-<li>🎆 慶祝煙火：贏家專屬，按下去全桌放煙火。</li>
-<li>👑 王座＋Chip Leader：籌碼領先者座位變王座造型，標記改打 Chip Leader。</li>
+<li>👕 換裝收成按鈕：頭像、稱號、頭像框、牌桌、牌背、按鈕造型、籌碼造型在大廳只剩一排按鈕（看得到目前選擇的小預覽），點下去才打開選單，選好自動關閉，主頁不再被換裝選項佔滿。</li>
+<li>📱 選單在手機上不超出畫面、可以捲動，格狀預覽照舊好挑；也可以按「關閉」或點選單外離開。</li>
 </ul>
     </div>
   </section>
@@ -5705,6 +5690,83 @@ body.perf-mode .seat-flair.pray{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
+    <div class="modal">
+      <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
+      <div class="dress-body" id="dressBody">
+      <section class="dress-section hidden" data-dress-section="avatar">
+    <div class="pick-head"><span class="theme-label" id="avatarLabel">頭像</span><span class="pick-note">全桌都看得到，記在本機</span></div>
+    <div class="avatar-row" id="avatarRow" role="group" aria-labelledby="avatarLabel"></div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="title">
+    <div class="pick-head"><span class="theme-label" id="titleLabel">稱號</span><span class="pick-note">解鎖後可戴，進房顯示在名字旁</span></div>
+    <div class="title-row" id="titleRow" role="group" aria-labelledby="titleLabel"></div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="frame">
+    <div class="pick-head"><span class="theme-label" id="frameLabel">頭像框</span><span class="pick-note">解鎖後可戴，顯示在座位頭像外</span></div>
+    <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="theme">
+    <div class="pick-head"><span class="theme-label">牌桌造型</span><span class="pick-note">只影響你的畫面，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="牌桌造型（只影響你的畫面）">
+      <button type="button" data-theme-pick="green" aria-pressed="false"><span class="theme-preview" data-tp="green" aria-hidden="true"></span><span class="pick-label">綠絨布</span></button>
+      <button type="button" data-theme-pick="blue" aria-pressed="false"><span class="theme-preview" data-tp="blue" aria-hidden="true"></span><span class="pick-label">藍絨布</span></button>
+      <button type="button" data-theme-pick="red" aria-pressed="false"><span class="theme-preview" data-tp="red" aria-hidden="true"></span><span class="pick-label">紅絨布</span></button>
+      <button type="button" data-theme-pick="sakura" aria-pressed="false"><span class="theme-preview" data-tp="sakura" aria-hidden="true"></span><span class="pick-label">櫻花粉</span></button>
+      <button type="button" data-theme-pick="starry" aria-pressed="false"><span class="theme-preview" data-tp="starry" aria-hidden="true"></span><span class="pick-label">星空紫</span></button>
+      <button type="button" data-theme-pick="forest" aria-pressed="false"><span class="theme-preview" data-tp="forest" aria-hidden="true"></span><span class="pick-label">森林木紋</span></button>
+      <button type="button" data-theme-pick="desert" aria-pressed="false"><span class="theme-preview" data-tp="desert" aria-hidden="true"></span><span class="pick-label">沙漠金</span></button>
+      <button type="button" data-theme-pick="ice" aria-pressed="false"><span class="theme-preview" data-tp="ice" aria-hidden="true"></span><span class="pick-label">冰雪白</span></button>
+      <button type="button" data-theme-pick="esports" aria-pressed="false"><span class="theme-preview" data-tp="esports" aria-hidden="true"></span><span class="pick-label">電競黑紅</span></button>
+      <button type="button" data-theme-pick="christmas" aria-pressed="false"><span class="theme-preview" data-tp="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
+      <button type="button" data-theme-pick="newyear" aria-pressed="false"><span class="theme-preview" data-tp="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
+      <button type="button" data-theme-pick="vegas" aria-pressed="false"><span class="theme-preview" data-tp="vegas" aria-hidden="true"></span><span class="pick-label">拉斯維加斯霓虹</span></button>
+      <button type="button" data-theme-pick="ocean" aria-pressed="false"><span class="theme-preview" data-tp="ocean" aria-hidden="true"></span><span class="pick-label">海洋</span></button>
+      <button type="button" data-theme-pick="blackgold" aria-pressed="false"><span class="theme-preview" data-tp="blackgold" aria-hidden="true"></span><span class="pick-label">黑金賭場</span></button>
+    </div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="cardback">
+    <div class="pick-head"><span class="theme-label">牌背</span><span class="pick-note">只影響你看到的牌背，記在本機</span></div>
+    <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
+      <button type="button" data-cardback-pick="red" aria-pressed="false"><span class="cb-preview" data-cb="red" aria-hidden="true"></span><span class="pick-label">經典紅</span></button>
+      <button type="button" data-cardback-pick="blue" aria-pressed="false"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span><span class="pick-label">藍</span></button>
+      <button type="button" data-cardback-pick="blackgold" aria-pressed="false"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span><span class="pick-label">黑金</span></button>
+      <button type="button" data-cardback-pick="sakura" aria-pressed="false"><span class="cb-preview" data-cb="sakura" aria-hidden="true"></span><span class="pick-label">櫻花</span></button>
+      <button type="button" data-cardback-pick="starry" aria-pressed="false"><span class="cb-preview" data-cb="starry" aria-hidden="true"></span><span class="pick-label">星空</span></button>
+      <button type="button" data-cardback-pick="skull" aria-pressed="false"><span class="cb-preview" data-cb="skull" aria-hidden="true"></span><span class="pick-label">骷髏</span></button>
+      <button type="button" data-cardback-pick="crown" aria-pressed="false"><span class="cb-preview" data-cb="crown" aria-hidden="true"></span><span class="pick-label">皇冠</span></button>
+      <button type="button" data-cardback-pick="flame" aria-pressed="false"><span class="cb-preview" data-cb="flame" aria-hidden="true"></span><span class="pick-label">火焰</span></button>
+      <button type="button" data-cardback-pick="wave" aria-pressed="false"><span class="cb-preview" data-cb="wave" aria-hidden="true"></span><span class="pick-label">海洋波浪</span></button>
+      <button type="button" data-cardback-pick="geo" aria-pressed="false"><span class="cb-preview" data-cb="geo" aria-hidden="true"></span><span class="pick-label">幾何線條</span></button>
+      <button type="button" data-cardback-pick="paw" aria-pressed="false"><span class="cb-preview" data-cb="paw" aria-hidden="true"></span><span class="pick-label">貓掌</span></button>
+      <button type="button" data-cardback-pick="cat" aria-pressed="false"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span><span class="pick-label">貓咪</span></button>
+      <button type="button" data-cardback-pick="christmas" aria-pressed="false"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
+      <button type="button" data-cardback-pick="newyear" aria-pressed="false"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
+    </div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="btnstyle">
+    <div class="pick-head"><span class="theme-label">按鈕造型</span><span class="pick-note">操作按鈕外觀，只影響你的畫面，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="按鈕造型（只影響你的畫面）">
+      <button type="button" data-btnstyle-pick="classic" aria-pressed="false"><span class="bs-preview" data-btnstyle="classic" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">經典</span></button>
+      <button type="button" data-btnstyle-pick="neon" aria-pressed="false"><span class="bs-preview" data-btnstyle="neon" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">霓虹</span></button>
+      <button type="button" data-btnstyle-pick="wood" aria-pressed="false"><span class="bs-preview" data-btnstyle="wood" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">木紋</span></button>
+      <button type="button" data-btnstyle-pick="metal" aria-pressed="false"><span class="bs-preview" data-btnstyle="metal" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">金屬</span></button>
+      <button type="button" data-btnstyle-pick="candy" aria-pressed="false"><span class="bs-preview" data-btnstyle="candy" aria-hidden="true"><i data-act="fold">棄</i><i data-act="call">跟</i><i data-act="raiseToggle">加</i></span><span class="pick-label">糖果色</span></button>
+    </div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="chipstyle">
+    <div class="pick-head"><span class="theme-label">籌碼造型</span><span class="pick-note">只影響你看到的籌碼，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="籌碼造型（只影響你的畫面）">
+      <button type="button" data-chipstyle-pick="classic" aria-pressed="false"><span class="chip-preview" data-chipstyle="classic" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">經典</span></button>
+      <button type="button" data-chipstyle-pick="gold" aria-pressed="false"><span class="chip-preview" data-chipstyle="gold" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">金幣</span></button>
+      <button type="button" data-chipstyle-pick="gem" aria-pressed="false"><span class="chip-preview" data-chipstyle="gem" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">寶石</span></button>
+      <button type="button" data-chipstyle-pick="paw" aria-pressed="false"><span class="chip-preview" data-chipstyle="paw" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">貓掌</span></button>
+      <button type="button" data-chipstyle-pick="skull" aria-pressed="false"><span class="chip-preview" data-chipstyle="skull" aria-hidden="true"><span class="pchip d20"></span><span class="pchip d100"></span><span class="pchip d500"></span></span><span class="pick-label">骷髏</span></button>
+    </div>
+      </section>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="prefModal" role="dialog" aria-modal="true" aria-labelledby="prefTitle">
     <div class="modal">
       <h2 id="prefTitle">個人設定</h2>
@@ -5761,7 +5823,7 @@ body.perf-mode .seat-flair.pray{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.69</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.70</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5777,7 +5839,7 @@ body.perf-mode .seat-flair.pray{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.69";
+var APP_VERSION="v2026.12.15.70";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -6210,6 +6272,7 @@ function applyTheme(theme){
   });
   try{localStorage.setItem("poker_theme",myTheme)}catch(e){}
   renderFestiveParticles();
+  syncDressBar();
 }
 /* Festive particles (v47): ~25 slow snowflakes on the Christmas felt,
    ~14 rising gold motes on the New Year felt. Behind centre/seats,
@@ -6261,6 +6324,7 @@ function renderAvatarRow(){
           '>'+a+'</button>';
       }).join("")+'</div>';
   }).join("");
+  syncDressBar();
 }
 /* Card-back design (v42): personal preference on this device only;
    it recolours every card back on MY screen and is never broadcast. */
@@ -6280,6 +6344,7 @@ function applyCardBack(v){
     b.setAttribute("aria-pressed",String(on));
   });
   try{localStorage.setItem("poker_card_back",myCardBack)}catch(e){}
+  syncDressBar();
 }
 /* Button style + chip style (v69): personal preference on this
    device only, like the card back; never broadcast. */
@@ -6299,6 +6364,7 @@ function applyBtnStyle(v){
     b.setAttribute("aria-pressed",String(on));
   });
   try{localStorage.setItem("poker_btn_style",myBtnStyle)}catch(e){}
+  syncDressBar();
 }
 var CHIP_STYLE_CHOICES=["classic","gold","gem","paw","skull"];
 var myChipStyle="classic";
@@ -6316,6 +6382,74 @@ function applyChipStyle(v){
     b.setAttribute("aria-pressed",String(on));
   });
   try{localStorage.setItem("poker_chip_style",myChipStyle)}catch(e){}
+  syncDressBar();
+}
+
+/* Dress-up menu (v70): lobby buttons open #dressModal showing one
+   picker section at a time; picking closes it. Previews on the
+   lobby buttons mirror the current choice. */
+var DRESS_TITLES={avatar:"選頭像",title:"選稱號",frame:"選頭像框",
+  theme:"選牌桌造型",cardback:"選牌背",btnstyle:"選按鈕造型",
+  chipstyle:"選籌碼造型"};
+var dressReturnFocus=null;
+function dressSetPreview(id,html,curId,curText){
+  var p=$(id);if(p)p.innerHTML=html||"";
+  var c=$(curId);if(c)c.textContent=curText||"";
+}
+function dressClonePreview(attr,sel){
+  var b=document.querySelector("["+attr+"].selected "+sel);
+  return b?b.outerHTML:"";
+}
+function dressPickLabel(attr){
+  var b=document.querySelector("["+attr+"].selected .pick-label");
+  return b?b.textContent:"";
+}
+function syncDressBar(){
+  if(!$("dressModal"))return;
+  dressSetPreview("dressPreviewAvatar",
+    '<span class="dress-avatar">'+esc(myAvatar||"")+"</span>",
+    "dressCurAvatar","");
+  var t=(typeof myTitle!=="undefined")?myTitle:null;
+  dressSetPreview("dressPreviewTitle",
+    t?'<span class="title-chip">'+esc(titleLabel(t))+"</span>"
+     :'<span class="dress-none">—</span>',
+    "dressCurTitle",t?titleLabel(t):"不戴稱號");
+  var f=(typeof myFrame!=="undefined")?myFrame:null;
+  dressSetPreview("dressPreviewFrame",
+    '<span class="avatar emoji'+(f?" frame-"+f:"")+'">'+
+      esc(myAvatar||"")+"</span>",
+    "dressCurFrame",f?frameDef(f).label:"不戴頭像框");
+  dressSetPreview("dressPreviewTheme",
+    dressClonePreview("data-theme-pick",".theme-preview"),
+    "dressCurTheme",dressPickLabel("data-theme-pick"));
+  dressSetPreview("dressPreviewCardback",
+    dressClonePreview("data-cardback-pick",".cb-preview"),
+    "dressCurCardback",dressPickLabel("data-cardback-pick"));
+  dressSetPreview("dressPreviewBtnstyle",
+    dressClonePreview("data-btnstyle-pick",".bs-preview"),
+    "dressCurBtnstyle",dressPickLabel("data-btnstyle-pick"));
+  dressSetPreview("dressPreviewChipstyle",
+    dressClonePreview("data-chipstyle-pick",".chip-preview"),
+    "dressCurChipstyle",dressPickLabel("data-chipstyle-pick"));
+}
+function openDress(key){
+  if(!DRESS_TITLES[key])return;
+  dressReturnFocus=document.activeElement;
+  document.querySelectorAll("[data-dress-section]").forEach(function(sec){
+    sec.classList.toggle("hidden",sec.dataset.dressSection!==key);
+  });
+  $("dressTitle").textContent=DRESS_TITLES[key];
+  $("dressModal").classList.remove("hidden");
+  $("dressBody").scrollTop=0;
+  try{$("dressCloseBtn").focus({preventScroll:true})}catch(e){}
+}
+function closeDress(){
+  var m=$("dressModal");
+  if(!m||m.classList.contains("hidden"))return;
+  m.classList.add("hidden");
+  if(dressReturnFocus&&dressReturnFocus.focus)
+    try{dressReturnFocus.focus({preventScroll:true})}catch(e){}
+  dressReturnFocus=null;
 }
 /* ================= v56: personal preferences / backup / hints /
    key hands =================
@@ -7626,6 +7760,7 @@ return '<button type="button" data-title-pick="'+d.key+'"'+
 (locked.length?'<span class="title-cond">未解鎖：'+
 locked.map(function(d){return esc(d.label)+"（"+esc(d.cond)+"）"})
 .join("；")+"</span>":"");
+syncDressBar();
 }
 function titleChipHtml(key){
 var label=titleLabel(key);
@@ -7899,7 +8034,7 @@ for(var i=0;i<info.target;i++)slots+=i<info.filled?"🐱":"🐾";
 el.innerHTML="🐱 貓貓集點 <span class=\"cat-slots\" aria-hidden=\"true\">"+slots+
 "</span> "+info.filled+" / "+info.target+
 '<span class="cat-sub">'+(info.unlocked
-?"已集滿，貓咪頭像框已解鎖（上方選框可戴上）・累計歪爆 "+info.total+" 次"
+?"已集滿，貓咪頭像框已解鎖（點大廳「頭像框」按鈕可戴上）・累計歪爆 "+info.total+" 次"
 :"每次歪爆集一隻，集滿 5 隻解鎖貓咪頭像框（還差 "+info.remaining+
 " 隻，跨場累計存在這台裝置）")+"</span>";
 }
@@ -7934,6 +8069,7 @@ return '<button type="button" data-frame-pick="'+d.key+'"'+
 (locked.length?'<span class="title-cond">未解鎖：'+
 locked.map(function(d){return esc(d.label)+"（"+esc(d.cond)+"）"})
 .join("；")+"</span>":"");
+syncDressBar();
 }
 function achWallItemHtml(label,unlocked,date,progressText,pct,cond){
 return '<div class="ach-wall-item '+(unlocked?"unlocked":"locked")+'">'+
@@ -24766,6 +24902,7 @@ $("titleRow").addEventListener("click",function(e){
   myTitle=(key&&myUnlockedTitles[key])?key:null;
   persistTitles();
   renderTitleRow();
+  closeDress();
   showBanner(myTitle
     ?"👑 已戴上稱號「"+titleLabel(myTitle)+"」，進房後顯示在名字旁"
     :"已取消稱號",false,true);
@@ -24782,6 +24919,7 @@ $("frameRow").addEventListener("click",function(e){
     else localStorage.removeItem(FRAME_STORE_KEY);
   }catch(err){}
   renderFrameRow();
+  closeDress();
   showBanner(myFrame
     ?"🖼️ 已戴上頭像框「"+frameDef(myFrame).label+"」，進房後顯示在座位頭像外"
     :"已取消頭像框",false,true);
@@ -24937,9 +25075,10 @@ $("avatarRow").addEventListener("click",function(e){
   myAvatar=validAvatar(btn.dataset.avatarPick)||myAvatar;
   try{localStorage.setItem("poker_avatar",myAvatar)}catch(err){}
   renderAvatarRow();
+  closeDress();
 });
 document.querySelectorAll("[data-theme-pick]").forEach(function(btn){
-  btn.addEventListener("click",function(){applyTheme(btn.dataset.themePick)});
+  btn.addEventListener("click",function(){applyTheme(btn.dataset.themePick);closeDress()});
 });
 $("themeBtn").addEventListener("click",function(){
   applyTheme(THEME_CHOICES[
@@ -25156,16 +25295,30 @@ applyChipStyle(myChipStyle);
 applyPersonalPrefs();
 document.querySelectorAll("[data-cardback-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    applyCardBack(btn.dataset.cardbackPick)});
+    applyCardBack(btn.dataset.cardbackPick);closeDress()});
 });
 document.querySelectorAll("[data-btnstyle-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    applyBtnStyle(btn.dataset.btnstylePick)});
+    applyBtnStyle(btn.dataset.btnstylePick);closeDress()});
 });
 document.querySelectorAll("[data-chipstyle-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    applyChipStyle(btn.dataset.chipstylePick)});
+    applyChipStyle(btn.dataset.chipstylePick);closeDress()});
 });
+
+/* dress-up menu wiring (v70) */
+document.querySelectorAll("[data-dress-open]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    openDress(btn.dataset.dressOpen)});
+});
+$("dressCloseBtn").addEventListener("click",closeDress);
+$("dressModal").addEventListener("click",function(e){
+  if(e.target===$("dressModal"))closeDress();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeDress();
+});
+syncDressBar();
 
 /* Player card (v43): tap a seat / standings row / spectator name.
 Public data only, plus MY private note about them (never sent). */
