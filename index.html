@@ -2738,6 +2738,202 @@ body[data-cardback="newyear"] .sq-back::after,
   .radar-grid{grid-template-columns:1fr 1fr}
   .pause-banner{font-size:1rem;padding:11px 12px}
 }
+
+/* ===== v47: festive table dressing (lights / snow / couplets /
+   lanterns), host announcement, hand search, mute, daily fortune ===== */
+/* Decor layer sits on the felt (z1) under centre (z2) and seats (z3):
+   purely visual, never intercepts taps, clipped to the ellipse. */
+.fest-decor{position:absolute;inset:0;z-index:1;pointer-events:none;
+  border-radius:50%/46%;overflow:hidden;display:none}
+body[data-theme="christmas"] .fest-decor,
+body[data-theme="newyear"] .fest-decor{display:block}
+/* old garland text rings retire; the decor layer carries the theme */
+body[data-theme="christmas"] .table::before,
+body[data-theme="christmas"] .table::after,
+body[data-theme="newyear"] .table::before,
+body[data-theme="newyear"] .table::after{content:""}
+body[data-theme="christmas"] .table{box-shadow:inset 0 0 120px rgba(0,0,0,.68),
+  inset 0 0 0 3px rgba(255,215,130,.45),inset 0 0 0 7px rgba(143,29,44,.5),
+  inset 0 0 0 10px rgba(255,215,130,.28),
+  0 0 0 2px rgba(143,29,44,.55),0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5)}
+body[data-theme="newyear"] .table{box-shadow:inset 0 0 120px rgba(0,0,0,.68),
+  inset 0 0 0 3px rgba(240,205,114,.55),inset 0 0 0 7px rgba(122,20,32,.55),
+  inset 0 0 0 10px rgba(240,205,114,.3),
+  0 0 0 2px rgba(201,154,53,.5),0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5)}
+/* Christmas light string along the top rail: two bulb rows breathing
+   out of phase (opacity only, cheap on phones). */
+.fest-lights{position:absolute;top:3.8%;left:9%;right:9%;height:30px;display:none}
+body[data-theme="christmas"] .fest-lights{display:block}
+.fest-lights::before,.fest-lights::after{content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(circle at 6px 8px,#ff5a5a 3.4px,rgba(255,90,90,.35) 5.5px,transparent 7px),
+   radial-gradient(circle at 30px 15px,#ffd968 3.4px,rgba(255,217,104,.35) 5.5px,transparent 7px),
+   radial-gradient(circle at 54px 8px,#5ad06e 3.4px,rgba(90,208,110,.35) 5.5px,transparent 7px),
+   radial-gradient(circle at 78px 15px,#5ab0ff 3.4px,rgba(90,176,255,.35) 5.5px,transparent 7px);
+  background-size:96px 26px;background-repeat:repeat-x}
+.fest-lights::before{animation:fest-twinkle 1.7s ease-in-out infinite alternate}
+.fest-lights::after{background-position:48px 6px;
+  animation:fest-twinkle 1.7s ease-in-out -.85s infinite alternate-reverse}
+@keyframes fest-twinkle{from{opacity:.45}to{opacity:1}}
+.fest-corner{position:absolute;line-height:1;display:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+body[data-theme="christmas"] .fest-corner{display:block}
+.fest-tree{left:19%;bottom:10%;font-size:clamp(38px,7vw,64px);opacity:.95}
+.fest-gift{right:19%;bottom:11%;font-size:clamp(26px,4.6vw,42px);opacity:.95}
+.fest-bell{right:15%;top:27%;font-size:clamp(20px,3.4vw,30px);opacity:.9}
+.fest-wreath{left:14%;top:26%;width:clamp(40px,6vw,58px);aspect-ratio:1;
+  border-radius:50%;border:clamp(7px,1.2vw,11px) solid #14532d;
+  box-shadow:inset 0 0 0 2px rgba(255,215,130,.5),0 4px 10px rgba(0,0,0,.5);
+  background:radial-gradient(circle at 30% 25%,#c0392b 3px,transparent 4px),
+   radial-gradient(circle at 72% 40%,#ffd968 3px,transparent 4px),
+   radial-gradient(circle at 45% 78%,#c0392b 3px,transparent 4px)}
+.fest-wreath i{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);
+  font-style:normal;font-size:clamp(15px,2.4vw,22px)}
+/* New Year: couplets, swaying lanterns, centre 福 watermark, clouds */
+.fest-couplet{position:absolute;top:29%;display:none;writing-mode:vertical-rl;
+  letter-spacing:.34em;font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;
+  font-weight:900;font-size:clamp(15px,2.6vw,23px);color:#ffd968;
+  background:linear-gradient(180deg,#a81f2d,#6d101c);
+  border:2px solid rgba(240,205,114,.85);border-radius:8px;
+  padding:14px 6px 10px;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:.94}
+body[data-theme="newyear"] .fest-couplet{display:block}
+.fest-couplet.left{left:2.6%}.fest-couplet.right{right:2.6%}
+.fest-lanterns{position:absolute;top:.6%;left:0;right:0;display:none;
+  justify-content:center;gap:clamp(26px,7vw,84px)}
+body[data-theme="newyear"] .fest-lanterns{display:flex}
+.fest-lanterns span{font-size:clamp(26px,4.6vw,42px);line-height:1;
+  transform-origin:50% -8px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));
+  animation:fest-sway 3.6s ease-in-out infinite alternate}
+.fest-lanterns span:nth-child(2){animation-delay:-1.2s}
+.fest-lanterns span:nth-child(3){animation-delay:-2.4s}
+@keyframes fest-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.fest-fu{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
+  display:none;font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;
+  font-weight:900;font-size:clamp(150px,30vw,300px);line-height:1;
+  color:rgba(255,217,104,.085);text-shadow:0 0 60px rgba(255,180,60,.12)}
+body[data-theme="newyear"] .fest-fu{display:block}
+.fest-clouds{position:absolute;left:6%;right:6%;bottom:1.5%;height:34px;display:none;
+  background:
+   radial-gradient(circle at 20px 26px,transparent 13px,rgba(255,217,104,.4) 14px,transparent 16px),
+   radial-gradient(circle at 52px 26px,transparent 13px,rgba(255,217,104,.3) 14px,transparent 16px);
+  background-size:72px 34px;background-repeat:repeat-x;opacity:.8}
+body[data-theme="newyear"] .fest-clouds{display:block}
+.fest-coin{position:absolute;line-height:1;display:none;opacity:.9;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+body[data-theme="newyear"] .fest-coin{display:block}
+.fest-coin.c1{left:6%;bottom:7%;font-size:clamp(22px,3.6vw,34px)}
+.fest-coin.c2{right:6.5%;bottom:9%;font-size:clamp(18px,3vw,28px)}
+/* Snow (Christmas, ~25 slow flakes) / rising gold dust (New Year,
+   ~14 motes): transform+opacity only, behind cards and seats. */
+.fest-particles{position:absolute;inset:0;overflow:hidden}
+.fest-particles i{position:absolute;top:-4%;font-style:normal;line-height:1;
+  color:rgba(240,248,255,.85);text-shadow:0 0 6px rgba(255,255,255,.55);
+  animation:fest-fall linear infinite;will-change:transform,opacity}
+.fest-particles i.gold{top:auto;bottom:-3%;color:rgba(255,217,104,.8);
+  text-shadow:0 0 8px rgba(255,190,70,.7);animation-name:fest-rise}
+@keyframes fest-fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+  8%{opacity:.75}88%{opacity:.6}
+  100%{transform:translate3d(var(--drift,18px),680px,0) rotate(160deg);opacity:0}}
+@keyframes fest-rise{0%{transform:translate3d(0,24px,0);opacity:0}
+  12%{opacity:.8}85%{opacity:.55}
+  100%{transform:translate3d(var(--drift,-14px),-640px,0);opacity:0}}
+@media(max-width:768px){
+  .fest-couplet{top:34%;padding:10px 4px 7px}
+  .fest-tree{left:17%;bottom:10%}.fest-gift{right:17%;bottom:11%}
+  .fest-wreath{left:12%;top:27%}.fest-bell{right:13%;top:28%}
+}
+@media(prefers-reduced-motion:reduce){
+  .fest-particles{display:none}
+  .fest-lights::before,.fest-lights::after,.fest-lanterns span{animation:none}
+}
+/* Festive card backs: light-string + snow / lantern + clouds */
+body[data-cardback="christmas"] .card.back,
+body[data-cardback="christmas"] .sq-back,
+.cb-preview[data-cb="christmas"]{
+  background:
+   radial-gradient(circle at 8px 7px,#ff5a5a 2.2px,transparent 3.4px),
+   radial-gradient(circle at 24px 11px,#ffd968 2.2px,transparent 3.4px),
+   radial-gradient(circle at 40px 7px,#5ab0ff 2.2px,transparent 3.4px),
+   radial-gradient(circle,rgba(255,255,255,.6) 1.1px,rgba(255,255,255,0) 1.8px),
+   radial-gradient(circle at 50% 56%,rgba(255,215,130,.4) 0%,rgba(255,215,130,0) 52%),
+   linear-gradient(155deg,#177245 0%,#0b3d20 55%,#052413 100%);
+  background-size:48px 16px,48px 16px,48px 16px,30px 30px,auto,auto;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat,no-repeat,no-repeat}
+body[data-cardback="christmas"] .card.back::before,
+body[data-cardback="christmas"] .sq-back::before,
+.cb-preview[data-cb="christmas"]::before{content:"🎄";
+  text-shadow:0 0 10px rgba(255,215,130,.75),0 2px 5px rgba(0,0,0,.6)}
+body[data-cardback="christmas"] .card.back::after,
+body[data-cardback="christmas"] .sq-back::after,
+.cb-preview[data-cb="christmas"]::after{border-color:rgba(255,215,130,.95);
+  box-shadow:inset 0 0 0 2px rgba(143,29,44,.65)}
+body[data-cardback="newyear"] .card.back,
+body[data-cardback="newyear"] .sq-back,
+.cb-preview[data-cb="newyear"]{
+  background:
+   radial-gradient(circle at 50% 15%,rgba(255,170,60,.55) 0 9%,transparent 17%),
+   radial-gradient(circle,rgba(255,215,130,.5) 1.3px,rgba(255,215,130,0) 2px),
+   radial-gradient(circle at 50% 54%,rgba(240,205,114,.45) 0%,rgba(240,205,114,0) 52%),
+   radial-gradient(circle at 14px 100%,transparent 9px,rgba(255,217,104,.5) 10px,transparent 12px),
+   radial-gradient(circle at 38px 100%,transparent 9px,rgba(255,217,104,.38) 10px,transparent 12px),
+   linear-gradient(155deg,#b32436 0%,#7a1420 55%,#4a0a12 100%);
+  background-size:auto,34px 34px,auto,48px 22px,48px 22px,auto;
+  background-repeat:no-repeat,repeat,no-repeat,repeat-x,repeat-x,no-repeat;
+  background-position:0 0,0 0,0 0,bottom,bottom,0 0}
+body[data-cardback="newyear"] .card.back::before,
+body[data-cardback="newyear"] .sq-back::before,
+.cb-preview[data-cb="newyear"]::before{content:"福";
+  text-shadow:0 0 12px rgba(255,190,70,.8),0 1px 5px rgba(0,0,0,.6)}
+body[data-cardback="newyear"] .card.back::after,
+body[data-cardback="newyear"] .sq-back::after,
+.cb-preview[data-cb="newyear"]::after{border-color:rgba(240,205,114,.98);
+  box-shadow:inset 0 0 0 2px rgba(240,205,114,.4)}
+/* Host announcement banner + composer */
+.announce-banner{position:fixed;left:12px;right:12px;margin:0 auto;
+  top:calc(env(safe-area-inset-top,0px) + 12px);
+  z-index:150;width:min(560px,calc(100vw - 24px));
+  display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(165deg,#8f1d2c,#5c0f1c);color:#fff3d6;
+  border:1.5px solid rgba(240,205,114,.85);box-shadow:0 20px 50px rgba(0,0,0,.6);
+  font-weight:900;line-height:1.5;animation:ach-toast-in .4s cubic-bezier(.2,1.4,.36,1) both}
+.announce-banner .ab-text{flex:1;min-width:0;word-break:break-word}
+.announce-banner button{flex:0 0 auto;min-height:40px;border-radius:999px;
+  background:rgba(0,0,0,.3);border-color:rgba(240,205,114,.6);color:#ffe9a8}
+.announce-panel{position:fixed;z-index:95;width:min(380px,calc(100vw - 24px));
+  background:linear-gradient(168deg,#1e3025,var(--panel) 55%,#121f17);
+  border:1px solid rgba(227,185,89,.6);border-radius:16px;padding:13px 14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.announce-panel .ap-row{display:flex;gap:8px;margin-top:9px}
+.announce-panel .ap-row input{flex:1;min-width:0}
+.announce-panel .ap-row button{flex:0 0 auto;min-height:48px}
+/* Hand search */
+.hand-search{margin-top:12px}
+.hand-search input{width:100%}
+.search-item{border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+  margin-top:8px;background:rgba(0,0,0,.18)}
+.search-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900}
+.search-head .spacer{flex:1}
+.search-sub{color:var(--muted);font-size:.85rem;line-height:1.55;margin-top:3px;
+  word-break:break-word}
+.search-item .search-open{min-height:42px;margin-top:8px;width:100%}
+/* Muted player (this screen only) */
+.chat-msg.muted-msg{opacity:.55}
+.mute-tag{color:#f0cd72;font-weight:800}
+/* Daily fortune (lobby) */
+.fortune-box{margin-top:14px;border:1.5px solid rgba(240,205,114,.65);
+  border-radius:14px;padding:12px 14px;
+  background:linear-gradient(165deg,rgba(122,20,32,.5),rgba(22,30,20,.65))}
+.fortune-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fortune-title{font-weight:900;color:#ffe9a8}
+.fortune-head .spacer{flex:1}
+.fortune-result{margin-top:9px;line-height:1.65}
+.fortune-level{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;
+  font-size:1.7rem;font-weight:900;color:#ffd968;margin-right:10px;
+  text-shadow:0 2px 10px rgba(255,170,60,.4)}
+.fortune-poem{font-weight:800}
+.fortune-note{color:var(--muted);font-size:.82rem;margin-top:4px}
+.fortune-result.pop{animation:ach-toast-in .5s cubic-bezier(.2,1.4,.36,1) both}
+@media(prefers-reduced-motion:reduce){.announce-banner,.fortune-result.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -2772,6 +2968,11 @@ body[data-cardback="newyear"] .sq-back::after,
       <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪🐱</button>
       <button type="button" data-cardback-pick="christmas"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span>🎄 聖誕</button>
       <button type="button" data-cardback-pick="newyear"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span>🧧 新年</button>
+    </div>
+    <div class="fortune-box" id="fortuneBox">
+      <div class="fortune-head"><span class="fortune-title">🧧 每日手氣籤</span><span class="spacer"></span><button type="button" id="fortuneBtn" class="primary">抽今日手氣籤</button></div>
+      <div class="fortune-result hidden" id="fortuneResult" aria-live="polite"></div>
+      <div class="fortune-note">每天抽一次，純趣味、不影響牌局；隔天可以再抽。</div>
     </div>
     <div id="gameModeBlock">
       <div class="game-mode-label">選擇玩法</div>
@@ -2912,11 +3113,14 @@ body[data-cardback="newyear"] .sq-back::after,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.46</h2>
+<h2>最新更新 v2026.12.15.47</h2>
 <ul>
-<li>💺 換座位改點桌上空位：拿掉側欄「選座位／換座位」面板，想換位直接點牌桌上的空位就好（手機直式在可換座時也會顯示空位）。</li>
-<li>🔒 朋友桌開賽後鎖定座位：等待室（開賽前）可以自由選座／換座；牌局開始後不能再換，點空位會提示，避免位置一直亂掉。錦標賽同樣開賽後鎖定，淘汰者不能換入座。</li>
-<li>☕ 新增「中場休息」按鈕（房主）：按下進入休息（行動倒數與升盲計時凍結、聊天照常），這時全部人都可以點桌上空位換座，籌碼與紀錄不變；房主按「結束休息」恢復牌局，座位再次鎖定。</li>
+<li>🎄 聖誕桌大升級：桌緣彩色燈串呼吸閃爍、角落聖誕樹／禮物／花圈／鈴鐺、紅金緞帶邊框，還有緩慢飄落的少量雪花（不擋牌、不吃點擊，減少動態偏好會自動關閉）。</li>
+<li>🧧 新年桌大升級：兩側春聯「福星高照／春風得意」、桌緣燈籠輕輕搖晃、桌中央淡金「福」字、祥雲紋與金幣點綴，少量金色光點緩緩上升。兩款牌背也同步加了燈串雪花與燈籠祥雲。</li>
+<li>📢 房主公告：房主按上方「公告」打一句話，全桌上方橫幅顯示約 8 秒（可手動關閉），客人不能發。</li>
+<li>🔍 牌局搜尋：紀錄／統計裡搜玩家名、牌型（如「同花順」）、底池金額或「最大底池」，點開就能逐步重播那一局。</li>
+<li>🔇 靜音某人：玩家名單或名片裡可靜音某位玩家，只影響你的畫面（看不到他的聊天氣泡與丟表情），隨時可解除。</li>
+<li>🧧 每日手氣籤：大廳每天抽一次大吉／中吉／小吉／凶＋一句牌桌籤詩，隔天可再抽，純趣味不影響牌局。</li>
 </ul>
     </div>
   </section>
@@ -2939,6 +3143,7 @@ body[data-cardback="newyear"] .sq-back::after,
       <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
       <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">🎚️ 聲音</button>
       <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
+      <button id="announceBtn" class="hidden" aria-expanded="false" aria-controls="announcePanel" title="房主公告：打一句話，全桌上方橫幅顯示約 8 秒">📢 公告</button>
       <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年，只影響你的畫面）">🎨 綠絨布</button>
       <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
@@ -2946,11 +3151,30 @@ body[data-cardback="newyear"] .sq-back::after,
 
     <div class="tournament-bar hidden" id="tournamentBar" aria-live="polite"></div>
     <div class="pause-banner hidden" id="pauseBanner" role="status">☕ 中場休息<small>行動倒數與升盲計時都凍結，聊天照常。現在可以點桌上空位換座（籌碼與紀錄不變）；房主按「▶ 結束休息」就恢復牌局並鎖定座位。</small></div>
+    <div class="announce-banner hidden" id="announceBanner" role="status" aria-live="polite"><span aria-hidden="true">📢</span><span class="ab-text" id="announceText"></span><button type="button" id="announceCloseBtn" aria-label="關閉公告">✕</button></div>
+    <div class="announce-panel hidden" id="announcePanel" role="dialog" aria-label="房主公告">
+      <b>📢 房主公告</b><div class="muted small" style="margin-top:3px">全桌上方橫幅顯示約 8 秒，也會留在聊天紀錄。</div>
+      <div class="ap-row"><input id="announceInput" maxlength="80" placeholder="例如：休息 5 分鐘，馬上回來" autocomplete="off" aria-label="公告內容"><button id="announceSendBtn" class="primary">發送</button></div>
+    </div>
     <div class="yt-slot" id="ytSlotStrip"></div>
 
     <div class="game">
       <div class="table-zone">
         <div class="table" id="table">
+          <div class="fest-decor" id="festDecor" aria-hidden="true">
+            <div class="fest-lights"></div>
+            <div class="fest-lanterns"><span>🏮</span><span>🏮</span><span>🏮</span></div>
+            <span class="fest-corner fest-tree">🎄</span>
+            <span class="fest-corner fest-gift">🎁</span>
+            <span class="fest-corner fest-bell">🔔</span>
+            <span class="fest-corner fest-wreath"><i>🎀</i></span>
+            <div class="fest-couplet left">福星高照</div>
+            <div class="fest-couplet right">春風得意</div>
+            <div class="fest-fu">福</div>
+            <div class="fest-clouds"></div>
+            <span class="fest-coin c1">🪙</span><span class="fest-coin c2">🧧</span>
+            <div class="fest-particles" id="festParticles"></div>
+          </div>
           <div class="center" id="centerBox">
             <div class="pot" id="potText">底池 0</div>
             <div class="board-label hidden" id="board1Label">第一次</div>
@@ -3087,6 +3311,11 @@ body[data-cardback="newyear"] .sq-back::after,
           <div class="records-body hidden" id="recordsBody">
             <div id="lastHandBox" class="last-hand"></div>
             <div class="highlight-box" id="highlightBox"></div>
+            <div class="hand-search">
+              <h2>🔍 牌局搜尋</h2>
+              <input id="handSearchInput" maxlength="40" placeholder="搜玩家名、牌型（同花順）、底池金額或「最大底池」" autocomplete="off" aria-label="搜尋牌局">
+              <div id="handSearchBox"></div>
+            </div>
             <h2 style="margin-top:14px">⭐ 收藏牌局（存在這台裝置）</h2>
             <div id="favBox"></div>
             <h2 style="margin-top:14px">本房間統計</h2>
@@ -3334,6 +3563,7 @@ body[data-cardback="newyear"] .sq-back::after,
       <div class="pc-note hidden" id="pcNote"></div>
       <div class="settle-actions">
         <button id="pcNoteBtn" class="hidden">📝 編輯私人筆記</button>
+        <button id="pcMuteBtn" class="hidden">🔇 靜音這位玩家</button>
         <button id="pcCloseBtn" class="primary">關閉</button>
       </div>
     </div>
@@ -3354,7 +3584,7 @@ body[data-cardback="newyear"] .sq-back::after,
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.46</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.47</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3782,6 +4012,34 @@ function applyTheme(theme){
     b.setAttribute("aria-pressed",String(on));
   });
   try{localStorage.setItem("poker_theme",myTheme)}catch(e){}
+  renderFestiveParticles();
+}
+/* Festive particles (v47): ~25 slow snowflakes on the Christmas felt,
+   ~14 rising gold motes on the New Year felt. Behind centre/seats,
+   pointer-events none (decor layer), transform/opacity only.
+   Reduced-motion users get none (CSS also hides the layer). */
+function renderFestiveParticles(){
+  var box=$("festParticles");if(!box)return;
+  box.innerHTML="";
+  if(myTheme!=="christmas"&&myTheme!=="newyear")return;
+  if(window.matchMedia&&
+     window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var snow=myTheme==="christmas";
+  var count=snow?25:14;
+  for(var i=0;i<count;i++){
+    var el=document.createElement("i");
+    el.textContent=snow?(i%4===0?"❄":"•"):"✦";
+    if(!snow)el.className="gold";
+    el.style.left=(2+Math.random()*94)+"%";
+    el.style.fontSize=snow?(7+Math.random()*8)+"px":(6+Math.random()*7)+"px";
+    el.style.opacity=String(0.45+Math.random()*0.4);
+    el.style.setProperty("--drift",
+      ((Math.random()*44-22).toFixed(0))+"px");
+    var dur=snow?16+Math.random()*13:13+Math.random()*9;
+    el.style.animationDuration=dur.toFixed(1)+"s";
+    el.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
+    box.appendChild(el);
+  }
 }
 function renderAvatarRow(){
   var row=$("avatarRow");if(!row)return;
@@ -4556,6 +4814,123 @@ function sanitizeFavoriteHand(raw){
 }
 /* V44_PURE_END */
 
+/* ================= v47 pure helpers =================
+   Daily fortune, announcement cleaning, hand-history search and
+   mute-list sanitising. Pure (no DOM / storage) for unit tests. */
+/* V47_PURE_START */
+var FORTUNE_POEMS={
+  "大吉":["天聽已開，強牌自來；該加注時別手軟，底池歸你。",
+    "順風順水，河牌都站在你這邊；大膽價值下注。",
+    "福星高照，詐唬有人信、強牌有人跟，今晚你最大。",
+    "牌運如虹，翻牌就中；記得贏了請大家喝飲料。"],
+  "中吉":["手氣平穩，耐心等好位置，贏錢不用急。",
+    "小勝可期，跟注前多想一秒，賠率站在你這邊。",
+    "穩紮穩打，少玩邊緣牌，今晚小有收穫。",
+    "聽牌有機會，價格對就跟，別追太貴的夢。"],
+  "小吉":["平平淡淡才是真，控制底池，別跟爛牌拚命。",
+    "運勢普通，強牌慢打、弱牌快跑，保住籌碼。",
+    "今天適合觀察對手，記筆記比贏底池更划算。",
+    "小注試探即可，大底池先讓給別人去煩惱。"],
+  "凶":["河牌無情，今日宜守：少詐唬、別上頭、早點休息。",
+    "歪爆預警：拿著堅果也可能被追，控制風險。",
+    "手氣低迷，強牌也可能撞牆；輸光就先聊天看戲。",
+    "今日不宜 All-in 拚運氣，留得青山在。"]
+};
+function fortuneDateKey(d){
+  d=d||new Date();
+  function pad(n){return (n<10?"0":"")+n}
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+function drawFortune(rand){
+  var r=(typeof rand==="number"&&isFinite(rand))?rand:Math.random();
+  r=Math.max(0,Math.min(0.999999,r));
+  var level=r<0.15?"大吉":(r<0.5?"中吉":(r<0.85?"小吉":"凶"));
+  var poems=FORTUNE_POEMS[level];
+  var r2=Math.random();
+  return{level:level,poem:poems[Math.floor(r2*poems.length)%poems.length]};
+}
+function sanitizeFortune(raw){
+  if(!raw||typeof raw!=="object")return null;
+  if(typeof raw.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(raw.date))
+    return null;
+  if(!FORTUNE_POEMS[raw.level])return null;
+  var poem=(typeof raw.poem==="string"&&
+    FORTUNE_POEMS[raw.level].indexOf(raw.poem)>=0)
+    ?raw.poem:FORTUNE_POEMS[raw.level][0];
+  return{date:raw.date,level:raw.level,poem:poem};
+}
+function canDrawFortune(stored,todayKey){
+  var f=sanitizeFortune(stored);
+  return !f||f.date!==todayKey;
+}
+var ANNOUNCE_MAX_LEN=80;
+function cleanAnnounceText(raw){
+  if(typeof raw!=="string")return "";
+  var text=raw.replace(/[\u0000-\u001F\u007F]/g," ").trim();
+  var chars=Array.from(text);
+  if(chars.length>ANNOUNCE_MAX_LEN)
+    text=chars.slice(0,ANNOUNCE_MAX_LEN).join("").trim();
+  return text;
+}
+/* Lightweight public summary of a finished hand for search; the full
+   replay record is fetched from the host on demand. */
+function handSummaryOf(lh){
+  if(!lh||typeof lh!=="object")return null;
+  return{handId:Math.max(0,Math.floor(Number(lh.handId)||0)),
+    pot:Math.max(0,Math.floor(Number(lh.pot)||0)),
+    board:Array.isArray(lh.board)?lh.board.slice(0,5):[],
+    winners:Array.isArray(lh.winners)?lh.winners.map(function(w){
+      return{id:w.id,name:String(w.name||"玩家"),
+        amount:Math.max(0,Math.floor(Number(w.amount)||0))}}):[],
+    participants:Array.isArray(lh.participants)
+      ?lh.participants.map(function(x){
+        return{id:x.id,name:String(x.name||"玩家"),seat:x.seat}}):[],
+    handNames:(lh.handNames&&typeof lh.handNames==="object")
+      ?Object.assign({},lh.handNames):{},
+    resultText:String(lh.resultText||"").slice(0,500)};
+}
+function handSearchText(h){
+  if(!h)return "";
+  var parts=["第"+h.handId+"局",String(h.handId),String(h.pot),
+    String(h.pot).replace(/\B(?=(\d{3})+(?!\d))/g,","),
+    h.resultText||""];
+  (h.winners||[]).forEach(function(w){parts.push(w.name)});
+  (h.participants||[]).forEach(function(x){parts.push(x.name)});
+  Object.keys(h.handNames||{}).forEach(function(id){
+    parts.push(h.handNames[id])});
+  return parts.join(" ").toLowerCase();
+}
+function handMatchesQuery(h,query){
+  var q=String(query||"").trim().toLowerCase();
+  if(!q)return true;
+  return handSearchText(h).indexOf(q)>=0;
+}
+function searchHands(list,query){
+  var hands=(list||[]).filter(Boolean);
+  var q=String(query||"").trim();
+  if(!q)return hands.slice();
+  if(q==="最大底池"||q==="最大底池局"){
+    if(!hands.length)return[];
+    var best=hands[0];
+    hands.forEach(function(h){if(h.pot>best.pot)best=h});
+    return[best];
+  }
+  return hands.filter(function(h){return handMatchesQuery(h,q)});
+}
+function sanitizeMuted(raw){
+  var out={};
+  if(!raw||typeof raw!=="object")return out;
+  Object.keys(raw).slice(0,100).forEach(function(k){
+    var key=String(k).slice(0,80),v=raw[k];
+    if(!key||!v||typeof v!=="object")return;
+    out[key]={name:String(v.name||"玩家").slice(0,24),
+      id:(typeof v.id==="string")?v.id.slice(0,64):null,
+      ts:Math.max(0,Math.floor(Number(v.ts)||0))};
+  });
+  return out;
+}
+/* V47_PURE_END */
+
 /* Friend leaderboard + favourite hands: this device only
    (localStorage). The board is keyed by device player ID (v45),
    like the opponent notes; legacy name-keyed records migrate on
@@ -4605,6 +4980,99 @@ function loadFavHands(){
 function saveFavHands(list){
   try{localStorage.setItem(FAV_HANDS_KEY,
     JSON.stringify((list||[]).slice(0,30)))}catch(e){}
+}
+/* Mute a player (v47): this screen only. Their chat bubbles and
+   thrown emoji are filtered locally; nothing is sent anywhere.
+   Keyed like opponent notes (device ID for humans, name for bots),
+   so a rename keeps the mute. */
+var MUTED_KEY="poker_muted_v1";
+var mutedPlayers={};
+try{mutedPlayers=sanitizeMuted(JSON.parse(
+  localStorage.getItem(MUTED_KEY)||"null"))}catch(e){}
+function persistMuted(){
+  try{localStorage.setItem(MUTED_KEY,JSON.stringify(mutedPlayers))}catch(e){}
+}
+function isMutedPlayer(p){
+  if(!p||p.id===myPlayerId)return false;
+  var key=noteKeyForPlayer(p);
+  if(key&&mutedPlayers[key])return true;
+  return Object.keys(mutedPlayers).some(function(k){
+    return mutedPlayers[k].id&&mutedPlayers[k].id===p.id});
+}
+function viewPersonById(id){
+  if(!view||!id)return null;
+  return (view.players||[]).find(function(x){return x.id===id})||
+    (view.spectators||[]).find(function(x){return x.id===id})||
+    (view.departedPlayers||[]).find(function(x){return x.id===id})||null;
+}
+function isMutedPlayerId(id){
+  if(!id||id===myPlayerId)return false;
+  var p=viewPersonById(id);
+  if(p)return isMutedPlayer(p);
+  return Object.keys(mutedPlayers).some(function(k){
+    return mutedPlayers[k].id===id});
+}
+function toggleMuteFor(p){
+  if(!p||p.id===myPlayerId)return false;
+  var key=noteKeyForPlayer(p);
+  if(!key)return false;
+  if(mutedPlayers[key]||isMutedPlayer(p)){
+    delete mutedPlayers[key];
+    Object.keys(mutedPlayers).forEach(function(k){
+      if(mutedPlayers[k].id===p.id)delete mutedPlayers[k]});
+    persistMuted();
+    showBanner("🔊 已解除靜音「"+p.name+"」，他的氣泡與丟表情會再顯示。",false,true);
+    return false;
+  }
+  mutedPlayers[key]={name:p.name,id:p.id||null,ts:Date.now()};
+  persistMuted();
+  var bubble=chatBubbles[p.id];
+  if(bubble){
+    clearTimeout(bubble.hideTimer);clearTimeout(bubble.removeTimer);
+    if(bubble.el.parentNode)bubble.el.parentNode.removeChild(bubble.el);
+    delete chatBubbles[p.id];
+  }
+  showBanner("🔇 已靜音「"+p.name+"」（只影響你的畫面：看不到他的聊天氣泡與丟表情）。",false,true);
+  return true;
+}
+function muteBtnHtml(p){
+  if(!p||p.id===myPlayerId)return "";
+  var muted=isMutedPlayer(p);
+  return ' <button class="mini-btn" data-mute-id="'+esc(p.id)+'" title="'+
+    (muted?"解除靜音（只影響你的畫面）":"靜音這位玩家（只影響你的畫面）")+'">'+
+    (muted?"🔊 已靜音":"🔇 靜音")+"</button>";
+}
+/* Daily fortune (v47): one draw per calendar day on this device. */
+var FORTUNE_KEY="poker_fortune_v1";
+function loadFortune(){
+  try{return sanitizeFortune(JSON.parse(
+    localStorage.getItem(FORTUNE_KEY)||"null"))}catch(e){return null}
+}
+function renderFortune(pop){
+  var btn=$("fortuneBtn"),box=$("fortuneResult");
+  if(!btn||!box)return;
+  var f=loadFortune(),today=fortuneDateKey();
+  if(f&&f.date===today){
+    btn.disabled=true;btn.textContent="今日已抽，明天再來";
+    box.classList.remove("hidden");
+    box.classList.toggle("pop",!!pop);
+    box.innerHTML='<span class="fortune-level">'+esc(f.level)+"</span>"+
+      '<span class="fortune-poem">'+esc(f.poem)+"</span>"+
+      '<div class="fortune-note">今日手氣籤（'+esc(f.date)+
+      "）· 純趣味，不影響牌局</div>";
+  }else{
+    btn.disabled=false;btn.textContent="抽今日手氣籤";
+    box.classList.add("hidden");box.innerHTML="";
+  }
+}
+function drawDailyFortune(){
+  var today=fortuneDateKey();
+  if(!canDrawFortune(loadFortune(),today)){renderFortune();return null}
+  var f=drawFortune();
+  f.date=today;
+  try{localStorage.setItem(FORTUNE_KEY,JSON.stringify(f))}catch(e){}
+  renderFortune(true);
+  return f;
 }
 function radarSvgHtml(name,stats){
   var data=radarData(stats);
@@ -5557,7 +6025,7 @@ function newHostState(settings){
     autoDeal:{paused:false,deadline:null,reason:null},
     vote:null,chipHistory:[],luckPending:null,celebrated:{},
     turnDeadline:null,turnDurationMs:0,
-    handActions:[],lastHand:null,rabbitCards:[],rabbitAvailable:false,
+    handActions:[],lastHand:null,handHistory:[],rabbitCards:[],rabbitAvailable:false,
     missions:pickMissions(),highlights:{biggest:null,upset:null},
     readyCheck:null,chatSeq:0,chatMsgs:[],pinnedChatId:null,
     sessionId:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
@@ -5654,6 +6122,7 @@ function publicState(){
       ?(H.chatMsgs||[]).find(function(m){return m.id===H.pinnedChatId})||null
       :null),
     lastHand:H.lastHand,
+    handHistory:(H.handHistory||[]).map(handSummaryOf).filter(Boolean),
     vote:H.vote?{handId:H.vote.handId,contenders:H.vote.contenders.slice(),
       votes:Object.assign({},H.vote.votes),resolved:!!H.vote.resolved,
       windowMs:H.vote.windowMs||0,
@@ -5693,6 +6162,7 @@ function publicState(){
     }})};
 }
 function broadcast(){
+  syncHandHistory();
   var st=publicState(); view=st; noteTurnClock(st); noteTournamentClock(st);
   noteServerClocks(st);
   H.players.concat(H.spectators).forEach(function(p){
@@ -5930,7 +6400,7 @@ H.missions=pickMissions();H.highlights={biggest:null,upset:null};
 H.readyCheck=null;
 H.luckPending=null;H.celebrated={};
 H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
-H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;
+H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;H.handHistory=[];
 H.departedPlayers=[];H.chipHistory=[];
 H.autoDeal={paused:false,deadline:null,reason:null};
 H.paused=false;H.pauseInfo=null;H.runoutDeadline=null;
@@ -7034,6 +7504,26 @@ function finishHandCleanup(){
 /* Snapshot for the 紀錄／統計 panel. Only cards already public (showdown
    reveal or voluntary show) are copied in; unrevealed hole cards never
    enter the record. Voluntary shows after the hand update it too. */
+/* Hand history (v47): keep the last 30 finished hands (public cards
+   only, same snapshot as lastHand) for 牌局搜尋. Summaries ride the
+   public state; full replay records are sent on demand. */
+function syncHandHistory(){
+  if(!H||!H.lastHand)return;
+  if(!Array.isArray(H.handHistory))H.handHistory=[];
+  var lh=H.lastHand;
+  var sig=lh.handId+"|"+(lh.resultText||"").length+"|"+
+    Object.keys(lh.revealed||{}).length+"|"+(lh.actions||[]).length;
+  if(lh._histSig===sig&&H.handHistory.some(function(h){
+      return h.handId===lh.handId}))return;
+  lh._histSig=sig;
+  var clone=JSON.parse(JSON.stringify(lh));
+  delete clone._histSig;
+  var idx=H.handHistory.findIndex(function(h){
+    return h.handId===lh.handId});
+  if(idx>=0)H.handHistory[idx]=clone;
+  else H.handHistory.unshift(clone);
+  H.handHistory=H.handHistory.slice(0,30);
+}
 function recordLastHand(pot){
   H.lastHand={handId:H.handId,board:H.board.slice(),
     secondBoard:(H.rit&&H.rit.times===2&&H.rit.secondBoard)?H.rit.secondBoard.slice():null,
@@ -7048,6 +7538,7 @@ function recordLastHand(pot){
     positions:Object.assign({},H.positions||{}),
     participants:H.players.filter(function(p){return p.inHand})
       .map(function(p){return{id:p.id,name:p.name,seat:p.seat}})};
+  syncHandHistory();
   /* Achievement counters (v37): wins, win streak, biggest pot won.
      Only players dealt into the hand gain/lose streak; sitting out
      neither extends nor breaks it. */
@@ -8497,6 +8988,12 @@ function deserializeHostSave(raw,now){
   st.missions=sanitizeMissions(st.missions);
   st.highlights=sanitizeHighlights(st.highlights);
   st.readyCheck=null; /* host presses start again after a restore */
+  st.handHistory=(Array.isArray(st.handHistory)?st.handHistory:[])
+    .map(sanitizeFavoriteHand).filter(Boolean).slice(0,30);
+  if(!st.handHistory.length&&st.lastHand){
+    var seedHand=sanitizeFavoriteHand(st.lastHand);
+    if(seedHand)st.handHistory=[seedHand];
+  }
   st.chatMsgs=sanitizeChatMsgs(st.chatMsgs);
   st.chatSeq=Math.max(0,Math.floor(Number(st.chatSeq)||0));
   st.pinnedChatId=(typeof st.pinnedChatId==="string"&&
@@ -9070,6 +9567,14 @@ function hostOnGuestData(conn,msg){
     if(errCR)conn.send({t:"chatError",message:errCR});
     return;
   }
+  if(msg.t==="handReplayReq"){
+    var wantId=Math.floor(Number(msg.handId)||0);
+    var full=(H.handHistory||[]).find(function(h){
+      return h.handId===wantId});
+    try{conn.send({t:"handReplay",handId:wantId,
+      hand:full?sanitizeFavoriteHand(full):null})}catch(e){}
+    return;
+  }
   if(msg.t==="ready"){
     if(!player){conn.send({t:"error",message:"只有入座玩家需要按準備"});return}
     var errRD=hostSetReady(player);
@@ -9373,6 +9878,12 @@ function guestOnData(msg){
   }
   else if(msg.t==="chatReact"){applyChatReaction(msg.msgId,msg.reactions)}
   else if(msg.t==="chatPin"){renderPinnedChat(msg.msg||null)}
+  else if(msg.t==="announce"){showAnnounceBanner(msg.msg)}
+  else if(msg.t==="handReplay"){
+    if(msg.hand&&msg.hand.handId===msg.handId)
+      searchReplayCache[msg.handId]=msg.hand;
+    if(recordsOpen)renderHandSearch();
+  }
   else if(msg.t==="wishList"){applyWishList(msg.wishes)}
   else if(msg.t==="voiceRoster"){applyVoiceRoster(msg.members)}
   else if(msg.t==="voiceSpeaking"){setVoiceSpeaking(msg.playerId,msg.speaking)}
@@ -9906,6 +10417,7 @@ function shakeTargetSeat(targetId,emoji,reduced){
 }
 function animateThrow(msg){
   if(!msg||THROW_EMOJIS.indexOf(msg.emoji)<0)return;
+  if(isMutedPlayerId(msg.fromId))return; /* muted on this screen */
   var layer=$("throws"),table=$("table");
   if(!layer||!table)return;
   var from=seatPoint(msg.fromSeat),to=seatPoint(msg.targetSeat);
@@ -10232,6 +10744,42 @@ function hostPinChat(msgId){
   if(view)view.pinnedChat=pinned||null;
   saveHostRoom();
 }
+/* Host announcement (v47): host-only by construction — there is no
+   guest message for it; the host UI calls hostAnnounce directly and
+   any forged guest {t:"announce"} is ignored by the dispatcher.
+   Broadcast as a banner (~8s, closable) and kept in chat history. */
+var announceLastAt=0,announceHideTimer=null;
+function hostAnnounce(rawText){
+  if(role!=="host"||!H)return "只有房主可以發公告";
+  var text=cleanAnnounceText(rawText);
+  if(!text)return "公告不能是空的";
+  var now=Date.now();
+  if(now-announceLastAt<2000)return "公告發太快了，稍等一下";
+  announceLastAt=now;
+  var msg={text:text,ts:now};
+  H.players.concat(H.spectators).forEach(function(p){
+    if(p.conn&&p.connected){
+      try{p.conn.send({t:"announce",msg:msg})}catch(e){}}
+  });
+  hostSystemChat("📢 "+text,"📢 房主公告");
+  showAnnounceBanner(msg);
+  return null;
+}
+function showAnnounceBanner(msg){
+  var text=cleanAnnounceText(msg&&msg.text);
+  if(!text)return;
+  var bar=$("announceBanner");
+  if(!bar)return;
+  $("announceText").textContent=text;
+  bar.classList.remove("hidden");
+  clearTimeout(announceHideTimer);
+  announceHideTimer=setTimeout(hideAnnounceBanner,8000);
+}
+function hideAnnounceBanner(){
+  clearTimeout(announceHideTimer);announceHideTimer=null;
+  var bar=$("announceBanner");
+  if(bar)bar.classList.add("hidden");
+}
 function hostChat(player,rawText,stickerId){
   if(!player||player.isBot)return "無法送出訊息";
   var sticker=validSticker(stickerId);
@@ -10436,8 +10984,9 @@ function appendChatMsg(msg,opts){
   var empty=$("chatEmpty");
   if(empty)empty.remove();
   var isMe=msg.playerId===myPlayerId;
+  var mutedSender=!isMe&&!msg.system&&isMutedPlayerId(msg.playerId);
   var wrap=document.createElement("div");
-  wrap.className="chat-msg"+(isMe?" me":"")+(msg.system?" system":"");
+  wrap.className="chat-msg"+(isMe?" me":"")+(msg.system?" system":"")+(mutedSender?" muted-msg":"");
   var meta=document.createElement("div");
   meta.className="chat-meta";
   var nameEl=document.createElement("b");
@@ -10445,6 +10994,12 @@ function appendChatMsg(msg,opts){
     String(msg.name||"玩家").slice(0,24)+(isMe?"（你）":"");
   meta.appendChild(nameEl);
   meta.appendChild(document.createTextNode("　"+chatTimeText(msg.ts)));
+  if(mutedSender){
+    var muteTag=document.createElement("span");
+    muteTag.className="mute-tag";
+    muteTag.textContent="　🔇 已靜音（只影響你的畫面）";
+    meta.appendChild(muteTag);
+  }
   var body=document.createElement("div");
   var sticker=validSticker(msg.sticker);
   if(sticker){
@@ -10479,7 +11034,7 @@ function appendChatMsg(msg,opts){
   box.appendChild(wrap);
   while(box.children.length>120)box.removeChild(box.firstChild);
   if(opts&&opts.silent){scrollChatToBottom();return}
-  if(chatCollapsed&&!isMe){
+  if(chatCollapsed&&!isMe&&!mutedSender){
     chatUnread++;
     updateChatBadges();
   }else{
@@ -10489,7 +11044,7 @@ function appendChatMsg(msg,opts){
      so the whole table sees it without opening the chat panel. This is
      the single arrival point for host, guest, and solo messages.
      System announcements skip the bubble (the banner covers it). */
-  if(!msg.system)showChatBubble(msg,text);
+  if(!msg.system&&!mutedSender)showChatBubble(msg,text);
 }
 function clearChatBubbles(){
   Object.keys(chatBubbles).forEach(function(id){
@@ -14527,6 +15082,8 @@ function render(){
   hpBtn2.textContent=hpBtn.textContent;
   hpBtn2.classList.toggle("paused-on",!!view.paused);
   hpBtn2.title=hpBtn.title;
+  $("announceBtn").classList.toggle("hidden",role!=="host"||roomEnded);
+  if(role!=="host")setAnnouncePanelOpen(false);
   updateTournamentBar();
   $("settleBtn").textContent=tourney?"🏆 名次":"🧾 結算";
   $("settleBtn2").textContent=tourney?"🏆 名次／複製到 LINE":"🧾 結算／複製到 LINE";
@@ -15424,7 +15981,8 @@ hb.disabled=view.players.length<1;
       var cardBtnT=' <button class="mini-btn" data-card-id="'+esc(r.id)+
 '">🪪 名片</button>';
 var rNote=r.id!==myPlayerId?noteForPlayer(r):null;
-var noteBtnT=r.id!==myPlayerId
+var muteBtnT=muteBtnHtml(pl||r);
+      var noteBtnT=r.id!==myPlayerId
         ?' <button class="mini-btn" data-note-id="'+esc(r.id)+'">'+
           (rNote?"📝 已筆記":"📝 筆記")+"</button>":"";
       var noteTagsT=rNote&&rNote.tags.length
@@ -15432,7 +15990,7 @@ var noteBtnT=r.id!==myPlayerId
           esc(rNote.tags.join("、"))+"</div>":"";
       return "<tr><td>"+esc(r.placeLabel)+"</td><td>"+esc(r.name)+
 (titleLabel(r.title)?" "+titleChipHtml(r.title):"")+
-        '<div class="muted small">'+esc(status)+removeBtn+cardBtnT+noteBtnT+"</div>"+
+        '<div class="muted small">'+esc(status)+removeBtn+cardBtnT+noteBtnT+muteBtnT+"</div>"+
         noteTagsT+"</td>"+
         "<td>"+fmt(r.chips)+"</td></tr>";
     }).join("");
@@ -15455,7 +16013,8 @@ var noteBtnT=r.id!==myPlayerId
       var cardBtn=' <button class="mini-btn" data-card-id="'+esc(p.id)+
 '">🪪 名片</button>';
 var pNote2=p.id!==myPlayerId?noteForPlayer(p):null;
-var noteBtn=p.id!==myPlayerId
+var muteBtn=muteBtnHtml(p);
+      var noteBtn=p.id!==myPlayerId
         ?' <button class="mini-btn" data-note-id="'+esc(p.id)+'">'+
           (pNote2?"📝 已筆記":"📝 筆記")+"</button>":"";
       var noteTags=pNote2&&pNote2.tags.length
@@ -15463,7 +16022,7 @@ var noteBtn=p.id!==myPlayerId
           esc(pNote2.tags.join("、"))+"</div>":"";
       return "<tr><td>"+esc(p.name)+
 (titleLabel(p.title)?" "+titleChipHtml(p.title):"")+
-'<div class="muted small">'+esc(status)+removeBtn+cardBtn+noteBtn+"</div>"+
+'<div class="muted small">'+esc(status)+removeBtn+cardBtn+noteBtn+muteBtn+"</div>"+
         noteTags+"</td>"+
         "<td>"+fmt(p.chips)+"</td><td>"+p.rebuys+" 次</td>"+
         '<td class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fmt(net)+"</td></tr>";
@@ -15487,7 +16046,7 @@ var noteBtn=p.id!==myPlayerId
       (x.stats&&x.stats.voteHits?" 🎯猜中"+x.stats.voteHits:"")+
       (x.id===myPlayerId?"（你）":"")+
       (svm?(svm.muted?" 🔇":" 🎤"):"")+
-      (x.connected?"":"（離線）")+rm+"</span>";
+      (x.connected?"":"（離線）")+rm+muteBtnHtml(x)+"</span>";
   }).join("");
   /* mission panel (v43): small, in the side column, never over felt */
   var missionPanel=$("missionPanel");
@@ -15587,8 +16146,9 @@ function pctOrDash(num,den){
    that were actually revealed are shown. */
 var replayHandId=null,replayStep=0;
 var favReplayKey=null,favReplayStep=0;
+var searchReplayKey=null,searchReplayStep=0;
 function replayBoxHtml(lh,streetZh,mode){
-  var isFav=mode==="fav";
+  var isFav=mode==="fav",isSearch=mode==="search";
   var steps=replayStepsFor(lh);
   if(steps.length<2)return"";
   var curStep;
@@ -15596,6 +16156,10 @@ function replayBoxHtml(lh,streetZh,mode){
     if(favReplayKey!==lh.key){favReplayKey=lh.key;favReplayStep=0}
     favReplayStep=Math.max(0,Math.min(steps.length-1,favReplayStep));
     curStep=favReplayStep;
+  }else if(isSearch){
+    if(searchReplayKey!==lh.handId){searchReplayKey=lh.handId;searchReplayStep=0}
+    searchReplayStep=Math.max(0,Math.min(steps.length-1,searchReplayStep));
+    curStep=searchReplayStep;
   }else{
     if(replayHandId!==lh.handId){replayHandId=lh.handId;replayStep=0}
     replayStep=Math.max(0,Math.min(steps.length-1,replayStep));
@@ -15605,7 +16169,7 @@ function replayBoxHtml(lh,streetZh,mode){
   var isLast=curStep===steps.length-1;
   /* same squeeze mask as the summary above: never name the river early */
   var board=step.board;
-  if(!isFav&&boardSqueezing&&lh.handId===view.handId)board=board.slice(0,4);
+  if(!isFav&&!isSearch&&boardSqueezing&&lh.handId===view.handId)board=board.slice(0,4);
   var boardHtml="";
   for(var i=0;i<5;i++)
     boardHtml+=board[i]?cardHtml(board[i],"mini"):cardHtml(null,"mini");
@@ -15630,10 +16194,11 @@ function replayBoxHtml(lh,streetZh,mode){
       (isLast&&lh.handNames&&lh.handNames[pt.id]
         ?"（"+esc(lh.handNames[pt.id])+"）":"")+"</span>";
   }).join("");
-  var btnAttr=isFav?"data-fav-replay":"data-replay";
+  var btnAttr=isFav?"data-fav-replay":(isSearch?"data-search-replay":"data-replay");
   return '<div class="replay-box"><div class="replay-head">'+
     (isFav?"<b>⭐ 收藏重播（第 "+lh.handId+" 局）</b>"
-      :"<b>▶ 上一局重播</b>")+
+      :(isSearch?"<b>🔍 第 "+lh.handId+" 局重播</b>"
+      :"<b>▶ 上一局重播</b>"))+
     '<span class="replay-step">步驟 '+(curStep+1)+" / "+steps.length+
     " · "+(streetZh[step.street]||step.street)+
     (step.pot!=null?" · 底池 "+fmt(step.pot):"")+"</span></div>"+
@@ -15718,6 +16283,69 @@ function renderLobbyBoards(){
   if(fv)fv.innerHTML="<h3 style=\"margin-top:14px\">⭐ 收藏牌局</h3>"+
     favListHtml();
 }
+/* Hand search (v47): summaries come with the public state; opening
+   a result replays it — host/solo read the local record, guests ask
+   the host for that one hand (cached afterwards). */
+var handSearchQuery="",searchOpenHandId=null,searchReplayCache={};
+function searchFullHand(handId){
+  if(role==="host"&&H){
+    var local=(H.handHistory||[]).find(function(h){
+      return h.handId===handId});
+    if(local)return sanitizeFavoriteHand(local);
+  }
+  if(view&&view.lastHand&&view.lastHand.handId===handId)
+    return sanitizeFavoriteHand(view.lastHand);
+  return searchReplayCache[handId]||null;
+}
+function openSearchHand(handId){
+  searchOpenHandId=(searchOpenHandId===handId)?null:handId;
+  searchReplayKey=null;
+  if(searchOpenHandId!=null&&!searchFullHand(handId)&&
+     role==="guest"&&hostConn&&hostConn.open){
+    try{hostConn.send({t:"handReplayReq",handId:handId})}catch(e){}
+  }
+  renderHandSearch();
+}
+function renderHandSearch(){
+  var box=$("handSearchBox");
+  if(!box)return;
+  var list=(view&&view.handHistory)||[];
+  if(!list.length){
+    box.innerHTML='<div class="muted" style="margin-top:8px">還沒有完成的牌局。打完幾局後，可以在這裡搜玩家名、牌型或底池金額，回顧任一局。</div>';
+    return;
+  }
+  var q=handSearchQuery.trim();
+  var results=searchHands(list,q);
+  var shown=q?results:list.slice(0,8);
+  var streetZh={preflop:"翻牌前",flop:"翻牌圈",turn:"轉牌圈",
+    river:"河牌圈",ended:"結算"};
+  var head=q
+    ?'<div class="muted small" style="margin-top:8px">找到 '+results.length+' 局</div>'
+    :'<div class="muted small" style="margin-top:8px">最近 '+shown.length+' 局（共保留最近 '+list.length+' 局）</div>';
+  if(!shown.length){
+    box.innerHTML=head+'<div class="muted" style="margin-top:6px">沒有符合「'+esc(q)+'」的牌局，換個關鍵字試試（玩家名、牌型如「同花順」、底池金額）。</div>';
+    return;
+  }
+  box.innerHTML=head+shown.map(function(h){
+    var winners=(h.winners||[]).map(function(w){
+      return esc(w.name)+" +"+fmt(w.amount)}).join("、")||"—";
+    var names=Object.keys(h.handNames||{}).map(function(id){
+      var pt=(h.participants||[]).find(function(x){return x.id===id});
+      return (pt?esc(pt.name)+" ":"")+esc(h.handNames[id])}).join("、");
+    var open=searchOpenHandId===h.handId;
+    var full=open?searchFullHand(h.handId):null;
+    return '<div class="search-item"><div class="search-head">'+
+      "<span>第 "+h.handId+" 局 · 底池 "+fmt(h.pot)+"</span>"+
+      '<span class="spacer"></span></div>'+
+      '<div class="search-sub">贏家：'+winners+
+      (names?"<br>牌型："+names:"")+"</div>"+
+      '<button type="button" class="search-open" data-search-open="'+h.handId+'">'+
+      (open?"收合重播":"▶ 逐步重播這一局")+"</button>"+
+      (open?(full?replayBoxHtml(full,streetZh,"search")
+        :'<div class="muted" style="margin-top:8px">向房主讀取這一局紀錄中…</div>'):"")+
+      "</div>";
+  }).join("");
+}
 function renderRecords(vst){
   if(!recordsOpen)return; /* filled when expanded; render() runs often */
   var lh=view.lastHand;
@@ -15764,6 +16392,7 @@ function renderRecords(vst){
       '<button class="mini-btn" data-fav-last-hand="1" style="margin-top:8px;margin-left:8px">'+
       (isLastHandFavourited()?"⭐ 已收藏這一局":"⭐ 收藏這一局")+'</button>';
   }
+  renderHandSearch();
   $("highlightBox").innerHTML=highlightsBoxHtml(view.highlights);
 $("chipChartBox").innerHTML=chipChartHtml();
   var bpHtml='<div class="biggest-pot-line" style="margin:0 0 10px">'+
@@ -16094,6 +16723,11 @@ function clearSessionRecords(){
   $("statsBox").innerHTML="";$("lastHandBox").innerHTML="";
   $("chipChartBox").innerHTML="";
   $("favBox").innerHTML="";$("predictionBox").innerHTML="";
+  hideAnnounceBanner();setAnnouncePanelOpen(false);
+  $("announceBtn").classList.add("hidden");
+  handSearchQuery="";searchOpenHandId=null;searchReplayCache={};
+  var hsInput=$("handSearchInput");if(hsInput)hsInput.value="";
+  var hsBox=$("handSearchBox");if(hsBox)hsBox.innerHTML="";
   $("radarBox").innerHTML="";$("friendBoardBox").innerHTML="";
   $("pauseBanner").classList.add("hidden");
   $("hostPauseBtn").classList.add("hidden");
@@ -16589,6 +17223,80 @@ $("recordsToggle").addEventListener("click",function(){
   $("recordsToggleLabel").textContent=recordsOpen?"收合 ▴":"展開 ▾";
   if(recordsOpen)render();
 });
+/* v47 wiring: hand search, host announcement, mute, fortune */
+$("handSearchInput").addEventListener("input",function(e){
+  handSearchQuery=e.target.value||"";
+  renderHandSearch();
+});
+$("handSearchBox").addEventListener("click",function(e){
+  var openBtn=e.target.closest("button[data-search-open]");
+  if(openBtn){openSearchHand(Number(openBtn.dataset.searchOpen));return}
+  var rBtn=e.target.closest("button[data-search-replay]");
+  if(rBtn&&searchOpenHandId!=null){
+    var full=searchFullHand(searchOpenHandId);
+    if(!full)return;
+    var total=replayStepsFor(full).length;
+    var act=rBtn.dataset.searchReplay;
+    if(act==="start")searchReplayStep=0;
+    else if(act==="prev")searchReplayStep=Math.max(0,searchReplayStep-1);
+    else if(act==="next")searchReplayStep=Math.min(total-1,searchReplayStep+1);
+    else if(act==="end")searchReplayStep=total-1;
+    renderHandSearch();
+  }
+});
+var announcePanelOpen=false;
+function setAnnouncePanelOpen(open){
+  announcePanelOpen=!!open&&role==="host";
+  var panel=$("announcePanel"),btn=$("announceBtn");
+  if(!panel||!btn)return;
+  panel.classList.toggle("hidden",!announcePanelOpen);
+  btn.setAttribute("aria-expanded",String(announcePanelOpen));
+  if(announcePanelOpen){
+    var r=btn.getBoundingClientRect();
+    panel.style.top=(r.bottom+8)+"px";
+    panel.style.left=Math.max(12,Math.min(r.left,
+      window.innerWidth-panel.offsetWidth-12))+"px";
+    try{$("announceInput").focus({preventScroll:true})}catch(e){}
+  }
+}
+function sendAnnounceFromUi(){
+  var input=$("announceInput");
+  var err=hostAnnounce(input.value);
+  if(err){showBanner(err,true);return}
+  input.value="";
+  setAnnouncePanelOpen(false);
+}
+$("announceBtn").addEventListener("click",function(){
+  setAnnouncePanelOpen(!announcePanelOpen);
+});
+$("announceSendBtn").addEventListener("click",sendAnnounceFromUi);
+$("announceInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();sendAnnounceFromUi()}
+});
+$("announceCloseBtn").addEventListener("click",hideAnnounceBanner);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&announcePanelOpen)setAnnouncePanelOpen(false);
+});
+document.addEventListener("click",function(e){
+  var muteBtn=e.target.closest("button[data-mute-id]");
+  if(!muteBtn)return;
+  var person=viewPersonById(muteBtn.dataset.muteId);
+  if(!person)return;
+  toggleMuteFor(person);
+  render();
+  if(playerCardId)renderPlayerCard();
+});
+$("pcMuteBtn").addEventListener("click",function(){
+  if(!playerCardId||!view)return;
+  var d=playerCardData(view,playerCardId);
+  if(!d)return;
+  toggleMuteFor(d);
+  renderPlayerCard();
+  render();
+});
+$("fortuneBtn").addEventListener("click",function(){
+  drawDailyFortune();
+});
 $("spectatorList").addEventListener("click",function(e){
 var cardBtn=e.target.closest("button[data-card-id]");
 if(cardBtn){openPlayerCard(cardBtn.dataset.cardId);return}
@@ -16810,6 +17518,7 @@ syncMixerUi();
 /* avatar + theme pickers (v37) */
 renderAvatarRow();applyTheme(myTheme);
 renderLobbyBoards();
+renderFortune();
 
 /* title picker (v43): lobby choice, persists on this device and
    travels with the next join / room creation */
@@ -16980,6 +17689,13 @@ noteBox.classList.remove("hidden");
 noteBtn.classList.remove("hidden");
 noteBtn.textContent=n
 ?"📝 編輯私人筆記":"📝 寫私人筆記";
+}
+var pcMute=$("pcMuteBtn");
+if(isMe){pcMute.classList.add("hidden")}
+else{
+pcMute.classList.remove("hidden");
+pcMute.textContent=isMutedPlayer(d)
+?"🔊 解除靜音":"🔇 靜音這位玩家";
 }
 }
 /* opponent-note editor (v42): local only, never sent anywhere.
