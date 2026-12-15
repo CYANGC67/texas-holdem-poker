@@ -3482,7 +3482,7 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
     font-size:.86rem;white-space:nowrap}
   .table{margin:36px 0 36px;min-height:320px}
   .center{width:98%}
-  .board .card{width:min(34px,9.2vw)}
+  .board .card{width:min(32px,8.8vw)}
   .phase{max-width:min(240px,62vw);font-size:.72rem}
   #seats .seat{width:min(72px,20vw)}
   .seat .box{padding:4px 6px}
@@ -4435,6 +4435,113 @@ body[data-cardback="paw"] .sq-back::after,
   .avatar-grid button:hover{transform:none}
 }
 
+/* ===== v68: phone showdown layout + cat video dead centre +
+   surface polish. Root causes from the v67 phone screenshots:
+   (1) the result text lived in the centre stack with no height cap,
+   so a 5-way showdown grew the phase box over the side nameplates
+   and the JS centre-lift pushed pot+board up into the top seats;
+   (2) the cat stage was top-anchored under the toolbar (v52) AND
+   a leftover .cat-stage.video{top:52%} from the old absolute
+   layout out-specified v52's top:auto, shoving the relative stage
+   half a screen down — title on the bottom hole cards, video
+   running off the bottom. Now: the result box is narrow,
+   height-capped and scrollable on portrait phones (winner line
+   first, see endedPhaseText), the lift is capped small, the board
+   never scales up, and the whole cat stage (banner above video)
+   is centred in the viewport with the video ~65vw wide and
+   height-capped so the group always fits on screen. ===== */
+.cat-layer{align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 12px
+    calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cat-stage,.cat-stage.video{position:relative;left:auto;top:auto;
+  justify-content:center;max-height:100%}
+.cat-banner-sub{margin-top:8px}
+.cat-video-wrap{width:min(300px,72vw,
+  max(140px,calc((100dvh - 212px)*0.5625)))}
+.cat-video-frame{max-height:max(140px,calc(100dvh - 212px));
+  border:1.5px solid rgba(255,233,168,.8);
+  box-shadow:0 2px 6px rgba(0,0,0,.4),0 24px 52px rgba(0,0,0,.55)}
+@media(max-width:768px) and (orientation:portrait){
+  .cat-stage{width:100%}
+  .cat-banner-title,.cat-stage.video .cat-banner-title{
+    font-size:clamp(30px,9vw,38px);line-height:1.1}
+  .cat-banner-sub{font-size:.84rem;padding:3px 12px;max-width:88vw}
+  .cat-video-wrap{margin-top:10px;
+    width:min(65vw,max(150px,calc((100dvh - 202px)*0.5625)))}
+  .cat-video-frame{max-height:max(150px,calc(100dvh - 202px));
+    border-radius:16px}
+  .cat-video-source{margin-top:8px;font-size:.7rem;padding:3px 8px;white-space:nowrap}
+  /* centre stack stays put: no river zoom, board at normal size,
+     and nameplates render above the centre so a plate edge is
+     never covered by the board or the result box */
+  .center{top:49.5%!important;z-index:2}
+  /* showdown plate trim: hand name is in the result text, and
+     badges stay on one line so plates stay short */
+  .seat .hand-name{display:none}
+  .badge{white-space:nowrap}
+  .center.river-focus{
+    transform:translate(-50%,calc(-50% - var(--center-lift,0px)))}
+  .board .card{width:min(32px,8.8vw)}
+  .pot{margin-bottom:5px}
+  /* showdown result: narrow + capped + scrollable, clear of the
+     side nameplates (their inner edges sit ~55vw apart) */
+  .phase.result{width:min(160px,42vw);max-width:min(160px,42vw);
+    max-height:78px;
+    overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;text-align:left;
+    font-size:.68rem;line-height:1.38;padding:4px 8px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(227,185,89,.55) transparent}
+  .phase.result::-webkit-scrollbar{width:4px}
+  .phase.result::-webkit-scrollbar-thumb{
+    background:rgba(227,185,89,.55);border-radius:4px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .phase.result{max-width:min(250px,40vw);max-height:76px;
+    overflow-y:auto;overscroll-behavior:contain;text-align:left;
+    font-size:.68rem;line-height:1.35;padding:3px 8px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(227,185,89,.55) transparent}
+  .cat-video-wrap{width:min(300px,40vw,
+    max(110px,calc((100dvh - 152px)*0.5625)))}
+  .cat-video-frame{max-height:max(110px,calc(100dvh - 152px))}
+}
+/* v68 surface polish (unslop, continued): layered soft shadows,
+   one radius family, hairline borders, press feedback and a clear
+   focus ring. No new decoration, no size changes on phones. */
+button{transition:transform .12s ease,background-color .15s ease,
+  border-color .15s ease,filter .15s ease}
+button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){
+  button:hover:not(:disabled){filter:brightness(1.07)}
+}
+button:focus-visible,a:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px}
+input:not([type=range]):not([type=checkbox]),select,textarea{
+  border-radius:8px}
+.panel,.actionbar,.chat-panel{
+  box-shadow:0 1px 2px rgba(0,0,0,.28),0 12px 30px rgba(0,0,0,.22)}
+.modal{border-radius:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35),0 24px 56px rgba(0,0,0,.45)}
+.seat .box{border-color:rgba(255,255,255,.17);
+  box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.30)}
+.seat.turn .box{
+  box-shadow:0 0 0 2px rgba(227,185,89,.5),0 8px 20px rgba(0,0,0,.32)}
+.seat.winner .box{
+  box-shadow:0 0 0 2px rgba(227,185,89,.65),0 10px 24px rgba(0,0,0,.36)}
+.phase{border-color:rgba(255,255,255,.16);
+  box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.pot-amt{border-color:rgba(255,255,255,.24);
+  box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.30),0 6px 14px rgba(0,0,0,.32)}
+.ab-info .turn-msg{letter-spacing:.01em}
+.panel h2{font-size:.98rem}
+@media(prefers-reduced-motion:reduce){
+  button{transition:none}
+  button:active:not(:disabled){transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -4644,11 +4751,11 @@ body[data-cardback="paw"] .sq-back::after,
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.67</h2>
+<h2>最新更新 v2026.12.15.68</h2>
 <ul>
-<li>🃏 怪物牌字卡：攤牌以同花順或鐵支贏下底池，全桌跳出圖片字卡——贏家手牌、所有攤牌對手的手牌與公共牌全用牌面圖案，圖上只有「同花順！／鐵支！」和贏的籌碼量，贏家可下載、分享或長按存圖紀念。</li>
-<li>🧊 冷靜大師：連續棄掉勝率後段的爛牌累積紀錄（忍不住拿爛牌入池就歸零），連續 5 次以上結算頒獎，也寫進 LINE 結算文字。</li>
-<li>字卡可隨時關閉、不擋下一局；錯過了可在「上一局回顧」或收藏牌局裡重開存圖。</li>
+<li>📱 手機攤牌結算框縮小：贏家先顯示、內容可捲動，不再蓋住座位名牌與手牌；公共牌維持正常大小，不再被推上去壓到底池與上方座位。</li>
+<li>🐱 小貓影片改放畫面正中間：「歪爆你啦！」橫幅在影片上方，影片約畫面寬三分之二，整組完整顯示、不超出畫面。</li>
+<li>✨ 介面質感整理：陰影層次、圓角與邊框一致化，按鈕按壓回饋與焦點框更清楚，延續乾淨簡潔。</li>
 </ul>
     </div>
   </section>
@@ -5261,7 +5368,7 @@ body[data-cardback="paw"] .sq-back::after,
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.67</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.68</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5277,7 +5384,7 @@ body[data-cardback="paw"] .sq-back::after,
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.67";
+var APP_VERSION="v2026.12.15.68";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -19856,7 +19963,13 @@ function adjustCenterClearance(){
     if(xOverlap&&br.top>=pr.top&&br.top<pr.bottom+6)
       lift=Math.max(lift,pr.bottom+6-br.top);
   }
-  lift=Math.min(Math.ceil(lift),window.innerWidth<=768?40:72);
+  /* v68: phones cap the lift hard — the result box is height-capped
+     and scrollable now, so lifting more only shoves the pot and
+     board up into the top seats (the v67 screenshot bug) */
+  lift=Math.min(Math.ceil(lift),window.innerWidth<=768?12:72);
+  if(phase.classList.contains("result")&&window.matchMedia&&
+     window.matchMedia("(max-width:768px) and (orientation:portrait)").matches)
+    lift=0; /* capped result box: board/pot stay clear of top seats */
   center.style.setProperty("--center-lift",lift+"px");
   void center.offsetHeight;
   center.style.transition="";
@@ -20648,6 +20761,28 @@ function autoDealLine(){
   if(ad.reason)return"\n⏳ 等待中："+ad.reason;
   return"";
 }
+/* v68: what the centre phase box shows at settlement. On portrait
+   phones the box is narrow and height-capped (CSS .phase.result),
+   so the text is compacted for display only: bot prefix dropped,
+   the duplicated cat line shortened, and winner (★) lines moved
+   first so who won is visible without scrolling. The stored
+   resultText (log / replay / LINE) is untouched. */
+function endedPhaseText(){
+  var text=(view.resultText||"本局結束")+autoDealLine();
+  if(!(window.matchMedia&&window.matchMedia(
+    "(max-width:768px) and (orientation:portrait)").matches))
+    return text;
+  var lines=text.split("\n").map(function(line){
+    return line
+      .replace(/(^|★ |🐱 歪爆你啦！)電腦・/g,"$1")
+      .replace("用爛牌歪爆全場！","歪爆全場！")
+      .replace("🐱 歪爆你啦！貓咪跳舞中，看完才進下一局…",
+        "🐱 貓咪跳舞中，看完進下一局");
+  });
+  var wins=lines.filter(function(l){return l.indexOf("★")===0});
+  var rest=lines.filter(function(l){return l.indexOf("★")!==0});
+  return wins.concat(rest).join("\n");
+}
 function endedTurnMsg(){
   var me=myViewPlayer();
   var parts=[];
@@ -21231,7 +21366,7 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
     (role==="host"
       ?(tourney?"至少 2 人入座即可按「開始錦標賽」；開賽後不能中途入座":"至少 2 人入座即可按「開始牌局」")
       :(tourney?"等待房主開始錦標賽":"等待房主開始牌局"));
-  else if(view.phase==="ended")phaseLine=(view.resultText||"本局結束")+autoDealLine();
+  else if(view.phase==="ended")phaseLine=endedPhaseText();
   else{
     phaseLine=PHASE_ZH[view.phase]+"　·　第 "+view.handId+" 局"+
       (tourney&&tourney.started?"　·　🏆 Level "+tourney.level+" 盲注 "+
@@ -21249,7 +21384,13 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
       else if(view.toActId===null)phaseLine+="\nAll-in，正在發完公共牌…";
     }
   }
-  $("phaseText").textContent=phaseLine;
+  var phaseEl=$("phaseText");
+  phaseEl.classList.toggle("result",view.phase==="ended");
+  if(phaseEl.textContent!==phaseLine){
+    var phaseScroll=phaseEl.scrollTop;
+    phaseEl.textContent=phaseLine;
+    phaseEl.scrollTop=phaseScroll;
+  }
 
  /* seats, rotated so I am at the bottom */
 var leaderIds=chipLeaderIds(view.players);
@@ -23260,7 +23401,13 @@ Math.ceil((rpsRemainingMs()||0)/1000)));
   if(view)updateSessionPill();
   if(view&&viewIsTournament())updateTournamentBar();
   if(view&&view.phase==="ended"&&!roomEnded){
-    $("phaseText").textContent=(view.resultText||"本局結束")+autoDealLine();
+    var tickPhase=$("phaseText"),tickText=endedPhaseText();
+    tickPhase.classList.add("result");
+    if(tickPhase.textContent!==tickText){
+      var tickScroll=tickPhase.scrollTop;
+      tickPhase.textContent=tickText;
+      tickPhase.scrollTop=tickScroll;
+    }
     $("turnMsg").textContent=endedTurnMsg();
     /* flip party music on/off exactly with the dance window */
     setMusicMode(catDancePhase()==="dance"?"party":"normal");
