@@ -17,6 +17,12 @@
 /* Personal table themes (v37): only your own screen changes. */
 body[data-theme="blue"]{--felt:#173d63;--felt2:#0d2a47;--felt-hi:#2563a8;--felt-lo:#0d2c4d;--felt-deep:#061a30}
 body[data-theme="red"]{--felt:#5c1a24;--felt2:#3d0f18;--felt-hi:#8f2a3a;--felt-lo:#45121d;--felt-deep:#2a0a11}
+/* Festive themes (v45): Christmas deep green / New Year red-gold.
+   Decorations are static background layers + garland text on the
+   table rings (behind seats and centre, pointer-events none), so
+   nothing covers information or buttons and phones stay smooth. */
+body[data-theme="christmas"]{--felt:#0e4d2e;--felt2:#08331d;--felt-hi:#177245;--felt-lo:#062e1a;--felt-deep:#031f10}
+body[data-theme="newyear"]{--felt:#7a1420;--felt2:#540d16;--felt-hi:#a81f2d;--felt-lo:#4a0a12;--felt-deep:#2e050b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1d3328 0%,var(--bg) 60%);color:var(--text);
@@ -2247,6 +2253,47 @@ table.rank tr.champion-row td{color:#ffe9a8;font-weight:900;background:rgba(227,
   linear-gradient(148deg,#7a5230 0%,#4a2f1a 34%,#654222 55%,#33200f 78%,#55371d 100%) border-box;
   box-shadow:inset 0 0 120px rgba(0,0,0,.68),inset 0 0 0 3px rgba(227,185,89,.3),
     0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5)}
+/* Festive table dressing (v45): snow / gold-coin speckles on the
+   felt, red-gold rails, and a small garland along the top ring.
+   All static, behind the seats, never intercepting taps. */
+body[data-theme="christmas"] .table{background:
+  radial-gradient(circle,rgba(255,255,255,.5) 1.2px,rgba(255,255,255,0) 1.9px) padding-box,
+  radial-gradient(circle,rgba(255,215,130,.45) 1.4px,rgba(255,215,130,0) 2.1px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,240,190,.2) 0%,rgba(255,240,190,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.42) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#8f1d2c 0%,#5c0f1c 30%,#c99a35 52%,#5c0f1c 74%,#7a1626 100%) border-box;
+  background-size:110px 110px,170px 170px,auto,auto,auto,auto;
+  background-position:12px 18px,64px 90px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.68),inset 0 0 0 3px rgba(255,215,130,.4),
+    0 0 0 2px rgba(143,29,44,.55),0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5)}
+body[data-theme="christmas"] .table::before{content:"🎄 ❄️ 🔔 ❄️ 🎄";
+  text-align:center;font-size:clamp(13px,2.6vw,20px);letter-spacing:.55em;
+  padding-top:1.1%;opacity:.8;pointer-events:none;
+  border-color:rgba(255,215,130,.45)}
+body[data-theme="christmas"] .table::after{content:"❄️ ✦ ❄️ ✦ ❄️";
+  display:flex;align-items:flex-end;justify-content:center;
+  font-size:clamp(11px,2.2vw,16px);letter-spacing:.8em;padding-bottom:1%;
+  opacity:.55;color:#eaf6ff}
+body[data-theme="newyear"] .table{background:
+  radial-gradient(circle,rgba(255,215,130,.55) 1.6px,rgba(255,215,130,0) 2.3px) padding-box,
+  radial-gradient(circle,rgba(255,240,200,.35) 1.1px,rgba(255,240,200,0) 1.8px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,226,160,.24) 0%,rgba(255,226,160,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.45) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#c99a35 0%,#8f1d2c 32%,#f0cd72 52%,#8f1d2c 72%,#a97e24 100%) border-box;
+  background-size:120px 120px,180px 180px,auto,auto,auto,auto;
+  background-position:20px 26px,80px 110px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.68),inset 0 0 0 3px rgba(240,205,114,.5),
+    0 0 0 2px rgba(201,154,53,.5),0 30px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.5)}
+body[data-theme="newyear"] .table::before{content:"🏮 🧧 🏮 🧧 🏮";
+  text-align:center;font-size:clamp(13px,2.6vw,20px);letter-spacing:.55em;
+  padding-top:1.1%;opacity:.85;pointer-events:none;
+  border-color:rgba(240,205,114,.55)}
+body[data-theme="newyear"] .table::after{content:"☁️ ✦ ☁️ ✦ ☁️";
+  display:flex;align-items:flex-end;justify-content:center;
+  font-size:clamp(11px,2.2vw,16px);letter-spacing:.8em;padding-bottom:1%;
+  opacity:.6;color:#ffe9a8}
 /* Finer turn breathing: gentler glow swing, tiny scale, slower cycle. */
 .seat.turn .box{animation:turn-breathe 2.3s ease-in-out infinite;will-change:box-shadow,transform}
 @keyframes turn-breathe{
@@ -2514,6 +2561,37 @@ body[data-cardback="cat"] .sq-back::before,
 body[data-cardback="cat"] .card.back::after,
 body[data-cardback="cat"] .sq-back::after,
 .cb-preview[data-cb="cat"]::after{border-color:rgba(255,214,232,.85)}
+/* Festive card backs (v45): Christmas tree / New Year 福 */
+body[data-cardback="christmas"] .card.back,
+body[data-cardback="christmas"] .sq-back,
+.cb-preview[data-cb="christmas"]{border-color:#e8dcc0;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 1.1px,rgba(255,255,255,0) 1.7px),
+    radial-gradient(circle at 50% 50%,rgba(255,215,130,.35) 0%,rgba(255,215,130,0) 50%),
+    linear-gradient(155deg,#14532d 0%,#0b3d20 55%,#052413 100%);
+  background-size:34px 34px,auto,auto}
+body[data-cardback="christmas"] .card.back::before,
+body[data-cardback="christmas"] .sq-back::before,
+.cb-preview[data-cb="christmas"]::before{content:"🎄";font-size:1.5em;text-shadow:none}
+.cb-preview[data-cb="christmas"]::before{font-size:16px}
+body[data-cardback="christmas"] .card.back::after,
+body[data-cardback="christmas"] .sq-back::after,
+.cb-preview[data-cb="christmas"]::after{border-color:rgba(255,215,130,.9)}
+body[data-cardback="newyear"] .card.back,
+body[data-cardback="newyear"] .sq-back,
+.cb-preview[data-cb="newyear"]{border-color:#f0cd72;
+  background:radial-gradient(circle,rgba(255,215,130,.5) 1.3px,rgba(255,215,130,0) 1.9px),
+    radial-gradient(circle at 50% 50%,rgba(240,205,114,.42) 0%,rgba(240,205,114,0) 52%),
+    linear-gradient(155deg,#a81f2d 0%,#7a1420 55%,#4a0a12 100%);
+  background-size:36px 36px,auto,auto}
+body[data-cardback="newyear"] .card.back::before,
+body[data-cardback="newyear"] .sq-back::before,
+.cb-preview[data-cb="newyear"]::before{content:"福";color:#ffd968;
+  font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:900;
+  font-size:1.6em;text-shadow:0 1px 5px rgba(0,0,0,.6)}
+.cb-preview[data-cb="newyear"]::before{font-size:16px}
+body[data-cardback="newyear"] .card.back::after,
+body[data-cardback="newyear"] .sq-back::after,
+.cb-preview[data-cb="newyear"]::after{border-color:rgba(240,205,114,.95)}
 /* Opponent notes (v42): private, this browser only */
 .note-ico{flex:0 0 auto;font-size:.82em;line-height:1}
 .note-tags-line{color:#f0cd72;font-weight:800}
@@ -2680,6 +2758,8 @@ body[data-cardback="cat"] .sq-back::after,
       <button type="button" data-theme-pick="green">🟢 綠絨布</button>
       <button type="button" data-theme-pick="blue">🔵 藍絨布</button>
       <button type="button" data-theme-pick="red">🔴 紅絨布</button>
+      <button type="button" data-theme-pick="christmas">🎄 聖誕</button>
+      <button type="button" data-theme-pick="newyear">🧧 新年</button>
     </div>
     <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
       <span class="theme-label">🎴 牌背</span>
@@ -2687,6 +2767,8 @@ body[data-cardback="cat"] .sq-back::after,
       <button type="button" data-cardback-pick="blue"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span>藍</button>
       <button type="button" data-cardback-pick="blackgold"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span>黑金</button>
       <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪🐱</button>
+      <button type="button" data-cardback-pick="christmas"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span>🎄 聖誕</button>
+      <button type="button" data-cardback-pick="newyear"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span>🧧 新年</button>
     </div>
     <div id="gameModeBlock">
       <div class="game-mode-label">選擇玩法</div>
@@ -2827,15 +2909,12 @@ body[data-cardback="cat"] .sq-back::after,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.44</h2>
+<h2>最新更新 v2026.12.15.45</h2>
 <ul>
-<li>🏆 朋友排行榜：跨場紀錄存在這台裝置（以名字對應真人），累計總淨贏、勝場、歪爆、詐唬成功與錦標賽冠軍；大廳和紀錄／統計都看得到，結算時自動更新（重開結算不會重複計算）。</li>
-<li>🎡 預測排行榜：All-in 預測猜中 +1 分，猜中冷門（勝率低）加分到 2～3 分；本場即時排名在紀錄／統計，結算公布預測王。有人 All-in 攤牌後會先停約 6 秒（快速模式約 4 秒）顯示投票倒數再開始跑馬，讓大家有時間投票；沒人能投票時維持原本節奏。</li>
-<li>💺 選座位／換座位：點牌桌上的空位就能挑位置入座或換座；牌局進行中申請換座會在本局結束後移動，籌碼與紀錄不變。錦標賽開賽後不可換座。</li>
-<li>⏸️ 房主暫停：房主可隨時暫停／恢復牌局（現金桌與錦標賽），暫停時行動倒數與升盲計時凍結、全桌顯示「休息中」，聊天照常；客人不能暫停。</li>
-<li>⭐ 收藏牌局：上一局回顧可收藏（只含已公開資訊，存在這台裝置），大廳與紀錄／統計的收藏清單可隨時逐步重播或刪除。</li>
-<li>📊 打法雷達圖：紀錄／統計裡每位真人玩家有鬆緊（VPIP）、翻前攻擊（PFR）、加注率、攤牌率、勝局率、詐唬六維雷達圖。</li>
-<li>📶 連線燈號：每位真人玩家座位旁有小燈號（綠順暢／黃稍卡／紅斷線中），房主量測客人心跳延遲；單機不顯示。</li>
+<li>🏆 朋友排行榜改認裝置、不認名字：每台裝置有一個持久的玩家 ID（存在瀏覽器裡、不含個人資訊），加入房間／單機時會帶給房主；排行榜以裝置 ID 累計，改名字只更新顯示名稱（附曾用名小字）、紀錄沿用不分家。同名但不同裝置是不同人，不會混在一起。</li>
+<li>📝 對手筆記也改認裝置：朋友改名後，你給他的私人筆記還在。舊版以名字存的排行榜紀錄與筆記，第一次結算／查看時會依名字自動併入該裝置，不會重複計算。</li>
+<li>⚠️ 清除瀏覽器資料、換瀏覽器或換裝置會是新身分，排行榜與筆記不會跟過去；朋友排行榜只存在這台裝置（房主與自己各存一份）。</li>
+<li>🎄🧧 節慶牌桌與牌背：牌桌顏色新增 🎄 聖誕（深綠絨布＋紅金邊、雪花燈串點綴）與 🧧 新年（紅金絨布、燈籠祥雲點綴），牌背新增 🎄 聖誕樹與 🧧 福字兩款；大廳可選、牌局中按牌桌顏色鈕也能輪換，存本機只影響自己畫面，裝飾不擋資訊與按鈕。</li>
 </ul>
     </div>
   </section>
@@ -2858,7 +2937,7 @@ body[data-cardback="cat"] .sq-back::after,
       <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
       <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">🎚️ 聲音</button>
       <button id="hostPauseBtn" class="hidden" title="房主暫停／恢復牌局：行動倒數與升盲計時凍結，全桌休息，聊天照常">⏸ 房主暫停</button>
-      <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅絨布，只影響你的畫面）">🎨 綠絨布</button>
+      <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年，只影響你的畫面）">🎨 綠絨布</button>
       <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
@@ -3261,7 +3340,7 @@ body[data-cardback="cat"] .sq-back::after,
   <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
     <div class="modal">
       <h2 id="noteTitle">📝 對手筆記</h2>
-      <div class="settle-meta" id="noteSub">只存在你的瀏覽器，別人看不到；下次遇到同名玩家會自動顯示。</div>
+      <div class="settle-meta" id="noteSub">只存在你的瀏覽器，別人看不到；以裝置 ID 對應，下次同一裝置的玩家（就算改名）會自動顯示。</div>
       <div class="note-tag-row" id="noteTagRow" role="group" aria-label="快捷標籤"></div>
       <label for="noteText">筆記內容</label>
       <textarea id="noteText" maxlength="300" placeholder="例如：河牌很愛詐唬、只用強牌加注、輸錢會上頭…" aria-label="筆記內容"></textarea>
@@ -3274,7 +3353,7 @@ body[data-cardback="cat"] .sq-back::after,
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.44</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.45</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3586,11 +3665,32 @@ function evalBest(cards){
   return best;
 }
 
-/* ================= Client identity ================= */
+/* ================= Device player identity (v45) =================
+   One persistent, random player ID per device/browser, stored in
+   localStorage. It carries no personal information. It is sent to
+   the host on join (and is the host/solo player's own id), and it is
+   the primary key for the friend leaderboard and opponent notes:
+   renaming keeps the same record, while the same name on another
+   device is a different person. Clearing browser data or switching
+   device/browser means a new identity. */
+function newDevicePlayerId(){
+  try{
+    var buf=new Uint8Array(12);
+    (window.crypto||{}).getRandomValues(buf);
+    return "c"+Array.from(buf).map(function(b){
+      return b.toString(36).padStart(2,"0")}).join("");
+  }catch(e){
+    return "c"+Math.random().toString(36).slice(2)+
+      Math.random().toString(36).slice(2)+Date.now().toString(36);
+  }
+}
 var myClientId=null;
 try{
   myClientId=localStorage.getItem("poker_client_id");
-  if(!myClientId){myClientId="c"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("poker_client_id",myClientId)}
+  if(!myClientId||typeof myClientId!=="string"||myClientId.length>64){
+    myClientId=newDevicePlayerId();
+    localStorage.setItem("poker_client_id",myClientId);
+  }
   var savedName=localStorage.getItem("poker_name"); if(savedName)$("nameInput").value=savedName;
 }catch(e){ myClientId="c"+Math.random().toString(36).slice(2) }
 
@@ -3658,18 +3758,22 @@ function saveMixerPrefs(){
     localStorage.setItem("poker_alerts",sfxOn?"on":"off");
   }catch(e){}
 }
-/* Personal preferences (v37): avatar + table theme, this device only. */
+/* Personal preferences (v37): avatar + table theme, this device only.
+   Festive Christmas / New Year themes added in v45. */
+var THEME_CHOICES=["green","blue","red","christmas","newyear"];
+var THEME_LABELS={green:"🎨 綠絨布",blue:"🎨 藍絨布",red:"🎨 紅絨布",
+  christmas:"🎄 聖誕桌",newyear:"🧧 新年桌"};
 var myAvatar=null,myTheme="green";
 try{
   myAvatar=validAvatar(localStorage.getItem("poker_avatar"));
   var savedTheme=localStorage.getItem("poker_theme");
-  if(savedTheme==="blue"||savedTheme==="red")myTheme=savedTheme;
+  if(THEME_CHOICES.indexOf(savedTheme)>=0)myTheme=savedTheme;
 }catch(e){}
 if(!myAvatar)myAvatar=AVATAR_CHOICES[0];
 function applyTheme(theme){
-  myTheme=(theme==="blue"||theme==="red")?theme:"green";
+  myTheme=THEME_CHOICES.indexOf(theme)>=0?theme:"green";
   if(document.body)document.body.dataset.theme=myTheme;
-  var label=myTheme==="blue"?"🎨 藍絨布":myTheme==="red"?"🎨 紅絨布":"🎨 綠絨布";
+  var label=THEME_LABELS[myTheme];
   var btn=$("themeBtn");if(btn)btn.textContent=label;
   document.querySelectorAll("[data-theme-pick]").forEach(function(b){
     var on=b.dataset.themePick===myTheme;
@@ -3688,7 +3792,7 @@ function renderAvatarRow(){
 }
 /* Card-back design (v42): personal preference on this device only;
    it recolours every card back on MY screen and is never broadcast. */
-var CARD_BACK_CHOICES=["red","blue","blackgold","cat"];
+var CARD_BACK_CHOICES=["red","blue","blackgold","cat","christmas","newyear"];
 var myCardBack="red";
 try{
   var savedCardBack=localStorage.getItem("poker_card_back");
@@ -3704,16 +3808,19 @@ function applyCardBack(v){
   });
   try{localStorage.setItem("poker_card_back",myCardBack)}catch(e){}
 }
-/* Opponent notes (v42): private notes + quick tags keyed by player
-   name, stored only in this browser. Nothing here is ever sent to
-   the host or other players; the seat 📝 icon is a local reminder. */
+/* Opponent notes (v42, device-keyed since v45): private notes +
+   quick tags stored only in this browser, never sent anywhere.
+   Human players are keyed by their device player ID ("dev:<id>"),
+   so a friend who renames keeps their note; bots (random id every
+   session) stay keyed by name. Legacy notes keyed by name migrate
+   to the device key the first time that player is seen. */
 var NOTE_TAGS=["很鬆","很緊","愛詐唬","愛跟注","愛加注","只打強牌","慢打高手","情緒化"];
 var NOTE_STORE_KEY="poker_notes_v1";
 function sanitizeNotes(raw){
   var out={};
   if(!raw||typeof raw!=="object")return out;
   Object.keys(raw).slice(0,200).forEach(function(name){
-    var key=String(name).slice(0,40);
+    var key=String(name).slice(0,80);
     var v=raw[name];
     if(!key||!v||typeof v!=="object")return;
     var tags=Array.isArray(v.tags)
@@ -3727,25 +3834,57 @@ function sanitizeNotes(raw){
 var playerNotes={};
 try{playerNotes=sanitizeNotes(JSON.parse(
   localStorage.getItem(NOTE_STORE_KEY)||"null"))}catch(e){}
-function noteFor(name){return playerNotes[name]||null}
-function hasNote(name){
-  var n=noteFor(name);
-  return !!(n&&(n.tags.length||(n.text&&n.text.trim())));
+function noteKeyForPlayer(p){
+  if(!p)return null;
+  if(p.id&&!p.isBot)return "dev:"+String(p.id).slice(0,64);
+  return p.name?String(p.name).slice(0,40):null;
 }
 function persistNotes(){
   try{localStorage.setItem(NOTE_STORE_KEY,JSON.stringify(playerNotes))}catch(e){}
 }
-function savePlayerNote(name,tags,text){
-  name=String(name||"").slice(0,40);
-  if(!name)return null;
-  var clean=sanitizeNotes((function(){var o={};o[name]={tags:tags,text:text};return o})());
-  if(clean[name])playerNotes[name]=clean[name];
-  else delete playerNotes[name];
-  persistNotes();
-  return playerNotes[name]||null;
+function noteForPlayer(p){
+  var key=noteKeyForPlayer(p);
+  if(!key)return null;
+  if(playerNotes[key])return playerNotes[key];
+  /* legacy migration: a name-keyed note from before v45 moves to
+     this device's key on first sight (only for human players). */
+  if(p&&p.id&&!p.isBot&&p.name){
+    var legacyKey=String(p.name).slice(0,40);
+    if(playerNotes[legacyKey]){
+      playerNotes[key]=playerNotes[legacyKey];
+      delete playerNotes[legacyKey];
+      persistNotes();
+      return playerNotes[key];
+    }
+  }
+  return null;
 }
-function deletePlayerNote(name){
-  if(playerNotes[name]){delete playerNotes[name];persistNotes()}
+function hasNoteForPlayer(p){
+  var n=noteForPlayer(p);
+  return !!(n&&(n.tags.length||(n.text&&n.text.trim())));
+}
+function savePlayerNoteFor(p,tags,text){
+  var key=noteKeyForPlayer(p);
+  if(!key)return null;
+  var clean=sanitizeNotes((function(){var o={};o[key]={tags:tags,text:text};return o})());
+  if(clean[key])playerNotes[key]=clean[key];
+  else delete playerNotes[key];
+  /* a human's legacy name-keyed note must not resurrect for the
+     next same-name device once the device note is written. */
+  if(p&&p.id&&!p.isBot&&p.name)
+    delete playerNotes[String(p.name).slice(0,40)];
+  persistNotes();
+  return playerNotes[key]||null;
+}
+function deletePlayerNoteFor(p){
+  var key=noteKeyForPlayer(p);
+  var changed=false;
+  if(key&&playerNotes[key]){delete playerNotes[key];changed=true}
+  if(p&&p.id&&!p.isBot&&p.name){
+    var legacyKey=String(p.name).slice(0,40);
+    if(playerNotes[legacyKey]){delete playerNotes[legacyKey];changed=true}
+  }
+  if(changed)persistNotes();
 }
 
 /* ================= Titles (v43) =================
@@ -4140,10 +4279,11 @@ sittingOut:false,status:"已離開（結算保留紀錄）"};
 return null;
 }
 
-/* ================= v44 pure helpers =================
-   Friend leaderboard, prediction points, radar data, connection
-   quality, vote-window pacing and favourite-hand sanitising. Pure
-   (no DOM / storage) so they can be unit-tested by extraction. */
+/* ================= v44/v45 pure helpers =================
+   Friend leaderboard (device-ID keyed since v45), prediction
+   points, radar data, connection quality, vote-window pacing and
+   favourite-hand sanitising. Pure (no DOM / storage) so they can
+   be unit-tested by extraction. */
 /* V44_PURE_START */
 function votePointsForShare(share){
   /* correct prediction: +1, underdog bonus by the backed player's
@@ -4189,52 +4329,145 @@ function predictionKingLine(rows){
     return (r.avatar?r.avatar+" ":"")+r.name+"（"+r.points+" 分，猜中 "+
       r.hits+" 次）"}).join("、");
 }
+/* Friend board records are keyed by device player ID
+   ("dev:<id>") since v45: renaming only updates the display name
+   (the old name is kept as a former name), and the same name on a
+   different device is a separate record. Pre-v45 records were
+   keyed by plain name; sanitize normalises those to "name:<name>"
+   legacy records, which applyFriendBoardDelta merges into the
+   device record the first time that name settles under v45. */
+function friendBoardBaseName(name){
+  return String(name||"").replace(/ \d+$/,"");
+}
 function sanitizeFriendBoard(raw){
   var board={};
   if(!raw||typeof raw!=="object")return board;
-  Object.keys(raw).slice(0,200).forEach(function(name){
-    var r=raw[name];
-    if(!r||typeof r!=="object"||!name)return;
-    board[name]={
+  Object.keys(raw).slice(0,200).forEach(function(key){
+    var r=raw[key];
+    if(!r||typeof r!=="object"||!key)return;
+    var id=(typeof r.id==="string"&&r.id)?r.id.slice(0,64)
+      :(key.indexOf("dev:")===0?key.slice(4,68):null);
+    var name=(typeof r.name==="string"&&r.name)?r.name.slice(0,40)
+      :(key.indexOf("name:")===0?key.slice(5,45)
+        :(key.indexOf("dev:")===0?"玩家":key.slice(0,40)));
+    if(!name)return;
+    var former=[];
+    if(Array.isArray(r.formerNames))
+      r.formerNames.forEach(function(n){
+        n=String(n||"").slice(0,40);
+        if(n&&n!==name&&former.indexOf(n)<0)former.push(n);
+      });
+    var rec={
+      id:id||null,name:name,formerNames:former.slice(-5),
       net:Math.floor(Number(r.net)||0),
       wins:Math.max(0,Math.floor(Number(r.wins)||0)),
       cat:Math.max(0,Math.floor(Number(r.cat)||0)),
       bluffs:Math.max(0,Math.floor(Number(r.bluffs)||0)),
       champion:Math.max(0,Math.floor(Number(r.champion)||0)),
       sessions:Math.max(0,Math.floor(Number(r.sessions)||0))};
+    var outKey=id?"dev:"+id:"name:"+name;
+    if(board[outKey]){
+      /* two stored keys normalised to one record: merge, never drop */
+      var cur=board[outKey];
+      ["net","wins","cat","bluffs","champion","sessions"]
+        .forEach(function(k){cur[k]+=rec[k]});
+      rec.formerNames.forEach(function(n){
+        if(n!==cur.name&&cur.formerNames.indexOf(n)<0)
+          cur.formerNames.push(n)});
+      cur.formerNames=cur.formerNames.slice(-5);
+    }else board[outKey]=rec;
   });
   return board;
+}
+function sanitizeFriendEntry(e){
+  if(!e||typeof e!=="object")return null;
+  var id=(typeof e.id==="string"&&e.id)?e.id.slice(0,64):null;
+  var name=String(e.name||"").slice(0,40);
+  if(!id&&!name)return null;
+  return{id:id,name:name||"玩家",
+    net:Math.floor(Number(e.net)||0),
+    wins:Math.max(0,Math.floor(Number(e.wins)||0)),
+    cat:Math.max(0,Math.floor(Number(e.cat)||0)),
+    bluffs:Math.max(0,Math.floor(Number(e.bluffs)||0)),
+    champion:Math.max(0,Math.floor(Number(e.champion)||0))};
+}
+function friendEntryKey(e){
+  return e.id?"dev:"+e.id:"name:"+e.name;
 }
 /* Apply one session's settlement entries to the cross-session board.
    prevEntries is what this same session contributed last time the
    settlement was opened, so re-opening / refreshing the settlement
-   only applies the delta and can never double-count. A session counts
-   once per player, the first time they appear in it. */
+   only applies the delta and can never double-count. A session
+   counts once per player, the first time they appear in it.
+   Entries carry the device player ID; a legacy name-only prev
+   entry (applied by the pre-v45 version) pairs with the same-name
+   device entry, and a legacy name-keyed board record merges into
+   the device record on that first v45 settlement. */
 function applyFriendBoardDelta(board,prevEntries,nextEntries){
   var out=sanitizeFriendBoard(board);
-  var prev={},next={};
-  (prevEntries||[]).forEach(function(e){if(e&&e.name)prev[e.name]=e});
-  (nextEntries||[]).forEach(function(e){if(e&&e.name)next[e.name]=e});
-  var names={};
-  Object.keys(prev).forEach(function(n){names[n]=1});
-  Object.keys(next).forEach(function(n){names[n]=1});
-  Object.keys(names).forEach(function(name){
-    var cur=out[name]||{net:0,wins:0,cat:0,bluffs:0,champion:0,sessions:0};
-    var a=prev[name]||{},b=next[name]||{};
+  var prev=(prevEntries||[]).map(sanitizeFriendEntry).filter(Boolean);
+  var next=(nextEntries||[]).map(sanitizeFriendEntry).filter(Boolean);
+  var usedPrev={};
+  function pairFor(b){
+    var i;
+    for(i=0;i<prev.length;i++)
+      if(!usedPrev[i]&&friendEntryKey(prev[i])===friendEntryKey(b)){
+        usedPrev[i]=1;return prev[i]}
+    if(b.id)
+      for(i=0;i<prev.length;i++)
+        if(!usedPrev[i]&&!prev[i].id&&prev[i].name===b.name){
+          usedPrev[i]=1;return prev[i]}
+    return null;
+  }
+  function blank(e){
+    return{id:e.id||null,name:e.name,formerNames:[],net:0,wins:0,
+      cat:0,bluffs:0,champion:0,sessions:0};
+  }
+  function applyDelta(cur,a,b){
     ["net","wins","cat","bluffs","champion"].forEach(function(k){
-      cur[k]+=Math.floor(Number(b[k])||0)-Math.floor(Number(a[k])||0);
+      cur[k]+=(b?b[k]:0)-(a?a[k]:0);
       if(k!=="net"&&cur[k]<0)cur[k]=0;
     });
-    if(!prev[name]&&next[name])cur.sessions+=1;
-    out[name]=cur;
+  }
+  next.forEach(function(b){
+    var key=friendEntryKey(b);
+    var cur=out[key];
+    if(!cur&&b.id&&out["name:"+b.name]){
+      /* first v45 settlement for this device: adopt the legacy
+         name-keyed record instead of starting a second one */
+      cur=out["name:"+b.name];
+      delete out["name:"+b.name];
+      cur.id=b.id;
+    }
+    if(!cur)cur=blank(b);
+    if(b.id)cur.id=b.id;
+    if(cur.name&&cur.name!==b.name&&
+       friendBoardBaseName(cur.name)!==friendBoardBaseName(b.name)&&
+       cur.formerNames.indexOf(cur.name)<0)
+      cur.formerNames.push(cur.name);
+    cur.name=b.name;
+    cur.formerNames=cur.formerNames.filter(function(n){
+      return n!==b.name}).slice(-5);
+    var a=pairFor(b);
+    applyDelta(cur,a,b);
+    if(!a)cur.sessions+=1;
+    out[key]=cur;
+  });
+  prev.forEach(function(a,i){
+    if(usedPrev[i])return;
+    var key=friendEntryKey(a);
+    var cur=out[key]||blank(a);
+    applyDelta(cur,a,null);
+    out[key]=cur;
   });
   return out;
 }
 function friendBoardRows(board){
   var clean=sanitizeFriendBoard(board);
-  return Object.keys(clean).map(function(name){
-    var r=clean[name];
-    return{name:name,net:r.net,wins:r.wins,cat:r.cat,bluffs:r.bluffs,
+  return Object.keys(clean).map(function(key){
+    var r=clean[key];
+    return{id:r.id,name:r.name,formerNames:r.formerNames.slice(),
+      net:r.net,wins:r.wins,cat:r.cat,bluffs:r.bluffs,
       champion:r.champion,sessions:r.sessions};
   }).sort(function(a,b){return b.net-a.net||b.wins-a.wins||
     a.name.localeCompare(b.name)});
@@ -4322,8 +4555,10 @@ function sanitizeFavoriteHand(raw){
 }
 /* V44_PURE_END */
 
-/* Friend leaderboard + favourite hands: this device only (localStorage),
-   keyed by player name, exactly like the opponent notes / titles. */
+/* Friend leaderboard + favourite hands: this device only
+   (localStorage). The board is keyed by device player ID (v45),
+   like the opponent notes; legacy name-keyed records migrate on
+   the first v45 settlement. */
 var FRIEND_BOARD_KEY="poker_friend_board_v1";
 var FAV_HANDS_KEY="poker_fav_hands_v1";
 function loadFriendBoardStore(){
@@ -4343,17 +4578,20 @@ function saveFriendBoardStore(store){
 function friendBoardHtml(board){
   var rows=friendBoardRows(board);
   if(!rows.length)
-    return '<div class="muted">還沒有跨場紀錄。打完一場按「結算」後，每位真人玩家的淨贏、勝場、歪爆、詐唬與冠軍會累計到這裡（以名字對應，存在這台裝置）。</div>';
+    return '<div class="muted">還沒有跨場紀錄。打完一場按「結算」後，每位真人玩家的淨贏、勝場、歪爆、詐唬與冠軍會累計到這裡（以裝置 ID 對應，改名字也沿用，存在這台裝置）。</div>';
   return '<div class="friend-list">'+rows.map(function(r,i){
     return '<div class="friend-row"><span class="rk">'+(i+1)+'</span>'+
       '<b>'+esc(r.name)+'</b>'+
+      (r.formerNames&&r.formerNames.length
+        ?'<span class="muted small">（曾用名：'+
+          esc(r.formerNames.join("、"))+'）</span>':"")+
       '<span class="net '+(r.net>0?"pos":r.net<0?"neg":"")+'">'+
         signedFmt(r.net)+'</span>'+
       '<span class="sub muted small">勝場 '+r.wins+' 局 · 🐱歪爆 '+
         r.cat+' · 🎭詐唬 '+r.bluffs+' · 🏆冠軍 '+r.champion+
         ' · 共 '+r.sessions+' 場</span></div>';
   }).join("")+"</div>"+
-  '<p class="note" style="margin-top:6px">以名字對應真人玩家，存在這台裝置；結算時自動更新，重開結算不會重複計算。</p>';
+  '<p class="note" style="margin-top:6px">以裝置 ID 對應真人玩家（不含個人資訊）：改名字紀錄沿用、顯示最新名字，同名不同裝置是不同人。存在這台裝置，結算時自動更新、重開結算不會重複計算；清除瀏覽器資料或換裝置會是新身分。</p>';
 }
 function loadFavHands(){
   try{
@@ -5176,13 +5414,13 @@ function updateFriendBoardFromSettlement(snap){
     entries=(snap.rows||[]).filter(function(r){return !r.isBot})
       .map(function(r){
         var st=r.stats||{};
-        return{name:r.name,net:0,wins:st.wins||0,cat:st.cat||0,
+        return{id:r.id,name:r.name,net:0,wins:st.wins||0,cat:st.cat||0,
           bluffs:st.bluffs||0,
           champion:(finished&&r.place===1)?1:0}});
   }else{
     entries=(snap.calc.humans||[]).map(function(m){
       var st=m.stats||{};
-      return{name:m.name,net:m.net,wins:st.wins||0,cat:st.cat||0,
+      return{id:m.id,name:m.name,net:m.net,wins:st.wins||0,cat:st.cat||0,
         bluffs:st.bluffs||0,champion:0}});
   }
   if(!entries.length)return null;
@@ -8661,7 +8899,12 @@ function startHostPeer(opts){
 function hostOnGuestData(conn,msg){
   if(!msg||!H)return;
   if(msg.t==="join"){
-    if(typeof msg.clientId!=="string"||!msg.clientId||msg.clientId.length>64)return;
+    /* device player ID (v45): persistent per device, sent on join;
+       older guests only send it as clientId. It becomes the player
+       id, so the leaderboard / notes follow the device, not the name. */
+    var joinDeviceId=(typeof msg.deviceId==="string"&&msg.deviceId)
+      ?msg.deviceId:msg.clientId;
+    if(typeof joinDeviceId!=="string"||!joinDeviceId||joinDeviceId.length>64)return;
     var joinToken=(typeof msg.token==="string"&&msg.token)?msg.token.slice(0,128):null;
     function tokenOk(record){
       return !record.authToken||(joinToken&&joinToken===record.authToken);
@@ -8679,7 +8922,7 @@ function hostOnGuestData(conn,msg){
       record.conn=conn;record.connected=true;conn._playerId=record.id;
       if(!record.authToken&&joinToken)record.authToken=joinToken;
     }
-    var existing=hPlayer(msg.clientId);
+    var existing=hPlayer(joinDeviceId);
     if(existing&&!existing.isBot){
       if(!tokenOk(existing)){
         rejectJoin("這個座位屬於原本的瀏覽器身分，無法用目前的身分回到座位。"+
@@ -8702,7 +8945,7 @@ function hostOnGuestData(conn,msg){
       sendWishListTo(conn);sendVoiceRosterTo(conn);sendChatSyncTo(conn);
       sendHole(existing);broadcast();return;
     }
-    var existingSpec=hSpectator(msg.clientId);
+    var existingSpec=hSpectator(joinDeviceId);
     if(existingSpec){
       if(!tokenOk(existingSpec)){
         rejectJoin("這個旁觀身分屬於原本的瀏覽器，無法用目前的身分恢復。"+
@@ -8734,7 +8977,7 @@ function hostOnGuestData(conn,msg){
     var full=H.players.length>=H.settings.maxPlayers;
     var tourneyStarted2=!!(H.tournament&&(H.tournament.started||H.tournament.finished));
     if(wantSpectate||full||tourneyStarted2){
-      var sp=hostAddSpectator(msg.clientId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title);
+      var sp=hostAddSpectator(joinDeviceId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title);
       conn._playerId=sp.id;
       conn.send({t:"welcome",playerId:sp.id,spectator:true,name:sp.name,
         message:tourneyStarted2
@@ -8745,7 +8988,7 @@ function hostOnGuestData(conn,msg){
       sendWishListTo(conn);sendVoiceRosterTo(conn);sendChatSyncTo(conn);
       broadcast();return;
     }
-    var p=hostAddPlayer(msg.clientId,cleanPlayerName(msg.name,"玩家"),conn,false,null,joinToken,msg.avatar,msg.title,
+    var p=hostAddPlayer(joinDeviceId,cleanPlayerName(msg.name,"玩家"),conn,false,null,joinToken,msg.avatar,msg.title,
       Number.isInteger(msg.seat)?msg.seat:null);
     conn._playerId=p.id;
     conn.send({t:"welcome",playerId:p.id,spectator:false,name:p.name,
@@ -8976,7 +9219,7 @@ function startGuestAttempt(){
     hostConn=conn;
     conn.on("open",function(){
       if(stale())return;
-      conn.send({t:"join",clientId:myClientId,token:sess.token,
+      conn.send({t:"join",clientId:myClientId,deviceId:myClientId,token:sess.token,
         name:sess.name,avatar:myAvatar,title:myTitle,mode:sess.mode,reconnect:sess.everConnected});
     });
     conn.on("data",function(msg){
@@ -14556,6 +14799,7 @@ var mySeat=me?me.seat:0;
     var vm=voiceMember(p.id);
     var vSpeaking=!!(vm&&voiceSpeaking[p.id]&&!vm.muted);
     var streakN=(p.stats&&p.stats.streak)||0;
+var pNote=isMe?null:noteForPlayer(p);
 var flairHtml=(leaderIds[p.id]
 ?'<span class="seat-flair crown" role="img" aria-label="籌碼領先者" title="籌碼領先者">👑</span>':"")+
 (streakN>=3
@@ -14574,10 +14818,10 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
         (p.connRtt!=null?"（延遲約 "+p.connRtt+"ms）":"")+'"></span>':"")+
       avatarHtml(p)+
       '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
-      (!isMe&&hasNote(p.name)
+      (pNote
         ?'<span class="note-ico" role="img" aria-label="你有這位玩家的私人筆記" title="私人筆記：'+
-          esc((noteFor(p.name).tags.join("、")+
-            (noteFor(p.name).text?" "+noteFor(p.name).text:"")).slice(0,80))+'">📝</span>'
+          esc((pNote.tags.join("、")+
+            (pNote.text?" "+pNote.text:"")).slice(0,80))+'">📝</span>'
         :"")+
       (vm?'<span class="voice-ico'+(vm.muted?" muted":"")+(vSpeaking?" speaking":"")+
         '" data-voice-ico="'+esc(p.id)+'" title="'+(vm.muted?"語音已靜音":"語音中")+'">'+
@@ -15156,12 +15400,13 @@ hb.disabled=view.players.length<1;
         removeBtn=' <button class="mini-btn danger" data-remove="'+esc(pl.id)+'">移除</button>';
       var cardBtnT=' <button class="mini-btn" data-card-id="'+esc(r.id)+
 '">🪪 名片</button>';
+var rNote=r.id!==myPlayerId?noteForPlayer(r):null;
 var noteBtnT=r.id!==myPlayerId
-        ?' <button class="mini-btn" data-note-name="'+esc(r.name)+'">'+
-          (hasNote(r.name)?"📝 已筆記":"📝 筆記")+"</button>":"";
-      var noteTagsT=hasNote(r.name)&&noteFor(r.name).tags.length
+        ?' <button class="mini-btn" data-note-id="'+esc(r.id)+'">'+
+          (rNote?"📝 已筆記":"📝 筆記")+"</button>":"";
+      var noteTagsT=rNote&&rNote.tags.length
         ?'<div class="muted small note-tags-line">📝 '+
-          esc(noteFor(r.name).tags.join("、"))+"</div>":"";
+          esc(rNote.tags.join("、"))+"</div>":"";
       return "<tr><td>"+esc(r.placeLabel)+"</td><td>"+esc(r.name)+
 (titleLabel(r.title)?" "+titleChipHtml(r.title):"")+
         '<div class="muted small">'+esc(status)+removeBtn+cardBtnT+noteBtnT+"</div>"+
@@ -15186,12 +15431,13 @@ var noteBtnT=r.id!==myPlayerId
         removeBtn=' <button class="mini-btn danger" data-remove="'+esc(p.id)+'">移除</button>';
       var cardBtn=' <button class="mini-btn" data-card-id="'+esc(p.id)+
 '">🪪 名片</button>';
+var pNote2=p.id!==myPlayerId?noteForPlayer(p):null;
 var noteBtn=p.id!==myPlayerId
-        ?' <button class="mini-btn" data-note-name="'+esc(p.name)+'">'+
-          (hasNote(p.name)?"📝 已筆記":"📝 筆記")+"</button>":"";
-      var noteTags=hasNote(p.name)&&noteFor(p.name).tags.length
+        ?' <button class="mini-btn" data-note-id="'+esc(p.id)+'">'+
+          (pNote2?"📝 已筆記":"📝 筆記")+"</button>":"";
+      var noteTags=pNote2&&pNote2.tags.length
         ?'<div class="muted small note-tags-line">📝 '+
-          esc(noteFor(p.name).tags.join("、"))+"</div>":"";
+          esc(pNote2.tags.join("、"))+"</div>":"";
       return "<tr><td>"+esc(p.name)+
 (titleLabel(p.title)?" "+titleChipHtml(p.title):"")+
 '<div class="muted small">'+esc(status)+removeBtn+cardBtn+noteBtn+"</div>"+
@@ -16439,8 +16685,8 @@ $("raiseConfirm").addEventListener("click",function(){
 $("standings").addEventListener("click",function(e){
 var cardBtn=e.target.closest("button[data-card-id]");
 if(cardBtn){openPlayerCard(cardBtn.dataset.cardId);return}
-var noteBtn=e.target.closest("button[data-note-name]");
-  if(noteBtn){openNoteEditor(noteBtn.dataset.noteName);return}
+var noteBtn=e.target.closest("button[data-note-id]");
+  if(noteBtn){openNoteEditorForId(noteBtn.dataset.noteId);return}
   var kickBtn=e.target.closest("button[data-kick-bot]");
   if(kickBtn){if(role==="host")hostKickBot(kickBtn.dataset.kickBot);return}
   var btn=e.target.closest("button[data-remove]");if(!btn)return;
@@ -16600,7 +16846,7 @@ $("pcNoteBtn").addEventListener("click",function(){
   var d=playerCardData(view,playerCardId);
   if(!d)return;
   closePlayerCard();
-  openNoteEditor(d.name);
+  openNoteEditor(d);
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&
@@ -16617,7 +16863,8 @@ document.querySelectorAll("[data-theme-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){applyTheme(btn.dataset.themePick)});
 });
 $("themeBtn").addEventListener("click",function(){
-  applyTheme(myTheme==="green"?"blue":myTheme==="blue"?"red":"green");
+  applyTheme(THEME_CHOICES[
+    (THEME_CHOICES.indexOf(myTheme)+1)%THEME_CHOICES.length]);
 });
 /* card-back picker (v42) */
 applyCardBack(myCardBack);
@@ -16698,20 +16945,21 @@ noteBox.innerHTML="👑 已解鎖稱號 "+unlockedN+" / "+TITLE_DEFS.length+
 noteBox.classList.remove("hidden");
 noteBtn.classList.add("hidden");
 }else{
-var n=noteFor(d.name);
-noteBox.innerHTML="<b>📝 你的私人筆記</b>（只有你看得到）<br>"+
-(n&&hasNote(d.name)
+var n=noteForPlayer(d);
+noteBox.innerHTML="<b>📝 你的私人筆記</b>（只有你看得到，改名也還在）<br>"+
+(n
 ?(n.tags.length?esc(n.tags.join("、"))+"<br>":"")+
 esc(n.text||"")
 :'<span class="muted">尚無筆記，點下方按鈕記錄他的打法。</span>');
 noteBox.classList.remove("hidden");
 noteBtn.classList.remove("hidden");
-noteBtn.textContent=hasNote(d.name)
+noteBtn.textContent=n
 ?"📝 編輯私人筆記":"📝 寫私人筆記";
 }
 }
-/* opponent-note editor (v42): local only, never sent anywhere */
-var noteEditName=null,noteEditTags=[];
+/* opponent-note editor (v42): local only, never sent anywhere.
+   Keyed by device player ID for humans (v45), so renames keep it. */
+var noteEditPlayer=null,noteEditTags=[];
 function renderNoteTagRow(){
   $("noteTagRow").innerHTML=NOTE_TAGS.map(function(t){
     var on=noteEditTags.indexOf(t)>=0;
@@ -16720,14 +16968,23 @@ function renderNoteTagRow(){
       ">"+esc(t)+"</button>";
   }).join("");
 }
-function openNoteEditor(name){
-  if(!name)return;
-  noteEditName=name;
-  var n=noteFor(name);
+function openNoteEditorForId(id){
+  if(!view||!id)return;
+  var p=(view.players||[]).find(function(x){return x.id===id})||
+    (view.spectators||[]).find(function(x){return x.id===id})||
+    (view.departedPlayers||[]).find(function(x){return x.id===id})||
+    tournamentRows().find(function(x){return x.id===id});
+  if(p)openNoteEditor(p);
+}
+function openNoteEditor(player){
+  if(!player||!player.name)return;
+  noteEditPlayer={id:player.id||null,name:player.name,
+    isBot:!!player.isBot};
+  var n=noteForPlayer(noteEditPlayer);
   noteEditTags=n?n.tags.slice():[];
-  $("noteTitle").textContent="📝 "+name+" 的筆記";
+  $("noteTitle").textContent="📝 "+player.name+" 的筆記";
   $("noteText").value=n?n.text:"";
-  $("noteDeleteBtn").classList.toggle("hidden",!hasNote(name));
+  $("noteDeleteBtn").classList.toggle("hidden",!n);
   renderNoteTagRow();
   $("noteModal").classList.remove("hidden");
   $("chatPanel").style.visibility="hidden";
@@ -16736,7 +16993,7 @@ function openNoteEditor(name){
 function closeNoteEditor(){
   $("noteModal").classList.add("hidden");
   $("chatPanel").style.visibility="";
-  noteEditName=null;noteEditTags=[];
+  noteEditPlayer=null;noteEditTags=[];
 }
 $("noteTagRow").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-note-tag]");if(!btn)return;
@@ -16745,9 +17002,9 @@ $("noteTagRow").addEventListener("click",function(e){
   renderNoteTagRow();
 });
 $("noteSaveBtn").addEventListener("click",function(){
-  if(!noteEditName)return;
-  var name=noteEditName;
-  var saved=savePlayerNote(name,noteEditTags,$("noteText").value);
+  if(!noteEditPlayer)return;
+  var name=noteEditPlayer.name;
+  var saved=savePlayerNoteFor(noteEditPlayer,noteEditTags,$("noteText").value);
   closeNoteEditor();
   showBanner(saved
     ?"📝 已儲存對「"+name+"」的私人筆記（只存在你的瀏覽器）"
@@ -16755,9 +17012,9 @@ $("noteSaveBtn").addEventListener("click",function(){
   render();
 });
 $("noteDeleteBtn").addEventListener("click",function(){
-  if(!noteEditName)return;
-  var name=noteEditName;
-  deletePlayerNote(name);
+  if(!noteEditPlayer)return;
+  var name=noteEditPlayer.name;
+  deletePlayerNoteFor(noteEditPlayer);
   closeNoteEditor();
   showBanner("📝 已刪除對「"+name+"」的私人筆記",false,true);
   render();
