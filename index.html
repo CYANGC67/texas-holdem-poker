@@ -3194,6 +3194,263 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   .cheer-fill{transition:none}
 }
 
+
+/* ---------- v50: unslop-ui surface pass ----------
+   Same game, same layout structure. Solid surfaces instead of
+   gradients and glows, hairline borders, weights capped at 600,
+   spacing on the 4/8/12/16/24 scale, one button shape per
+   container. Festive themes, avatars, throws, stickers and
+   celebration emoji are features and stay. */
+body{background:var(--bg)}
+button{font-weight:600;box-shadow:none;border-radius:8px;
+  transition:border-color .15s ease,background-color .15s ease,transform .15s ease}
+button:hover:not(:disabled){transform:none}
+button:active:not(:disabled){transform:scale(.98);filter:none}
+button.primary{background:var(--gold);box-shadow:none}
+button.danger{background:#4a1f1f}
+h1,h2{font-weight:600}
+label{font-weight:600}
+.lobby,.panel,.modal,.mixer-panel,.wish-panel,.voice-panel,.eq-panel,
+.chat-panel{background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lobby{border-radius:16px;padding:24px}
+.lobby h1{font-size:1.75rem}
+.lobby .sub{line-height:1.6;margin:8px 0 16px}
+.panel{border-radius:12px;padding:16px;margin-bottom:12px}
+.panel h2{color:var(--text);font-size:1rem;letter-spacing:0}
+.rule{background:var(--panel2);box-shadow:none;border-radius:8px}
+.rule b{color:var(--text);font-weight:600}
+.mode-btn,.mode-btn.online{box-shadow:none;border-radius:12px}
+.mode-btn.online{background:#1e4d33}
+.mode-btn b{font-weight:600}
+.mode-btn span{font-weight:500}
+.game-mode-btn{border-radius:12px;box-shadow:none}
+.game-mode-btn b{font-weight:600}
+.game-mode-btn span{font-weight:500}
+.game-mode-btn.selected{background:var(--panel2);box-shadow:none}
+.mode-summary,.latest-update,.board-details,.settings-box,
+.fortune-box{background:transparent;border:1px solid var(--line);
+  border-radius:12px;box-shadow:none}
+.latest-update h2{color:var(--text)}
+.board-details summary,.settings-box summary{font-weight:600}
+.avatar-row button.selected,.theme-row button.selected{box-shadow:none}
+.topbar{background:var(--bg);backdrop-filter:none;
+  border-bottom:1px solid var(--line);padding:8px 0;gap:8px;
+  -webkit-mask-image:none;mask-image:none}
+.topbar .pill{background:transparent;border:0;box-shadow:none;
+  border-radius:0;padding:0;min-height:0;font-weight:500;
+  color:var(--muted);white-space:nowrap}
+.topbar .pill b{color:var(--text);font-weight:600}
+.topbar .pill::after{content:"·";margin-left:12px;color:var(--muted)}
+.topbar #sessionPill::after{content:none}
+.dot{width:8px;height:8px}
+.dot.on{box-shadow:none}
+.topbar button,#chatJumpBtn{border-radius:8px;font-weight:600}
+.music-ctl{background:transparent;border:1px solid var(--line);
+  box-shadow:none;border-radius:8px;padding:2px 8px 2px 2px}
+.music-toggle-btn,.yt-expand-btn{border-radius:6px}
+.pause-banner{background:var(--gold);box-shadow:none;border:0;
+  border-radius:12px;font-weight:600}
+.pause-banner small{font-weight:500}
+#hostPauseBtn.paused-on{background:var(--gold);box-shadow:none}
+.announce-banner{box-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* table centre: pot and phase read as plain text on the felt */
+.pot{font-weight:600;color:var(--text);text-shadow:none;gap:8px}
+.pot-label{letter-spacing:0;color:#cfe3d2;font-weight:500}
+.pot-amt{background:rgba(13,21,18,.85);border:1px solid rgba(255,255,255,.28);
+  border-radius:8px;box-shadow:none;font-weight:600}
+.pot.big-pot .pot-amt{animation:none;border-color:var(--gold);
+  box-shadow:none;color:#ffe9a8}
+.pot.big-pot .pot-label{color:#ffe9a8}
+.pot-flame{filter:none;animation:none}
+.pot-flame.lvl1,.pot-flame.lvl2{font-size:.85rem}
+.pot-flame.lvl3,.pot-flame.lvl4{font-size:1rem}
+.pot[data-flame="2"] .pot-amt,.pot[data-flame="4"] .pot-amt{box-shadow:none}
+.phase{background:rgba(13,21,18,.72);border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;font-weight:500;text-shadow:none;padding:4px 12px}
+.board-label{font-weight:600;letter-spacing:0;color:#cfe3d2;text-shadow:none}
+.rabbit-label{font-weight:600;text-shadow:none}
+/* seats: smaller, flat nameplates */
+.seat .box{background:rgba(13,21,18,.92);border:1px solid rgba(255,255,255,.22);
+  border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.35);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.seat.turn .box{animation:none;border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.45)}
+.seat.winner .box{background:rgba(43,33,16,.95);animation:none;
+  box-shadow:0 0 0 2px rgba(227,185,89,.6)}
+.seat.me .box{border-color:rgba(255,255,255,.22)}
+.seat .name{font-weight:600}
+.seat .chips{font-weight:600;color:var(--text);text-shadow:none}
+.chip-dot{display:none}
+.avatar{font-weight:600;box-shadow:none;border:1px solid rgba(255,255,255,.4);
+  text-shadow:none}
+.seat.me .avatar,.seat.turn .avatar{box-shadow:none}
+.badge{font-weight:600;box-shadow:none}
+.badge.dealer{background:#e8dfc8}
+.badge.blind,.badge.pos-blind{background:#2a4a73}
+.badge.allin{background:#8f2a2a;animation:none}
+.badge.pos-btn{background:var(--gold);box-shadow:none}
+.badge.win{background:var(--gold)}
+.badge.champion{background:var(--gold)}
+.badge.eliminated{background:#5c2626}
+.badge.seat-change{background:#4a3673}
+.conn-dot.good,.conn-dot.warn,.conn-dot.bad{box-shadow:none}
+.seat-flair{filter:none}
+.seat-flair.crown{font-size:16px}
+.seat-flair.streak{background:#c2431b;font-weight:600}
+.bet-stack{background:rgba(13,21,18,.92);border:1px solid rgba(255,255,255,.25);
+  border-radius:8px;box-shadow:none}
+.bet-amt{font-weight:600;color:var(--text)}
+.runout-tag{background:#f7f2e2;border:1px solid #cfc6ab;border-radius:8px;
+  box-shadow:0 1px 2px rgba(0,0,0,.3);font-weight:600}
+.out-card{box-shadow:none}
+.out-card.out-suit{background:#f0cd72}
+.vote-line{display:none}
+.cheer-bar{height:6px;border:0;background:rgba(255,255,255,.16);margin-top:4px}
+.cheer-fill{background:#e07b24;box-shadow:none}
+.cheer-bar.hot .cheer-fill{background:#e63b2e;box-shadow:none}
+.cheer-heat{display:none}
+.empty-seat.seat-pick{font-weight:600}
+/* dock */
+.actionbar{background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:none}
+.actionbar.your-turn{border-color:var(--gold);box-shadow:none}
+.ab-info-zone{background:transparent;border-bottom:1px solid var(--line);
+  padding:12px}
+.ab-actions{padding:12px}
+.ab-info .turn-msg{font-weight:600;font-size:1rem}
+.turn-clock{font-weight:600}
+#myInfo{color:var(--muted);font-weight:500;font-size:.84rem;
+  line-height:1.5;white-space:pre-line}
+.hand-label{background:transparent;border:1px solid var(--line);
+  color:var(--text);font-weight:600;box-shadow:none;border-radius:8px;
+  padding:2px 8px}
+.odds-hint{background:transparent;border:1px solid var(--line);
+  color:var(--muted);font-weight:500;border-radius:8px}
+.odds-hint b{color:var(--text)}
+.my-stack{background:transparent;border:1px solid var(--line);border-radius:8px}
+.my-stack-amt{font-weight:600;color:var(--text)}
+.my-stack-amt small{font-weight:500;letter-spacing:0}
+.actions{gap:8px}
+.actions button{box-shadow:none;border-radius:8px;font-weight:600}
+.actions button[data-act="fold"]{background:#5c2626}
+.actions button[data-act="check"]{background:#245c3a}
+.actions button[data-act="call"]{background:#2a4a73}
+.actions button[data-act="allin"]{background:#8f2a2a}
+.actions button[data-act="straddle"]{background:#4a3673}
+#sitOutBtn{background:#2a4150}
+#sitOutBtn.returning{background:var(--gold);box-shadow:none}
+#pauseBtn{background:#4a3673}
+.pre-title{font-weight:600}
+/* vote / cheer / rps / gift / celebrate / ready / rit: one divider,
+   compact two-column buttons, no nested card */
+.vote-box,.fun-box,.celebrate-bar,.ready-box,.rit-box{
+  background:transparent;border:0;border-top:1px solid var(--line);
+  border-radius:0;padding:12px 0 0;margin:0 0 12px;box-shadow:none}
+.vote-title,.fun-title,.celebrate-title,.ready-title,.rit-box .rit-title{
+  font-weight:600;color:var(--text);font-size:.95rem}
+.vote-sub,.fun-sub,.ready-sub{color:var(--muted);font-size:.82rem;
+  font-weight:400;line-height:1.5}
+.vote-btns,.fun-btns{display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin-top:8px}
+.vote-btns button,.fun-btns button{flex:none;min-height:44px;
+  font-size:.9rem;border-radius:8px;padding:8px;min-width:0}
+.vote-btns button.selected,.rit-box .rit-btns button.selected{
+  background:var(--gold);box-shadow:none}
+.vote-countdown{background:transparent;border:1px solid var(--line);
+  color:var(--muted);font-weight:500;border-radius:8px;padding:0 8px}
+.celebrate-btns{display:grid;grid-template-columns:repeat(5,1fr);
+  gap:8px;margin-top:8px}
+.celebrate-btns button{flex:none;min-height:44px;font-size:1.4rem;
+  border-radius:8px;padding:4px 0;min-width:0}
+.ready-chip{font-weight:500;border-radius:8px}
+.ready-btns button{font-weight:600}
+.gift-target{border:1px solid var(--line);border-radius:8px;
+  background:transparent;padding:4px 4px 4px 12px}
+.gift-target button{border-radius:6px;min-height:40px}
+.cheer-btn-heat{font-weight:600}
+/* toasts: small, flat, one at a time (queue in JS) */
+.ach-toasts{top:calc(env(safe-area-inset-top,0px) + 8px);gap:8px;
+  width:min(360px,calc(100vw - 24px))}
+.ach-toast{background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  font-weight:500;font-size:.88rem;line-height:1.5;text-align:left;
+  box-shadow:0 1px 2px rgba(0,0,0,.35);max-width:100%;
+  animation:ach-toast-in .15s ease-out both}
+@keyframes ach-toast-in{from{opacity:0}to{opacity:1}}
+/* chart: hairline grid, direct labels, no legend boxes */
+.chart-legend{font-weight:500;color:var(--muted);font-size:.8rem}
+.chart-legend .lg{color:var(--text)}
+/* headings and titles elsewhere */
+.chat-head .chat-title,.wish-title,.voice-title,.eq-title,
+.mixer-title{font-weight:600;color:var(--text)}
+.mixer-row .mix-label{font-weight:600}
+.mixer-toggle[aria-pressed="true"]{background:var(--gold);box-shadow:none}
+.rank-name{font-weight:600}
+.pc-name{font-weight:600}
+.settle-mvp{background:var(--gold);box-shadow:none;font-weight:600}
+.mvp-badge{background:var(--gold);font-weight:600}
+.ach-badge{background:var(--gold);font-weight:600}
+.highlight-box,.fav-item,.radar-card,.pred-row,.friend-row,
+.pc-cell,.settle-missions{border:1px solid var(--line);border-radius:8px;
+  background:transparent;box-shadow:none}
+.fav-head,.radar-name{font-weight:600}
+.pred-row .rk,.friend-row .rk{font-weight:600;color:var(--muted)}
+.pred-row .pts,.friend-row .net{font-weight:600}
+table.stand td:nth-child(2){color:var(--text);font-weight:600}
+.version-tag{box-shadow:none;font-weight:500}
+.mode-summary:empty{display:none}
+body:has(#lobby:not(.hidden)) .version-tag{display:none}
+/* phones: status line fits without truncation, controls swipe after it */
+@media(max-width:768px) and (orientation:portrait){
+  .topbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    gap:12px;padding:8px 0;margin-bottom:4px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:none;mask-image:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .topbar>*{flex:0 0 auto}
+  .topbar .pill{font-size:.8rem;min-height:0;padding:0;max-width:none}
+  .topbar .pill:first-child{max-width:none}
+  #connText{white-space:nowrap;overflow:visible;text-overflow:clip}
+  .topbar button,#chatJumpBtn{min-height:40px;padding:6px 12px;
+    font-size:.86rem;white-space:nowrap}
+  .table{margin:36px 0 36px;min-height:320px}
+  .center{width:98%}
+  .board .card{width:min(34px,9.2vw)}
+  .phase{max-width:min(240px,62vw);font-size:.72rem}
+  #seats .seat{width:min(72px,20vw)}
+  .seat .box{padding:4px 6px}
+  .seat .name{font-size:.72rem}
+  .seat .chips{font-size:.84rem;padding-left:20px}
+  .runout-tag.compact{max-width:88px}
+  .ab-info-zone{gap:8px;padding:12px}
+  .ab-actions{padding:12px}
+  .ab-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+    gap:8px;overflow:visible}
+  .ab-side button{min-height:44px;font-size:.82rem;padding:6px 4px;white-space:nowrap}
+  .actions button{min-height:48px;font-size:.94rem}
+  .vote-btns button,.fun-btns button{min-height:44px;font-size:.88rem}
+  .ach-toast{font-size:.86rem;padding:8px 12px}
+}
+@media(max-width:768px){
+  .lobby{padding:16px}
+  .panel{padding:12px}
+}
+.preaction{flex-wrap:wrap}
+.center{z-index:4}
+.seat.runout .chips.zero{display:none}
+.pre-btns{flex:1 1 100%}
+.pre-btns button.selected{background:var(--gold);box-shadow:none}
+@media(max-width:768px) and (orientation:portrait){
+  .center{top:48%!important}
+  #seats.players-2 .seat.slot-4 .bet-stack,
+  #seats.players-4 .seat.slot-4 .bet-stack,
+  #seats.players-6 .seat.slot-4 .bet-stack,
+  #seats.players-8 .seat.slot-4 .bet-stack{
+    left:calc(100% + 4px);right:auto;top:50%;
+    bottom:auto;transform:translateY(-50%)}
+}
+
 </style>
 </head>
 <body>
@@ -3204,22 +3461,22 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>德州撲克<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span></h1>
-    <p class="sub" id="lobbySub">點開網址就能玩：直接單機跟 5 位電腦玩家對打，或建立房間傳邀請連結給朋友連線。不用註冊。</p>
+    <p class="sub" id="lobbySub">單機跟 5 位電腦玩，或建立房間邀朋友連線。不用註冊。</p>
     <div id="recoveryBox"></div>
-    <label for="nameInput">你的名字（可不填）</label>
-    <input id="nameInput" maxlength="16" placeholder="例如：阿明，沒填也可以直接玩" autocomplete="off">
-    <label id="avatarLabel">選一個頭像（全桌都看得到）</label>
+    <label for="nameInput">你的名字</label>
+    <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+    <label id="avatarLabel">頭像</label>
     <div class="avatar-row" id="avatarRow" role="group" aria-labelledby="avatarLabel"></div>
-    <label id="titleLabel">👑 稱號（依成就解鎖，顯示在名字旁，全桌都看得到）</label>
+    <label id="titleLabel">稱號</label>
     <div class="title-row" id="titleRow" role="group" aria-labelledby="titleLabel"></div>
-    <label id="frameLabel">🖼️ 頭像框（依成就解鎖，顯示在座位頭像外，全桌都看得到）</label>
+    <label id="frameLabel">頭像框</label>
     <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
-    <div class="trophy-lobby" id="trophyLobby" aria-live="polite">🏆 我的獎盃 ×0</div>
+    <div class="trophy-lobby" id="trophyLobby" aria-live="polite">獎盃 ×0</div>
     <div class="theme-row" role="group" aria-label="牌桌主題顏色（只影響你的畫面）">
-      <span class="theme-label">🎨 牌桌顏色</span>
-      <button type="button" data-theme-pick="green">🟢 綠絨布</button>
-      <button type="button" data-theme-pick="blue">🔵 藍絨布</button>
-      <button type="button" data-theme-pick="red">🔴 紅絨布</button>
+      <span class="theme-label">牌桌</span>
+      <button type="button" data-theme-pick="green">綠絨布</button>
+      <button type="button" data-theme-pick="blue">藍絨布</button>
+      <button type="button" data-theme-pick="red">紅絨布</button>
       <button type="button" data-theme-pick="christmas">🎄 聖誕</button>
       <button type="button" data-theme-pick="newyear">🧧 新年</button>
       <button type="button" data-theme-pick="vegas">🎰 拉斯維加斯霓虹</button>
@@ -3227,61 +3484,60 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <button type="button" data-theme-pick="blackgold">🖤 黑金賭場</button>
     </div>
     <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
-      <span class="theme-label">🎴 牌背</span>
+      <span class="theme-label">牌背</span>
       <button type="button" data-cardback-pick="red"><span class="cb-preview" data-cb="red" aria-hidden="true"></span>經典紅</button>
       <button type="button" data-cardback-pick="blue"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span>藍</button>
       <button type="button" data-cardback-pick="blackgold"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span>黑金</button>
-      <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪🐱</button>
+      <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪</button>
       <button type="button" data-cardback-pick="christmas"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span>🎄 聖誕</button>
       <button type="button" data-cardback-pick="newyear"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span>🧧 新年</button>
     </div>
     <div class="fortune-box" id="fortuneBox">
-      <div class="fortune-head"><span class="fortune-title">🧧 每日手氣籤</span><span class="spacer"></span><button type="button" id="fortuneBtn" class="primary">抽今日手氣籤</button></div>
+      <div class="fortune-head"><span class="fortune-title">每日手氣籤</span><span class="spacer"></span><button type="button" id="fortuneBtn" class="primary">抽籤</button></div>
       <div class="fortune-result hidden" id="fortuneResult" aria-live="polite"></div>
-      <div class="fortune-note">每天抽一次，純趣味、不影響牌局；隔天可以再抽。</div>
-    </div>
+          </div>
     <div id="gameModeBlock">
       <div class="game-mode-label">選擇玩法</div>
       <div class="game-mode-grid" role="group" aria-label="選擇玩法">
-        <button id="modeCashBtn" class="game-mode-btn selected" aria-pressed="true"><b>💵 現金桌</b><span>可 Rebuy・同花順獎金分紅・結算轉帳</span></button>
-        <button id="modeTournamentBtn" class="game-mode-btn" aria-pressed="false"><b>🏆 錦標賽</b><span id="modeTournamentSub">不可 Rebuy・7 分鐘升盲・淘汰到冠軍</span></button>
+        <button id="modeCashBtn" class="game-mode-btn selected" aria-pressed="true"><b>現金桌</b><span>可 Rebuy・同花順獎金分紅・結算轉帳</span></button>
+        <button id="modeTournamentBtn" class="game-mode-btn" aria-pressed="false"><b>錦標賽</b><span id="modeTournamentSub">不可 Rebuy・7 分鐘升盲・淘汰到冠軍</span></button>
       </div>
-      <div class="mode-summary" id="modeSummary">現金桌：原本玩法不變，輸光可 Rebuy 一組，同花順有獎金分紅，打完用結算表算轉帳。</div>
+      <div class="mode-summary" id="modeSummary"></div>
     </div>
     <div class="mode-grid" id="modeGrid">
-      <button id="soloBtn" class="primary mode-btn"><b>單機跟電腦玩</b><span>不用連線、不用房間碼，點了馬上開打</span></button>
+      <button id="soloBtn" class="primary mode-btn"><b>單機跟電腦玩</b><span>你 + 5 位電腦</span></button>
       <div id="createBlock">
         <button id="createBtn" class="mode-btn online"><b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span></button>
       </div>
     </div>
     <details class="board-details" id="lobbyBoards">
-      <summary>🏆 朋友排行榜・⭐ 收藏牌局（存在這台裝置）</summary>
+      <summary>朋友排行榜・收藏牌局</summary>
       <div id="lobbyFriendBoard"></div>
       <div id="lobbyFavBox"></div>
     </details>
     <details class="board-details" id="lobbyAchWall">
-      <summary>🏅 成就牆（成就・稱號・頭像框・獎盃，存在這台裝置）</summary>
+      <summary>成就牆</summary>
       <div id="achWall"></div>
     </details>
-    <div class="eq-lobby-row"><button id="eqBtnLobby" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">📊 翻牌前勝率表</button> <button id="rankBtnLobby" aria-haspopup="dialog" title="牌型大小由大到小，附範例牌面">🃏 牌型大小</button></div>
+    <div class="eq-lobby-row"><button id="eqBtnLobby" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">翻牌前勝率表</button> <button id="rankBtnLobby" aria-haspopup="dialog" title="牌型大小由大到小，附範例牌面">牌型大小</button></div>
     <div class="music-row">
-      <span id="musicStatusText">🎵 背景音樂：倪子岡 - Superman（播放器平常隱藏，只留音樂，點一下畫面就開始播放）</span>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
+      <span id="musicStatusText">背景音樂：倪子岡 - Superman</span>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman）">開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
     </div>
     <div class="yt-slot" id="ytSlotLobby">
       <div class="yt-panel" id="ytPanel" aria-hidden="true" inert>
         <div class="yt-head">
-          <span class="yt-title">🎵 倪子岡 - Superman</span>
+          <span class="yt-title">倪子岡 - Superman</span>
           <span class="yt-status" id="ytStatus">載入中…</span>
           <button class="yt-collapse" id="ytCollapseBtn" aria-expanded="false" title="隱藏播放器（音樂照常播放）">隱藏</button>
         </div>
         <div class="yt-frame" id="ytFrameWrap"><div id="ytPlayer"></div></div>
-        <div class="yt-vol-row"><span>🔊 音量</span><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></div>
-        <div class="yt-fallback hidden" id="ytFallback">⚠️ YouTube 播放器載入失敗（可能被網路或瀏覽器擋下），已自動改播 lounge 背景音樂，遊戲不受影響。</div>
+        <div class="yt-vol-row"><span>音量</span><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"></div>
+        <div class="yt-fallback hidden" id="ytFallback">YouTube 播放器載入失敗，已改播 lounge 背景音樂。</div>
       </div>
     </div>
     <details class="settings-box" id="settingsBox">
-      <summary id="settingsSummary">⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、電腦難度）</summary>
+      <summary id="settingsSummary">房間／單機設定</summary>
       <div class="settings-grid">
         <div>
           <label for="setChipsSel" id="setChipsLabel">起始籌碼（Rebuy 一組同額）</label>
@@ -3325,7 +3581,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
           </select>
         </div>
         <div id="setLevelWrap">
-          <label for="setLevelMinutes" id="setLevelLabel">🏆 錦標賽升盲速度（每幾分鐘升一級）</label>
+          <label for="setLevelMinutes" id="setLevelLabel">錦標賽升盲速度</label>
           <select id="setLevelMinutes">
             <option value="3">3 分鐘（快速）</option>
             <option value="5">5 分鐘</option>
@@ -3334,7 +3590,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
           </select>
         </div>
         <div>
-          <label for="setActionSeconds">⏱ 行動倒數（每人每回合）</label>
+          <label for="setActionSeconds">行動倒數</label>
           <select id="setActionSeconds">
             <option value="15">15 秒（快節奏）</option>
             <option value="30" selected>30 秒（預設）</option>
@@ -3342,7 +3598,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
           </select>
         </div>
         <div>
-          <label for="setPace">⚡ 發牌／跑馬速度</label>
+          <label for="setPace">發牌速度</label>
           <select id="setPace">
             <option value="normal" selected>正常（預設）</option>
             <option value="fast">快速（跑馬停頓與自動發牌變短）</option>
@@ -3363,7 +3619,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
         </div>
       </div>
       <div class="settings-err" id="settingsErr" aria-live="polite"></div>
-      <p class="note" id="settingsNote" style="margin-top:4px">設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle。</p>
+      <p class="note" id="settingsNote" style="margin-top:4px">套用到房間與單機，並寫進邀請連結。</p>
     </details>
     <div class="room-rules hidden" id="inviteRules"></div>
     <div class="rules" id="rulesBlock">
@@ -3378,23 +3634,15 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <div class="row">
         <input id="codeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
         <button id="joinBtn" class="primary">加入房間</button>
-        <button id="spectateBtn">👀 旁觀</button>
+        <button id="spectateBtn">旁觀</button>
       </div>
-      <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
+      <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.49</h2>
+<h2>最新更新 v2026.12.15.50</h2>
 <ul>
-<li>💓 心跳特效：All-in 跑馬勝率接近（40–60%）時畫面邊緣紅色光暈跟著心跳律動，越接近河牌越快；🎚️ 聲音面板可關閉。</li>
-<li>🎥 河牌慢動作：大底池（≥2 倍起始籌碼）河牌咪牌拉長、公共牌區微放大聚焦；快速速度模式會縮短。</li>
-<li>🔥 底池火焰＋💡 動態燈光：底池越大火焰與牌桌中央光暈越強，贏家座位聚光燈加強；小底池不顯示火焰。</li>
-<li>✂️ 局間猜拳：等待室／兩局之間向真人（單機可跟電腦）發起猜拳，接受後同時出拳，贏 +3 分、平手各 +1 分，本場與朋友排行榜累計，不影響籌碼；猜拳進行中會延後自動發牌。</li>
-<li>📣 加油 meter：旁觀與已棄牌者連點加油，目標座位熱度條上升、全桌同步、音效漸熱鬧，局末重置。</li>
-<li>🎁 送花送酒：局間送虛擬花束／香檳給朋友，座位前跳特效全桌可見，純趣味不扣籌碼。</li>
-<li>📈 EV 走勢圖：籌碼走勢加期望值虛線（依 All-in 勝率期望調整），看你是打得好還是運氣好。</li>
-<li>🎓 本場成績單：結算給每位真人 A–F 評分（鬆緊、攻擊、攤牌、詐唬、運氣）＋一句評語，LINE 文字也看得到。</li>
-<li>🔥 我的手牌熱力圖：紀錄面板 13×13 表標出你自己本場玩過的手牌與贏輸，只看自己的。</li>
-<li>🏅 成就／👑 稱號／🖼️ 頭像框門檻拉高：成就改累計次數（累計10勝、三連勝×3、同花順×2、歪爆×3、大底池×5、神預測×10、詐唬×3…），稱號更難（歪爆王10次、詐唬大師10次、連勝王5連勝、獵人淘汰20人或獎盃3座…），頭像框比照稱號難度（冠軍框獎盃3座）；成就牆顯示進度，已解鎖的舊成就／稱號／頭像框保留不回收。</li>
+<li>畫面整理：狀態列合併成一行、名牌與 outs 標籤縮小不再蓋牌、預測與加油改緊湊兩欄、任務提示改小並依序顯示。</li>
+<li>文案精簡：刪重複說明與裝飾圖示，標題與按鈕只留需要的字；玩法、規則與功能不變。</li>
 </ul>
     </div>
   </section>
@@ -3406,28 +3654,28 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <span class="pill">房間碼 <b id="roomCode">—</b></span>
       <span class="pill" id="playerCount">0 / 9 人</span>
       <span class="pill" id="blindsPill">盲注 10 / 20</span>
-      <span class="pill" id="sessionPill" title="本場進行時間與已完成的局數">⏱ 0:00 · 已打 0 局</span>
-      <button id="settleBtn" class="primary">🧾 結算</button>
-      <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">🍅 丟表情</button>
-      <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">💬 聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
-      <button id="eqBtn" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">📊 勝率表</button>
-      <button id="rankBtn" aria-haspopup="dialog" title="牌型大小由大到小，附範例牌面">🃏 牌型</button>
-      <button id="wishBtn" aria-expanded="false" aria-controls="wishPanel" title="留言給房主的意見箱">💡 許願池 <span id="wishBadge" class="unread-badge hidden"></span></button>
-      <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">🎤 加入語音</button>
-      <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">🔇 靜音</button>
-      <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">🎚️ 聲音</button>
-      <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
-      <button id="announceBtn" class="hidden" aria-expanded="false" aria-controls="announcePanel" title="房主公告：打一句話，全桌上方橫幅顯示約 8 秒">📢 公告</button>
-      <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年／🎰霓虹／🌊海洋／🖤黑金，只影響你的畫面）">🎨 綠絨布</button>
-      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
+      <span class="pill" id="sessionPill" title="本場進行時間與已完成的局數">0:00 · 0 局</span>
+      <button id="settleBtn" class="primary">結算</button>
+      <button id="throwBtn" aria-expanded="false" aria-controls="throwBar">丟表情</button>
+      <button id="chatJumpBtn" class="primary" aria-expanded="true" aria-controls="chatBody">聊天 <span id="chatJumpBadge" class="unread-badge hidden"></span></button>
+      <button id="eqBtn" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">勝率表</button>
+      <button id="rankBtn" aria-haspopup="dialog" title="牌型大小由大到小，附範例牌面">牌型</button>
+      <button id="wishBtn" aria-expanded="false" aria-controls="wishPanel" title="留言給房主的意見箱">許願池 <span id="wishBadge" class="unread-badge hidden"></span></button>
+      <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">加入語音</button>
+      <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">靜音</button>
+      <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">聲音</button>
+      <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">中場休息</button>
+      <button id="announceBtn" class="hidden" aria-expanded="false" aria-controls="announcePanel" title="房主公告：打一句話，全桌上方橫幅顯示約 8 秒">公告</button>
+      <button id="themeBtn" title="切換牌桌顏色（只影響你的畫面）">綠絨布</button>
+      <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
 
     <div class="tournament-bar hidden" id="tournamentBar" aria-live="polite"></div>
-    <div class="pause-banner hidden" id="pauseBanner" role="status">☕ 中場休息<small>行動倒數與升盲計時都凍結，聊天照常。現在可以點桌上空位換座（籌碼與紀錄不變）；房主按「▶ 結束休息」就恢復牌局並鎖定座位。</small></div>
-    <div class="announce-banner hidden" id="announceBanner" role="status" aria-live="polite"><span aria-hidden="true">📢</span><span class="ab-text" id="announceText"></span><button type="button" id="announceCloseBtn" aria-label="關閉公告">✕</button></div>
+    <div class="pause-banner hidden" id="pauseBanner" role="status">中場休息<small>倒數凍結，可點空位換座。房主按「結束休息」恢復。</small></div>
+    <div class="announce-banner hidden" id="announceBanner" role="status" aria-live="polite"><span class="ab-text" id="announceText"></span><button type="button" id="announceCloseBtn" aria-label="關閉公告">✕</button></div>
     <div class="announce-panel hidden" id="announcePanel" role="dialog" aria-label="房主公告">
-      <b>📢 房主公告</b><div class="muted small" style="margin-top:3px">全桌上方橫幅顯示約 8 秒，也會留在聊天紀錄。</div>
+      <b>房主公告</b>
       <div class="ap-row"><input id="announceInput" maxlength="80" placeholder="例如：休息 5 分鐘，馬上回來" autocomplete="off" aria-label="公告內容"><button id="announceSendBtn" class="primary">發送</button></div>
     </div>
     <div class="yt-slot" id="ytSlotStrip"></div>
@@ -3464,7 +3712,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
               <div class="board small" id="board2"></div>
             </div>
             <div class="rabbit-row hidden" id="rabbitRow">
-              <div class="rabbit-label">🐇 兔子洞（本來會開的牌，不影響結算）</div>
+              <div class="rabbit-label">兔子洞</div>
               <div class="rabbit-cards" id="rabbitCards"></div>
             </div>
             <div class="phase" id="phaseText">等待玩家加入…</div>
@@ -3493,20 +3741,20 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
               <button id="sitOutBtn" class="hidden">站起（不發牌）</button>
               <button id="timeBankBtn" class="hidden" title="每局可使用一次，行動倒數 +15 秒">+15 秒時間銀行</button>
               <button id="rebuyBtn">Rebuy 一組 +1,500</button>
-              <button id="rabbitBtn" class="hidden">🐇 看下一張（兔子洞）</button>
+              <button id="rabbitBtn" class="hidden">看下一張（兔子洞）</button>
               <button id="showCardsBtn" class="hidden">亮牌給大家看</button>
               <button id="sitDownBtn" class="primary hidden">入座加入牌局</button>
-              <button id="pauseBtn" class="hidden">⏸ 暫停自動發牌</button>
-              <button id="hostPauseBtn2" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
+              <button id="pauseBtn" class="hidden">暫停自動發牌</button>
+              <button id="hostPauseBtn2" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">中場休息</button>
               <button id="hostMainBtn" class="primary hidden">開始牌局</button>
             </div>
           </div>
           <div class="ab-actions" id="abActions">
           <div class="throw-bar hidden" id="throwBar">
-            <div class="throw-title">丟表情到玩家身上</div>
+            <div class="throw-title">丟表情</div>
             <div class="throw-emojis" id="throwEmojis" aria-label="選擇要丟的表情"></div>
             <div class="throw-targets hidden" id="throwTargets"></div>
-            <div class="throw-hint" id="throwHint">先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）；或長按座位用表情轉盤直接丟。</div>
+            <div class="throw-hint" id="throwHint">選表情，再點一位玩家。</div>
           </div>
           <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="ready-box hidden" id="readyBox"></div>
@@ -3546,16 +3794,15 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <aside>
         <div class="yt-slot" id="ytSlotAside"></div>
         <div class="panel hidden" id="missionPanel">
-          <h2>📜 本場任務卡（全桌共同）</h2>
+          <h2>本場任務</h2>
           <div class="mission-list" id="missionList"></div>
-          <p class="note" style="margin-top:8px">每場隨機 3 個任務，全桌一起拚；完成的那位玩家會拿到徽章，結算也會列出來。</p>
-        </div>
+                  </div>
 
         <div class="panel" id="invitePanel">
           <h2>邀請朋友</h2>
           <div class="invite-link" id="inviteLink">建立房間後會產生連結…</div>
           <div class="row">
-            <button id="copyBtn" class="primary">一鍵複製邀請連結</button>
+            <button id="copyBtn" class="primary">複製邀請連結</button>
           </div>
           <p class="note" id="inviteNote" style="margin-top:10px">朋友點連結、輸入名字即可加入。也可以把房間碼 <b id="roomCode2">—</b> 告訴朋友手動加入。建議 6–9 人開局；至少 2 人入座房主即可開始。房主重新整理後可在大廳恢復同一個房間碼，朋友不用換連結；客人斷線會自動重連回原座位。</p>
           <div id="hostTools" class="hidden" style="margin-top:10px">
@@ -3565,7 +3812,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
               <option value="normal" selected>普通</option>
               <option value="hard">困難</option>
             </select>
-            <button id="addBotBtn" style="width:100%;margin-top:8px">加入電腦玩家（人數未到齊時陪打／測試）</button>
+            <button id="addBotBtn" style="width:100%;margin-top:8px">加入電腦玩家</button>
             <button id="removeAllBotsBtn" class="danger" style="width:100%;margin-top:8px">移除全部電腦</button>
             <p class="note" id="botToolsNote" style="margin-top:8px">新房間預設沒有電腦玩家，單機的電腦不會沿用過來；電腦只會在你按「加入電腦玩家」時入座。踢出電腦：玩家列表每位電腦旁有「踢出電腦」，或按上方一鍵移除全部；牌局進行中踢出會標示「本局後移除」，本局結束後座位空出給朋友加入。</p>
             <button id="forceBtn" class="danger hidden" style="width:100%;margin-top:8px">讓離線玩家過牌／棄牌</button>
@@ -3573,21 +3820,21 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
         </div>
 
         <div class="panel">
-          <h2 id="standingsTitle">玩家與 Rebuy 紀錄</h2>
+          <h2 id="standingsTitle">玩家</h2>
           <div id="standings"></div>
-          <p class="note" id="standingsNote">淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。Rebuy 只能在籌碼輸光後補一組；再次輸光才能再補。</p>
-          <button id="settleBtn2" class="primary" style="width:100%;margin-top:10px;min-height:48px">🧾 結算／複製到 LINE</button>
+          <p class="note" id="standingsNote">淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。</p>
+          <button id="settleBtn2" class="primary" style="width:100%;margin-top:10px;min-height:48px">結算／複製到 LINE</button>
         </div>
 
         <div class="panel hidden" id="spectatorPanel">
-          <h2>👀 旁觀者（<span id="spectatorCount">0</span>）</h2>
+          <h2>旁觀者（<span id="spectatorCount">0</span>）</h2>
           <div class="spec-list" id="spectatorList"></div>
           <p class="note" id="spectatorNote" style="margin-top:4px">旁觀者看得到公開牌面與聊天，也能聊天和丟表情；有空位且本局結束後可入座。</p>
         </div>
 
         <div class="panel" id="recordsPanel">
           <button class="records-toggle" id="recordsToggle" aria-expanded="false" aria-controls="recordsBody">
-            <span style="font-family:'Songti TC','Noto Serif TC',serif;font-weight:900">📋 紀錄／統計</span>
+            <span>紀錄／統計</span>
             <span class="spacer"></span>
             <span class="chat-toggle-label" id="recordsToggleLabel">展開 ▾</span>
           </button>
@@ -3595,25 +3842,25 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
             <div id="lastHandBox" class="last-hand"></div>
             <div class="highlight-box" id="highlightBox"></div>
             <div class="hand-search">
-              <h2>🔍 牌局搜尋</h2>
+              <h2>牌局搜尋</h2>
               <input id="handSearchInput" maxlength="40" placeholder="搜玩家名、牌型（同花順）、底池金額或「最大底池」" autocomplete="off" aria-label="搜尋牌局">
               <div id="handSearchBox"></div>
             </div>
-            <h2 style="margin-top:14px">⭐ 收藏牌局（存在這台裝置）</h2>
+            <h2 style="margin-top:14px">收藏牌局</h2>
             <div id="favBox"></div>
             <h2 style="margin-top:14px">本房間統計</h2>
             <div id="statsBox"></div>
-            <h2 style="margin-top:14px">🎡 預測排行榜（本場）</h2>
+            <h2 style="margin-top:14px">預測排行榜</h2>
             <div id="predictionBox"></div>
-            <h2 style="margin-top:14px">📊 打法雷達圖（真人玩家）</h2>
+            <h2 style="margin-top:14px">打法</h2>
             <div id="radarBox"></div>
-            <h2 style="margin-top:14px">🏆 朋友排行榜（跨場，存在這台裝置）</h2>
+            <h2 style="margin-top:14px">朋友排行榜</h2>
             <div id="friendBoardBox"></div>
-            <h2 style="margin-top:14px">📈 籌碼走勢（真人玩家）</h2>
+            <h2 style="margin-top:14px">籌碼與 EV</h2>
             <div id="chipChartBox" class="chip-chart"></div>
-<h2 style="margin-top:14px">🔥 我的手牌熱力圖（只看自己的）</h2>
+<h2 style="margin-top:14px">我的手牌</h2>
 <div id="myHeatBox"></div>
-            <p class="note">VPIP：翻牌前自願投入籌碼的比例（不含被迫盲注與 ante）；PFR：翻牌前加注（或 straddle）的比例。</p>
+            <p class="note">VPIP 翻牌前自願投入比例；PFR 翻牌前加注比例。</p>
           </div>
         </div>
 
@@ -3628,7 +3875,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
 
   <div class="modal-backdrop hidden" id="settleModal" role="dialog" aria-modal="true" aria-labelledby="settleTitle">
     <div class="modal">
-      <h2 id="settleTitle">🧾 結算表</h2>
+      <h2 id="settleTitle">結算</h2>
       <div class="settle-meta" id="settleMeta"></div>
       <div class="settle-warn hidden" id="settleWarn"></div>
  <div class="settle-mvp hidden" id="settleMvp"></div>
@@ -3646,10 +3893,10 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <textarea id="settleText" readonly aria-label="結算文字，可全選手動複製"></textarea>
       <div class="settle-status" id="settleStatus" aria-live="polite"></div>
       <div class="settle-actions">
-        <button id="settleCopyBtn" class="primary">📋 複製結算文字</button>
-        <button id="settleCardBtn">🖼️ 產生結算圖卡</button>
+        <button id="settleCopyBtn" class="primary">複製結算文字</button>
+        <button id="settleCardBtn">結算圖卡</button>
         <button id="settleShareBtn" class="hidden">分享…</button>
-        <button id="settleRematchBtn" class="primary hidden">🔁 再來一場（同房間重開錦標賽）</button>
+        <button id="settleRematchBtn" class="primary hidden">再來一場</button>
  <button id="settleRefreshBtn">依目前籌碼重新計算</button>
         <button id="settleCloseBtn">關閉</button>
       </div>
@@ -3675,9 +3922,9 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <textarea id="championText" readonly aria-label="錦標賽名次文字，可全選手動複製"></textarea>
       <div class="settle-status" id="championStatus" aria-live="polite"></div>
       <div class="settle-actions">
-        <button id="championRematchBtn" class="primary hidden">🔁 再來一場（同房間重開）</button>
- <button id="championCopyBtn" class="primary">📋 複製名次結果</button>
-        <button id="championCardBtn">🖼️ 產生冠軍圖卡</button>
+        <button id="championRematchBtn" class="primary hidden">再來一場</button>
+ <button id="championCopyBtn" class="primary">複製名次</button>
+        <button id="championCardBtn">冠軍圖卡</button>
         <button id="championShareBtn" class="hidden">分享…</button>
         <button id="championCloseBtn">關閉，看牌桌</button>
       </div>
@@ -3698,7 +3945,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
 
   <div class="panel chat-panel collapsed" id="chatPanel">
     <button class="chat-head" id="chatHeadBtn" aria-expanded="false" aria-controls="chatBody">
-      <span class="chat-title">💬 聊天室</span>
+      <span class="chat-title">聊天</span>
       <span id="chatUnreadBadge" class="unread-badge hidden"></span>
       <span class="spacer"></span>
       <span class="chat-toggle-label" id="chatToggleLabel">展開 ▾</span>
@@ -3716,7 +3963,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
         <button data-chat-send="棄了">棄了</button>
  <button data-chat-send="想騙喔">想騙喔</button>
 </div>
-<div class="quick-tools"><button id="quickEditBtn" aria-expanded="false" aria-controls="quickEditPanel">✏️ 編輯快捷用語</button></div>
+<div class="quick-tools"><button id="quickEditBtn" aria-expanded="false" aria-controls="quickEditPanel">編輯快捷用語</button></div>
 <div class="quick-edit hidden" id="quickEditPanel">
 <div class="quick-edit-grid" id="quickEditGrid"></div>
 <div class="quick-edit-actions">
@@ -3724,7 +3971,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
 <button id="quickResetBtn">恢復預設六句</button>
 <button id="quickCancelBtn">取消</button>
 </div>
-<div class="quick-edit-hint" id="quickEditHint">編輯你自己的 6 句快捷用語，儲存後存在這台裝置，下次開啟自動帶入。留空的那句會用預設句。</div>
+<div class="quick-edit-hint" id="quickEditHint">留空用預設句。</div>
 </div>
       <div class="emoji-row" id="emojiRow" aria-label="表情">
         <button data-chat-send="😂" aria-label="送出 😂">😂</button>
@@ -3752,7 +3999,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   <div class="eq-overlay hidden" id="eqOverlay">
     <div class="eq-panel" role="dialog" aria-modal="true" aria-label="翻牌前勝率表">
       <div class="eq-head">
-        <span class="eq-title">📊 翻牌前勝率表</span>
+        <span class="eq-title">翻牌前勝率</span>
         <span class="spacer"></span>
         <button class="eq-close" id="eqCloseBtn">✕ 關閉</button>
       </div>
@@ -3773,12 +4020,12 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   </div>
   <div class="wish-panel hidden" id="wishPanel" role="dialog" aria-label="許願池留言">
     <div class="wish-head">
-      <span class="wish-title">💡 許願池</span>
+      <span class="wish-title">許願池</span>
       <span class="wish-count" id="wishCount">0 則</span>
       <span class="spacer"></span>
       <button class="wish-close" id="wishCloseBtn" aria-label="關閉許願池">✕ 關閉</button>
     </div>
-    <p class="wish-sub" id="wishSub">有想法就丟進來，房主看得到每一則留言。</p>
+    <p class="wish-sub" id="wishSub">房主看得到每一則留言。</p>
     <div class="wish-input-row">
       <input id="wishInput" maxlength="200" placeholder="寫下你的意見…（最多 200 字）" autocomplete="off" aria-label="許願池留言">
       <button id="wishSendBtn" class="primary">送出</button>
@@ -3791,51 +4038,50 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   </div>
   <div class="voice-panel hidden" id="voicePanel" role="dialog" aria-label="語音通話">
     <div class="voice-head">
-      <span class="voice-title">🎤 語音通話</span>
+      <span class="voice-title">語音</span>
       <span class="spacer"></span>
       <button class="wish-close" id="voiceCloseBtn" aria-label="關閉語音面板">✕ 關閉</button>
     </div>
     <p class="voice-status" id="voiceStatus">還沒加入語音，麥克風不會開啟。</p>
     <div class="voice-members" id="voiceMembers"></div>
     <div class="voice-actions">
-      <button id="voiceJoinBtn" class="primary">🎤 加入語音</button>
-      <button id="voiceMuteBtn2" class="hidden">🔇 靜音</button>
+      <button id="voiceJoinBtn" class="primary">加入語音</button>
+      <button id="voiceMuteBtn2" class="hidden">靜音</button>
       <button id="voiceLeaveBtn" class="danger hidden">離開語音</button>
     </div>
-    <p class="voice-note">只有加入語音的人聽得到彼此；不錄音、不儲存音訊。加入時背景音樂會自動變小聲。</p>
+    <p class="voice-note">不錄音。加入時音樂變小聲。</p>
   </div>
   <div id="voiceAudios" aria-hidden="true"></div>
   <div class="mixer-panel hidden" id="mixerPanel" role="dialog" aria-label="聲音混音器">
     <div class="mixer-head">
-      <span class="mixer-title">🎚️ 聲音混音器</span>
+      <span class="mixer-title">聲音</span>
       <span class="spacer"></span>
       <button class="wish-close" id="mixerCloseBtn" aria-label="關閉聲音混音器">✕ 關閉</button>
     </div>
     <div class="mixer-row">
-      <span class="mix-label">🎵 音樂<small>背景音樂／戰鬥音樂</small></span>
+      <span class="mix-label">音樂</span>
       <button class="mixer-toggle" id="mixMusicToggle" aria-pressed="true">開</button>
       <input type="range" id="mixMusicVol" min="0" max="100" step="1" value="55" aria-label="音樂音量">
     </div>
     <div class="mixer-row">
-      <span class="mix-label">🔔 音效<small>籌碼、牌聲、提示音</small></span>
+      <span class="mix-label">音效</span>
       <button class="mixer-toggle" id="mixSfxToggle" aria-pressed="true">開</button>
       <input type="range" id="mixSfxVol" min="0" max="100" step="1" value="80" aria-label="音效音量">
     </div>
     <div class="mixer-row">
-      <span class="mix-label">🗣️ 語音播報<small>Check／Bet／All in…</small></span>
+      <span class="mix-label">語音播報</span>
       <button class="mixer-toggle" id="mixVoiceToggle" aria-pressed="true">開</button>
        <input type="range" id="mixVoiceVol" min="0" max="100" step="1" value="90" aria-label="語音播報音量">
 </div>
 <div class="mixer-row">
-<span class="mix-label">💓 心跳特效<small>All-in 勝率接近時畫面邊緣律動</small></span>
+<span class="mix-label">心跳特效</span>
 <button class="mixer-toggle" id="mixHeartbeatToggle" aria-pressed="true">開</button>
 </div>
-    <p class="mixer-note">三路聲音各自獨立，心跳特效也可開關，設定會存在這台裝置，下次打開自動套用。</p>
-  </div>
+      </div>
   <div class="eq-overlay hidden" id="rankOverlay">
     <div class="eq-panel rank-panel" role="dialog" aria-modal="true" aria-label="牌型大小說明">
       <div class="eq-head">
-        <span class="eq-title">🃏 牌型大小（由大到小）</span>
+        <span class="eq-title">牌型大小</span>
         <span class="spacer"></span>
         <button class="eq-close" id="rankCloseBtn">✕ 關閉</button>
       </div>
@@ -3857,16 +4103,16 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <div id="pcBadges"></div>
       <div class="pc-note hidden" id="pcNote"></div>
       <div class="settle-actions">
-        <button id="pcNoteBtn" class="hidden">📝 編輯私人筆記</button>
-        <button id="pcMuteBtn" class="hidden">🔇 靜音這位玩家</button>
+        <button id="pcNoteBtn" class="hidden">私人筆記</button>
+        <button id="pcMuteBtn" class="hidden">靜音這位玩家</button>
         <button id="pcCloseBtn" class="primary">關閉</button>
       </div>
     </div>
   </div>
   <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
     <div class="modal">
-      <h2 id="noteTitle">📝 對手筆記</h2>
-      <div class="settle-meta" id="noteSub">只存在你的瀏覽器，別人看不到；以裝置 ID 對應，下次同一裝置的玩家（就算改名）會自動顯示。</div>
+      <h2 id="noteTitle">對手筆記</h2>
+      <div class="settle-meta" id="noteSub">只有你看得到。</div>
       <div class="note-tag-row" id="noteTagRow" role="group" aria-label="快捷標籤"></div>
       <label for="noteText">筆記內容</label>
       <textarea id="noteText" maxlength="300" placeholder="例如：河牌很愛詐唬、只用強牌加注、輸錢會上頭…" aria-label="筆記內容"></textarea>
@@ -3882,7 +4128,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.49</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.50</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4293,7 +4539,7 @@ function saveMixerPrefs(){
 /* Personal preferences (v37): avatar + table theme, this device only.
    Festive Christmas / New Year themes added in v45. */
 var THEME_CHOICES=["green","blue","red","christmas","newyear","vegas","ocean","blackgold"];
-var THEME_LABELS={green:"🎨 綠絨布",blue:"🎨 藍絨布",red:"🎨 紅絨布",
+var THEME_LABELS={green:"綠絨布",blue:"藍絨布",red:"紅絨布",
   christmas:"🎄 聖誕桌",newyear:"🧧 新年桌",vegas:"🎰 拉斯維加斯霓虹",
   ocean:"🌊 海洋桌",blackgold:"🖤 黑金賭場"};
 var myAvatar=null,myTheme="green";
@@ -4822,12 +5068,9 @@ return{frames:freshFrames,achievements:freshAch};
 function renderTrophyLobby(){
 var el=$("trophyLobby");if(!el)return;
 var n=myTrophies.count;
-el.innerHTML="🏆 我的獎盃 ×"+n+(n
-?"<span class=\"trophy-dates\">錦標賽冠軍獎盃累計 "+n+" 座"+
-(myTrophies.dates.length
-?"（最近："+esc(myTrophies.dates.slice(-3).join("、"))+"）":"")+
-"，座位名字旁也會顯示。</span>"
-:"<span class=\"trophy-dates\">拿下錦標賽冠軍（單機也算）就獲得一座獎盃，累計在這台裝置。</span>");
+el.innerHTML="獎盃 ×"+n+(n&&myTrophies.dates.length
+?"<span class=\"trophy-dates\">最近："+esc(myTrophies.dates.slice(-3).join("、"))+"</span>"
+:"");
 }
 function renderFrameRow(){
 var row=$("frameRow");if(!row)return;
@@ -5754,7 +5997,7 @@ function renderFortune(pop){
       '<div class="fortune-note">今日手氣籤（'+esc(f.date)+
       "）· 純趣味，不影響牌局</div>";
   }else{
-    btn.disabled=false;btn.textContent="抽今日手氣籤";
+    btn.disabled=false;btn.textContent="抽籤";
     box.classList.add("hidden");box.innerHTML="";
   }
 }
@@ -6566,11 +6809,9 @@ function renderRpsBox(){
     box.classList.remove("hidden");return;
   }
   box.dataset.sig=sig;
-  var html='<div class="fun-title">✂️ 局間猜拳'+
-    '<span class="fun-sub">贏 +3 分、平手各 +1 分（本場 '+
-    (st.rpsPoints||0)+' 分・勝 '+(st.rpsWins||0)+' 敗 '+
-    (st.rpsLosses||0)+' 平 '+(st.rpsDraws||0)+
-    '，朋友排行榜累計）</span></div>';
+  var html='<div class="fun-title">猜拳'+
+    '<span class="fun-sub">贏 +3 · 平 +1（本場 '+
+    (st.rpsPoints||0)+' 分）</span></div>';
   if(r&&r.stage==="invite"){
     var secs=Math.max(0,Math.ceil((rpsRemainingMs()||0)/1000));
     html+='<div class="fun-status">✂️ <b>'+esc(r.fromName)+
@@ -6619,8 +6860,7 @@ function renderRpsBox(){
       if(targets.length)
         html+='<div class="fun-btns">'+targets.map(function(t){
           return '<button data-rps-act="challenge" data-rps-target="'+
-            esc(t.id)+'">✂️ 向 '+esc(t.name)+
-            (t.isBot?"（電腦）":"")+' 猜拳</button>';
+            esc(t.id)+'">'+esc(t.name.replace(/^電腦・/,""))+'</button>';
         }).join("")+'</div>';
       else
         html+='<div class="fun-sub">等朋友加入後就能猜拳'+
@@ -6651,12 +6891,11 @@ function renderCheerBox(){
     box.classList.remove("hidden");return;
   }
   box.dataset.sig=sig;
-  box.innerHTML='<div class="fun-title">📣 加油 meter'+
-    '<span class="fun-sub">連點為還在局中的玩家加油，熱度條全桌同步、局末重置（有冷卻防洗版）</span></div>'+
+  box.innerHTML='<div class="fun-title">加油</div>'+
     '<div class="fun-btns">'+targets.map(function(p){
       var heat=(view.cheer&&view.cheer[p.id])||0;
-      return '<button data-cheer-target="'+esc(p.id)+'">📣 為 '+
-        esc(p.name)+' 加油 <span class="cheer-btn-heat">'+
+      return '<button data-cheer-target="'+esc(p.id)+'">'+
+        esc(p.name.replace(/^電腦・/,""))+' <span class="cheer-btn-heat">'+
         (heat>0?("熱度 "+heat):"")+'</span></button>';
     }).join("")+'</div>';
   box.classList.remove("hidden");
@@ -6678,10 +6917,9 @@ function renderGiftBox(){
     box.classList.remove("hidden");return;
   }
   box.dataset.sig=sig;
-  box.innerHTML='<div class="fun-title">🎁 送花送酒'+
-    '<span class="fun-sub">局間送虛擬花束／香檳給朋友，座位前跳特效（純趣味不扣籌碼，5 秒冷卻）</span></div>'+
+  box.innerHTML='<div class="fun-title">送花送酒</div>'+
     '<div class="fun-btns gift-btns">'+targets.map(function(p){
-      return '<span class="gift-target"><b>'+esc(p.name)+'</b>'+
+      return '<span class="gift-target"><b>'+esc(p.name.replace(/^電腦・/,""))+'</b>'+
         '<button data-gift-kind="flower" data-gift-target="'+
         esc(p.id)+'" aria-label="送花給 '+esc(p.name)+'">💐</button>'+
         '<button data-gift-kind="champagne" data-gift-target="'+
@@ -6813,10 +7051,10 @@ function sessionElapsedNow(){
   return (view&&view.sessionElapsedMs)||0;
 }
 function sessionPillText(){
-  if(!view)return"⏱ 0:00 · 已打 0 局";
+  if(!view)return"0:00 · 0 局";
   var done=(view.phase==="lobby"||view.phase==="ended")
     ?(view.handId||0):Math.max(0,(view.handId||1)-1);
-  return "⏱ "+formatSessionMs(sessionElapsedNow())+" · 已打 "+done+" 局";
+  return formatSessionMs(sessionElapsedNow())+" · "+done+" 局";
 }
 function updateSessionPill(){
   var el=$("sessionPill");if(!el)return;
@@ -13773,10 +14011,10 @@ function drawDescription(hole,board){
   return draws.join("＋");
 }
 function handLabelFor(hole,board){
-  if(board.length<3)return "手牌："+holeDescription(hole);
+  if(board.length<3)return holeDescription(hole);
   var name=evalBest(hole.concat(board)).name;
   var draw=drawDescription(hole,board);
-  return "目前牌型："+name+(draw?"＋"+draw:"");
+  return name+(draw?"＋"+draw:"");
 }
 
 /* ================= All-in equity (v30 fast) =================
@@ -14406,7 +14644,7 @@ function maybeExecutePreAction(){
 function updateAlertBtn(){
   var btn=$("alertToggleBtn");
   if(!btn)return;
-  btn.textContent="🎚️ 聲音";
+  btn.textContent="聲音";
   btn.title="聲音混音器：音樂"+(musicOn?"開":"關")+"、音效"+(sfxOn?"開":"關")+
     "、語音播報"+(announceOn?"開":"關")+"，點一下調整";
   btn.setAttribute("aria-expanded",String(mixerOpen));
@@ -15512,34 +15750,34 @@ function updateMusicUi(){
   var yt=ytIsPlaying(),synth=isSynthPlaying(),playing=yt||synth;
   var label,status;
   if(!musicOn){
-    label="🔇 音樂關（已靜音）";
-    status="🔇 背景音樂已靜音（點右邊按鈕開啟）";
+    label="音樂關";
+    status="背景音樂：已靜音";
   }else if(musicMode==="party"){
-    label="🐱 貓咪影片播放中";
-    status="🐱 歪爆你啦！Three Cats Dancing 影片播放中，背景音樂先暫停，看完自動恢復";
+    label="貓咪影片中";
+    status="貓咪影片播放中，音樂暫停";
   }else if(ytFailed){
-    label=playing?(musicMode==="tension"?"🔥 戰鬥音樂播放中":"🎷 lounge 音樂播放中")
-      :"👆 點一下開啟音樂";
-    status=playing?"🎷 YouTube 載入失敗，已改播 lounge 背景音樂"
-      :"🎷 YouTube 載入失敗，將改播 lounge 背景音樂，點一下畫面開始";
+    label=playing?(musicMode==="tension"?"戰鬥音樂":"lounge 音樂")
+      :"開啟音樂";
+    status=playing?"YouTube 載入失敗，改播 lounge 音樂"
+      :"YouTube 載入失敗，點一下畫面開始";
   }else if(musicMode==="tension"&&synth){
-    label="🔥 戰鬥音樂播放中";
-    status="🔥 有人 All-in！超級緊張戰鬥音樂播放，Superman 已暫停，結算後自動恢復";
+    label="戰鬥音樂";
+    status="All-in 戰鬥音樂，結算後恢復 Superman";
   }else if(musicMode==="tension"){
-    label="🔥 戰鬥音樂（點一下開啟）";
-    status="🔥 有人 All-in！Superman 已暫停，點一下畫面開啟戰鬥音樂";
+    label="開啟戰鬥音樂";
+    status="All-in 中，點一下畫面開啟戰鬥音樂";
   }else if(yt){
-    label="🎵 音樂播放中";
-    status="🎵 背景音樂播放中：倪子岡 - Superman（YouTube 循環播放，All-in 跑馬時自動暫停）";
+    label="音樂播放中";
+    status="背景音樂：倪子岡 - Superman";
   }else if(!ytReady){
-    label="⏳ 音樂載入中…";
-    status="🎵 背景音樂載入中：倪子岡 - Superman（播放器已隱藏，只留音樂）";
+    label="音樂載入中…";
+    status="背景音樂載入中：倪子岡 - Superman";
   }else if(ytNeedsTap){
-    label="👆 點一下開啟音樂";
-    status="🎵 倪子岡 - Superman 已就緒，點一下畫面就開始播放";
+    label="開啟音樂";
+    status="背景音樂：倪子岡 - Superman";
   }else{
-    label="👆 點一下開啟音樂";
-    status="🎵 背景音樂：倪子岡 - Superman，點一下畫面就開始播放";
+    label="開啟音樂";
+    status="背景音樂：倪子岡 - Superman";
   }
   document.querySelectorAll(".music-toggle-btn").forEach(function(btn){
     btn.textContent=label;
@@ -16759,7 +16997,7 @@ function endedTurnMsg(){
   var parts=[];
   var tt2=viewTournament();
   if(tt2&&tt2.finished&&tt2.champion)
-    return "🏆 錦標賽結束，冠軍是 "+tt2.champion.name+"；可按「🏆 名次」複製完整名次";
+    return "錦標賽結束，冠軍 "+tt2.champion.name;
   if(me&&me.eliminated)parts.push("你已淘汰第 "+(me.place||"?")+" 名，轉為旁觀看完比賽（不可 Rebuy）");
   else if(me&&me.sittingOut&&tt2)parts.push("你站起中，下一局仍會發牌扣盲注，輪到自動棄牌");
   else if(me&&me.sittingOut)parts.push("你站起中，下一局不會發你的牌");
@@ -16769,15 +17007,13 @@ function endedTurnMsg(){
   if(view.paused)parts.push("中場休息中，可點空位換座");
   else if(ad.paused)parts.push(role==="host"?"自動發牌已暫停":"等待房主繼續自動發牌");
   else if(catDancePhase()==="dance")parts.push("🐱 貓咪跳舞中，看完才進下一局，可聊天、丟表情");
-  else if(winHoldRemainingMs()>0)parts.push("🏆 WIN 演出停留中，可亮牌、聊天、丟表情或看兔子洞");
+  else if(winHoldRemainingMs()>0)parts.push("WIN 停留中");
   else if(autoDealRemainingMs()!=null){
     var secs=Math.max(0,Math.ceil(autoDealRemainingMs()/1000));
     parts.push("下一局 "+secs+" 秒後自動開始"+(role==="host"?"，可按「立即開始下一局」":""));
   }
   else if(ad.reason)parts.push("等待可發牌人數足夠");
   else parts.push(role==="host"?"可開始下一局":"等待房主開始下一局");
-  if(me&&me.hasHole&&!(view.revealed&&view.revealed[myPlayerId]))
-    parts.push("也可亮牌給大家看");
   return"本局結束，"+parts.join("；");
 }
 /* Pot count-up (v38): the amount ticks toward its new value instead
@@ -16830,27 +17066,29 @@ function playAchSound(){
     });
   }catch(e){}
 }
-function showAchToast(label){
-  var box=$("achToasts");if(!box)return;
+var toastQueue=[],toastShowing=false;
+function queueToast(text){
+  toastQueue.push(text);
+  if(!toastShowing)nextToast();
+}
+function nextToast(){
+  var box=$("achToasts");
+  if(!box||!toastQueue.length){toastShowing=false;return}
+  toastShowing=true;
   var el=document.createElement("div");
   el.className="ach-toast";
-  el.textContent="🏅 解鎖成就："+label;
+  el.textContent=toastQueue.shift();
   box.appendChild(el);
   playAchSound();
-  setTimeout(function(){el.classList.add("leaving")},3200);
-  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},3700);
+  setTimeout(function(){el.classList.add("leaving")},2600);
+  setTimeout(function(){
+    if(el.parentNode)el.parentNode.removeChild(el);
+    nextToast();
+  },2900);
 }
+function showAchToast(label){queueToast("解鎖成就："+label)}
 var missionKnown=null,missionKnownKey="";
-function showMissionToast(label){
-  var box=$("achToasts");if(!box)return;
-  var el=document.createElement("div");
-  el.className="ach-toast";
-  el.textContent=label;
-  box.appendChild(el);
-  playAchSound();
-  setTimeout(function(){el.classList.add("leaving")},3200);
-  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},3700);
-}
+function showMissionToast(label){queueToast(label)}
 function maybeMissionToast(){
   if(!view||roomEnded)return;
   var missions=view.missions||[];
@@ -16865,7 +17103,7 @@ function maybeMissionToast(){
     if(m.done&&!missionKnown[m.key]){
       missionKnown[m.key]=1;
       var d=missionDef(m.key);
-      showMissionToast("📜 任務完成："+(d?d.icon+" "+d.label:m.key)+
+      showMissionToast("任務完成："+(d?d.label:m.key)+
         (m.doneBy?"（"+m.doneBy+"）":""));
     }
   });
@@ -16883,7 +17121,7 @@ if(!stats)return;
    and toasts anything newly unlocked at the harder thresholds */
 refreshMyTitles(stats,(view.settings||DEFAULT_SETTINGS).startChips)
 .forEach(function(d){
-showMissionToast("👑 解鎖稱號："+d.label+"（回大廳可戴上）");
+showMissionToast("解鎖稱號："+d.label);
 });
 renderTitleRow();
 }
@@ -16905,7 +17143,7 @@ return{id:m.id,name:m.name,color:CHART_COLORS[i%CHART_COLORS.length],
 pts:pts,evPts:evPts};
   }).filter(function(sr){return sr.pts.length>0});
   if(!history||history.length<2||!series.length)return "";
-  var W=340,H=190,padL=46,padR=12,padT=12,padB=24;
+  var W=340,H=190,padL=46,padR=64,padT=12,padB=24;
   var xMin=Infinity,xMax=-Infinity,yMin=startChips,yMax=startChips;
    series.forEach(function(sr){
 sr.pts.concat(sr.evPts||[]).forEach(function(pt){
@@ -16919,10 +17157,10 @@ if(pt.y<yMin)yMin=pt.y;if(pt.y>yMax)yMax=pt.y;
   function X(x){return padL+(x-xMin)/(xMax-xMin)*(W-padL-padR)}
   function Y(y){return padT+(1-(y-yMin)/(yMax-yMin))*(H-padT-padB)}
   var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" '+
-    'aria-label="籌碼走勢圖" xmlns="http://www.w3.org/2000/svg">';
+    'aria-label="籌碼與 EV" xmlns="http://www.w3.org/2000/svg">';
   [yMin,(yMin+yMax)/2,yMax].forEach(function(y){
     out+='<line x1="'+padL+'" y1="'+Y(y).toFixed(1)+'" x2="'+(W-padR)+
-      '" y2="'+Y(y).toFixed(1)+'" stroke="rgba(255,255,255,.12)"/>'+
+      '" y2="'+Y(y).toFixed(1)+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>'+
       '<text x="'+(padL-5)+'" y="'+(Y(y)+3.5).toFixed(1)+
       '" fill="#a9b8ad" font-size="9.5" text-anchor="end">'+
       fmt(Math.round(y))+'</text>';
@@ -16930,7 +17168,7 @@ if(pt.y<yMin)yMin=pt.y;if(pt.y>yMax)yMax=pt.y;
   if(startChips>=yMin&&startChips<=yMax){
     out+='<line x1="'+padL+'" y1="'+Y(startChips).toFixed(1)+'" x2="'+
       (W-padR)+'" y2="'+Y(startChips).toFixed(1)+
-      '" stroke="rgba(227,185,89,.55)" stroke-dasharray="4 3"/>';
+      '" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 3"/>';
   }
   out+='<text x="'+padL+'" y="'+(H-7)+'" fill="#a9b8ad" font-size="9.5">第 '+
     xMin+' 局</text>'+
@@ -16951,16 +17189,13 @@ out+='<polyline points="'+points+'" fill="none" stroke="'+sr.color+
 '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     var last=sr.pts[sr.pts.length-1];
     out+='<circle cx="'+X(last.x).toFixed(1)+'" cy="'+Y(last.y).toFixed(1)+
-      '" r="3.5" fill="'+sr.color+'" stroke="#0d1512" stroke-width="1.2"/>';
+      '" r="3" fill="'+sr.color+'"/>'+
+      '<text x="'+(X(last.x)+7).toFixed(1)+'" y="'+(Y(last.y)+3.5).toFixed(1)+
+      '" fill="'+sr.color+'" font-size="10">'+esc(sr.name)+'</text>';
   });
   out+="</svg>";
-  out+='<div class="chart-legend"><span class="lg">實線＝實際籌碼</span>'+
-'<span class="lg">虛線＝EV 期望籌碼（All-in 勝率期望調整；虛線高於實線代表被歪爆）</span></div>';
-out+='<div class="chart-legend">'+series.map(function(sr){
-    var last=sr.pts[sr.pts.length-1];
-    return '<span class="lg"><span class="sw" style="background:'+sr.color+
-      '"></span>'+esc(sr.name)+" "+fmt(last.y)+"</span>";
-  }).join("")+"</div>";
+  out+='<div class="chart-legend"><span class="lg">實線 籌碼</span>'+
+'<span class="lg">虛線 EV</span></div>';
   return out;
 }
 function chipChartHtml(){
@@ -16975,8 +17210,7 @@ function chipChartHtml(){
   (view.spectators||[]).forEach(function(sp){addMeta(sp.id,sp.name,false)});
   var svg=chipChartSvg(view.chipHistory||[],meta,
     (view.settings||DEFAULT_SETTINGS).startChips);
-  return svg||'<div class="chart-empty">打完一局後，這裡會畫出每位真人玩家'+
-    '籌碼隨局數的變化（金色虛線是起始籌碼）。</div>';
+  return svg||'<div class="chart-empty">打完一局後顯示。</div>';
 }
 function render(){
   if(eqOpen){
@@ -17007,19 +17241,18 @@ $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("")
   var specCount=(view.spectators||[]).length;
   var tourney=viewTournament();
   if(tourney&&tourney.started){
-    $("playerCount").textContent="🏆 剩餘 "+(tourney.aliveCount||0)+" / "+
+    $("playerCount").textContent="剩餘 "+(tourney.aliveCount||0)+" / "+
       (tourney.totalEntrants||0)+" 人"+(specCount?"　·　旁觀 "+specCount:"");
   }else{
     $("playerCount").textContent=view.players.length+" / "+vst.maxPlayers+" 人"+
-      (specCount?"　·　旁觀 "+specCount:"")+
-      (view.players.length<6&&vst.maxPlayers>=6?"（建議 6–9 人）":"");
+      (specCount?"　·　旁觀 "+specCount:"");
   }
   $("blindsPill").textContent=tournamentPillText();
   updateSessionPill();
   $("pauseBanner").classList.toggle("hidden",!view.paused);
   var hpBtn=$("hostPauseBtn");
   hpBtn.classList.toggle("hidden",role!=="host"||roomEnded);
-  hpBtn.textContent=view.paused?"▶ 結束休息":"☕ 中場休息";
+  hpBtn.textContent=view.paused?"結束休息":"中場休息";
   hpBtn.classList.toggle("paused-on",!!view.paused);
   hpBtn.title=view.paused
     ?"結束休息：恢復牌局，倒數與計時從凍結處繼續，座位再次鎖定"
@@ -17032,18 +17265,18 @@ $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("")
   $("announceBtn").classList.toggle("hidden",role!=="host"||roomEnded);
   if(role!=="host")setAnnouncePanelOpen(false);
   updateTournamentBar();
-  $("settleBtn").textContent=tourney?"🏆 名次":"🧾 結算";
-  $("settleBtn2").textContent=tourney?"🏆 名次／複製到 LINE":"🧾 結算／複製到 LINE";
-  $("standingsTitle").textContent=tourney?"🏆 錦標賽名次":"玩家與 Rebuy 紀錄";
+  $("settleBtn").textContent=tourney?"名次":"結算";
+  $("settleBtn2").textContent=tourney?"名次／複製到 LINE":"結算／複製到 LINE";
+  $("standingsTitle").textContent=tourney?"錦標賽名次":"玩家";
   $("standingsNote").textContent=tourney
-    ?"錦標賽不可 Rebuy，輸光即淘汰；同局多人淘汰依該局開始時籌碼多寡排名。淘汰者轉旁觀，仍可聊天、丟表情。"
-    :"淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。Rebuy 只能在籌碼輸光後補一組；再次輸光才能再補。";
+    ?"不可 Rebuy，輸光淘汰。"
+    :"淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。";
   $("inviteNote").textContent=tourney
-    ?"朋友點邀請連結會看到這是錦標賽。開賽前可入座；開賽後新加入者只能旁觀，不能中途入座。房主重新整理後可在大廳恢復同一個房間碼，級別、計時與名次都會保留。"
-    :"朋友點連結、輸入名字即可加入。也可以把房間碼 "+(soloMode?"":(roomCode||"")+" ")+"告訴朋友手動加入。建議 6–9 人開局；至少 2 人入座房主即可開始。房主重新整理後可在大廳恢復同一個房間碼，朋友不用換連結；客人斷線會自動重連回原座位。";
+    ?"開賽後新加入者只能旁觀。"
+    :"朋友點連結即可加入，或輸入房間碼 "+(soloMode?"":(roomCode||""))+"。";
   $("spectatorNote").textContent=tourney
-    ?"旁觀者與淘汰者看得到公開牌面與聊天，也能聊天和丟表情；錦標賽開賽後不能中途入座。"
-    :"旁觀者看得到公開牌面與聊天，也能聊天和丟表情；有空位且本局結束後可入座。";
+    ?"開賽後不能中途入座。"
+    :"有空位且本局結束後可入座。";
   var heldPot=(view.phase==="ended"&&winHoldRemainingMs()>0&&view.finalPot>0)
     ?view.finalPot:view.pot;
   var bigPot=heldPot>=(vst.startChips||1500)*2;
@@ -17237,9 +17470,9 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
       (tourney&&tourney.started?"　·　🏆 Level "+tourney.level+" 盲注 "+
         fmt((view.blinds||vst).sb)+" / "+fmt((view.blinds||vst).bb)+
         "　·　剩餘 "+(tourney.aliveCount||0)+" 人":"");
-    if(ritNegotiating)phaseLine+="\n全員 All-in，已攤牌，兩位玩家協商發一次／發兩次…";
-    else if(view.runningOut&&ritTwice)phaseLine+="\n全員 All-in，已攤牌，發兩次，依序開兩組公共牌…";
-    else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…"+(squeezing?"（河牌咪牌中…）":"");
+    if(ritNegotiating)phaseLine+="　·　協商發一次／兩次";
+    else if(view.runningOut&&ritTwice)phaseLine+="　·　發兩次";
+    else if(view.runningOut)phaseLine+=squeezing?"　·　河牌咪牌中":"";
     else if(flopHold)phaseLine+="\n翻牌！看清牌面，馬上開始行動…";
     else if(riverHold)phaseLine+=view.riverSlowMo
 ?"\n🎥 河牌慢動作，大底池咪牌中…":"\n河牌咪牌中…";
@@ -17345,13 +17578,7 @@ var mySeat=me?me.seat:0;
 !!(equityData&&equityData.approx),ritTwice?bi+1:0,o,runoutCompact);
       }).join("");
     }
-    var voteLine="";
-    if(view.vote&&view.vote.contenders.indexOf(p.id)>=0){
-      var voteCount=Object.keys(view.vote.votes||{}).filter(function(k){
-        return view.vote.votes[k]===p.id}).length;
-      if(view.runningOut||voteCount>0)
-        voteLine='<div class="vote-line">🎯 預測票數 '+voteCount+'</div>';
-    }
+    var voteLine=""; /* vote counts live in the vote panel only */
     var timerHtml="";
     if(view.toActId===p.id&&turnClock&&turnClock.playerId===p.id){
       var remain0=turnRemainingMs()||0;
@@ -17398,7 +17625,7 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
         ?'<div>'+(titleLabel(p.title)
           ?'<span class="seat-title">'+esc(titleLabel(p.title))+"</span>":"")+
           trophyBadgeHtml(p.trophies)+"</div>":"")+
-      '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
+      '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+(p.chips===0?" zero":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
       handName+equityHtml+voteLine+timerHtml+'<div class="badges-row">'+badges+'</div>'+
 ((view.cheer&&view.cheer[p.id]>0)
 ?'<div class="cheer-bar'+(view.cheer[p.id]>=70?" hot":"")+'">'+
@@ -17496,8 +17723,8 @@ renderOutsPop(runoutPopData);
   var myHandLabel="";
   if(myHole&&me&&me.inHand){
     myHandLabel=ritTwice&&shownBoard2.length>=3
-      ?"第一次："+handLabelFor(myHole,shownBoard).replace(/^目前牌型：/,"")+
-       "／第二次："+handLabelFor(myHole,shownBoard2).replace(/^目前牌型：/,"")
+      ?"第一次："+handLabelFor(myHole,shownBoard)+
+       "／第二次："+handLabelFor(myHole,shownBoard2)
       :handLabelFor(myHole,shownBoard);
   }
   var handLabelEl=$("myHandLabel");
@@ -17509,15 +17736,16 @@ renderOutsPop(runoutPopData);
   var effInfo=(me&&me.inHand&&!me.folded&&
       ["preflop","flop","turn","river"].indexOf(view.phase)>=0)
     ?effectiveStackInfo(me,view.players,(view.blinds||vst).bb):null;
-  var myExtra=(myPosLabel
-      ?"　·　你的位置："+myPosLabel+"（"+(POSITION_ZH[myPosLabel]||"")+"）":"")+
-    (effInfo&&effInfo.chips>0?"　·　有效籌碼 "+fmt(effInfo.chips)+"（"+
-      (Math.round(effInfo.bbCount*10)/10)+"BB）":"");
+  var myExtraParts=[];
+  if(myPosLabel)myExtraParts.push(myPosLabel+"（"+(POSITION_ZH[myPosLabel]||"")+"）");
+  if(effInfo&&effInfo.chips>0)myExtraParts.push("有效 "+fmt(effInfo.chips)+
+    "（"+(Math.round(effInfo.bbCount*10)/10)+"BB）");
+  var myExtra=myExtraParts.length?"\n"+myExtraParts.join("　·　"):"";
   $("myInfo").textContent=me?
     (tourney
       ?(me.name+"（你）　·　籌碼 "+fmt(me.chips)+
         (me.eliminated?"　·　已淘汰第 "+(me.place||"?")+" 名"
-          :"　·　🏆 Level "+(tourney.level||1)+"　·　剩餘 "+(tourney.aliveCount||0)+" 人")+myExtra)
+          :"　·　Level "+(tourney.level||1)+"　·　剩餘 "+(tourney.aliveCount||0)+" 人")+myExtra)
       :(me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次"+myExtra))
     :(amSpectator
       ?(tourney?"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情；錦標賽開賽後不能中途入座"
@@ -17529,8 +17757,8 @@ renderOutsPop(runoutPopData);
   var turnMsg="";
   if(roomEnded)turnMsg="房間已結束";
   else if(view.paused)turnMsg=role==="host"
-    ?"☕ 中場休息中：大家可點空位換座，按上方「▶ 結束休息」恢復牌局（聊天照常）"
-    :"☕ 中場休息中：倒數凍結、聊天照常，現在可點桌上空位換座";
+    ?"中場休息：可點空位換座，按「結束休息」恢復"
+    :"中場休息：可點空位換座";
   else if(amSpectator&&!me){
     var mySpec=(view.spectators||[]).find(function(x){return x.id===myPlayerId});
     if(tourney&&tourney.finished&&tourney.champion)
@@ -17582,7 +17810,7 @@ renderOutsPop(runoutPopData);
   var odds=(myTurn&&me&&!me.eliminated)
     ?callOddsInfo(view.pot,view.currentBet-me.bet,me.chips):null;
   if(odds){
-    oddsEl.innerHTML="🎲 跟注 <b>"+fmt(odds.pay)+"</b>"+
+    oddsEl.innerHTML="跟注 <b>"+fmt(odds.pay)+"</b>"+
       (odds.allIn?"（All-in）":"")+" · 底池 <b>"+fmt(odds.pot)+
       "</b> · 賠率 <b>"+(Math.round(odds.ratio*10)/10)+":1</b> · 需 <b>"+
       (Math.round(odds.requiredPct*10)/10)+"% 勝率</b>";
@@ -17672,15 +17900,15 @@ hb.disabled=view.players.length<1;
     if(view.phase==="ended"&&!roomEnded&&!(tourney&&tourney.finished)){
       pauseBtn.classList.remove("hidden");
       pauseBtn.textContent=(view.autoDeal&&view.autoDeal.paused)
-        ?"▶ 繼續自動發牌":"⏸ 暫停自動發牌";
+        ?"繼續自動發牌":"暫停自動發牌";
     }else pauseBtn.classList.add("hidden");
     var addBotBtn=$("addBotBtn");
     if(tourney&&tourney.started){
       addBotBtn.disabled=true;
-      addBotBtn.textContent="🏆 錦標賽已開始，不能中途加入電腦";
+      addBotBtn.textContent="錦標賽已開始，不能加入電腦";
     }else{
       addBotBtn.disabled=view.players.length>=vst.maxPlayers;
-      addBotBtn.textContent="加入電腦玩家（人數未到齊時陪打／測試）";
+      addBotBtn.textContent="加入電腦玩家";
     }
     var botCount=view.players.filter(function(p){return p.isBot}).length;
     var removeAllBtn=$("removeAllBotsBtn");
@@ -17731,8 +17959,8 @@ hb.disabled=view.players.length<1;
     $("rebuyBtn").disabled=!canRebuy;
     $("rebuyBtn").textContent=canRebuy
       ?"Rebuy 一組 +"+fmt(vst.startChips)
-      :(rebuyReason==="籌碼未輸光，不能 Rebuy"?"Rebuy（輸光後）"
-        :rebuyReason==="本局進行中，不能 Rebuy"?"Rebuy（本局結束後）":rebuyReason);
+      :(rebuyReason==="籌碼未輸光，不能 Rebuy"?"Rebuy"
+        :rebuyReason==="本局進行中，不能 Rebuy"?"Rebuy（本局後）":rebuyReason);
     $("rebuyBtn").title=canRebuy
       ?"你已輸光，可補一組 "+fmt(vst.startChips)+"；再次輸光前不能再 Rebuy"
       :(rebuyReason==="籌碼未輸光，不能 Rebuy"
@@ -17745,7 +17973,7 @@ hb.disabled=view.players.length<1;
   if(view.phase==="ended"&&view.rabbitAvailable&&rabbitShown<5&&!roomEnded){
     rabbitBtn.classList.remove("hidden");
     rabbitBtn.disabled=false;
-    rabbitBtn.textContent="🐇 看下一張（兔子洞）"+
+    rabbitBtn.textContent="看下一張（兔子洞）"+
       (rabbitShown===0?"翻牌":rabbitShown===3?"轉牌":"河牌");
     rabbitBtn.title="翻開本來下一街會開的牌給全桌看，不影響結算";
   }else rabbitBtn.classList.add("hidden");
@@ -17798,9 +18026,9 @@ hb.disabled=view.players.length<1;
     var myChoice=view.rit.choices[myPlayerId];
     var secs=Math.max(0,Math.ceil((ritRemainingMs()||0)/1000));
     ritBox.innerHTML=
-      '<div class="rit-title">兩位玩家 All-in：發一次還是發兩次？（剩 <span id="ritCountdown">'+secs+'</span> 秒）</div>'+
+      '<div class="rit-title">發一次還是發兩次？（<span id="ritCountdown">'+secs+'</span> 秒）</div>'+
       '<div class="rit-status">'+ritNames.join("　·　")+
-      '<br>雙方都選「發 2 次」才發兩次（底池平分兩半，每一遍各結算一半）；任一方選「發 1 次」或逾時就發一次。可以用聊天喊話協商。</div>'+
+      '<br>雙方選「發 2 次」才發兩次，逾時發一次。</div>'+
       (iAmContender
         ?'<div class="rit-btns"><button data-rit="1"'+(myChoice===1?' class="selected"':"")+'>發 1 次</button>'+
          '<button data-rit="2"'+(myChoice===2?' class="selected"':"")+'>發 2 次</button></div>'
@@ -17827,18 +18055,18 @@ hb.disabled=view.players.length<1;
       (amSpectator&&!me||!!(me&&(me.eliminated||!me.inHand||me.folded)));
     var voteTitle,voteSub;
     if(vote.resolved){
-      voteTitle="🎯 預測結果";
+      voteTitle="預測結果";
       var iWon=myVote&&view.winners.some(function(w){
         return w.id===myVote&&w.amount>0});
-      voteSub=myVote?(iWon?"你猜中了！🎉":"這次沒猜中，下次再來")
-        :"本局預測投票結束";
+      voteSub=myVote?(iWon?"你猜中了":"這次沒猜中")
+        :"";
     }else{
-      voteTitle="🎯 All-in 預測：誰會贏？";
+      voteTitle="All-in 預測";
       var voteRemain=voteRemainingMs();
       if(voteRemain!=null&&voteRemain>0)
-        voteTitle+='<span class="vote-countdown">⏳ 投票倒數 '+
+        voteTitle+='<span class="vote-countdown">'+
           '<span id="voteCountdown">'+Math.ceil(voteRemain/1000)+
-          '</span> 秒後翻下一街</span>';
+          '</span> 秒</span>';
       var predRowsNow=predictionRows(view.players,view.spectators,
         view.departedPlayers);
       var myPred=predRowsNow.find(function(r){
@@ -17846,24 +18074,24 @@ hb.disabled=view.players.length<1;
       var predLeader=predRowsNow.length&&predRowsNow[0].points>0
         ?predRowsNow[0]:null;
       voteSub=(canVote
-        ?(myVote?"已投票，結算前點其他人可改票":"旁觀／已棄牌限定，點一位玩家投票；猜中 +1 分，猜中冷門加分到 2～3 分")
-        :(iAmContender?"你是 All-in 參賽者，不能投票，看大家預測你贏！"
-          :"預測投票進行中（旁觀／已棄牌玩家可投，猜中 +1 分，冷門加分）"))+
+        ?(myVote?"已投票，可改票":"猜中 +1 分，冷門 2～3 分")
+        :(iAmContender?"參賽者不能投票"
+          :"旁觀／已棄牌可投"))+
         (myPred&&myPred.points>0
           ?"　·　你目前 "+myPred.points+" 分":"")+
-        (predLeader?"　·　🎡 領先："+predLeader.name+" "+
+        (predLeader?"　·　領先 "+predLeader.name+" "+
           predLeader.points+" 分":"");
     }
     voteBox.innerHTML='<div class="vote-title">'+voteTitle+'</div>'+
       '<div class="vote-sub">'+voteSub+'</div>'+
       '<div class="vote-btns">'+vote.contenders.map(function(id){
         var pl=view.players.find(function(x){return x.id===id});
-        var nm=pl?pl.name:"玩家";
+        var nm=pl?pl.name.replace(/^電腦・/,""):"玩家";
         return '<button data-vote-target="'+esc(id)+'"'+
           (myVote===id?' class="selected" aria-pressed="true"'
             :' aria-pressed="false"')+
           (canVote?"":" disabled")+'>'+
-          (myVote===id?"🎯 ":"")+esc(nm)+
+          esc(nm)+
           ' <span class="vote-count">'+vCounts[id]+' 票</span></button>';
       }).join("")+'</div>';
     voteBox.classList.remove("hidden");
@@ -17884,7 +18112,7 @@ hb.disabled=view.players.length<1;
     var celSig=String(view.handId);
     if(celBar.dataset.sig!==celSig){
       celBar.dataset.sig=celSig;
-      celBar.innerHTML='<div class="celebrate-title">🎉 你贏了！點一個慶祝表情給全桌看</div>'+
+      celBar.innerHTML='<div class="celebrate-title">你贏了</div>'+
         '<div class="celebrate-btns">'+CELEBRATE_EMOJIS.map(function(e){
           return '<button type="button" data-celebrate="'+e+
             '" aria-label="慶祝表情 '+e+'">'+e+"</button>"}).join("")+"</div>";
@@ -18475,7 +18703,7 @@ function lobbyLevelMinutes(){
 function soloButtonHtml(){
   return selectedGameMode==="tournament"
     ?"<b>單機錦標賽跟電腦玩</b><span>你 + 5 位電腦，不可 Rebuy，"+lobbyLevelMinutes()+" 分鐘升盲，打到冠軍</span>"
-    :"<b>單機跟電腦玩</b><span>不用連線、不用房間碼，點了馬上開打</span>";
+    :"<b>單機跟電腦玩</b><span>你 + 5 位電腦</span>";
 }
 function setGameMode(mode){
   selectedGameMode=mode==="tournament"?"tournament":"cash";
@@ -18487,19 +18715,19 @@ function setGameMode(mode){
   $("modeTournamentSub").textContent=
     "不可 Rebuy・"+lobbyLevelMinutes()+" 分鐘升盲・淘汰到冠軍";
   $("modeSummary").textContent=tourney
-    ?"🏆 錦標賽：不可 Rebuy，輸光即淘汰轉旁觀；每 "+lobbyLevelMinutes()+" 分鐘升一級盲注（可在下方設定改 3／5／7／10 分鐘），一直打到冠軍出現。現金桌的同花順分紅、ante、straddle、7-2 獎勵不適用；開賽後新加入者只能旁觀，站起仍扣盲注。"
-    :"💵 現金桌：原本玩法不變，輸光可 Rebuy 一組，同花順有獎金分紅，打完用結算表算轉帳。7-2 獎勵可在下方設定開啟（預設關）。";
+    ?"不可 Rebuy，輸光淘汰；每 "+lobbyLevelMinutes()+" 分鐘升盲，打到冠軍。開賽後只能旁觀加入。"
+    :"";
   if(!$("lobby").classList.contains("invite")){
     $("soloBtn").innerHTML=soloButtonHtml();
     $("createBtn").innerHTML=createButtonHtml();
   }
   $("settingsSummary").textContent=tourney
-    ?"⚙️ 錦標賽／單機設定（起始籌碼、起始盲注、人數、升盲速度、行動秒數、速度、電腦難度）"
-    :"⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、7-2 獎勵、電腦難度）";
+    ?"錦標賽／單機設定"
+    :"房間／單機設定";
   $("setChipsLabel").textContent=tourney?"起始籌碼（不可 Rebuy）":"起始籌碼（Rebuy 一組同額）";
   $("settingsNote").textContent=tourney
-    ?"設定會套用到你建立的錦標賽房間與單機錦標賽，並寫進邀請連結。預設起始籌碼 1,500、起始盲注 10/20，之後每 "+lobbyLevelMinutes()+" 分鐘依盲注表上升（升盲速度可選 3／5／7／10 分鐘）；ante、straddle 與 7-2 獎勵在錦標賽不適用。"
-    :"設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle／7-2 獎勵。";
+    ?"套用到錦標賽房間與單機，並寫進邀請連結。"
+    :"套用到房間與單機，並寫進邀請連結。";
   $("setAnteOn").disabled=tourney;
   $("setAnte").disabled=tourney;
   $("setStraddleOn").disabled=tourney;
@@ -18628,8 +18856,8 @@ function startSolo(){
   for(var i=0;i<5;i++)
     hostAddPlayer("bot"+Math.random().toString(36).slice(2),BOT_NAMES[i],null,true,level);
   setConn(true,isTournamentSettings(settings)
-    ?"單機錦標賽（你 + 5 位電腦，不可 Rebuy）"
-    :"單機模式（跟電腦玩，不用連線）");
+    ?"單機錦標賽"
+    :"單機");
   enterGame();
   /* Deal immediately against the 5 bots. Cash keeps rebuy and the
      straight-flush dividend; tournament is a freezeout with 7-minute
@@ -18648,7 +18876,7 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="點開網址就能玩：直接單機跟 5 位電腦玩家對打，或建立房間傳邀請連結給朋友連線。不用註冊。";
+  $("lobbySub").textContent="單機跟 5 位電腦玩，或建立房間邀朋友連線。不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
