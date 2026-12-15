@@ -2431,6 +2431,32 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
 .seat.runout .badges-row .badge:not(.pos):not(.pos-btn):not(.pos-blind),
 .seat.runout-compact .badges-row .badge:not(.pos):not(.pos-btn):not(.pos-blind)
   {display:none}
+
+/* Winner celebration picker + pop (v41) */
+.celebrate-bar{border:1px solid rgba(227,185,89,.65);border-radius:14px;
+  background:linear-gradient(165deg,rgba(74,56,18,.55),rgba(22,30,20,.92));
+  padding:10px 12px;margin-bottom:10px}
+.celebrate-title{font-weight:900;color:#ffe9a8;font-size:1rem}
+.celebrate-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.celebrate-btns button{flex:1 1 56px;min-height:52px;border-radius:12px;
+  font-size:1.7rem;line-height:1;padding:4px 0}
+.celebrate-pop{position:absolute;z-index:74;pointer-events:none;line-height:1;
+  font-size:4.2rem;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));
+  animation:celebrate-pop-in 1.9s cubic-bezier(.2,1.4,.36,1) both}
+@keyframes celebrate-pop-in{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-14deg)}
+  18%{opacity:1;transform:translate(-50%,-58%) scale(1.25) rotate(6deg)}
+  32%{transform:translate(-50%,-62%) scale(1) rotate(0deg)}
+  78%{opacity:1;transform:translate(-50%,-78%) scale(1.05)}
+  100%{opacity:0;transform:translate(-50%,-105%) scale(.9)}}
+@media(max-width:768px){.celebrate-pop{font-size:3.2rem}
+  .celebrate-btns button{min-height:50px;font-size:1.55rem}}
+@media(prefers-reduced-motion:reduce){
+  .celebrate-pop{animation-duration:.4s}}
+/* Luck index in the stats table (v41) */
+.luck-hot{color:#ffd76a;font-weight:900}
+.luck-cold{color:#9fc7e8;font-weight:900}
 </style>
 </head>
 <body>
@@ -2485,7 +2511,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       </div>
     </div>
     <details class="settings-box" id="settingsBox">
-      <summary id="settingsSummary">⚙️ 房間／單機設定（起始籌碼、盲注、人數、ante、straddle、電腦難度）</summary>
+      <summary id="settingsSummary">⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、電腦難度）</summary>
       <div class="settings-grid">
         <div>
           <label for="setChipsSel" id="setChipsLabel">起始籌碼（Rebuy 一組同額）</label>
@@ -2538,6 +2564,21 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
           </select>
         </div>
         <div>
+          <label for="setActionSeconds">⏱ 行動倒數（每人每回合）</label>
+          <select id="setActionSeconds">
+            <option value="15">15 秒（快節奏）</option>
+            <option value="30" selected>30 秒（預設）</option>
+            <option value="60">60 秒（慢慢想）</option>
+          </select>
+        </div>
+        <div>
+          <label for="setPace">⚡ 發牌／跑馬速度</label>
+          <select id="setPace">
+            <option value="normal" selected>正常（預設）</option>
+            <option value="fast">快速（跑馬停頓與自動發牌變短）</option>
+          </select>
+        </div>
+        <div>
           <label class="check-label" for="setAnteOn" id="setAnteLabel"><input type="checkbox" id="setAnteOn">開啟 ante（每局每人先下）</label>
         </div>
         <div>
@@ -2549,7 +2590,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
         </div>
       </div>
       <div class="settings-err" id="settingsErr" aria-live="polite"></div>
-      <p class="note" id="settingsNote" style="margin-top:4px">設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、無 ante／straddle。</p>
+      <p class="note" id="settingsNote" style="margin-top:4px">設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle。</p>
     </details>
     <div class="room-rules hidden" id="inviteRules"></div>
     <div class="rules" id="rulesBlock">
@@ -2569,13 +2610,14 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.40</h2>
+<h2>最新更新 v2026.12.15.41</h2>
 <ul>
-<li>🎯 每局位置全標注：每位玩家座位旁顯示位置小標籤——BTN（Button 莊家，金色醒目）、SB 小盲、BB 大盲、UTG、UTG+1、MP、HJ、CO，依實際人數正確對應（2 人單挑時莊家兼小盲標 BTN/SB）；位置隨每局莊家輪替，站起／淘汰不發牌者不標。自己的位置也會顯示在底部資訊區。</li>
-<li>🎲 跟注賠率提示：輪到你面對下注時，底部顯示需跟注金額、底池、賠率與所需勝率（例如「跟注 200 · 底池 600 · 賠率 3.0:1 · 需 25% 勝率」），幫你快速決策。</li>
-<li>📏 有效籌碼：底部資訊區顯示你與當前對手的有效籌碼與 BB 數（例如 75BB），一眼看出這手牌最多能打多深。</li>
-<li>▶ 上一局重播：紀錄／統計裡可逐步重播上一局——每一步行動、公共牌逐街出現、上一步／下一步慢慢看；未亮的手牌全程保持蓋牌，只在最後一步顯示已公開的手牌與贏家。</li>
-<li>⏱ 本場資訊：頂欄顯示本場進行時間與已打局數。</li>
+<li>💩 頭像新增大便：大廳頭像多了一個 💩 可選，座位、聊天、結算全桌都看得到；電腦玩家也會隨機用到。</li>
+<li>⏱ 行動倒數可調：房主建立房間（或單機）時可在設定選行動倒數 15／30／60 秒（預設 30 秒不變），並寫進邀請連結，朋友點進來就看得到。</li>
+<li>⚡ 發牌／跑馬速度：設定可選正常／快速（預設正常），快速時 All-in 跑馬每街停頓、電腦思考與自動發下一局都變快，一樣寫進邀請連結。</li>
+<li>🍀 幸運值統計：紀錄每位真人玩家 All-in 時的預期勝率與實際結果，紀錄／統計裡顯示幸運指數（運氣爆棚／正常／被歪爆），結算 LINE 文字會帶一句本場最幸運與最衰的人。</li>
+<li>🤖 電腦垃圾話：電腦玩家偶爾在關鍵時刻冒聊天氣泡——All-in「來啊！」、贏大底池「謝謝老闆」、被歪爆「那不可能！」，低頻率不洗版。</li>
+<li>🎉 贏家慶祝表情：贏下底池後可在 WIN 演出期間點一個慶祝表情（🎉🔥😎💩🐱），全桌在你的座位旁看到放大動畫；不點就照常進下一局。</li>
 </ul>
     </div>
   </section>
@@ -2660,6 +2702,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
             <div class="throw-targets hidden" id="throwTargets"></div>
             <div class="throw-hint" id="throwHint">先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）。</div>
           </div>
+          <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="vote-box hidden" id="voteBox"></div>
           <div class="rit-box hidden" id="ritBox"></div>
           <div class="sitout-choice hidden" id="sitOutChoice">
@@ -2955,7 +2998,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.40</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.41</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -2973,7 +3016,7 @@ table.settle tr.mvp-row td{background:rgba(227,185,89,.14)}
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
-var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,levelMinutes:7};
+var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
 /* Tournament blind-level speed (v38): host picks 3/5/7/10 minutes,
    default stays the original 7. Anything else falls back to 7. */
 var LEVEL_MINUTES_CHOICES=[3,5,7,10];
@@ -2984,13 +3027,32 @@ function sanitizeLevelMinutes(v){
 function tournamentLevelMs(st){
   return sanitizeLevelMinutes(st&&st.levelMinutes)*60*1000;
 }
+/* Action clock + dealing pace (v41): host picks 15/30/60s (default
+   stays the original 30) and normal/fast pace (default normal).
+   Fast shortens runout street pauses, bot think time, the flop
+   dwell and the auto-deal gap; the WIN hold and river squeeze keep
+   their length so celebrations/readability are unchanged. */
+var ACTION_SECONDS_CHOICES=[15,30,60];
+function sanitizeActionSeconds(v){
+  v=Math.floor(Number(v));
+  return ACTION_SECONDS_CHOICES.indexOf(v)>=0?v:30;
+}
+function sanitizePace(v){return v==="fast"?"fast":"normal"}
+function paceFactorFor(st){
+  return sanitizePace(st&&st.pace)==="fast"?0.45:1;
+}
+function hostActionSeconds(){
+  return sanitizeActionSeconds(H&&H.settings&&H.settings.actionSeconds);
+}
+function hostPaceFactor(){return paceFactorFor(H&&H.settings)}
 var BOT_LEVELS={easy:"簡單",normal:"普通",hard:"困難"};
 var THROW_EMOJIS=["🍅","💣","🥚","💩","🔥","❤️","😂","👏"];
+var CELEBRATE_EMOJIS=["🎉","🔥","😎","💩","🐱"];
 /* Avatar choices (v37): picked in the lobby, synced by the host so the
    whole table sees it. Host validates against this whitelist, so a
    guest can never inject arbitrary markup through the avatar field. */
-var AVATAR_CHOICES=["😎","🦊","🐱","🐶","🐼","🦁","🐸","🐷","🤠","👑","🔥","🍀"];
-var BOT_AVATARS=["🤖","🦉","🐺","🦄","🐙","🦖","🐯","🦩"];
+var AVATAR_CHOICES=["😎","🦊","🐱","🐶","🐼","🦁","🐸","🐷","🤠","👑","🔥","🍀","💩"];
+var BOT_AVATARS=["🤖","🦉","🐺","🦄","🐙","🦖","🐯","🦩","💩"];
 function validAvatar(v){
   return (typeof v==="string"&&
     (AVATAR_CHOICES.indexOf(v)>=0||BOT_AVATARS.indexOf(v)>=0))?v:null;
@@ -3009,7 +3071,8 @@ function sanitizeSettings(raw){
   var st={gameMode:o.gameMode==="tournament"?"tournament":"cash",
     startChips:num(o.startChips,d.startChips),sb:num(o.sb,d.sb),bb:num(o.bb,d.bb),
     maxPlayers:num(o.maxPlayers,d.maxPlayers),anteOn:!!o.anteOn,ante:num(o.ante,d.ante),
-    straddleOn:!!o.straddleOn,levelMinutes:sanitizeLevelMinutes(o.levelMinutes)};
+    straddleOn:!!o.straddleOn,levelMinutes:sanitizeLevelMinutes(o.levelMinutes),
+    actionSeconds:sanitizeActionSeconds(o.actionSeconds),pace:sanitizePace(o.pace)};
   if(st.sb<1)st.sb=d.sb;
   if(st.bb<=st.sb)st.bb=st.sb*2;
   if(st.startChips<st.bb*10)st.startChips=st.bb*10;
@@ -3033,17 +3096,19 @@ function settingsError(st){
 function isTournamentSettings(st){return !!st&&st.gameMode==="tournament"}
 function settingsText(st){
   st=sanitizeSettings(st);
+  var paceText=(st.actionSeconds!==30?"　·　行動倒數 "+st.actionSeconds+" 秒":"")+
+    (st.pace==="fast"?"　·　快速發牌／跑馬":"");
   if(isTournamentSettings(st)){
     return "🏆 錦標賽　·　起始籌碼 "+fmt(st.startChips)+
       "　·　起始盲注 "+fmt(st.sb)+" / "+fmt(st.bb)+
       "　·　每 "+st.levelMinutes+" 分鐘升一級盲注　·　最多 "+st.maxPlayers+" 人"+
-      "　·　不可 Rebuy（輸光淘汰）　·　無 ante／straddle／同花順分紅";
+      "　·　不可 Rebuy（輸光淘汰）　·　無 ante／straddle／同花順分紅"+paceText;
   }
   return "💵 現金桌　·　起始籌碼 "+fmt(st.startChips)+"　·　盲注 "+fmt(st.sb)+" / "+fmt(st.bb)+
     "　·　最多 "+st.maxPlayers+" 人"+
     (st.anteOn?"　·　ante "+fmt(st.ante)+"（每局每人）":"　·　無 ante")+
     (st.straddleOn?"　·　可 straddle（UTG 2 倍大盲）":"　·　無 straddle")+
-    "　·　Rebuy 一組 "+fmt(st.startChips);
+    "　·　Rebuy 一組 "+fmt(st.startChips)+paceText;
 }
 /* Tournament blind ladder. Level 1 is exactly the host's starting
    blinds; later levels follow the standard ladder above that big
@@ -3366,7 +3431,9 @@ function inviteUrl(){
   var st=curSettings();
   var packed=[st.startChips,st.sb,st.bb,st.maxPlayers,st.anteOn?st.ante:0,
     st.straddleOn?1:0,isTournamentSettings(st)?1:0,
-    sanitizeLevelMinutes(st.levelMinutes)].join(".");
+    sanitizeLevelMinutes(st.levelMinutes),
+    sanitizeActionSeconds(st.actionSeconds),
+    sanitizePace(st.pace)==="fast"?1:0].join(".");
   return base+"?room="+code+"&mode="+(isTournamentSettings(st)?"tournament":"cash")+
     "&s="+packed+"#room="+code;
 }
@@ -3381,7 +3448,8 @@ function setConn(on,text){
 function noteTurnClock(state){
   if(state&&state.toActId&&state.turnRemainingMs!=null)
     turnClock={playerId:state.toActId,deadline:Date.now()+state.turnRemainingMs,
-      durationMs:state.turnDurationMs||ACTION_SECONDS*1000};
+      durationMs:state.turnDurationMs||
+        sanitizeActionSeconds(state.settings&&state.settings.actionSeconds)*1000};
   else turnClock=null;
 }
 function turnRemainingMs(){
@@ -3584,7 +3652,8 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     var key=(e.isBot?"bot:":"human:")+e.id;
     if(!merged[key]){
       merged[key]={id:String(e.id),name:String(e.name||"玩家"),isBot:!!e.isBot,
-        avatar:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0},
+        avatar:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,
+          luckHands:0,luckExpected:0,luckActual:0},
         chips:0,rawChips:0,refund:0,buyIn:0,rebuys:0,departed:false,stints:0};
       list.push(merged[key]);
     }
@@ -3600,6 +3669,9 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
       ["bestStreak","biggestPot"].forEach(function(k){
         m.stats[k]=Math.max(m.stats[k],
           Math.max(0,Math.floor(Number(e.stats[k])||0)))});
+      m.stats.luckHands+=Math.max(0,Math.floor(Number(e.stats.luckHands)||0));
+      m.stats.luckExpected+=Math.max(0,Number(e.stats.luckExpected)||0);
+      m.stats.luckActual+=Math.max(0,Number(e.stats.luckActual)||0);
     }
   });
   list.forEach(function(m){m.net=m.chips-m.buyIn});
@@ -3645,6 +3717,49 @@ function achievementKeys(stats,startChips){
     out.push({key:"voteHit",
       label:"🎯 神預測"+(st.voteHits>1?"×"+st.voteHits:""),toast:"神預測"});
   return out;
+}
+/* Luck index (v41): for every all-in runout the host records each
+   human contender's expected share (win% + half the tie%, from the
+   same equity engine the table sees) and the actual share at
+   showdown (1 = sole best, 1/n = chopped best, 0 = beaten; averaged
+   over both boards when run twice). diff = actual - expected. */
+function luckIndex(stats){
+  var st=stats||{};
+  var hands=Math.max(0,Math.floor(Number(st.luckHands)||0));
+  var expected=Math.max(0,Number(st.luckExpected)||0);
+  var actual=Math.max(0,Number(st.luckActual)||0);
+  var diff=actual-expected;
+  var avg=hands?diff/hands:0;
+  var label=!hands?null:(avg>=0.25?"運氣爆棚":(avg<=-0.25?"被歪爆":"正常"));
+  return{hands:hands,expected:expected,actual:actual,diff:diff,
+    avg:avg,label:label};
+}
+function luckCellHtml(stats,isBot){
+  if(isBot)return '<span class="muted">—</span>';
+  var li=luckIndex(stats);
+  if(!li.hands)return '<span class="muted" title="還沒有 All-in 跑馬紀錄">—</span>';
+  var cls=li.label==="運氣爆棚"?"luck-hot":(li.label==="被歪爆"?"luck-cold":"");
+  return '<span class="'+cls+'" title="All-in '+li.hands+' 次：實際贏 '+
+    li.actual.toFixed(1)+' 次／預期 '+li.expected.toFixed(1)+' 次">'+
+    (li.diff>=0?"+":"")+li.diff.toFixed(1)+" "+li.label+"</span>";
+}
+/* One LINE-ready sentence naming the luckiest and unluckiest human. */
+function luckSummaryLine(entries){
+  var humans=(entries||[]).filter(function(m){
+    return m&&!m.isBot&&luckIndex(m.stats).hands>0});
+  if(!humans.length)return null;
+  var scored=humans.map(function(m){
+    return{m:m,li:luckIndex(m.stats)}})
+    .sort(function(a,b){return b.li.diff-a.li.diff});
+  function who(x){
+    return (validAvatar(x.m.avatar)?x.m.avatar+" ":"")+x.m.name+
+      "（實際贏 "+x.li.actual.toFixed(1)+" 次／預期 "+
+      x.li.expected.toFixed(1)+" 次，"+x.li.label+"）";
+  }
+  var best=scored[0],worst=scored[scored.length-1];
+  if(scored.length===1||best===worst)
+    return "🍀 幸運值："+who(best);
+  return "🍀 本場最幸運："+who(best)+"；最衰："+who(worst);
 }
 /* Chip leader crown: the unique-or-tied chip maximum wears 👑,
 except when everybody is tied (fresh table) or nobody has chips.
@@ -3865,6 +3980,8 @@ function buildTournamentSettlement(){
       (r.isBot?"（電腦）":"")+"（"+r.status+"，籌碼 "+fmt(r.chips)+"）"+
       (badges.length?"【"+badges.join("・")+"】":""));
   });
+  var luckLineT=luckSummaryLine(rows);
+  if(luckLineT){lines.push("");lines.push(luckLineT)}
   if(t.finished&&t.champion){
     lines.push("");
     lines.push("🏆 冠軍："+t.champion.name);
@@ -3911,6 +4028,8 @@ if(!calc.humans.length)lines.push("（沒有真人玩家）");
       (isMvpEntry(calc,m)?"【⭐ 本場 MVP】":"")+
       (badges.length?"【"+badges.join("・")+"】":""));
   });
+  var luckLine=luckSummaryLine(calc.humans);
+  if(luckLine){lines.push("");lines.push(luckLine)}
   lines.push("");
   lines.push("【轉帳清單（最少 "+calc.transfers.length+" 次）】");
   if(!calc.transfers.length)lines.push("無需轉帳，大家剛好打平。");
@@ -4055,7 +4174,7 @@ function newHostState(settings){
     winHoldUntil:null,finalPot:0,finalBets:{},catDance:null,
     announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
-    vote:null,chipHistory:[],
+    vote:null,chipHistory:[],luckPending:null,celebrated:{},
     turnDeadline:null,turnDurationMs:0,
     handActions:[],lastHand:null,rabbitCards:[],rabbitAvailable:false};
 }
@@ -4183,7 +4302,7 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar){
   if(H.tournament&&(H.tournament.started||H.tournament.finished))return null;
   var seat=freeSeat(); if(seat<0)return null;
   var p={id:id,name:uniqueName(cleanPlayerName(name,isBot?"電腦玩家":"玩家")),
-    avatar:validAvatar(avatar)||(isBot?BOT_AVATARS[seat%BOT_AVATARS.length]:null),
+    avatar:validAvatar(avatar)||(isBot?BOT_AVATARS[Math.floor(Math.random()*BOT_AVATARS.length)]:null),
     chips:H.settings.startChips,rebuys:0,seat:seat,
     connected:true,isBot:!!isBot,difficulty:isBot?(BOT_LEVELS[difficulty]?difficulty:"normal"):null,
     conn:conn||null,authToken:isBot?null:(authToken||null),
@@ -4191,7 +4310,7 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar){
     removePending:false,
     eliminated:false,place:null,entrant:false,handStartChips:0,
     inHand:false,bet:0,totalBet:0,lastAction:"",acted:false,canRaise:true,timeBankUsed:false,
-    stats:{hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0},
+    stats:{hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0},
     _vpipCounted:false,_pfrCounted:false};
   H.players.push(p); H.players.sort(function(a,b){return a.seat-b.seat});
   hLog(p.name+" 入座（起始籌碼 "+fmt(H.settings.startChips)+
@@ -4372,6 +4491,7 @@ H.sbId=null;H.bbId=null;H.utgId=null;H.straddleId=null;
 H.currentBet=0;H.toActId=null;H.turnDeadline=null;H.turnDurationMs=0;
 H.revealed={};H.handNames={};H.winners=[];H.resultText="";
 H.runningOut=false;H.rit=null;H.bonus=null;H.vote=null;H.catDance=null;
+H.luckPending=null;H.celebrated={};
 H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
 H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;
 H.departedPlayers=[];H.chipHistory=[];
@@ -4386,7 +4506,7 @@ p.sittingOut=false;p.sitOutPending=false;p.removePending=false;
 p.eliminated=false;p.place=null;p.entrant=false;
 p.handStartChips=p.chips;
 p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,
-biggestPot:0,voteHits:0};
+biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0};
 p._vpipCounted=false;p._pfrCounted=false;
 });
 returningSpecs.forEach(function(sp){
@@ -4543,7 +4663,7 @@ function scheduleAutoDeal(){
   H.autoDeal.reason=null;
   /* the countdown starts only after the WIN hold expires */
   var base=Math.max(Date.now(),H.winHoldUntil||0);
-  H.autoDeal.deadline=base+AUTO_DEAL_MS;
+  H.autoDeal.deadline=base+Math.round(AUTO_DEAL_MS*hostPaceFactor());
   var hostRef=H,handId=H.handId;
   autoDealTimer=setTimeout(function(){
     if(H!==hostRef||H.phase!=="ended"||H.handId!==handId)return;
@@ -4679,7 +4799,7 @@ function hostStartHand(){
   beginBetting(first);
   broadcast();
 }
-/* Action clock: every turn gets ACTION_SECONDS, timed by the host and
+/* Action clock: every turn gets the host setting (15/30/60s, default 30),
    broadcast as remaining time. On timeout the player auto-checks when
    possible, otherwise auto-folds, so an idle player cannot stall the
    table. Each player may extend one turn per hand by TIME_BANK_SECONDS
@@ -4694,13 +4814,13 @@ function scheduleActionTimer(){
     if(["preflop","flop","turn","river"].indexOf(H.phase)<0)return;
     var pl=hPlayer(pid); if(!pl)return;
     var act=(H.currentBet-pl.bet)<=0?"check":"fold";
-    hLog(pl.name+" 行動逾時（"+ACTION_SECONDS+" 秒），自動"+(act==="check"?"過牌":"棄牌"));
+    hLog(pl.name+" 行動逾時（"+hostActionSeconds()+" 秒），自動"+(act==="check"?"過牌":"棄牌"));
     hostApplyAction(pl,act);
   },Math.max(0,H.turnDeadline-Date.now()));
 }
 function setToAct(p){
   H.toActId=p?p.id:null;
-  if(p){H.turnDurationMs=ACTION_SECONDS*1000;H.turnDeadline=Date.now()+H.turnDurationMs}
+  if(p){H.turnDurationMs=hostActionSeconds()*1000;H.turnDeadline=Date.now()+H.turnDurationMs}
   else{H.turnDeadline=null;H.turnDurationMs=0}
   scheduleActionTimer();
   scheduleAbsentFold(p);
@@ -4778,7 +4898,7 @@ function advanceStreet(){
   if(H.phase==="preflop"){
     H.phase="flop";H.board.push(H.deck.pop(),H.deck.pop(),H.deck.pop());
     hLog("翻牌："+H.board.map(cardText).join(" "));recordAction("翻牌 "+H.board.map(cardText).join(" "));
-    holdFlopReveal(FLOP_HOLD_HOST_MS);
+    holdFlopReveal(Math.round(FLOP_HOLD_HOST_MS*hostPaceFactor()));
     return; /* betting (and the action clock) starts after the dwell */
   }
   else if(H.phase==="flop"){H.phase="turn";H.board.push(H.deck.pop());hLog("轉牌："+cardText(H.board[3]));recordAction("轉牌 "+cardText(H.board[3]))}
@@ -4911,6 +5031,60 @@ function recordChipSnapshot(handId){
   H.chipHistory.push({handId:handId,chips:chips});
   if(H.chipHistory.length>240)H.chipHistory.shift();
 }
+/* Luck tracking (v41): at runout start, snapshot every contender's
+   expected share from the equity engine (win + half of tie). At
+   showdown the actual share (sole best 1, chopped best 1/n, beaten
+   0; averaged across both boards when run twice) is folded into
+   each human's session stats. Bots' expectations are kept too so a
+   favourite bot that gets sucked out on can complain. */
+function recordLuckExpectation(contenders){
+  H.luckPending=null;
+  try{
+    var eqContenders=contenders.map(function(x){
+      return{id:x.id,hole:x.hole.map(cardInt)}});
+    var eq=getEquity(eqContenders,[H.board.map(cardInt)]);
+    var byId=eq&&eq.data&&eq.data.byId;
+    if(!byId)return;
+    var expected={};
+    contenders.forEach(function(x){
+      var e=byId[x.id]&&byId[x.id][0];
+      if(e)expected[x.id]=Math.max(0,Math.min(1,e.win+e.tie/2));
+    });
+    if(Object.keys(expected).length)
+      H.luckPending={handId:H.handId,expected:expected};
+  }catch(err){H.luckPending=null}
+}
+function applyLuckResults(contenders,boardEvalsList){
+  var pending=H.luckPending;
+  H.luckPending=null;
+  if(!pending||pending.handId!==H.handId||!boardEvalsList.length)return;
+  var actual={};
+  contenders.forEach(function(x){actual[x.id]=0});
+  boardEvalsList.forEach(function(evals){
+    var best=null;
+    contenders.forEach(function(x){
+      if(evals[x.id]&&(!best||cmpEv(evals[x.id],best)>0))best=evals[x.id];
+    });
+    if(!best)return;
+    var tied=contenders.filter(function(x){
+      return evals[x.id]&&cmpEv(evals[x.id],best)===0});
+    tied.forEach(function(x){
+      actual[x.id]+=1/tied.length/boardEvalsList.length});
+  });
+  contenders.forEach(function(x){
+    var exp=pending.expected[x.id];
+    if(exp==null)return;
+    if(!x.isBot){
+      if(!x.stats||typeof x.stats!=="object")x.stats={};
+      x.stats.luckHands=(x.stats.luckHands||0)+1;
+      x.stats.luckExpected=(x.stats.luckExpected||0)+exp;
+      x.stats.luckActual=(x.stats.luckActual||0)+(actual[x.id]||0);
+    }
+    /* favourite bot sucked out on: occasional 「那不可能！」 */
+    if(x.isBot&&exp>=0.6&&(actual[x.id]||0)===0)
+      maybeBotTrash(x,"badbeat");
+  });
+}
 var runoutTimer=null,ritTimer=null;
 var RIT_NEGOTIATE_MS=15000;
 function startAllInRunout(){
@@ -4923,6 +5097,7 @@ function startAllInRunout(){
     contenders:contenders.map(function(p){return p.id}),
     votes:{},resolved:false};
   contenders.forEach(function(p){H.revealed[p.id]=p.hole.slice()});
+  recordLuckExpectation(contenders);
   if(H.board.length>=3)contenders.forEach(function(p){
     H.handNames[p.id]=evalBest(p.hole.concat(H.board)).name});
   hLog("全員 All-in，先攤牌："+contenders.map(function(p){
@@ -4992,10 +5167,16 @@ function decideRunIt(times){
    gets a little more time. */
 function runoutDelayMs(){
   var twice=!!(H.rit&&H.rit.times===2);
-  if(H.phase==="preflop")return twice?3400:3200;   /* reveal -> flop */
-  if(H.phase==="flop")return twice?4100:3800;      /* flop -> turn: dwell on the flop */
-  if(H.phase==="turn")return twice?4400:4000;      /* turn -> river: longest */
-  return twice?4600:4200;                          /* river squeeze (~3s) -> settlement */
+  var base;
+  if(H.phase==="preflop")base=twice?3400:3200;   /* reveal -> flop */
+  else if(H.phase==="flop")base=twice?4100:3800; /* flop -> turn: dwell on the flop */
+  else if(H.phase==="turn")base=twice?4400:4000; /* turn -> river: longest */
+  else base=twice?4600:4200;                     /* river squeeze (~3s) -> settlement */
+  /* fast pace shortens every street pause, but never below the river
+     squeeze animation on the last step */
+  var ms=Math.round(base*hostPaceFactor());
+  if(H.phase==="river")ms=Math.max(ms,RIVER_SQUEEZE_HOST_MS+250);
+  return ms;
 }
 function scheduleRunoutStep(){
   var hostRef=H,handId=H.handId;
@@ -5060,6 +5241,7 @@ function finishHandCleanup(){
      only after the hold, and the auto-deal countdown starts after it
      too. Showdown and everyone-folded endings both land here. */
   H.finalPot=potTotal();
+  H.celebrated={};
   H.finalBets={};
   H.players.forEach(function(p){if(p.bet>0)H.finalBets[p.id]=p.bet});
   H.winHoldUntil=(H.winners&&H.winners.length)
@@ -5083,6 +5265,8 @@ function finishHandCleanup(){
   recordChipSnapshot(H.handId);
   processTournamentAfterHand();
   schedulePendingBotRemovals();
+  maybeBotWinTrash();
+  maybeBotAutoCelebrate();
   scheduleAutoDeal();
 }
 /* Snapshot for the 紀錄／統計 panel. Only cards already public (showdown
@@ -5293,6 +5477,7 @@ function showdown(){
     if(!prev||(prev.handName!=="皇家同花順"&&ev.name==="皇家同花順"))
       sfMap[p.id]={player:p,handName:ev.name};
   }
+  var luckBoards=[];
   if(H.rit&&H.rit.times===2&&H.rit.secondBoard){
     var boards=[H.board,H.rit.secondBoard];
     var totalWinnings={};
@@ -5302,6 +5487,7 @@ function showdown(){
         var ev=evalBest(p.hole.concat(board));
         evals[p.id]=ev;names[p.id]=ev.name;noteStraightFlush(p,ev);
       });
+      luckBoards.push(evals);
       var winnings=distributePots(evals,idx===0
         ?function(s){return Math.ceil(s/2)}
         :function(s){return Math.floor(s/2)},soleWinIds);
@@ -5337,6 +5523,7 @@ function showdown(){
       var ev=evalBest(p.hole.concat(H.board));
       evals[p.id]=ev;H.handNames[p.id]=ev.name;noteStraightFlush(p,ev);
     });
+    luckBoards.push(evals);
     var winnings=distributePots(evals,function(s){return s},soleWinIds);
     H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
     contenders.forEach(function(p){
@@ -5355,6 +5542,7 @@ function showdown(){
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
+  applyLuckResults(contenders,luckBoards);
   recordLastHand(potTotal());
   finishHandCleanup();
 }
@@ -5439,6 +5627,7 @@ function hostApplyAction(player,action,amount){
     }
     // short all-in raise: others must respond (bet<currentBet) but raising not reopened
   }else return"未知動作";
+  if(player.isBot&&player.allIn)maybeBotTrash(player,"allin");
   afterAction(player);
   return null;
 }
@@ -5512,7 +5701,7 @@ function hostSetSitOut(player,mode){
     if(player.lastAction==="站起中，本局不發牌"||
        player.lastAction==="站起中（仍扣盲注，輪到自動棄牌）")player.lastAction="";
     if(H.toActId===player.id){
-      H.turnDurationMs=ACTION_SECONDS*1000;
+      H.turnDurationMs=hostActionSeconds()*1000;
       H.turnDeadline=Date.now()+H.turnDurationMs;
       scheduleActionTimer();
     }
@@ -5759,7 +5948,7 @@ function scheduleBot(){
     botTimer=null;botTimerKey=null;
     if(!H||H.toActId!==p.id)return;
     botAct(p);
-  },850+Math.random()*700);
+  },Math.round((850+Math.random()*700)*hostPaceFactor()));
 }
 /* Bot difficulty: easy = passive calling station with noisy reads and
    almost no raises; normal = the original balanced bot; hard = tighter
@@ -6163,10 +6352,12 @@ function deserializeHostSave(raw,now){
     pl.timeBankUsed=!!pl.timeBankUsed;
     pl.lastAction=String(pl.lastAction||"");
     if(!pl.stats||typeof pl.stats!=="object")
-      pl.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0};
-    ["hands","vpip","pfr","wins","streak","bestStreak","sf","cat","biggestPot","voteHits"].forEach(function(k){
+      pl.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,biggestPot:0,voteHits:0,luckHands:0,luckExpected:0,luckActual:0};
+    ["hands","vpip","pfr","wins","streak","bestStreak","sf","cat","biggestPot","voteHits","luckHands"].forEach(function(k){
       pl.stats[k]=Math.max(0,Math.floor(Number(pl.stats[k])||0));
     });
+    pl.stats.luckExpected=Math.max(0,Math.min(10000,Number(pl.stats.luckExpected)||0));
+    pl.stats.luckActual=Math.max(0,Math.min(10000,Number(pl.stats.luckActual)||0));
   }
   var host=st.players.find(function(x){return x.id===raw.hostPlayerId});
   if(!host||host.isBot)return{error:"invalid"};
@@ -6490,8 +6681,8 @@ function resumeHostTimers(prepared){
   var now=Date.now();
   if(H.toActId){
     H.turnDeadline=now+(prepared.turnRemainingMs==null
-      ?ACTION_SECONDS*1000:Math.max(prepared.turnRemainingMs,5000));
-    if(!H.turnDurationMs)H.turnDurationMs=ACTION_SECONDS*1000;
+      ?hostActionSeconds()*1000:Math.max(prepared.turnRemainingMs,5000));
+    if(!H.turnDurationMs)H.turnDurationMs=hostActionSeconds()*1000;
   }else H.turnDeadline=null;
   if(H.runningOut&&H.rit&&!H.rit.times){
     var remain=prepared.ritRemainingMs==null?RIT_NEGOTIATE_MS:prepared.ritRemainingMs;
@@ -6847,6 +7038,11 @@ function hostOnGuestData(conn,msg){
     if(errTh)conn.send({t:"chatError",message:errTh});
     return;
   }
+  if(msg.t==="celebrate"){
+    var errCe=hostCelebrate(sender,msg.emoji);
+    if(errCe)conn.send({t:"chatError",message:errCe});
+    return;
+  }
   if(msg.t==="rabbit"){
     var errRb=hostRabbitHunt(sender);
     if(errRb)conn.send({t:"error",message:errRb});
@@ -7109,6 +7305,7 @@ function guestOnData(msg){
     else showBanner(msg.message,true);
   }
   else if(msg.t==="throw"){animateThrow(msg.msg)}
+  else if(msg.t==="celebrate"){animateCelebrate(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
   else if(msg.t==="error"){
     if(msg.message==="還沒輪到你"&&view&&view.toActId===myPlayerId&&
@@ -7299,6 +7496,27 @@ function sendThrow(emoji,targetId){
     hostConn.send({t:"throw",emoji:emoji,targetId:targetId});
   }else{showChatHint("尚未連線到房主");return false}
   return true;
+}
+var celebratePickedHandId=null;
+function animateCelebrate(msg){
+  if(!msg||CELEBRATE_EMOJIS.indexOf(msg.emoji)<0)return;
+  var layer=$("throws");if(!layer)return;
+  var pt=seatPoint(typeof msg.seat==="number"?msg.seat:null);
+  var el=document.createElement("div");
+  el.className="celebrate-pop";
+  el.textContent=msg.emoji;
+  el.style.left=pt[0]+"%";el.style.top=pt[1]+"%";
+  layer.appendChild(el);
+  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},2000);
+}
+function sendCelebrate(emoji){
+  if(roomEnded||!role)return;
+  if(role==="host"){
+    var err=hostCelebrate(hPlayer(myPlayerId),emoji);
+    if(err)showBanner(err,true);
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"celebrate",emoji:emoji});
+  }
 }
 function seatPoint(seat){
   var me=myViewPlayer();
@@ -7851,7 +8069,7 @@ function hostChat(player,rawText,stickerId){
   player._chatTimes.push(now);
   /* seat travels with the broadcast so every client can anchor the
      speech bubble to the sender's seat in its own rotated view */
-  var msg={playerId:player.id,name:player.name,
+  var msg={playerId:player.id,name:player.name,avatar:validAvatar(player.avatar),
     seat:(typeof player.seat==="number")?player.seat:null,text:text,ts:now};
   if(sticker)msg.sticker=sticker;
   H.players.concat(H.spectators).forEach(function(p){
@@ -7870,6 +8088,84 @@ function hostSystemChat(text,name){
     if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
   });
   appendChatMsg(msg);
+}
+/* Bot trash talk (v41): bots occasionally speak in chat + bubble at
+   key moments. Strictly rate-limited so it never floods: one line
+   per bot per kind per hand, and at least ~18s between any two bot
+   lines table-wide. Probabilities keep it a surprise, not a script. */
+var BOT_TRASH={
+  allin:{prob:0.35,lines:["來啊！","跟不跟？","這把我穩了","拚了！"]},
+  bigwin:{prob:0.65,lines:["謝謝老闆","這就是實力","收下啦","不好意思囉"]},
+  badbeat:{prob:0.7,lines:["那不可能！","這也能輸？","被歪爆了…","我的天啊"]}
+};
+function hostBotSay(bot,text){
+  var msg={playerId:bot.id,name:bot.name,avatar:validAvatar(bot.avatar),
+    seat:(typeof bot.seat==="number")?bot.seat:null,text:text,ts:Date.now()};
+  H.players.concat(H.spectators).forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send({t:"chat",msg:msg})}catch(e){}}
+  });
+  appendChatMsg(msg);
+}
+function maybeBotTrash(bot,kind){
+  if(!H||!bot||!bot.isBot)return;
+  var spec=BOT_TRASH[kind];if(!spec)return;
+  var now=Date.now();
+  if(H._botChatAt&&now-H._botChatAt<18000)return;
+  if(!bot._trashKinds||bot._trashKinds.handId!==H.handId)
+    bot._trashKinds={handId:H.handId,kinds:{}};
+  if(bot._trashKinds.kinds[kind])return;
+  if(Math.random()>=spec.prob)return;
+  bot._trashKinds.kinds[kind]=1;
+  H._botChatAt=now;
+  var line=spec.lines[Math.floor(Math.random()*spec.lines.length)];
+  var hostRef=H,handId=H.handId,botId=bot.id;
+  setTimeout(function(){
+    if(H!==hostRef||H.handId!==handId)return;
+    var b=hPlayer(botId);if(b)hostBotSay(b,line);
+  },700+Math.random()*700);
+}
+/* Winner celebration (v41): a winner may pop one big emoji over
+   their seat during the WIN hold. Host-validated (winner of this
+   hand, whitelist emoji, once per hand), broadcast to everyone;
+   never blocks the auto-deal countdown. */
+function hostCelebrate(sender,emoji){
+  if(!sender)return"找不到玩家";
+  if(CELEBRATE_EMOJIS.indexOf(emoji)<0)return"請選一個慶祝表情";
+  if(H.phase!=="ended")return"贏下底池後才能慶祝";
+  var won=(H.winners||[]).some(function(w){
+    return w.id===sender.id&&w.amount>0});
+  if(!won)return"只有本局贏家可以慶祝";
+  if(!H.celebrated)H.celebrated={};
+  if(H.celebrated[sender.id])return"這一局已經慶祝過了";
+  H.celebrated[sender.id]=emoji;
+  var msg={playerId:sender.id,name:sender.name,
+    seat:(typeof sender.seat==="number")?sender.seat:null,
+    emoji:emoji,handId:H.handId,ts:Date.now()};
+  H.players.concat(H.spectators).forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send({t:"celebrate",msg:msg})}catch(e){}}
+  });
+  animateCelebrate(msg);
+  return null;
+}
+function maybeBotWinTrash(){
+  if(!H||H.phase!=="ended")return;
+  if((H.finalPot||0)<(H.settings.startChips||1500)*2)return;
+  var botWinner=(H.winners||[]).map(function(w){return hPlayer(w.id)})
+    .find(function(pl){return pl&&pl.isBot});
+  if(botWinner)maybeBotTrash(botWinner,"bigwin");
+}
+function maybeBotAutoCelebrate(){
+  if(!H||H.phase!=="ended")return;
+  var botWinner=(H.winners||[]).filter(function(w){return w.amount>0})
+    .map(function(w){return hPlayer(w.id)})
+    .find(function(pl){return pl&&pl.isBot});
+  if(!botWinner||Math.random()>=0.55)return;
+  var hostRef=H,handId=H.handId,botId=botWinner.id;
+  var emoji=CELEBRATE_EMOJIS[Math.floor(Math.random()*CELEBRATE_EMOJIS.length)];
+  setTimeout(function(){
+    if(H!==hostRef||H.handId!==handId||H.phase!=="ended")return;
+    var b=hPlayer(botId);if(b)hostCelebrate(b,emoji);
+  },1100);
 }
 function sendChatText(raw){
   var text=cleanChatText(raw);
@@ -7934,7 +8230,8 @@ function appendChatMsg(msg){
   var meta=document.createElement("div");
   meta.className="chat-meta";
   var nameEl=document.createElement("b");
-  nameEl.textContent=String(msg.name||"玩家").slice(0,24)+(isMe?"（你）":"");
+  nameEl.textContent=(validAvatar(msg.avatar)?msg.avatar+" ":"")+
+    String(msg.name||"玩家").slice(0,24)+(isMe?"（你）":"");
   meta.appendChild(nameEl);
   meta.appendChild(document.createTextNode("　"+chatTimeText(msg.ts)));
   var body=document.createElement("div");
@@ -8020,7 +8317,8 @@ function showChatBubble(msg,text){
     (sticker?" sticker-bubble":"");
   entry.el.style.left=x+"%";
   entry.el.style.top=y+"%";
-  entry.nameEl.textContent=String(msg.name||"玩家").slice(0,24)+
+  entry.nameEl.textContent=(validAvatar(msg.avatar)?msg.avatar+" ":"")+
+    String(msg.name||"玩家").slice(0,24)+
     (msg.playerId===myPlayerId?"（你）":"");
   if(sticker){
     entry.textEl.className="bubble-text";
@@ -12666,6 +12964,28 @@ hb.disabled=view.players.length<1;
     voteBox.innerHTML="";
   }
 
+  /* winner celebration picker: only this hand's winners, during the
+     WIN hold / ended phase; picking is optional and never delays
+     the next hand */
+  var celBar=$("celebrateBar");
+  var iWon=view.phase==="ended"&&!roomEnded&&me&&
+    (view.winners||[]).some(function(w){
+      return w.id===myPlayerId&&w.amount>0});
+  if(iWon&&celebratePickedHandId!==view.handId){
+    var celSig=String(view.handId);
+    if(celBar.dataset.sig!==celSig){
+      celBar.dataset.sig=celSig;
+      celBar.innerHTML='<div class="celebrate-title">🎉 你贏了！點一個慶祝表情給全桌看</div>'+
+        '<div class="celebrate-btns">'+CELEBRATE_EMOJIS.map(function(e){
+          return '<button type="button" data-celebrate="'+e+
+            '" aria-label="慶祝表情 '+e+'">'+e+"</button>"}).join("")+"</div>";
+    }
+    celBar.classList.remove("hidden");
+  }else{
+    celBar.classList.add("hidden");
+    if(view.phase!=="ended")celBar.dataset.sig="";
+  }
+
   /* action buttons */
   var actionsHtml="";
   if(myTurn&&me&&!me.eliminated&&!(tourney&&me.sittingOut)){
@@ -12901,9 +13221,10 @@ function renderRecords(vst){
         "<td>"+st2.hands+"</td><td>"+pctOrDash(st2.vpip,st2.hands)+"</td>"+
         "<td>"+pctOrDash(st2.pfr,st2.hands)+"</td><td>"+st2.wins+"</td>"+
         "<td>"+(st2.voteHits||0)+"</td>"+
+        "<td>"+luckCellHtml(st2,r.isBot)+"</td>"+
         "<td>"+fmt(r.chips)+"</td></tr>";
     }).join("");
-    $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>籌碼</th></tr>'+tStatRows+"</table>";
+    $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>籌碼</th></tr>'+tStatRows+"</table>";
     return;
   }
   var rows=view.players.slice().sort(function(a,b){return b.chips-a.chips}).map(function(pl){
@@ -12914,10 +13235,11 @@ function renderRecords(vst){
       "<td>"+st.hands+"</td><td>"+pctOrDash(st.vpip,st.hands)+"</td>"+
       "<td>"+pctOrDash(st.pfr,st.hands)+"</td><td>"+st.wins+"</td>"+
       "<td>"+(st.voteHits||0)+"</td>"+
+      "<td>"+luckCellHtml(st,pl.isBot)+"</td>"+
       '<td class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fmt(net)+"</td>"+
       "<td>"+pl.rebuys+"</td></tr>";
   }).join("");
-  $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
+  $("statsBox").innerHTML='<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯猜中</th><th>🍀幸運</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
 }
 function updateRaiseHint(){
   var me=myViewPlayer();
@@ -13007,12 +13329,12 @@ function setGameMode(mode){
     $("createBtn").innerHTML=createButtonHtml();
   }
   $("settingsSummary").textContent=tourney
-    ?"⚙️ 錦標賽／單機設定（起始籌碼、起始盲注、人數、升盲速度、電腦難度）"
-    :"⚙️ 房間／單機設定（起始籌碼、盲注、人數、ante、straddle、電腦難度）";
+    ?"⚙️ 錦標賽／單機設定（起始籌碼、起始盲注、人數、升盲速度、行動秒數、速度、電腦難度）"
+    :"⚙️ 房間／單機設定（起始籌碼、盲注、人數、行動秒數、速度、ante、straddle、電腦難度）";
   $("setChipsLabel").textContent=tourney?"起始籌碼（不可 Rebuy）":"起始籌碼（Rebuy 一組同額）";
   $("settingsNote").textContent=tourney
     ?"設定會套用到你建立的錦標賽房間與單機錦標賽，並寫進邀請連結。預設起始籌碼 1,500、起始盲注 10/20，之後每 "+lobbyLevelMinutes()+" 分鐘依盲注表上升（升盲速度可選 3／5／7／10 分鐘）；ante 與 straddle 在錦標賽不適用。"
-    :"設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、無 ante／straddle。";
+    :"設定會套用到你建立的房間與單機模式，並寫進邀請連結，朋友點進來就先看得到規則。不改設定就是原本規則：1,500 籌碼、盲注 10/20、最多 9 人、行動倒數 30 秒、正常速度、無 ante／straddle。";
   $("setAnteOn").disabled=tourney;
   $("setAnte").disabled=tourney;
   $("setStraddleOn").disabled=tourney;
@@ -13032,7 +13354,9 @@ function readSettingsFormRaw(){
     maxPlayers:Number($("setMax").value),
     anteOn:$("setAnteOn").checked,ante:Number($("setAnte").value),
     straddleOn:$("setStraddleOn").checked,
-    levelMinutes:Number($("setLevelMinutes").value)};
+    levelMinutes:Number($("setLevelMinutes").value),
+    actionSeconds:Number($("setActionSeconds").value),
+    pace:$("setPace").value};
 }
 function readSettingsForm(){
   var raw=readSettingsFormRaw();
@@ -13040,7 +13364,9 @@ function readSettingsForm(){
     startChips:Math.floor(raw.startChips),sb:Math.floor(raw.sb),bb:Math.floor(raw.bb),
     maxPlayers:Math.floor(raw.maxPlayers),anteOn:raw.anteOn,
     ante:Math.floor(raw.ante),straddleOn:raw.straddleOn,
-    levelMinutes:sanitizeLevelMinutes(raw.levelMinutes)};
+    levelMinutes:sanitizeLevelMinutes(raw.levelMinutes),
+    actionSeconds:sanitizeActionSeconds(raw.actionSeconds),
+    pace:sanitizePace(raw.pace)};
   var err=settingsError(st);
   $("settingsErr").textContent=err||"";
   if(err){
@@ -13078,6 +13404,8 @@ function loadSavedSettings(){
   if(st.anteOn)$("setAnte").dataset.touched="1";
   $("setStraddleOn").checked=st.straddleOn;
   $("setLevelMinutes").value=String(st.levelMinutes);
+  $("setActionSeconds").value=String(st.actionSeconds);
+  $("setPace").value=st.pace;
   if(BOT_LEVELS[raw.botLevel])$("setBotLevel").value=raw.botLevel;
 }
 function refreshRulesPreview(){
@@ -13099,7 +13427,7 @@ function refreshRulesPreview(){
     anteOn:raw.anteOn,ante:Math.floor(raw.ante),straddleOn:raw.straddleOn});
   $("settingsErr").textContent=err||"";
 }
-["setChipsSel","setChipsCustom","setSb","setBb","setMax","setAnteOn","setAnte","setStraddleOn","setBotLevel","setLevelMinutes"]
+["setChipsSel","setChipsCustom","setSb","setBb","setMax","setAnteOn","setAnte","setStraddleOn","setBotLevel","setLevelMinutes","setActionSeconds","setPace"]
 .forEach(function(id){
   $(id).addEventListener("change",function(){
     refreshRulesPreview();saveSettingsForm();
@@ -13438,6 +13766,12 @@ $("forceBtn").addEventListener("click",function(){
   var err=hostApplyAction(p,(H.currentBet-p.bet)<=0?"check":"fold");
   if(err)showBanner(err,true);
 });
+$("celebrateBar").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-celebrate]");if(!btn)return;
+  if(view)celebratePickedHandId=view.handId;
+  $("celebrateBar").classList.add("hidden");
+  sendCelebrate(btn.dataset.celebrate);
+});
 $("ritBox").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-rit]");if(!btn)return;
   sendRunItChoice(Number(btn.dataset.rit));
@@ -13453,7 +13787,8 @@ function updateTurnClockUi(){
   var myTurnNow=view&&view.toActId===myPlayerId;
   clockEl.textContent="行動倒數 "+secs+" 秒"+(myTurnNow&&secs<=5?"，快逾時了！":"");
   clockEl.classList.toggle("urgent",secs<=5);
-  var dur=turnClock?turnClock.durationMs:ACTION_SECONDS*1000;
+  var dur=turnClock?turnClock.durationMs:
+    sanitizeActionSeconds(view&&view.settings&&view.settings.actionSeconds)*1000;
   document.querySelectorAll(".turn-timer").forEach(function(el){
     var fill=el.querySelector(".turn-timer-fill");
     var sec=el.querySelector(".turn-timer-sec");
@@ -14196,13 +14531,15 @@ syncDockOffset();
     inviteGameMode=modeParam==="tournament"?"tournament":"cash";
     if(packed){
       var parts=packed.split(".").map(Number);
-      if(parts.length>=6&&parts.length<=8&&parts.every(function(n){return isFinite(n)})){
+      if(parts.length>=6&&parts.length<=10&&parts.every(function(n){return isFinite(n)})){
         if(parts.length>=7&&parts[6]===1)inviteGameMode="tournament";
         var ist=sanitizeSettings({gameMode:inviteGameMode,
           startChips:parts[0],sb:parts[1],bb:parts[2],
           maxPlayers:parts[3],anteOn:parts[4]>0,ante:parts[4]||parts[1],
           straddleOn:parts[5]===1,
-          levelMinutes:parts.length>=8?parts[7]:7});
+          levelMinutes:parts.length>=8?parts[7]:7,
+          actionSeconds:parts.length>=9?parts[8]:30,
+          pace:parts.length>=10&&parts[9]===1?"fast":"normal"});
         inviteGameMode=ist.gameMode;
         var ir=$("inviteRules");
         ir.textContent="本房規則："+settingsText(ist)+
