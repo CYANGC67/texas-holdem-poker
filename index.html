@@ -4385,6 +4385,36 @@ body[data-cardback="paw"] .card.back::after,
 body[data-cardback="paw"] .sq-back::after,
 .cb-preview[data-cb="paw"]::after{border-color:rgba(240,217,184,.9)}
 .cardback-row .cb-preview[data-cb]::before{font-size:19px}
+/* ===== v66: 35 new fun avatars (48 total) + grouped grid picker.
+   Picked in the lobby, synced to the whole table by the host. ===== */
+.avatar-row{display:block;margin:6px 0 2px}
+.avatar-group-label{font-weight:800;color:var(--muted);font-size:.84rem;
+  margin:12px 0 6px}
+.avatar-group-label:first-child{margin-top:2px}
+.avatar-grid{display:grid;gap:6px;
+  grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.avatar-grid button{position:relative;min-height:54px;padding:4px;
+  font-size:1.55rem;line-height:1;border-radius:14px;
+  transition:transform .15s ease}
+.avatar-grid button.selected{border-color:var(--gold);
+  background:rgba(227,185,89,.18);
+  box-shadow:0 0 0 2px rgba(227,185,89,.55)}
+.avatar-grid button.selected::after{content:"✓" / "";position:absolute;
+  top:3px;right:3px;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05;
+  font-size:.72rem;font-weight:900;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+@media(hover:hover){
+  .avatar-grid button:hover{transform:translateY(-2px) scale(1.07)}
+}
+@media(max-width:560px){
+  .avatar-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+  .avatar-grid button{min-height:50px;font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .avatar-grid button{transition:none}
+  .avatar-grid button:hover{transform:none}
+}
 
 </style>
 </head>
@@ -4400,7 +4430,7 @@ body[data-cardback="paw"] .sq-back::after,
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
-    <label id="avatarLabel">頭像</label>
+    <label id="avatarLabel">頭像 <span class="pick-note">全桌都看得到，記在本機</span></label>
     <div class="avatar-row" id="avatarRow" role="group" aria-labelledby="avatarLabel"></div>
     <label id="titleLabel">稱號</label>
     <div class="title-row" id="titleRow" role="group" aria-labelledby="titleLabel"></div>
@@ -4595,11 +4625,11 @@ body[data-cardback="paw"] .sq-back::after,
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.65</h2>
+<h2>最新更新 v2026.12.15.66</h2>
 <ul>
-<li>🃏 牌桌造型新增 6 款：櫻花粉、星空紫、森林木紋、沙漠金、冰雪白、電競黑紅，各有專屬桌邊、裝飾與飄落粒子（效能模式自動關閉動態裝飾）。</li>
-<li>🎴 牌背新增 8 款：櫻花、星空、骷髏、皇冠、火焰、海洋波浪、幾何線條、貓掌。</li>
-<li>🧩 大廳牌桌／牌背改成格狀預覽，一眼挑好；選擇只影響自己的畫面並記在本機。</li>
+<li>😄 頭像大擴充：新增 35 個有趣頭像，加上原本的共 48 個，💩 還在。</li>
+<li>🧩 大廳頭像改分類格狀預覽：搞笑表情、動物、食物、賭場，好挑好找。</li>
+<li>👀 選好的頭像全桌同步，座位、聊天、結算、名片都看得到，並記在本機。</li>
 </ul>
     </div>
   </section>
@@ -5200,7 +5230,7 @@ body[data-cardback="paw"] .sq-back::after,
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.65</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.66</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5216,7 +5246,7 @@ body[data-cardback="paw"] .sq-back::after,
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.65";
+var APP_VERSION="v2026.12.15.66";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -5251,11 +5281,23 @@ function hostPaceFactor(){return paceFactorFor(H&&H.settings)}
 var BOT_LEVELS={easy:"簡單",normal:"普通",hard:"困難"};
 var THROW_EMOJIS=["🍅","💣","🥚","💩","🔥","❤️","😂","👏"];
 var CELEBRATE_EMOJIS=["🎉","🔥","😎","💩","🐱"];
-/* Avatar choices (v37): picked in the lobby, synced by the host so the
-   whole table sees it. Host validates against this whitelist, so a
-   guest can never inject arbitrary markup through the avatar field. */
-var AVATAR_CHOICES=["😎","🦊","🐱","🐶","🐼","🦁","🐸","🐷","🤠","👑","🔥","🍀","💩"];
-var BOT_AVATARS=["🤖","🦉","🐺","🦄","🐙","🦖","🐯","🦩","💩"];
+/* Avatar choices (v37, expanded v66 to 48 in 4 groups): picked in the
+   lobby, synced by the host so the whole table sees it. Host validates
+   against this whitelist, so a guest can never inject arbitrary markup
+   through the avatar field. All 13 original avatars are kept, so a
+   saved pick from an older version stays valid. */
+var AVATAR_GROUPS=[
+  {label:"搞笑表情",items:["😎","🤠","🤡","🥸","🤪","😈","👽","🤖","👻","🎃","💩"]},
+  {label:"動物",items:["🦊","🐱","🐶","🐼","🦁","🐸","🐷","🐯","🐺","🦉",
+    "🦄","🦩","🦈","🐙","🦖","🐲","🦜","🐢","🦥","🐳"]},
+  {label:"食物",items:["🍔","🍕","🧋","🍩","🍦","🌮","🍣","🍉"]},
+  {label:"賭場",items:["👑","🔥","🍀","🃏","💎","🎩","🎰","💰","🎲"]}
+];
+var AVATAR_CHOICES=[];
+AVATAR_GROUPS.forEach(function(g){
+  g.items.forEach(function(a){AVATAR_CHOICES.push(a)});
+});
+var BOT_AVATARS=["🤖","🦉","🐺","🦄","🐙","🦖","🐯","🦩","🦈","🐲","🦜","🐢","🎃","💩"];
 function validAvatar(v){
   return (typeof v==="string"&&
     (AVATAR_CHOICES.indexOf(v)>=0||BOT_AVATARS.indexOf(v)>=0))?v:null;
@@ -5679,10 +5721,14 @@ function renderFestiveParticles(){
 }
 function renderAvatarRow(){
   var row=$("avatarRow");if(!row)return;
-  row.innerHTML=AVATAR_CHOICES.map(function(a){
-    return '<button type="button" data-avatar-pick="'+a+'" aria-label="頭像 '+a+'"'+
-      (a===myAvatar?' class="selected" aria-pressed="true"':' aria-pressed="false"')+
-      '>'+a+'</button>';
+  row.innerHTML=AVATAR_GROUPS.map(function(g){
+    return '<div class="avatar-group-label">'+g.label+'</div>'+
+      '<div class="avatar-grid" role="group" aria-label="頭像分類：'+g.label+'">'+
+      g.items.map(function(a){
+        return '<button type="button" data-avatar-pick="'+a+'" aria-label="頭像 '+a+'"'+
+          (a===myAvatar?' class="selected" aria-pressed="true"':' aria-pressed="false"')+
+          '>'+a+'</button>';
+      }).join("")+'</div>';
   }).join("");
 }
 /* Card-back design (v42): personal preference on this device only;
