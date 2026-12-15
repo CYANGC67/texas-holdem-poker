@@ -3863,6 +3863,16 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
 .rival-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;
   padding:7px 2px;border-top:1px solid rgba(255,255,255,.1)}
 .rival-row .sub{flex-basis:100%}
+/* ---------- v60: version tag pinned, never scrolls or blocks ----------
+   Fixed to the top-left corner in a reserved strip above the top bar:
+   no --actionbar-h offset (that made it jump up/down as the dock height
+   changed while scrolling), tiny, translucent, click-through. */
+body:has(#game:not(.hidden)) .wrap{padding-top:18px}
+.version-tag{position:fixed;top:3px;bottom:auto;left:8px;right:auto;
+  z-index:59;pointer-events:none;transform:none;animation:none;
+  font-size:10px;line-height:1.2;font-weight:500;letter-spacing:.03em;
+  color:var(--muted);opacity:.55;background:transparent;border:0;
+  border-radius:0;padding:0;box-shadow:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4056,9 +4066,9 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.59</h2>
+<h2>最新更新 v2026.12.15.60</h2>
 <ul>
-<li>語音快捷：聊天面板新增一排語音按鈕（加注！／全下！／跟了！／含住！／那不可能！／想騙喔！／處理！／棄了！），點一下全桌聽得到語音、座位氣泡同步顯示，3 秒冷卻防洗版，跟隨你的語音播報開關與音量（被你靜音的人不會播）。備份提醒：你有成就／獎盃等紀錄且超過 7 天沒備份時，大廳會小提醒一鍵匯出，可關閉（關閉後 7 天內不再提醒）。本場最長思考：統計每位真人玩家單次行動最長思考時間，結算畫面與 LINE 文字頒「⏱️ 本場想最久」（含平均秒數，中場休息凍結時間不算）。翻牌前強弱儀表：翻牌前在你的手牌旁顯示起手牌對目前對手人數的勝率儀表與強弱等級，只有你自己看得到。本場里程碑：第 25／50／100 局、單局底池破 5,000／10,000、本場總下注量破 20,000／50,000 時全桌慶祝提示（門檻依起始籌碼等比調整，起始 1,500 就是上述數字）。以上都是提示、紀錄與畫面效果，玩法與規則不變。</li>
+<li>進場後的版本文字固定在畫面左上角小字顯示，頁面滾動時不會跟著上下動，也不會擋到按鈕、名牌或手機操作區。</li>
 </ul>
     </div>
   </section>
@@ -4649,7 +4659,7 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.59</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.60</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4665,7 +4675,7 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.59";
+var APP_VERSION="v2026.12.15.60";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
