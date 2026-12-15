@@ -3873,6 +3873,35 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
   font-size:10px;line-height:1.2;font-weight:500;letter-spacing:.03em;
   color:var(--muted);opacity:.55;background:transparent;border:0;
   border-radius:0;padding:0;box-shadow:none;white-space:nowrap}
+/* ---------- v61: chip peak / king challenge / outs light-up /
+   weekly report. Visuals + local records only, no rule changes. */
+.badge.king-challenge{background:linear-gradient(180deg,#3a2a05,#241a02);
+  color:#ffd98a;border:1px solid rgba(240,205,114,.85);
+  box-shadow:0 0 8px rgba(240,205,114,.45)}
+.river-kill.king .rk-word{color:#ffe9a8;
+  text-shadow:0 0 22px rgba(240,190,60,.95),0 3px 0 #7a5208,
+  0 6px 18px rgba(0,0,0,.7)}
+.river-kill.king .rk-sub{background:rgba(38,28,4,.85);color:#ffe9a8;
+  border-color:rgba(240,205,114,.75)}
+/* Outs mini-cards light up one by one (stagger set inline); the
+   list content is unchanged. Ends fully bright, fill both. */
+.out-card{animation:outs-light .5s ease both}
+@keyframes outs-light{0%{opacity:.18;transform:scale(.78);
+    filter:grayscale(.9)}
+  55%{opacity:1;transform:scale(1.14);filter:none;
+    box-shadow:0 0 9px rgba(245,197,66,.95)}
+  100%{opacity:1;transform:scale(1);filter:none}}
+body.perf-mode .out-card{animation:none}
+body.perf-mode .badge.king-challenge{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.out-card{animation:none}}
+.weekly-report{margin-top:10px;padding:10px 13px;border-radius:12px;
+  font-weight:900;line-height:1.6;color:#d8ecd9;
+  border:1.5px solid rgba(127,201,143,.55);
+  background:linear-gradient(165deg,rgba(24,66,38,.5),rgba(22,30,20,.65))}
+.weekly-report .weekly-sub{display:block;color:var(--muted);
+  font-size:.82rem;font-weight:700}
+.weekly-report .pos{color:#8fe6a8}
+.weekly-report .neg{color:#ff9d9d}
 </style>
 </head>
 <body>
@@ -3894,6 +3923,7 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
     <label id="frameLabel">頭像框</label>
     <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
     <div class="trophy-lobby" id="trophyLobby" aria-live="polite">獎盃 ×0</div>
+    <div class="weekly-report" id="weeklyReport" aria-live="polite">📅 本週戰報：本週還沒打，打完一場結算後自動記錄。</div>
     <div class="backup-remind hidden" id="backupRemind" role="status">
       <span>💾 你有成就／獎盃等紀錄，超過 7 天沒備份了。匯出備份存起來，換手機或換網址都不會遺失。</span>
       <span class="backup-remind-btns"><button type="button" id="backupRemindExportBtn" class="primary">一鍵匯出備份</button><button type="button" id="backupRemindCloseBtn">關閉</button></span>
@@ -4066,9 +4096,12 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.60</h2>
+<h2>最新更新 v2026.12.15.61</h2>
 <ul>
-<li>進場後的版本文字固定在畫面左上角小字顯示，頁面滾動時不會跟著上下動，也不會擋到按鈕、名牌或手機操作區。</li>
+<li>📈 籌碼峰值：我的籌碼走勢圖標出本場最高籌碼的峰值點與金額。</li>
+<li>⚔️ 王者挑戰：籌碼領先者座位加挑戰標記；從領先者手上贏下大底池（2 倍起始籌碼以上）跳「王者挑戰成功」特效字幕。</li>
+<li>🃏 Outs 逐張亮起：All-in 跑馬時落後方的 Outs 迷你牌一張一張亮起動畫，內容不變。</li>
+<li>📅 每週戰報：大廳顯示本週場次、局數與總淨損益（本機累計，含在資料備份裡）。</li>
 </ul>
     </div>
   </section>
@@ -4635,7 +4668,7 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
         </section>
         <section>
           <h3>資料備份／還原</h3>
-          <p class="pref-note">包含朋友排行榜、宿敵紀錄、成就、稱號、頭像框、獎盃、對手筆記、收藏牌局、位置數據與個人偏好。備份文字含你的裝置身分，請勿公開分享。</p>
+          <p class="pref-note">包含朋友排行榜、宿敵紀錄、每週戰報、成就、稱號、頭像框、獎盃、對手筆記、收藏牌局、位置數據與個人偏好。備份文字含你的裝置身分，請勿公開分享。</p>
           <textarea id="backupText" aria-label="備份文字" placeholder="按「匯出備份」產生文字；還原時把備份文字貼到這裡，或選備份檔案。"></textarea>
           <div class="pref-actions">
             <button type="button" id="backupExportBtn" class="primary">匯出備份</button>
@@ -4659,7 +4692,7 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.60</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.61</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4675,7 +4708,7 @@ body:has(#game:not(.hidden)) .wrap{padding-top:18px}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.60";
+var APP_VERSION="v2026.12.15.61";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -5266,7 +5299,7 @@ var BACKUP_KEYS=["poker_client_id","poker_name","poker_avatar",
   "poker_myheat_v1","poker_quick_phrases","poker_settings_v1",
   "poker_mixer_v1","poker_music","poker_music_vol","poker_heartbeat",
   "poker_personal_v1","poker_fortune_v1","poker_rivals_v1",
-  "poker_mypos_v1"];
+  "poker_mypos_v1","poker_weekly_v1"];
 function buildBackup(dataMap,exportedAt){
   var data={};
   BACKUP_KEYS.forEach(function(k){
@@ -5376,6 +5409,130 @@ function comebackWinners(winners,shortIds,finalPot,startChips){
     return{id:w.id,name:String(w.name||"玩家"),
       amount:Math.max(0,Math.floor(Number(w.amount)||0))}});
 }
+/* ================= v61 pure helpers =================
+   Chip peak, king challenge, weekly report. Pure (no DOM /
+   storage) so they can be unit-tested by extraction. Visuals and
+   local records only: no rule, payout or dealing changes. */
+/* V61_PURE_START */
+/* Highest point of a chip series [{x,y}]; earliest hand wins ties.
+   null when there is nothing to mark. */
+function chipPeakOf(pts){
+  var best=null;
+  (pts||[]).forEach(function(pt){
+    if(!pt||typeof pt.y!=="number"||typeof pt.x!=="number")return;
+    if(!best||pt.y>best.y)best={x:pt.x,y:pt.y};
+  });
+  return best;
+}
+/* The single chip leader among dealt-in players, by effective
+   stack (chips + already committed this hand). A tie means no
+   single king to challenge, so null. */
+function kingLeaderOf(players){
+  var live=(players||[]).filter(function(pl){
+    return pl&&pl.id&&pl.inHand&&!pl.eliminated});
+  if(live.length<2)return null;
+  var best=-1,leader=null,tied=false;
+  live.forEach(function(pl){
+    var stack=Math.max(0,Math.floor(Number(pl.chips)||0))+
+      Math.max(0,Math.floor(Number(pl.totalBet)||0));
+    if(stack>best){best=stack;leader=pl;tied=false}
+    else if(stack===best)tied=true;
+  });
+  if(!leader||tied||best<=0)return null;
+  return{id:leader.id,name:String(leader.name||"玩家"),
+    stack:best,contributed:Math.max(0,
+      Math.floor(Number(leader.totalBet)||0))};
+}
+/* King challenge: somebody other than the hand-start chip leader
+   truly wins (uncalled refunds excluded) a big pot — 2x the
+   starting stack, same bar as big-pot wins — that the leader
+   actually put chips into. */
+function kingChallengeWinners(winners,leader,finalPot,startChips){
+  if(!leader||!leader.id||!(leader.contributed>0))return[];
+  var pot=Math.max(0,Math.floor(Number(finalPot)||0));
+  if(pot<2*Math.max(1,Number(startChips)||1500))return[];
+  return (winners||[]).filter(function(w){
+    if(!w||w.id===leader.id)return false;
+    var won=w.winAmount!=null?Math.max(0,Number(w.winAmount)||0)
+      :Math.max(0,Number(w.amount)||0);
+    return won>0;
+  }).map(function(w){
+    return{id:w.id,name:String(w.name||"玩家"),
+      leaderName:String(leader.name||"玩家"),pot:pot}});
+}
+/* Monday-based local week key "YYYY-MM-DD" (the Monday's date). */
+function weekKeyOf(ms){
+  var d=new Date(Number(ms)||0);
+  if(isNaN(d.getTime()))d=new Date(0);
+  var diff=(d.getDay()+6)%7;
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-diff);
+  function p2(n){return (n<10?"0":"")+n}
+  return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+}
+function validWeekKey(k){
+  return (typeof k==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(k))?k:null;
+}
+function sanitizeWeekly(raw){
+  var out={weeks:{},applied:{}};
+  if(!raw||typeof raw!=="object")return out;
+  if(raw.weeks&&typeof raw.weeks==="object")
+    Object.keys(raw.weeks).slice(-60).forEach(function(k){
+      var w=raw.weeks[k];
+      if(!validWeekKey(k)||!w||typeof w!=="object")return;
+      out.weeks[k]={
+        sessions:Math.max(0,Math.floor(Number(w.sessions)||0)),
+        hands:Math.max(0,Math.floor(Number(w.hands)||0)),
+        net:Math.floor(Number(w.net)||0)};
+    });
+  if(raw.applied&&typeof raw.applied==="object")
+    Object.keys(raw.applied).slice(-60).forEach(function(k){
+      var a=raw.applied[k];
+      if(!a||typeof a!=="object"||!validWeekKey(a.weekKey))return;
+      out.applied[String(k).slice(0,80)]={weekKey:a.weekKey,
+        hands:Math.max(0,Math.floor(Number(a.hands)||0)),
+        net:Math.floor(Number(a.net)||0)};
+    });
+  return out;
+}
+/* One session's contribution to the weekly totals, delta-applied
+   like the friend board: re-opening settlement mid-session revises
+   hands/net instead of double-counting, and a session that crosses
+   Monday moves its count to the new week. */
+function applyWeeklyDelta(store,sessionKey,entry,nowMs){
+  var out=sanitizeWeekly(store);
+  var key=String(sessionKey||"solo").slice(0,80);
+  var next={weekKey:validWeekKey(entry&&entry.weekKey)||
+      weekKeyOf(nowMs!=null?nowMs:Date.now()),
+    hands:Math.max(0,Math.floor(Number(entry&&entry.hands)||0)),
+    net:Math.floor(Number(entry&&entry.net)||0)};
+  function adj(wk,ds,dh,dn){
+    var w=out.weeks[wk]||{sessions:0,hands:0,net:0};
+    w.sessions+=ds;w.hands+=dh;w.net+=dn;
+    if(w.sessions<=0&&w.hands<=0&&w.net===0)delete out.weeks[wk];
+    else out.weeks[wk]=w;
+  }
+  var prev=out.applied[key];
+  if(prev)adj(prev.weekKey,-1,-prev.hands,-prev.net);
+  adj(next.weekKey,1,next.hands,next.net);
+  out.applied[key]=next;
+  var aKeys=Object.keys(out.applied);
+  while(aKeys.length>40){delete out.applied[aKeys.shift()]}
+  var wKeys=Object.keys(out.weeks).sort();
+  while(wKeys.length>26){delete out.weeks[wKeys.shift()]}
+  return out;
+}
+function weeklySummary(store,nowMs){
+  var clean=sanitizeWeekly(store);
+  var wk=weekKeyOf(nowMs!=null?nowMs:Date.now());
+  var cur=clean.weeks[wk]||{sessions:0,hands:0,net:0};
+  var prevWk=weekKeyOf((nowMs!=null?nowMs:Date.now())-7*86400000);
+  var prev=clean.weeks[prevWk]||null;
+  return{weekKey:wk,sessions:cur.sessions,hands:cur.hands,net:cur.net,
+    prevWeekKey:prevWk,
+    prev:(prev&&prev.sessions>0)?prev:null};
+}
+/* V61_PURE_END */
 /* Rival records (this device only), keyed by device player ID like
    the friend board. One record per friend: sessions together,
    session win/loss/draw from my side, cumulative net difference
@@ -9177,6 +9334,55 @@ function updateRivalsFromSettlement(snap,entries,sessionKey){
   while(keys.length>20){delete store.applied[keys.shift()]}
   saveRivalStore(store);
 }
+/* Weekly report (v61): this device's sessions / hands / net per
+   Monday-based week, delta-applied at settlement like the friend
+   board so re-opening settlement never double-counts. Cash net
+   only; tournaments count sessions and hands. In the backup. */
+var WEEKLY_KEY="poker_weekly_v1";
+function loadWeeklyStore(){
+  try{
+    return sanitizeWeekly(JSON.parse(
+      localStorage.getItem(WEEKLY_KEY)||"null"));
+  }catch(e){return sanitizeWeekly(null)}
+}
+function saveWeeklyStore(store){
+  try{localStorage.setItem(WEEKLY_KEY,
+    JSON.stringify(sanitizeWeekly(store)))}catch(e){}
+}
+function renderWeeklyReport(){
+  var el=$("weeklyReport");if(!el)return;
+  var sum=weeklySummary(loadWeeklyStore(),Date.now());
+  var parts=sum.weekKey.split("-");
+  var since=Number(parts[1])+"/"+Number(parts[2]);
+  if(!sum.sessions){
+    el.innerHTML="📅 本週戰報（"+since+" 起）：本週還沒打，"+
+      "打完一場結算後自動記錄。"+
+      (sum.prev?'<span class="weekly-sub">上週：'+sum.prev.sessions+
+        " 場・"+sum.prev.hands+" 局・淨損益 "+
+        signedFmt(sum.prev.net)+"</span>":"");
+    return;
+  }
+  el.innerHTML="📅 本週戰報（"+since+" 起）："+sum.sessions+" 場・"+
+    sum.hands+' 局・淨損益 <span class="'+
+    (sum.net>0?"pos":sum.net<0?"neg":"")+'">'+signedFmt(sum.net)+
+    "</span>"+
+    (sum.prev?'<span class="weekly-sub">上週：'+sum.prev.sessions+
+      " 場・"+sum.prev.hands+" 局・淨損益 "+
+      signedFmt(sum.prev.net)+"</span>":"");
+}
+function updateWeeklyFromSettlement(snap,entries,sessionKey){
+  var me=(entries||[]).find(function(e){return e.id===myPlayerId});
+  if(!me)return;
+  var rows=snap.tournament?(snap.rows||[])
+    :((snap.calc&&snap.calc.humans)||[]);
+  var myRow=rows.find(function(r){return r.id===myPlayerId});
+  var hands=(myRow&&myRow.stats&&myRow.stats.hands)||
+    (view&&view.handId)||0;
+  saveWeeklyStore(applyWeeklyDelta(loadWeeklyStore(),sessionKey,
+    {weekKey:weekKeyOf(Date.now()),hands:hands,
+     net:snap.tournament?0:(me.net||0)},Date.now()));
+  renderWeeklyReport();
+}
 function updateFriendBoardFromSettlement(snap){
   if(!view||!snap||(view.handId||0)<1)return null;
   var entries;
@@ -9204,6 +9410,7 @@ bluffs:st.bluffs||0,rps:st.rpsPoints||0,champion:0}});
   var keys=Object.keys(store.applied);
   while(keys.length>20){delete store.applied[keys.shift()]}
   saveFriendBoardStore(store);
+  updateWeeklyFromSettlement(snap,entries,key);
   return store.board;
 }
 function renderSettlement(){
@@ -16231,10 +16438,17 @@ function outsGroupHtml(cards,remainingBySuit){
   var collapsed=[false,false,false,false];
   for(var s=0;s<4;s++)
     collapsed[s]=remainingBySuit[s]>=2&&inGroup[s]===remainingBySuit[s];
-  var html="",aria=[];
+  var html="",aria=[],lightIdx=0;
+  /* v61: outs light up one by one, left to right (delay capped so
+     a long list still finishes quickly); content unchanged. */
+  function lightStyle(){
+    return ' style="animation-delay:'+
+      Math.min(lightIdx++*70,840)+'ms"';
+  }
   for(s=0;s<4;s++)if(collapsed[s]){
     html+='<span class="out-card out-suit'+
-      (s===1||s===2?" red":"")+'" aria-hidden="true">'+SUITS[s]+"</span>";
+      (s===1||s===2?" red":"")+'"'+lightStyle()+
+      ' aria-hidden="true">'+SUITS[s]+"</span>";
     aria.push(SUIT_ZH[s]+"全部 "+remainingBySuit[s]+" 張");
   }
   cards.filter(function(ci){return!collapsed[ci&3]})
@@ -16242,7 +16456,7 @@ function outsGroupHtml(cards,remainingBySuit){
     .forEach(function(ci){
       var rank=rankLabel(ci>>2),suit=ci&3;
       html+='<span class="out-card'+(suit===1||suit===2?" red":"")+
-        '" aria-hidden="true">'+rank+SUITS[suit]+"</span>";
+        '"'+lightStyle()+' aria-hidden="true">'+rank+SUITS[suit]+"</span>";
       aria.push(SUIT_ZH[suit]+rank);
     });
   return{html:html,aria:aria.join("、")};
@@ -17749,6 +17963,63 @@ function maybeComeback(){
     },2350);
   },delay);
 }
+/* King challenge (v61): remember the single chip leader at hand
+   start (first sight of the hand on this screen) and how much they
+   put into the pot; subtitle a big-pot true win taken off them.
+   Visual only, same layer as River Kill / comeback, queued after
+   them so subtitles never overwrite each other mid-show. */
+var kingTrack={sessionKey:null,handId:null,leader:null,shownHandId:null};
+var kingTimer=null;
+function maybeKingChallenge(){
+  if(!view)return;
+  var sessionKey=view.sessionId||roomCode||"solo";
+  if(kingTrack.sessionKey!==sessionKey){
+    kingTrack={sessionKey:sessionKey,handId:null,leader:null,
+      shownHandId:null};
+  }
+  if(view.phase!=="ended"&&view.handId>0){
+    if(kingTrack.handId!==view.handId){
+      kingTrack.handId=view.handId;
+      kingTrack.leader=kingLeaderOf(view.players);
+    }
+    if(kingTrack.leader){
+      var lp=(view.players||[]).find(function(pl){
+        return pl.id===kingTrack.leader.id});
+      if(lp)kingTrack.leader.contributed=Math.max(
+        kingTrack.leader.contributed||0,
+        Math.floor(Number(lp.totalBet)||0));
+    }
+  }
+  if(view.phase!=="ended"||!view.winners||!view.winners.length)return;
+  if(kingTrack.shownHandId===view.handId)return;
+  if(kingTrack.handId!==view.handId)return;
+  var vst=view.settings||DEFAULT_SETTINGS;
+  var winners=kingChallengeWinners(view.winners,kingTrack.leader,
+    view.finalPot||view.pot,vst.startChips);
+  if(!winners.length)return;
+  kingTrack.shownHandId=view.handId;
+  var handId=view.handId;
+  var delay=350;
+  if(view.riverKill&&view.riverKill.handId===handId)delay=2250;
+  var comebackExists=comebackWinners(view.winners,
+    Object.keys(comebackTrack.short),view.finalPot||view.pot,
+    vst.startChips).length>0;
+  if(comebackExists)delay+=2400;
+  clearTimeout(kingTimer);
+  kingTimer=setTimeout(function(){
+    if(!view||view.handId!==handId||view.phase!=="ended")return;
+    var layer=$("riverKillLayer");if(!layer)return;
+    layer.innerHTML='<div class="river-kill king" role="status">'+
+      '<span class="rk-word">👑 王者挑戰成功！</span>'+
+      '<span class="rk-sub">'+
+      esc(winners.map(function(w){return w.name}).join("、"))+
+      ' 從領先者 '+esc(winners[0].leaderName)+
+      ' 手上贏下底池 '+fmt(winners[0].pot)+'</span></div>';
+    setTimeout(function(){
+      var l=$("riverKillLayer");if(l)l.innerHTML="";
+    },2350);
+  },delay);
+}
 /* Streak duel (v57): the two hottest 3+ win streaks get a spark
    line between their seats; when the pair breaks, the result is
    announced once. Visual only, derived from public stats. */
@@ -19241,10 +19512,28 @@ out+='<polyline points="'+points+'" fill="none" stroke="'+sr.color+
       '" r="3" fill="'+sr.color+'"/>'+
       '<text x="'+(X(last.x)+7).toFixed(1)+'" y="'+(Y(last.y)+3.5).toFixed(1)+
       '" fill="'+sr.color+'" font-size="10">'+esc(sr.name)+'</text>';
+    /* v61: session chip peak — gold diamond + amount above the
+       highest point of my own line (earliest hand on ties). */
+    var peak=chipPeakOf(sr.pts);
+    if(peak){
+      var px=X(peak.x),py=Y(peak.y);
+      var anchorEnd=px>W-padR-64;
+      out+='<path d="M'+px.toFixed(1)+' '+(py-6).toFixed(1)+
+        ' L'+(px+5).toFixed(1)+' '+py.toFixed(1)+
+        ' L'+px.toFixed(1)+' '+(py+6).toFixed(1)+
+        ' L'+(px-5).toFixed(1)+' '+py.toFixed(1)+' Z" '+
+        'fill="#ffd98a" stroke="#7a5208" stroke-width="1.2"/>'+
+        '<text x="'+(anchorEnd?px-8:px+8).toFixed(1)+
+        '" y="'+Math.max(10,py-8).toFixed(1)+
+        '" fill="#ffd98a" font-size="10" font-weight="700"'+
+        (anchorEnd?' text-anchor="end"':"")+'>峰值 '+
+        fmt(peak.y)+'（第 '+peak.x+' 局）</text>';
+    }
   });
   out+="</svg>";
   out+='<div class="chart-legend"><span class="lg">實線 我的籌碼</span>'+
-'<span class="lg">虛線 我的 EV</span></div>';
+'<span class="lg">虛線 我的 EV</span>'+
+'<span class="lg">◆ 本場峰值</span></div>';
   return out;
 }
 function chipChartHtml(){
@@ -19639,6 +19928,9 @@ var mySeat=me?me.seat:0;
     if(p.seatChangeTo!=null)badges+='<span class="badge seat-change">💺 本局後換到 '+(p.seatChangeTo+1)+' 號位</span>';
     if(view.winners.some(function(w){
       return w.id===p.id&&isTrueWinner(w)}))badges+='<span class="badge win">贏家</span>';
+    /* v61 king challenge mark on the chip leader's seat */
+    if(leaderIds[p.id]&&!p.eliminated)
+      badges+='<span class="badge king-challenge" title="籌碼領先者：從他手上贏下大底池（2 倍起始籌碼以上）跳王者挑戰特效">⚔️ 王者挑戰</span>';
     if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
     else if(revealed&&view.runningOut)badges+='<span class="badge shown">攤牌</span>';
     /* During the runout the tag already carries the hand type, so
@@ -20409,6 +20701,7 @@ var muteBtn=muteBtnHtml(p);
   maybeTournamentLevelUp();
   maybeTournamentStage();
   maybeComeback();
+  maybeKingChallenge();
   maybeWinCelebration();
   maybeChampionCelebration();
   maybeAchievementToast();
@@ -22352,6 +22645,7 @@ $("backupRemindCloseBtn").addEventListener("click",function(){
   renderBackupReminder();
 });
 renderBackupReminder();
+renderWeeklyReport();
 $("backupExportBtn").addEventListener("click",function(){
   $("backupText").value=collectBackupText();
   backupImportArmed=false;
