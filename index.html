@@ -313,6 +313,26 @@ label{display:block;font-weight:700;margin:14px 0 6px}
   background:linear-gradient(180deg,#f0cd72,#d9a93f);color:#2a1f05;font-weight:900;font-size:.95rem;
   border:1px solid #a97e24;box-shadow:0 6px 16px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
 .win-banner.leaving{animation:none;opacity:0;transition:opacity .55s ease}
+/* River Kill subtitle (v55): big word + who reversed whom, ~2s over
+   the felt, pointer-events none so it never blocks settlement. */
+.river-kill-layer{position:absolute;inset:0;z-index:76;pointer-events:none}
+.river-kill{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%);
+  text-align:center;pointer-events:none;max-width:94%;
+  animation:river-kill-pop 2.1s cubic-bezier(.18,1.4,.36,1) both}
+.river-kill .rk-word{display:block;font-size:clamp(34px,8vw,58px);
+  font-weight:900;font-style:italic;letter-spacing:.04em;line-height:1.05;
+  color:#fff;text-shadow:0 0 18px rgba(214,69,69,.95),0 3px 0 #7a1616,
+  0 6px 18px rgba(0,0,0,.7)}
+.river-kill .rk-sub{display:inline-block;margin-top:6px;padding:3px 14px;
+  border-radius:999px;background:rgba(20,6,6,.78);color:#ffd9d9;
+  border:1px solid rgba(255,120,120,.65);font-weight:800;
+  font-size:clamp(.82rem,3.4vw,1rem);line-height:1.35}
+@keyframes river-kill-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}
+  14%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(1.5deg)}
+  24%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  82%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-58%) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.river-kill{animation:none}}
 @keyframes win-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-7deg)}
   55%{opacity:1;transform:translate(-50%,-60%) scale(1.18) rotate(2deg)}
   75%{transform:translate(-50%,-50%) scale(.94) rotate(-1deg)}
@@ -3614,6 +3634,94 @@ table.stand td:first-child{overflow-wrap:anywhere}
   .actionbar{overflow-y:auto}
   .win-banner .win-word{font-size:clamp(24px,7dvh,36px)}
 }
+
+/* v55: mobile crowding audit (390x844 / 360x740 portrait, landscape
+   phones; lobby, 6- and 9-handed, all-in outs + vote, WIN, stats,
+   chat). Found and fixed:
+   1. Portrait hero turn: Fold/Call/Raise/All-in sat below the fold
+      (y=860 on an 844 screen, y=849 on a 740 screen) because the
+      felt had a fixed height and the dock grew under it. The game
+      column is one screen again: the felt flexes (min 310px, 296px
+      on short phones) and the side buttons fit one row, so the
+      action row is always on screen; when intermission panels grow
+      the dock, the column scrolls and the felt keeps its minimum
+      instead of flattening (v53).
+   2. Landscape: .game was a two-column grid (felt+dock squeezed
+      into column one, side rail in column two), crushing the table
+      to ~230px with every plate stacked. Single column now: felt
+      left + dock right on the first screen, side rail below.
+      Empty seats hide like portrait (shown while seat-picking).
+   3. Chat opened during settlement was squeezed to a 69-88px strip
+      at the top because its bottom offset tracked the tall dock.
+      The offset is capped so the panel always has usable height.
+   4. Stats table needed sideways scrolling inside its panel
+      (min-width 520px); it now fits the phone width.
+   5. Top bar: the settle button was half cut off at 360px.
+   6. All-in bet pills of the two top seats overlapped each other,
+      and the version tag covered the bottom-left nameplate. */
+@media(max-width:768px) and (orientation:portrait){
+  #game{height:calc(100dvh - 16px);min-height:0}
+  .game{display:block;flex:1 1 auto;min-height:0;
+    overflow-y:auto;overflow-x:hidden}
+  .table-zone{display:flex;flex-direction:column;min-height:100%}
+  .table{flex:1 1 auto;height:auto;min-height:352px;margin:34px 0 38px}
+  .ab-side{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px}
+  .ab-side button{min-height:42px;padding:4px 2px;font-size:.78rem;
+    line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+  .topbar{gap:4px}
+  .topbar .pill{font-size:.74rem;padding:4px 6px}
+  .topbar .pill::after{margin-left:7px}
+  .topbar button{min-height:40px;padding:5px 8px;font-size:.82rem}
+  .chat-panel{
+    bottom:min(calc(var(--actionbar-h,0px) + 16px +
+      max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),34dvh);
+    max-height:min(62dvh,calc(100dvh - 64px))}
+  .version-tag{top:54px;bottom:auto;left:8px}
+  #seats.players-7 .seat.slot-4 .bet-stack,
+  #seats.players-9 .seat.slot-4 .bet-stack{left:40%;transform:none}
+  #seats.players-7 .seat.slot-5 .bet-stack,
+  #seats.players-9 .seat.slot-5 .bet-stack{left:auto;right:40%;transform:none}
+  table.stats{min-width:0;font-size:.68rem}
+  table.stats th,table.stats td{padding:5px 2px}
+  table.stats th{font-size:.62rem;white-space:normal;line-height:1.25}
+  table.stats td:first-child{max-width:76px;overflow-wrap:anywhere}
+  .win-banner .win-word{font-size:clamp(24px,7.6vw,30px)}
+}
+@media(max-width:768px) and (orientation:portrait) and (max-height:760px){
+  .table{min-height:322px;margin:30px 0 34px}
+  .seat .hand-name{display:none} /* also in the centre result text */
+  .ab-info-zone{padding:5px 8px;gap:4px 8px}
+  .card.big{width:36px}
+  .ab-side button{min-height:40px}
+  .actions button{min-height:48px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .game{display:block}
+  .table-zone{height:100%;min-height:0}
+  .table{margin:38px 0 14px}
+  .seat{width:76px}
+  .seat.slot-0{width:86px}
+  .empty-seat{display:none}
+  .empty-seat.seat-pick-open{display:flex;width:54px;height:32px;
+    font-size:.66rem;border-radius:10px}
+  .chat-panel{bottom:8px;max-height:calc(100dvh - 16px)}
+  /* side buttons wrap in the dock instead of running off its edge */
+  .ab-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));
+    gap:5px;overflow:visible}
+  .ab-side button{white-space:normal;overflow-wrap:anywhere;
+    font-size:.76rem;padding:4px 2px;min-height:36px;line-height:1.15}
+  /* short plates: neighbouring seats sit ~85px apart vertically */
+  .seat .hand-name{display:none}
+  .seat .box{padding:3px 5px}
+  .seat .name{font-size:.72rem}
+  .seat .chips{font-size:.8rem}
+  .seat .badge{font-size:.6rem;padding:0 5px}
+  .runout-tag{max-width:94px;font-size:.56rem;padding:1px 4px 2px}
+  .seat.runout .badges-row{display:none}
+  .ab-info-zone{padding:6px 8px;gap:4px 8px}
+  .card.big{width:40px}
+  .actions button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -3802,9 +3910,9 @@ table.stand td:first-child{overflow-wrap:anywhere}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.54</h2>
+<h2>最新更新 v2026.12.15.55</h2>
 <ul>
-<li>籌碼與 EV 走勢圖改為只顯示自己的：每個人只看得到自己的籌碼實線與 EV 虛線，不再顯示其他玩家（真人與電腦都不顯示）；旁觀且沒有自己紀錄時顯示提示文字。我的手牌熱力圖整理：格子整齊等大、只顯示手牌代碼，贏輸以底色深淺表示（綠贏紅輸），點格子看局數與淨損益。</li>
+<li>手機版擁擠檢查修正（390×844、360×740 直式與橫式，大廳、6 人與 9 人、All-in outs＋預測、結算 WIN、統計 EV 與手牌熱力圖、聊天都檢查過）：直式牌桌與操作區固定一屏，輪到你時 Fold／Call／Raise／All-in 不用捲動就按得到，結算面板變多時牌桌也不會被壓扁；橫式牌桌不再被側欄壓窄，座位依人數均勻分布、空位隱藏；聊天在結算時不再被壓成一條，統計表在手機寬度內完整顯示，頂部結算按鈕不再被切掉，All-in 下注標籤與版本標示不再蓋住名牌。新增 River Kill 特效字幕：All-in 跑馬中轉牌領先者在河牌被逆轉落敗，河牌開出後全桌顯示 River Kill 大字與雙方名字約 2 秒（平分或本來就落後不算）。未跟注籌碼退回不再顯示 WIN：例如你 All-in 3,000、對方 10,000，你贏了，對方多出的 7,000 只是退回，不顯示 WIN、贏家徽章與慶祝，結算金額不變。</li>
 </ul>
     </div>
   </section>
@@ -3883,6 +3991,7 @@ table.stand td:first-child{overflow-wrap:anywhere}
           <div id="bubbles" class="bubbles" aria-hidden="true"></div>
           <div id="throws" class="throws" aria-hidden="true"></div>
           <div id="winLayer" class="win-layer" aria-hidden="true"></div>
+          <div id="riverKillLayer" class="river-kill-layer" aria-hidden="true"></div>
           <div id="catLayer" class="cat-layer" aria-hidden="true"></div>
         </div>
 
@@ -4290,7 +4399,7 @@ table.stand td:first-child{overflow-wrap:anywhere}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.54</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.55</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -5461,7 +5570,8 @@ revealed:JSON.parse(JSON.stringify(H.revealed||{})),
 handNames:Object.assign({},H.handNames||{}),
 winners:H.winners.map(function(w){
 var pl=hPlayer(w.id);
-return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount}}),
+return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount,
+winAmount:trueWinAmount(w),refundAmount:w.refundAmount||0}}),
 participants:H.players.filter(function(p){return p.inHand})
 .map(function(p){return{id:p.id,name:p.name}}),
 catWinners:(H.catDance&&H.catDance.handId===H.handId)
@@ -8062,7 +8172,7 @@ function newHostState(settings){
     sbId:null,bbId:null,utgId:null,straddleId:null,currentBet:0,minRaise:st.bb,toActId:null,log:[],
     revealed:{},handNames:{},winners:[],resultText:"",runningOut:false,rit:null,bonus:null,
     sevenTwo:null,biggestPot:null,
-    winHoldUntil:null,finalPot:0,finalBets:{},catDance:null,
+    winHoldUntil:null,finalPot:0,finalBets:{},catDance:null,riverKill:null,
     announceSeq:0,announceKind:null,flopHoldPending:false,riverSqueezePending:false,
     autoDeal:{paused:false,deadline:null,reason:null},
     vote:null,chipHistory:[],luckPending:null,celebrated:{},
@@ -8154,7 +8264,7 @@ function publicState(){
       ?(frozen&&frozen.winHoldRemainingMs!=null?frozen.winHoldRemainingMs
         :Math.max(0,H.winHoldUntil-nowMs)):null,
     finalPot:H.finalPot||0,finalBets:H.finalBets||{},
-    catDance:H.catDance||null,
+    catDance:H.catDance||null,riverKill:H.riverKill||null,
     settings:H.settings,blinds:H.blinds||{sb:H.settings.sb,bb:H.settings.bb},
     tournament:publicTournamentState(),
     utgId:H.utgId,straddleId:H.straddleId,
@@ -8448,7 +8558,7 @@ H.phase="lobby";H.handId=0;H.board=[];H.deck=[];H.dealerSeat=-1;
 H.sbId=null;H.bbId=null;H.utgId=null;H.straddleId=null;
 H.currentBet=0;H.toActId=null;H.turnDeadline=null;H.turnDurationMs=0;
 H.revealed={};H.handNames={};H.winners=[];H.resultText="";
-H.runningOut=false;H.rit=null;H.bonus=null;H.vote=null;H.catDance=null;
+H.runningOut=false;H.rit=null;H.bonus=null;H.vote=null;H.catDance=null;H.riverKill=null;
 H.sevenTwo=null;H.biggestPot=null;
 H.missions=pickMissions();H.highlights={biggest:null,upset:null};
 H.readyCheck=null;
@@ -8974,7 +9084,7 @@ function hostStartHand(){
   if(!H.blinds)H.blinds={sb:st.sb,bb:st.bb};
   H.handId++;H.board=[];H.deck=shuffledDeck();H.revealed={};H.handNames={};
   H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.sevenTwo=null;H.currentBet=0;H.minRaise=H.blinds.bb;
-  H.winHoldUntil=null;H.finalPot=0;H.finalBets={};H.catDance=null;
+  H.winHoldUntil=null;H.finalPot=0;H.finalBets={};H.catDance=null;H.riverKill=null;
   H.rit=null;H.utgId=null;H.straddleId=null;H.vote=null;
 clearRps();H.cheer={};H.riverSlowMo=false;H.riverSqueezeMs=3000;
   if(!H.chipHistory||!H.chipHistory.length)
@@ -9268,7 +9378,7 @@ function hostVote(sender,targetId){
 function resolveAllInVote(){
   if(!H.vote||H.vote.resolved)return;
   H.vote.resolved=true;
-  var winnerIds=(H.winners||[]).filter(function(w){return w.amount>0})
+  var winnerIds=(H.winners||[]).filter(isTrueWinner)
     .map(function(w){return w.id});
   resolveVoteWinners(H.vote.votes,winnerIds).forEach(function(voterId){
     var voter=hPlayer(voterId)||hSpectator(voterId)||
@@ -9363,6 +9473,28 @@ evDelta(exp,actual[x.id]||0,pot||0);
 }
 var runoutTimer=null,ritTimer=null;
 var RIT_NEGOTIATE_MS=15000;
+/* River Kill judgement at the moment the river is known (runout
+   river step, or an all-in after the river was already dealt):
+   preview the distribution so side pots and uncalled refunds are
+   judged on true wins, then broadcast H.riverKill so every client
+   plays the subtitle together. Run-it-twice is skipped: two rivers
+   can reverse in opposite directions, so one subtitle would lie. */
+function maybeRiverKill(contenders){
+  if(!H||H.board.length!==5)return null;
+  if(H.riverKill&&H.riverKill.handId===H.handId)return H.riverKill;
+  if(H.rit&&H.rit.times===2)return null;
+  var evals={},refunds={};
+  contenders.forEach(function(p){
+    evals[p.id]=evalBest(p.hole.concat(H.board))});
+  var winnings=distributePots(evals,function(x){return x},null,refunds);
+  var winAmounts={};
+  Object.keys(winnings).forEach(function(id){
+    winAmounts[id]=winnings[id]-(refunds[id]||0)});
+  var rk=riverKillOf(contenders,H.board.slice(0,4),H.board,winAmounts);
+  if(!rk)return null;
+  H.riverKill=Object.assign({handId:H.handId},rk);
+  return H.riverKill;
+}
 function startAllInRunout(){
   if(H.runningOut)return;
   clearTimeout(flopHoldTimer);H.flopHoldPending=false;H.flopHoldUntil=null;
@@ -9370,6 +9502,9 @@ function startAllInRunout(){
   setToAct(null);H.runningOut=true;
   var contenders=activePlayers();
   contenders.forEach(function(p){H.revealed[p.id]=p.hole.slice()});
+  if(H.board.length===5&&maybeRiverKill(contenders))
+    hLog("⚡ River Kill！"+H.riverKill.winnerName+
+      " 河牌逆轉 "+H.riverKill.victimName);
   recordLuckExpectation(contenders);
   /* Prediction vote window (v44): after the reveal, pause ~6s
      (fast pace ~4s) before the next street so spectators / folded
@@ -9534,9 +9669,12 @@ if(H.riverSlowMo)hLog("🎥 大底池河牌慢動作：咪牌拉長，全桌屏�
          can name the river now; the public log still waits out the
          squeeze */
       recordAction(riverLog);
+      var rk=second?null:maybeRiverKill(activePlayers());
        setTimeout(function(){
 if(H!==hostRef||H.handId!==handId)return;
 hLog(riverLog);
+if(rk&&H.riverKill&&H.riverKill.handId===handId)
+  hLog("⚡ River Kill！"+rk.winnerName+" 河牌逆轉 "+rk.victimName);
 },(H.riverSqueezeMs||3000)+250);
     }
     activePlayers().forEach(function(p){
@@ -9615,7 +9753,8 @@ function recordLastHand(pot){
     secondBoard:(H.rit&&H.rit.times===2&&H.rit.secondBoard)?H.rit.secondBoard.slice():null,
     pot:pot,resultText:H.resultText,
     winners:H.winners.map(function(w){var pl=hPlayer(w.id);
-      return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount}}),
+      return{id:w.id,name:pl?pl.name:"玩家",amount:w.amount,
+        winAmount:trueWinAmount(w),refundAmount:w.refundAmount||0}}),
     bonus:H.bonus?JSON.parse(JSON.stringify(H.bonus)):null,
     sevenTwo:H.sevenTwo?JSON.parse(JSON.stringify(H.sevenTwo)):null,
     actions:H.handActions.slice(),
@@ -9629,7 +9768,7 @@ function recordLastHand(pot){
      Only players dealt into the hand gain/lose streak; sitting out
      neither extends nor breaks it. */
   var winnerIds={};
-  H.winners.forEach(function(w){
+  H.winners.filter(isTrueWinner).forEach(function(w){
     winnerIds[w.id]=1;
     var pl=hPlayer(w.id);if(!pl)return;
      pl.stats.wins++;
@@ -9647,24 +9786,24 @@ pl.stats.bigPotWins=(pl.stats.bigPotWins||0)+1;
   });
   /* Session biggest pot (v42): the largest pot settled this session,
      with its winner(s) and hand number. Ties keep the earlier hand. */
-  if(pot>0&&H.winners.length&&(!H.biggestPot||pot>H.biggestPot.amount)){
+  if(pot>0&&H.winners.some(isTrueWinner)&&(!H.biggestPot||pot>H.biggestPot.amount)){
     H.biggestPot={amount:pot,handId:H.handId,
-      winnerIds:H.winners.map(function(w){return w.id}),
-      winnerNames:H.winners.map(function(w){
+      winnerIds:H.winners.filter(isTrueWinner).map(function(w){return w.id}),
+      winnerNames:H.winners.filter(isTrueWinner).map(function(w){
         var pl=hPlayer(w.id);return pl?pl.name:"玩家"})};
   }
   /* Highlights (v43): snapshot the biggest pot and the biggest
      upset (trash-hand sole showdown win) with public cards only. */
   if(!H.highlights)H.highlights={biggest:null,upset:null};
-  if(pot>0&&H.winners.length&&
+  if(pot>0&&H.winners.some(isTrueWinner)&&
      (!H.highlights.biggest||pot>H.highlights.biggest.pot))
     H.highlights.biggest=highlightSnapshot(pot);
   if(H.catDance&&H.catDance.handId===H.handId&&
      (!H.highlights.upset||pot>H.highlights.upset.pot))
     H.highlights.upset=highlightSnapshot(pot);
   /* Mission events from this hand (v43). */
-  var winnerPlayers=H.winners.map(function(w){return hPlayer(w.id)})
-    .filter(Boolean);
+  var winnerPlayers=H.winners.filter(isTrueWinner)
+    .map(function(w){return hPlayer(w.id)}).filter(Boolean);
   winnerPlayers.forEach(function(pl){
     hostMissionEvent("streak2",pl.stats.streak||0,pl);
   });
@@ -9688,7 +9827,8 @@ function endUncontested(){
   H._showdown=false;H._winnerCats={};
   var winner=activePlayers()[0];
   var pot=potTotal();
-  if(winner){winner.chips+=pot;H.winners=[{id:winner.id,amount:pot}];
+  if(winner){winner.chips+=pot;
+    H.winners=[{id:winner.id,amount:pot,winAmount:pot,refundAmount:0}];
     H.resultText=winner.name+" 贏得底池 "+fmt(pot)+"（其他玩家棄牌，不需亮牌）";
     hLog(H.resultText);recordAction(H.resultText);}
   H.revealed={};H.handNames={};H.catDance=null; /* no showdown, no cats */
@@ -9725,13 +9865,60 @@ function hostRabbitHunt(requester){
   broadcast();
   return null;
 }
+/* True pot win vs uncalled-bet refund (v55): a winner entry's amount
+   is everything handed back to that player, but only winAmount was
+   actually won from other players. The excess of an unmatched bet
+   (e.g. I shove 3,000, you have 10,000 in, I win: your extra 7,000
+   was never called) is a refund — it must not show WIN, the winner
+   badge, or the celebration picker. Older entries without the split
+   count their whole amount as won. */
+function trueWinAmount(w){
+  if(!w)return 0;
+  return w.winAmount!=null?Math.max(0,w.winAmount)
+    :Math.max(0,w.amount||0);
+}
+function isTrueWinner(w){return trueWinAmount(w)>0}
+/* River Kill (v55): in an all-in runout, the sole leader after the
+   turn is reversed by the river — a player who was behind on the
+   turn ends as the sole best hand and actually wins chips, while
+   the turn leader wins nothing. A chop on either street, the turn
+   leader still winning (or splitting), or the "winner" only getting
+   an uncalled refund never counts. winAmounts (true wins only) is
+   optional; when given it also guards side pots where the leader
+   still takes a side pot. Pure apart from evalBest. */
+function riverKillOf(contenders,board4,board5,winAmounts){
+  if(!Array.isArray(contenders)||contenders.length<2)return null;
+  if(!Array.isArray(board4)||board4.length!==4||
+     !Array.isArray(board5)||board5.length!==5)return null;
+  function soleBest(board){
+    var best=null,bestP=null,tied=false;
+    contenders.forEach(function(p){
+      var ev=evalBest(p.hole.concat(board));
+      if(!best||ev.cmp(best)>0){best=ev;bestP=p;tied=false}
+      else if(ev.cmp(best)===0)tied=true;
+    });
+    return tied?null:bestP;
+  }
+  var leader=soleBest(board4),winner=soleBest(board5);
+  if(!leader||!winner||leader.id===winner.id)return null;
+  if(winAmounts){
+    if(!(winAmounts[winner.id]>0))return null;
+    if(winAmounts[leader.id]>0)return null;
+  }
+  return{winnerId:winner.id,winnerName:winner.name,
+    victimId:leader.id,victimName:leader.name};
+}
 /* Side-pot distribution by contribution levels. sliceAmount maps each
    level's full slice to the amount settled in this run: identity for a
    normal showdown; for run-it-twice the first board settles ceil(slice/2)
    and the second floor(slice/2), so an odd chip goes to the first run
    and the two halves always add back up to the whole pot. Odd chips
-   inside a split go to the earliest seat after the dealer. */
-function distributePots(evals,sliceAmount,soleWinOut){
+   inside a split go to the earliest seat after the dealer.
+   refundOut collects the uncalled part: a level only one player
+   contributed to was never matched, so that slice is handed straight
+   back. (A level several players contributed to but only one is
+   still eligible for is a real win of the folded players' chips.) */
+function distributePots(evals,sliceAmount,soleWinOut,refundOut){
   var contributors=H.players.filter(function(p){return p.totalBet>0});
   var levels=[...new Set(contributors.map(function(p){return p.totalBet}))].sort(function(a,b){return a-b});
   var prev=0,winnings={};
@@ -9740,6 +9927,8 @@ function distributePots(evals,sliceAmount,soleWinOut){
     var slice=sliceAmount((level-prev)*inLevel.length);prev=level;
     var eligibleW=inLevel.filter(function(p){return !p.folded});
     if(!eligibleW.length||slice<=0)return;
+    if(refundOut&&inLevel.length===1)
+      refundOut[eligibleW[0].id]=(refundOut[eligibleW[0].id]||0)+slice;
     var best=null;
     eligibleW.forEach(function(p){if(!best||evals[p.id].cmp(best)>0)best=evals[p.id]});
     var winners=eligibleW.filter(function(p){return evals[p.id].cmp(best)===0});
@@ -9813,7 +10002,8 @@ function awardStraightFlushBonus(sfList){
 function sevenTwoQualifies(player){
   return !!(H&&H.settings&&H.settings.sevenTwoOn&&!H.tournament&&player&&
     isSevenTwo(player.hole)&&
-    (H.winners||[]).some(function(w){return w.id===player.id&&w.amount>0}));
+    (H.winners||[]).some(function(w){
+      return w.id===player.id&&isTrueWinner(w)}));
 }
 function collectSevenTwoBonus(winner){
   if(!sevenTwoQualifies(winner))return[];
@@ -9886,7 +10076,7 @@ function isTrashHand(cards){
 function maybeCatDance(soleWinIds){
   H.catDance=null;
   var trash=(H.winners||[])
-    .filter(function(w){return w.amount>0&&soleWinIds&&soleWinIds[w.id]})
+    .filter(function(w){return isTrueWinner(w)&&soleWinIds&&soleWinIds[w.id]})
     .map(function(w){return{player:hPlayer(w.id),amount:w.amount}})
     .filter(function(x){return x.player&&isTrashHand(x.player.hole)});
   if(!trash.length)return[];
@@ -9920,9 +10110,18 @@ function showdown(){
       sfMap[p.id]={player:p,handName:ev.name};
   }
   var luckBoards=[];
+  /* Settlement line: true win and uncalled refund are named apart,
+     so a refund-only player never reads as a winner. */
+  function winLine(name,w,prefix){
+    var parts=[];
+    if(trueWinAmount(w)>0)parts.push("★ "+name+" "+(prefix||"")+
+      "贏得 "+fmt(trueWinAmount(w)));
+    if(w.refundAmount>0)parts.push(name+" 未跟注退回 "+fmt(w.refundAmount));
+    return parts.join("；");
+  }
   if(H.rit&&H.rit.times===2&&H.rit.secondBoard){
     var boards=[H.board,H.rit.secondBoard];
-    var totalWinnings={};
+    var totalWinnings={},totalRefunds={};
     H.rit.boardResults=boards.map(function(board,idx){
       var evals={},names={};
       contenders.forEach(function(p){
@@ -9933,13 +10132,19 @@ function showdown(){
       contenders.forEach(function(p){
         H._winnerCats[p.id]=Math.max(H._winnerCats[p.id]||0,
           evals[p.id].cat)});
+      var refunds={};
       var winnings=distributePots(evals,idx===0
         ?function(s){return Math.ceil(s/2)}
-        :function(s){return Math.floor(s/2)},soleWinIds);
+        :function(s){return Math.floor(s/2)},soleWinIds,refunds);
       Object.keys(winnings).forEach(function(id){
         totalWinnings[id]=(totalWinnings[id]||0)+winnings[id]});
+      Object.keys(refunds).forEach(function(id){
+        totalRefunds[id]=(totalRefunds[id]||0)+refunds[id]});
       return{board:board.slice(),handNames:names,
-        winners:Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}})};
+        winners:Object.keys(winnings).map(function(id){
+          return{id:id,amount:winnings[id],
+            winAmount:winnings[id]-(refunds[id]||0),
+            refundAmount:refunds[id]||0}})};
     });
     contenders.forEach(function(p){
       H.handNames[p.id]=H.rit.boardResults[0].handNames[p.id]+"／"+H.rit.boardResults[1].handNames[p.id];
@@ -9951,16 +10156,19 @@ function showdown(){
         lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+res.handNames[p.id]+"）");
       });
       res.winners.forEach(function(w){
-        lines.push("★ "+hPlayer(w.id).name+" "+label+"贏得 "+fmt(w.amount));
+        lines.push(winLine(hPlayer(w.id).name,w,label));
       });
       hLog(label+"攤牌："+contenders.map(function(p){return p.name+" "+res.handNames[p.id]}).join("、"));
-      res.winners.forEach(function(w){hLog(hPlayer(w.id).name+" "+label+"贏得 "+fmt(w.amount))});
+      res.winners.forEach(function(w){hLog(winLine(hPlayer(w.id).name,w,label))});
     });
-    H.winners=Object.keys(totalWinnings).map(function(id){return{id:id,amount:totalWinnings[id]}});
+    H.winners=Object.keys(totalWinnings).map(function(id){
+      return{id:id,amount:totalWinnings[id],
+        winAmount:totalWinnings[id]-(totalRefunds[id]||0),
+        refundAmount:totalRefunds[id]||0}});
     H.winners.forEach(function(w){
       var p=hPlayer(w.id);p.chips+=w.amount;
-      lines.push("★ "+p.name+" 兩遍共贏得 "+fmt(w.amount));
-      hLog(p.name+" 兩遍共贏得 "+fmt(w.amount));
+      lines.push(winLine(p.name,w,"兩遍共"));
+      hLog(winLine(p.name,w,"兩遍共"));
     });
   }else{
     var evals={};
@@ -9971,17 +10179,21 @@ function showdown(){
     luckBoards.push(evals);
     contenders.forEach(function(p){
       H._winnerCats[p.id]=evals[p.id].cat});
-    var winnings=distributePots(evals,function(s){return s},soleWinIds);
-    H.winners=Object.keys(winnings).map(function(id){return{id:id,amount:winnings[id]}});
+    var refunds={};
+    var winnings=distributePots(evals,function(s){return s},soleWinIds,refunds);
+    H.winners=Object.keys(winnings).map(function(id){
+      return{id:id,amount:winnings[id],
+        winAmount:winnings[id]-(refunds[id]||0),
+        refundAmount:refunds[id]||0}});
     contenders.forEach(function(p){
       lines.push(p.name+"："+p.hole.map(cardText).join(" ")+"（"+H.handNames[p.id]+"）");
     });
     H.winners.forEach(function(w){
       var p=hPlayer(w.id);p.chips+=w.amount;
-      lines.push("★ "+p.name+" 贏得 "+fmt(w.amount));
+      lines.push(winLine(p.name,w,""));
     });
     hLog("攤牌："+contenders.map(function(p){return p.name+" "+H.handNames[p.id]}).join("、"));
-    H.winners.forEach(function(w){hLog(hPlayer(w.id).name+" 贏得 "+fmt(w.amount))});
+    H.winners.forEach(function(w){hLog(winLine(hPlayer(w.id).name,w,""))});
   }
   lines=lines.concat(awardStraightFlushBonus(
     Object.keys(sfMap).map(function(id){return sfMap[id]})));
@@ -9992,6 +10204,9 @@ function showdown(){
     if(pl)lines=lines.concat(collectSevenTwoBonus(pl));
   });
   lines=lines.concat(maybeCatDance(soleWinIds));
+  if(H.riverKill&&H.riverKill.handId===H.handId)
+    lines.push("⚡ River Kill！"+H.riverKill.winnerName+
+      " 河牌逆轉 "+H.riverKill.victimName);
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
@@ -10140,8 +10355,9 @@ function hostShowCards(player){
      never reaches here, so sole-winner + voluntary show can only be
      an everyone-folded ending. */
   var extraLines=collectSevenTwoBonus(player);
-  var soleWinner=(H.winners||[]).length===1&&
-    H.winners[0].id===player.id&&H.winners[0].amount>0;
+  var soleWinner=(H.winners||[]).filter(isTrueWinner).length===1&&
+    H.winners.some(function(w){
+      return w.id===player.id&&isTrueWinner(w)});
   if(soleWinner&&isTrashHand(player.hole)){
     if(!player.stats)player.stats={};
     player.stats.bluffs=(player.stats.bluffs||0)+1;
@@ -10970,6 +11186,15 @@ Math.floor(Number(pl.stats.evAdj)||0)));
   st.winHoldUntil=(typeof st.winHoldUntil==="number"&&st.winHoldUntil>now)
     ?Math.min(st.winHoldUntil,now+(st.catDance?3500+8000:3500)):null;
   if(!st.winHoldUntil)st.catDance=null;
+  st.riverKill=(st.riverKill&&typeof st.riverKill==="object"&&
+    st.riverKill.handId===st.handId&&
+    typeof st.riverKill.winnerId==="string"&&ids[st.riverKill.winnerId]&&
+    typeof st.riverKill.victimId==="string"&&ids[st.riverKill.victimId])
+    ?{handId:st.handId,winnerId:st.riverKill.winnerId,
+      winnerName:String(st.riverKill.winnerName||"玩家").slice(0,24),
+      victimId:st.riverKill.victimId,
+      victimName:String(st.riverKill.victimName||"玩家").slice(0,24)}
+    :null;
   st.finalPot=Math.max(0,Math.floor(Number(st.finalPot)||0));
   st.finalBets=(st.finalBets&&typeof st.finalBets==="object")?st.finalBets:{};
   Object.keys(st.finalBets).forEach(function(id){
@@ -13000,7 +13225,7 @@ function hostCelebrate(sender,emoji){
   if(CELEBRATE_EMOJIS.indexOf(emoji)<0)return"請選一個慶祝表情";
   if(H.phase!=="ended")return"贏下底池後才能慶祝";
   var won=(H.winners||[]).some(function(w){
-    return w.id===sender.id&&w.amount>0});
+    return w.id===sender.id&&isTrueWinner(w)});
   if(!won)return"只有本局贏家可以慶祝";
   if(!H.celebrated)H.celebrated={};
   if(H.celebrated[sender.id])return"這一局已經慶祝過了";
@@ -13017,13 +13242,14 @@ function hostCelebrate(sender,emoji){
 function maybeBotWinTrash(){
   if(!H||H.phase!=="ended")return;
   if((H.finalPot||0)<(H.settings.startChips||1500)*2)return;
-  var botWinner=(H.winners||[]).map(function(w){return hPlayer(w.id)})
+  var botWinner=(H.winners||[]).filter(isTrueWinner)
+    .map(function(w){return hPlayer(w.id)})
     .find(function(pl){return pl&&pl.isBot});
   if(botWinner)maybeBotTrash(botWinner,"bigwin");
 }
 function maybeBotAutoCelebrate(){
   if(!H||H.phase!=="ended")return;
-  var botWinner=(H.winners||[]).filter(function(w){return w.amount>0})
+  var botWinner=(H.winners||[]).filter(isTrueWinner)
     .map(function(w){return hPlayer(w.id)})
     .find(function(pl){return pl&&pl.isBot});
   if(!botWinner||Math.random()>=0.55)return;
@@ -16402,8 +16628,13 @@ var SEAT_LAYOUT_PORTRAIT={
   9:[[50,90,0],[15,80,1],[11,54,2],[14,24,3],[37,8,4],[63,8,5],[86,24,6],[89,54,7],[85,80,8]]
 };
 function isPortraitPhone(){
+  /* v55: landscape phones use the same head-count redistribution;
+     filling slots 0..n-1 left the right rail empty and crowded
+     the left, and empty seats showed during play. */
   return !!(window.matchMedia&&window.matchMedia(
-    "(max-width:768px) and (orientation:portrait)").matches);
+    "(max-width:768px) and (orientation:portrait), "+
+    "(orientation:landscape) and (max-height:500px) and (max-width:950px)"
+  ).matches);
 }
 /* Map from rotated slot (0 = me at the bottom) to [x, y, dirSlot]
    for the players actually seated, or null off portrait phones.
@@ -16488,7 +16719,7 @@ function adjustCenterClearance(){
     if(xOverlap&&br.top>=pr.top&&br.top<pr.bottom+6)
       lift=Math.max(lift,pr.bottom+6-br.top);
   }
-  lift=Math.min(Math.ceil(lift),72);
+  lift=Math.min(Math.ceil(lift),window.innerWidth<=768?40:72);
   center.style.setProperty("--center-lift",lift+"px");
   void center.offsetHeight;
   center.style.transition="";
@@ -16652,8 +16883,8 @@ function showWinBanners(winners){
   if(!layer)return;
   layer.innerHTML="";
   var me=myViewPlayer(),mySeat=me?me.seat:0;
-  var list=winners.filter(function(w){return w.amount>0});
-  if(!list.length)list=winners;
+  /* uncalled refunds never get a WIN banner (v55) */
+  var list=winners.filter(isTrueWinner);
   list.forEach(function(w){
     var pl=view.players.find(function(x){return x.id===w.id});
     if(!pl)return;
@@ -16669,9 +16900,9 @@ function showWinBanners(winners){
     var word=document.createElement("span");
     word.className="win-word";word.textContent="WIN";
     el.appendChild(word);
-    if(w.amount>0){
+    if(trueWinAmount(w)>0){
       var amt=document.createElement("span");
-      amt.className="win-amt";amt.textContent="+"+fmt(w.amount);
+      amt.className="win-amt";amt.textContent="+"+fmt(trueWinAmount(w));
       el.appendChild(amt);
     }
     layer.appendChild(el);
@@ -16684,7 +16915,8 @@ function playWinSound(){
   if(!sfxOn)return;
   try{
     if(view&&view.winners&&navigator.vibrate&&
-       view.winners.some(function(w){return w.id===myPlayerId}))
+       view.winners.some(function(w){
+         return w.id===myPlayerId&&isTrueWinner(w)}))
       navigator.vibrate([70,40,70,40,160]);
   }catch(e){}
   try{
@@ -17112,8 +17344,36 @@ function playCatDanceSound(){
     });
   }catch(e){}
 }
+/* River Kill subtitle: shown once per hand when the broadcast state
+   carries it. During the river squeeze it waits for the peel to
+   finish so the word lands as the card becomes readable; after
+   settlement it shows at once. Pure overlay, ~2s, never blocks. */
+var riverKillShownHandId=null,riverKillTimer=null;
+function maybeRiverKillSubtitle(){
+  var rk=view&&view.riverKill;
+  if(!rk||rk.handId!==view.handId)return;
+  if(riverKillShownHandId===rk.handId)return;
+  riverKillShownHandId=rk.handId;
+  var delay=(view.phase==="river"&&view.runningOut)
+    ?Math.min(view.riverSqueezeMs||3000,3000):0;
+  var handId=rk.handId;
+  clearTimeout(riverKillTimer);
+  riverKillTimer=setTimeout(function(){
+    riverKillTimer=null;
+    if(!view||view.handId!==handId)return;
+    var layer=$("riverKillLayer");if(!layer)return;
+    layer.innerHTML='<div class="river-kill" role="status">'+
+      '<span class="rk-word">River Kill</span>'+
+      '<span class="rk-sub">'+esc(rk.winnerName)+
+      ' 河牌逆轉 '+esc(rk.victimName)+'</span></div>';
+    setTimeout(function(){
+      var l=$("riverKillLayer");if(l)l.innerHTML="";
+    },2150);
+  },delay);
+}
 function maybeWinCelebration(){
   if(!view)return;
+  maybeRiverKillSubtitle();
   var was=lastPhaseSeen;lastPhaseSeen=view.phase;
   if(view.phase!=="ended"||!view.winners||!view.winners.length){
     if(view.phase!=="ended"){
@@ -17791,7 +18051,8 @@ var mySeat=me?me.seat:0;
     else if(p.sitOutPending)badges+='<span class="badge sitout-pending">本局後站起</span>';
     if(p.removePending)badges+='<span class="badge remove-pending">本局後移除</span>';
     if(p.seatChangeTo!=null)badges+='<span class="badge seat-change">💺 本局後換到 '+(p.seatChangeTo+1)+' 號位</span>';
-    if(view.winners.some(function(w){return w.id===p.id}))badges+='<span class="badge win">贏家</span>';
+    if(view.winners.some(function(w){
+      return w.id===p.id&&isTrueWinner(w)}))badges+='<span class="badge win">贏家</span>';
     if(revealed&&view.phase==="ended")badges+='<span class="badge shown">已亮牌</span>';
     else if(revealed&&view.runningOut)badges+='<span class="badge shown">攤牌</span>';
     /* During the runout the tag already carries the hand type, so
@@ -17820,7 +18081,8 @@ var mySeat=me?me.seat:0;
         '<div class="turn-timer-track"><div class="turn-timer-fill" style="width:'+pct0+'%"></div></div>'+
         '<span class="turn-timer-sec">'+secs0+' 秒</span></div>';
     }
-    var isWinner=view.winners.some(function(w){return w.id===p.id});
+    var isWinner=view.winners.some(function(w){
+      return w.id===p.id&&isTrueWinner(w)});
     var betAmt=p.bet>0?p.bet:((view.phase==="ended"&&winHoldRemainingMs()>0&&
       view.finalBets)?(view.finalBets[p.id]||0):0);
     var vm=voiceMember(p.id);
@@ -18234,8 +18496,8 @@ hb.disabled=view.players.length<1;
     showBtn.classList.remove("hidden");
     showBtn.disabled=alreadyShown;
     var iWon=(view.winners||[]).some(function(w){
-      return w.id===myPlayerId&&w.amount>0});
-    var soleWin=(view.winners||[]).length===1&&iWon;
+      return w.id===myPlayerId&&isTrueWinner(w)});
+    var soleWin=(view.winners||[]).filter(isTrueWinner).length===1&&iWon;
     if(alreadyShown)showBtn.textContent="已亮牌";
     else if(iWon&&vst.sevenTwoOn&&myHole&&isSevenTwo(myHole))
       showBtn.textContent="🃏 亮牌領 7-2 獎勵！";
@@ -18290,7 +18552,7 @@ hb.disabled=view.players.length<1;
     if(vote.resolved){
       voteTitle="預測結果";
       var iWon=myVote&&view.winners.some(function(w){
-        return w.id===myVote&&w.amount>0});
+        return w.id===myVote&&isTrueWinner(w)});
       voteSub=myVote?(iWon?"你猜中了":"這次沒猜中")
         :"";
     }else{
@@ -18340,7 +18602,7 @@ hb.disabled=view.players.length<1;
   var celBar=$("celebrateBar");
   var iWon=view.phase==="ended"&&!roomEnded&&me&&
     (view.winners||[]).some(function(w){
-      return w.id===myPlayerId&&w.amount>0});
+      return w.id===myPlayerId&&isTrueWinner(w)});
   if(iWon&&celebratePickedHandId!==view.handId){
     var celSig=String(view.handId);
     if(celBar.dataset.sig!==celSig){
