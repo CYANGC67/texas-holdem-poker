@@ -706,7 +706,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .records-toggle .spacer{flex:1}
 .records-body{margin-top:10px}
 .last-hand{font-size:.9rem;line-height:1.65}
-.last-hand .lh-board{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.lh-board{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
 .last-hand .lh-actions{max-height:190px;overflow:auto;background:#0f1a15;border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-top:8px;font-size:.85rem}
 .last-hand .lh-actions div{padding:2px 0;border-bottom:1px solid rgba(44,64,54,.5)}
 table.stats{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:6px}
@@ -3722,6 +3722,65 @@ table.stand td:first-child{overflow-wrap:anywhere}
   .card.big{width:40px}
   .actions button{min-height:44px}
 }
+
+/* ===== v56: side-panel tabs / personal settings / four-colour /
+   font size / perf mode / key hands / tendency hints ===== */
+html[data-fontsize="small"]{font-size:14px}
+html[data-fontsize="large"]{font-size:18px}
+body.four-color .card.suit-2{color:#1d5fd6}
+body.four-color .card.suit-3{color:#1e8a4c}
+body.four-color .out-card.suit-2{color:#7db3ff}
+body.four-color .out-card.suit-3{color:#6fd598}
+body.perf-mode *,body.perf-mode *::before,body.perf-mode *::after{
+  animation:none!important;transition:none!important}
+body.perf-mode .fest-particles,body.perf-mode .heartbeat-fx,
+body.perf-mode .table-light,body.perf-mode .pot-flame,
+body.perf-mode .theme-glow{display:none!important}
+.data-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.data-tabs button{flex:1 1 auto;min-height:40px;padding:6px 8px;
+  font-size:.9rem;white-space:nowrap}
+.data-tabs button.selected{border-color:var(--gold);
+  background:rgba(227,185,89,.18);color:#ffe9a8}
+.side-details>summary{cursor:pointer;font-weight:800;font-size:1.02rem;
+  list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+.side-details>summary::-webkit-details-marker{display:none}
+.side-details>summary::after{content:"展開 ▾";margin-left:auto;
+  color:var(--muted);font-size:.82rem;font-weight:700}
+.side-details[open]>summary::after{content:"收合 ▴"}
+.side-details .side-body{margin-top:10px}
+.hint-list{display:grid;gap:7px;margin:0 0 12px}
+.hint-row{border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;background:rgba(255,255,255,.03)}
+.hint-row b{margin-right:6px}
+.hint-chip{display:inline-block;border:1px solid rgba(227,185,89,.55);
+  color:#ffe9a8;border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0;
+  font-size:.8rem;font-weight:700}
+.key-hands{display:grid;gap:8px;margin-top:8px}
+.key-hand{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.key-hand .kh-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.key-hand .kh-tag{color:#ffe9a8;font-weight:800}
+.pref-grid{display:grid;gap:14px;margin-top:6px}
+.pref-grid h3{margin:0 0 6px;font-size:1rem}
+.pref-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pref-row button.selected{border-color:var(--gold);
+  background:rgba(227,185,89,.18);color:#ffe9a8}
+.pref-note{color:var(--muted);font-size:.85rem;line-height:1.6;margin:6px 0 0}
+.preset-edit-row{display:grid;grid-template-columns:64px 1fr 96px;gap:8px;
+  align-items:center;margin-top:8px}
+.preset-edit-row select,.preset-edit-row input{min-height:42px}
+.preset-edit-row input:disabled{opacity:.35}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:#0f1a15;color:var(--text);padding:8px 10px;width:100%}
+#backupText{width:100%;min-height:96px;border-radius:10px;
+  border:1px solid var(--line);background:#0f1a15;color:var(--text);
+  padding:10px;font:inherit;font-size:.82rem;word-break:break-all}
+.pref-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pref-actions button{flex:1 1 auto}
+#backupStatus{margin-top:8px;line-height:1.6}
+@media(max-width:768px){
+  .data-tabs button{font-size:.84rem;padding:6px 4px}
+  .preset-edit-row{grid-template-columns:52px 1fr 82px}
+}
 </style>
 </head>
 <body>
@@ -3763,6 +3822,7 @@ table.stand td:first-child{overflow-wrap:anywhere}
       <button type="button" data-cardback-pick="christmas"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span>🎄 聖誕</button>
       <button type="button" data-cardback-pick="newyear"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span>🧧 新年</button>
     </div>
+    <div class="pref-row" style="margin-top:12px"><button type="button" id="prefBtnLobby">個人設定（字體／四色牌／效能／快捷下注／備份）</button></div>
     <div class="fortune-box" id="fortuneBox">
       <div class="fortune-head"><span class="fortune-title">每日手氣籤</span><span class="spacer"></span><button type="button" id="fortuneBtn" class="primary">抽籤</button></div>
       <div class="fortune-result hidden" id="fortuneResult" aria-live="polite"></div>
@@ -3910,9 +3970,9 @@ table.stand td:first-child{overflow-wrap:anywhere}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.55</h2>
+<h2>最新更新 v2026.12.15.56</h2>
 <ul>
-<li>手機版擁擠檢查修正（390×844、360×740 直式與橫式，大廳、6 人與 9 人、All-in outs＋預測、結算 WIN、統計 EV 與手牌熱力圖、聊天都檢查過）：直式牌桌與操作區固定一屏，輪到你時 Fold／Call／Raise／All-in 不用捲動就按得到，結算面板變多時牌桌也不會被壓扁；橫式牌桌不再被側欄壓窄，座位依人數均勻分布、空位隱藏；聊天在結算時不再被壓成一條，統計表在手機寬度內完整顯示，頂部結算按鈕不再被切掉，All-in 下注標籤與版本標示不再蓋住名牌。新增 River Kill 特效字幕：All-in 跑馬中轉牌領先者在河牌被逆轉落敗，河牌開出後全桌顯示 River Kill 大字與雙方名字約 2 秒（平分或本來就落後不算）。未跟注籌碼退回不再顯示 WIN：例如你 All-in 3,000、對方 10,000，你贏了，對方多出的 7,000 只是退回，不顯示 WIN、贏家徽章與慶祝，結算金額不變。</li>
+<li>右邊面板整理：數據移到最上面分頁切換（本場數據／我的 EV／我的手牌／雷達／排行，一次只看一個，含只給自己看的對手傾向提示），牌局回放（上一局回顧、本場關鍵局、搜尋、收藏）預設收合，任務與邀請朋友移到下方收合，手機同樣分頁不擁擠。新增個人設定（大廳或牌桌上方「設定」）：字體大小小／中／大、四色牌面（黑桃黑、紅心紅、方塊藍、梅花綠）、效能模式（關雪花、心跳、火焰、燈光與非必要動畫）、自訂加注快捷（大盲倍數或底池比例），都存本機只影響自己。資料備份／還原：朋友排行榜、成就、稱號、頭像框、獎盃、對手筆記、收藏牌局等一鍵匯出成文字或檔案，貼上或選檔匯入，覆蓋前先確認，換手機不遺失。連線改善：客人斷線重連間隔縮短（最快約 0.6 秒、最慢 5 秒），自己與房主畫面都顯示「重連中」，回座後自動同步。本場關鍵局：結算自動挑最大底池、最歪、River Kill（或最大逆轉）3 局，一鍵依序逐步播放，回放面板也能看。玩法與規則不變。</li>
 </ul>
     </div>
   </section>
@@ -3933,6 +3993,7 @@ table.stand td:first-child{overflow-wrap:anywhere}
       <button id="wishBtn" aria-expanded="false" aria-controls="wishPanel" title="留言給房主的意見箱">許願池 <span id="wishBadge" class="unread-badge hidden"></span></button>
       <button id="voiceBtn" aria-expanded="false" aria-controls="voicePanel" title="加入語音跟大家對話（按了才會請求麥克風權限）">加入語音</button>
       <button id="voiceMuteBtn" class="hidden" title="靜音／取消靜音">靜音</button>
+      <button id="prefBtn" title="個人設定：字體、四色牌面、效能模式、快捷下注、資料備份（只影響你的畫面）">設定</button>
       <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">聲音</button>
       <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">中場休息</button>
       <button id="announceBtn" class="hidden" aria-expanded="false" aria-controls="announcePanel" title="房主公告：打一句話，全桌上方橫幅顯示約 8 秒">公告</button>
@@ -4064,13 +4125,79 @@ table.stand td:first-child{overflow-wrap:anywhere}
 
       <aside>
         <div class="yt-slot" id="ytSlotAside"></div>
-        <div class="panel hidden" id="missionPanel">
-          <h2>本場任務</h2>
-          <div class="mission-list" id="missionList"></div>
-                  </div>
 
-        <div class="panel" id="invitePanel">
-          <h2>邀請朋友</h2>
+        <div class="panel" id="dataPanel">
+          <h2>數據</h2>
+          <div class="data-tabs" id="dataTabs" role="tablist" aria-label="數據分頁">
+            <button type="button" role="tab" data-data-tab="stats" class="selected" aria-selected="true">本場數據</button>
+            <button type="button" role="tab" data-data-tab="ev" aria-selected="false">我的 EV</button>
+            <button type="button" role="tab" data-data-tab="heat" aria-selected="false">我的手牌</button>
+            <button type="button" role="tab" data-data-tab="radar" aria-selected="false">雷達</button>
+            <button type="button" role="tab" data-data-tab="rank" aria-selected="false">排行</button>
+          </div>
+          <div class="data-pane" data-data-pane="stats">
+            <div id="hintsBox"></div>
+            <div id="statsBox"></div>
+            <p class="note">VPIP 翻牌前自願投入比例；PFR 翻牌前加注比例。對手傾向只給你看，樣本不足不提示。</p>
+          </div>
+          <div class="data-pane hidden" data-data-pane="ev">
+            <div id="chipChartBox" class="chip-chart"></div>
+          </div>
+          <div class="data-pane hidden" data-data-pane="heat">
+            <div id="myHeatBox"></div>
+          </div>
+          <div class="data-pane hidden" data-data-pane="radar">
+            <div id="radarBox"></div>
+          </div>
+          <div class="data-pane hidden" data-data-pane="rank">
+            <h2>預測排行榜</h2>
+            <div id="predictionBox"></div>
+            <h2 style="margin-top:14px">朋友排行榜</h2>
+            <div id="friendBoardBox"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="replayPanel">
+          <button class="records-toggle" id="replayToggle" aria-expanded="false" aria-controls="replayBody">
+            <span>牌局回放</span>
+            <span class="spacer"></span>
+            <span class="chat-toggle-label" id="replayToggleLabel">展開 ▾</span>
+          </button>
+          <div class="records-body hidden" id="replayBody">
+            <div id="lastHandBox" class="last-hand"></div>
+            <div class="highlight-box" id="highlightBox"></div>
+            <div class="highlight-box" id="keyHandsBox" style="margin-top:10px"></div>
+            <div class="hand-search">
+              <h2>牌局搜尋</h2>
+              <input id="handSearchInput" maxlength="40" placeholder="搜玩家名、牌型（同花順）、底池金額或「最大底池」" autocomplete="off" aria-label="搜尋牌局">
+              <div id="handSearchBox"></div>
+            </div>
+            <h2 style="margin-top:14px">收藏牌局</h2>
+            <div id="favBox"></div>
+          </div>
+        </div>
+
+<div class="panel">
+          <h2 id="standingsTitle">玩家</h2>
+          <div id="standings"></div>
+          <p class="note" id="standingsNote">淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。</p>
+          <button id="settleBtn2" class="primary" style="width:100%;margin-top:10px;min-height:48px">結算／複製到 LINE</button>
+        </div>
+
+<div class="panel hidden" id="spectatorPanel">
+          <h2>旁觀者（<span id="spectatorCount">0</span>）</h2>
+          <div class="spec-list" id="spectatorList"></div>
+          <p class="note" id="spectatorNote" style="margin-top:4px">旁觀者看得到公開牌面與聊天，也能聊天和丟表情；有空位且本局結束後可入座。</p>
+        </div>
+
+        <details class="panel side-details hidden" id="missionPanel">
+          <summary>本場任務</summary>
+          <div class="side-body"><div class="mission-list" id="missionList"></div></div>
+        </details>
+
+        <details class="panel side-details" id="invitePanel">
+          <summary>邀請朋友</summary>
+          <div class="side-body">
           <div class="invite-link" id="inviteLink">建立房間後會產生連結…</div>
           <div class="row">
             <button id="copyBtn" class="primary">複製邀請連結</button>
@@ -4088,54 +4215,10 @@ table.stand td:first-child{overflow-wrap:anywhere}
             <p class="note" id="botToolsNote" style="margin-top:8px">新房間預設沒有電腦玩家，單機的電腦不會沿用過來；電腦只會在你按「加入電腦玩家」時入座。踢出電腦：玩家列表每位電腦旁有「踢出電腦」，或按上方一鍵移除全部；牌局進行中踢出會標示「本局後移除」，本局結束後座位空出給朋友加入。</p>
             <button id="forceBtn" class="danger hidden" style="width:100%;margin-top:8px">讓離線玩家過牌／棄牌</button>
           </div>
-        </div>
+</div>
+        </details>
 
-        <div class="panel">
-          <h2 id="standingsTitle">玩家</h2>
-          <div id="standings"></div>
-          <p class="note" id="standingsNote">淨損益 = 目前籌碼 − 起始籌碼 ×（1 + Rebuy 次數）。</p>
-          <button id="settleBtn2" class="primary" style="width:100%;margin-top:10px;min-height:48px">結算／複製到 LINE</button>
-        </div>
-
-        <div class="panel hidden" id="spectatorPanel">
-          <h2>旁觀者（<span id="spectatorCount">0</span>）</h2>
-          <div class="spec-list" id="spectatorList"></div>
-          <p class="note" id="spectatorNote" style="margin-top:4px">旁觀者看得到公開牌面與聊天，也能聊天和丟表情；有空位且本局結束後可入座。</p>
-        </div>
-
-        <div class="panel" id="recordsPanel">
-          <button class="records-toggle" id="recordsToggle" aria-expanded="false" aria-controls="recordsBody">
-            <span>紀錄／統計</span>
-            <span class="spacer"></span>
-            <span class="chat-toggle-label" id="recordsToggleLabel">展開 ▾</span>
-          </button>
-          <div class="records-body hidden" id="recordsBody">
-            <div id="lastHandBox" class="last-hand"></div>
-            <div class="highlight-box" id="highlightBox"></div>
-            <div class="hand-search">
-              <h2>牌局搜尋</h2>
-              <input id="handSearchInput" maxlength="40" placeholder="搜玩家名、牌型（同花順）、底池金額或「最大底池」" autocomplete="off" aria-label="搜尋牌局">
-              <div id="handSearchBox"></div>
-            </div>
-            <h2 style="margin-top:14px">收藏牌局</h2>
-            <div id="favBox"></div>
-            <h2 style="margin-top:14px">本房間統計</h2>
-            <div id="statsBox"></div>
-            <h2 style="margin-top:14px">預測排行榜</h2>
-            <div id="predictionBox"></div>
-            <h2 style="margin-top:14px">打法</h2>
-            <div id="radarBox"></div>
-            <h2 style="margin-top:14px">朋友排行榜</h2>
-            <div id="friendBoardBox"></div>
-            <h2 style="margin-top:14px">我的籌碼與 EV</h2>
-            <div id="chipChartBox" class="chip-chart"></div>
-<h2 style="margin-top:14px">我的手牌</h2>
-<div id="myHeatBox"></div>
-            <p class="note">VPIP 翻牌前自願投入比例；PFR 翻牌前加注比例。</p>
-          </div>
-        </div>
-
-        <div class="panel">
+<div class="panel">
           <h2>牌局紀錄</h2>
           <div class="log" id="log"></div>
         </div>
@@ -4155,6 +4238,7 @@ table.stand td:first-child{overflow-wrap:anywhere}
 <div class="settle-pred hidden" id="settlePrediction"></div>
 <div class="settle-report hidden" id="settleReport"></div>
  <div class="highlight-box hidden" id="settleHighlights"></div>
+ <div class="highlight-box hidden" id="settleKeyHands"></div>
       <h3 id="settleHumansTitle">每位真人玩家</h3>
       <div id="settleHumans"></div>
       <div id="settleBots"></div>
@@ -4394,12 +4478,63 @@ table.stand td:first-child{overflow-wrap:anywhere}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="prefModal" role="dialog" aria-modal="true" aria-labelledby="prefTitle">
+    <div class="modal">
+      <h2 id="prefTitle">個人設定</h2>
+      <p class="pref-note">只影響你的畫面，存在這台裝置，不會傳給其他玩家。</p>
+      <div class="pref-grid">
+        <section>
+          <h3>字體大小</h3>
+          <div class="pref-row" role="group" aria-label="字體大小">
+            <button type="button" data-fontsize-pick="small">小</button>
+            <button type="button" data-fontsize-pick="medium">中</button>
+            <button type="button" data-fontsize-pick="large">大</button>
+          </div>
+        </section>
+        <section>
+          <h3>牌面與效能</h3>
+          <div class="pref-row">
+            <button type="button" id="fourColorBtn" aria-pressed="false">四色牌面：關</button>
+            <button type="button" id="perfModeBtn" aria-pressed="false">效能模式：關</button>
+          </div>
+          <p class="pref-note">四色牌面：黑桃黑、紅心紅、方塊藍、梅花綠。效能模式關閉雪花、心跳、底池火焰、動態燈光與非必要動畫，舊手機跑馬更順。</p>
+        </section>
+        <section>
+          <h3>自訂加注快捷</h3>
+          <div id="presetEditBox"></div>
+          <p class="pref-note">大盲倍數是加注到幾倍大盲（例如 2.5）；底池比例是跟注後再加底池的幾倍（例如 0.5、1）。金額會自動夾在最小加注與 All-in 之間。</p>
+          <div class="pref-actions">
+            <button type="button" id="presetSaveBtn" class="primary">儲存快捷</button>
+            <button type="button" id="presetResetBtn">恢復預設</button>
+          </div>
+        </section>
+        <section>
+          <h3>資料備份／還原</h3>
+          <p class="pref-note">包含朋友排行榜、成就、稱號、頭像框、獎盃、對手筆記、收藏牌局與個人偏好。備份文字含你的裝置身分，請勿公開分享。</p>
+          <textarea id="backupText" aria-label="備份文字" placeholder="按「匯出備份」產生文字；還原時把備份文字貼到這裡，或選備份檔案。"></textarea>
+          <div class="pref-actions">
+            <button type="button" id="backupExportBtn" class="primary">匯出備份</button>
+            <button type="button" id="backupCopyBtn">複製備份文字</button>
+            <button type="button" id="backupDownloadBtn">下載備份檔</button>
+          </div>
+          <div class="pref-actions">
+            <button type="button" id="backupImportBtn" class="danger">匯入還原（覆蓋目前資料）</button>
+            <label class="pref-file-label" style="margin:0;flex:1 1 auto"><button type="button" id="backupFileBtn" style="width:100%">選備份檔案…</button><input type="file" id="backupFileInput" accept=".txt,.json,text/plain,application/json" class="hidden" aria-label="選備份檔案"></label>
+          </div>
+          <div id="backupStatus" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="settle-actions">
+        <button id="prefCloseBtn" class="primary">完成</button>
+      </div>
+    </div>
+  </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
   <div class="join-banner hidden" id="joinBanner" role="status" aria-live="polite"></div>
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.55</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.56</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4582,7 +4717,7 @@ function cardInnerHtml(card){
 function cardHtml(card,cls,delay){
   if(!card) return '<div class="card empty '+(cls||"")+'" aria-hidden="true"></div>';
   var red=(card.s===1||card.s===2),rank=rankLabel(card.r);
-  return '<div class="card '+(cls||"")+(red?" red":"")+'" role="img" aria-label="'+
+  return '<div class="card '+(cls||"")+(red?" red":"")+" suit-"+card.s+'" role="img" aria-label="'+
     SUIT_ZH[card.s]+rank+'"'+(delay!=null?' style="animation-delay:'+delay+'ms"':"")+'>'+
     cardInnerHtml(card)+'</div>';
 }
@@ -4593,7 +4728,7 @@ function flipCardHtml(card,cls,delayMs,runout){
   var red=(card.s===1||card.s===2),rank=rankLabel(card.r);
   return '<div class="card flip-wrap '+(cls||"")+(runout?" runout":"")+'" role="img" aria-label="'+
     SUIT_ZH[card.s]+rank+'"><div class="flip-inner" style="animation-delay:'+delayMs+'ms">'+
-    '<div class="card flip-face front'+(red?" red":"")+'" aria-hidden="true">'+cardInnerHtml(card)+'</div>'+
+    '<div class="card flip-face front'+(red?" red":"")+" suit-"+card.s+'" aria-hidden="true">'+cardInnerHtml(card)+'</div>'+
     '<div class="card flip-face backface back" aria-hidden="true"></div>'+
     '</div></div>';
 }
@@ -4604,7 +4739,7 @@ function squeezeCardHtml(card,delayMs,durMs){
 var red=(card.s===1||card.s===2);
 var dur=(durMs>=2000&&durMs<=7000)?durMs:3000;
 var style='animation-delay:'+delayMs+'ms;animation-duration:'+dur+'ms';
-return '<div class="card squeeze-card'+(red?" red":"")+'" role="img" aria-label="河牌咪牌中"'+
+return '<div class="card squeeze-card'+(red?" red":"")+" suit-"+card.s+'" role="img" aria-label="河牌咪牌中"'+
 ' style="'+style+'">'+
 '<div class="sq-face" aria-hidden="true" style="'+style+'">'+
 cardInnerHtml(card)+'</div>'+
@@ -4752,7 +4887,7 @@ var roomEnded=false;
 var soloMode=false;
 var amSpectator=false;   // joined as spectator (no seat, cannot bet)
 var throwPick=null;      // emoji chosen, waiting for a target tap
-var recordsOpen=false;
+var replayOpen=false,dataTab="stats";
 /* chat state */
 var CHAT_MAX_LEN=200;
 var chatCollapsed=true, chatUnread=0;
@@ -4840,6 +4975,7 @@ function applyTheme(theme){
 function renderFestiveParticles(){
   var box=$("festParticles");if(!box)return;
   box.innerHTML="";
+  if(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)return;
   if(myTheme!=="christmas"&&myTheme!=="newyear")return;
   if(window.matchMedia&&
      window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -4886,6 +5022,306 @@ function applyCardBack(v){
   });
   try{localStorage.setItem("poker_card_back",myCardBack)}catch(e){}
 }
+/* ================= v56: personal preferences / backup / hints /
+   key hands =================
+   Font size, four-colour deck, perf mode and custom raise presets
+   live on this device only and are never broadcast. Pure helpers
+   first (unit-tested), then storage + UI wiring further below. */
+/* V56_PURE_START */
+var FONT_SIZES=["small","medium","large"];
+var BET_PRESET_MODES=["min","bb","pot","allin"];
+function defaultBetPresets(){
+  return[{mode:"min",value:0},{mode:"pot",value:0.5},
+    {mode:"pot",value:1},{mode:"allin",value:0}];
+}
+function sanitizeBetPresets(raw){
+  var def=defaultBetPresets(),out=[];
+  for(var i=0;i<4;i++){
+    var r=Array.isArray(raw)?raw[i]:null;
+    if(!r||BET_PRESET_MODES.indexOf(r.mode)<0){out.push(def[i]);continue}
+    var v=Number(r.value);
+    if(r.mode==="bb")
+      v=isFinite(v)?Math.max(1,Math.min(100,Math.round(v*10)/10)):2.5;
+    else if(r.mode==="pot")
+      v=isFinite(v)?Math.max(0.1,Math.min(4,Math.round(v*100)/100)):0.5;
+    else v=0;
+    out.push({mode:r.mode,value:v});
+  }
+  return out;
+}
+function betPresetLabel(p){
+  if(!p)return"";
+  if(p.mode==="min")return"最小加注";
+  if(p.mode==="allin")return"All-in";
+  if(p.mode==="bb")return p.value+" BB";
+  return p.value+" 底池";
+}
+/* Raise-to amount for one preset, clamped to [minTo,maxTo]. */
+function betPresetAmount(p,ctx){
+  var c=ctx||{};
+  var minTo=Math.max(0,Math.floor(Number(c.minTo)||0));
+  var maxTo=Math.max(minTo,Math.floor(Number(c.maxTo)||0));
+  var v;
+  if(!p||p.mode==="min")v=minTo;
+  else if(p.mode==="allin")v=maxTo;
+  else if(p.mode==="bb")
+    v=Math.round((Number(p.value)||0)*(Number(c.bb)||0));
+  else v=Math.floor(Number(c.currentBet)||0)+
+    Math.round((Number(p.value)||0)*(Number(c.potAfterCall)||0));
+  return Math.max(minTo,Math.min(maxTo,v));
+}
+function sanitizePersonalPrefs(raw){
+  var o=(raw&&typeof raw==="object")?raw:{};
+  return{
+    fontSize:FONT_SIZES.indexOf(o.fontSize)>=0?o.fontSize:"medium",
+    fourColor:!!o.fourColor,
+    perfMode:!!o.perfMode,
+    betPresets:sanitizeBetPresets(o.betPresets)};
+}
+/* Opponent tendency hints (private, this screen only). Sample gate:
+   under 20 dealt hands nothing is claimed. Pure. */
+function opponentHints(stats){
+  var st=stats||{};
+  var hands=Math.max(0,Math.floor(Number(st.hands)||0));
+  if(hands<20)return[];
+  function rate(n){return Math.max(0,Math.min(1,(Number(n)||0)/hands))}
+  var vpip=rate(st.vpip),pfr=rate(st.pfr),
+    showdown=rate(st.showdowns),
+    raisesPerHand=Math.max(0,(Number(st.raises)||0)/hands),
+    bluffs=Math.max(0,Math.floor(Number(st.bluffs)||0));
+  var out=[];
+  if(vpip>=0.45)out.push("翻前很鬆（VPIP "+Math.round(vpip*100)+"%）");
+  else if(vpip<=0.15)out.push("翻前很緊（VPIP "+Math.round(vpip*100)+"%）");
+  if(pfr>=0.25)out.push("翻前愛加注（PFR "+Math.round(pfr*100)+"%）");
+  else if(vpip-pfr>=0.25)out.push("愛跟注、少加注");
+  if(raisesPerHand>=0.8)out.push("攻擊性強，常加注施壓");
+  if(showdown>=0.35)out.push("常攤牌，跟到底機率高");
+  if(bluffs>=2)out.push("詐唬亮牌 "+bluffs+" 次，大注要小心");
+  return out.slice(0,3);
+}
+/* Session key hands: biggest pot, biggest upset (trash-hand win),
+   River Kill; deduped, filled with the next biggest pots to 3. */
+function pickKeyHands(list){
+  var hands=(list||[]).filter(function(h){
+    return h&&Math.floor(Number(h.handId)||0)>0&&
+      Math.floor(Number(h.pot)||0)>0});
+  if(!hands.length)return[];
+  function biggest(filter){
+    var best=null;
+    hands.forEach(function(h){
+      if(filter&&!filter(h))return;
+      if(!best||h.pot>best.pot)best=h});
+    return best;
+  }
+  var picks=[],used={};
+  function add(kind,label,hand){
+    if(!hand||used[hand.handId])return;
+    used[hand.handId]=1;
+    picks.push({kind:kind,label:label,hand:hand});
+  }
+  add("biggest","最大底池",biggest(null));
+  add("upset","最歪一局",biggest(function(h){return!!h.cat}));
+  add("riverkill","River Kill",biggest(function(h){return!!h.riverKill}));
+  var rest=hands.slice().sort(function(a,b){return b.pot-a.pot});
+  for(var i=0;i<rest.length&&picks.length<3;i++)
+    add("big","大底池",rest[i]);
+  return picks.slice(0,3);
+}
+/* Guest reconnect backoff (v56): start fast, cap at 5s. */
+function reconnectDelayMs(attempt){
+  var a=Math.max(1,Math.floor(Number(attempt)||1));
+  return Math.min(5000,Math.round(600*Math.pow(1.6,a-1)));
+}
+var BACKUP_MAGIC="poker-backup-v1";
+var BACKUP_KEYS=["poker_client_id","poker_name","poker_avatar",
+  "poker_theme","poker_card_back","poker_notes_v1","poker_titles_v1",
+  "poker_trophies_v1","poker_frame_v1","poker_ach_wall_v1",
+  "poker_friend_board_v1","poker_fav_hands_v1","poker_muted_v1",
+  "poker_myheat_v1","poker_quick_phrases","poker_settings_v1",
+  "poker_mixer_v1","poker_music","poker_music_vol","poker_heartbeat",
+  "poker_personal_v1","poker_fortune_v1"];
+function buildBackup(dataMap,exportedAt){
+  var data={};
+  BACKUP_KEYS.forEach(function(k){
+    var v=dataMap?dataMap[k]:null;
+    if(typeof v==="string"&&v!=="")data[k]=v;
+  });
+  return{magic:BACKUP_MAGIC,version:1,
+    exportedAt:String(exportedAt||""),data:data};
+}
+function parseBackup(text){
+  if(typeof text!=="string"||!text.trim())
+    return{ok:false,error:"備份文字是空的"};
+  if(text.length>3000000)
+    return{ok:false,error:"備份太大，請確認貼的是備份文字"};
+  var raw;
+  try{raw=JSON.parse(text)}catch(e){
+    return{ok:false,error:"不是有效的備份文字（JSON 解析失敗）"}}
+  if(!raw||raw.magic!==BACKUP_MAGIC||!raw.data||
+     typeof raw.data!=="object")
+    return{ok:false,error:"不是這個遊戲的備份（標記不符）"};
+  var data={},keys=[];
+  BACKUP_KEYS.forEach(function(k){
+    var v=raw.data[k];
+    if(typeof v==="string"&&v!==""){data[k]=v;keys.push(k)}
+  });
+  if(!keys.length)return{ok:false,error:"備份裡沒有可還原的資料"};
+  return{ok:true,data:data,keys:keys,
+    exportedAt:String(raw.exportedAt||"")};
+}
+/* V56_PURE_END */
+
+var PERSONAL_KEY="poker_personal_v1";
+var personalPrefs=sanitizePersonalPrefs(null);
+try{personalPrefs=sanitizePersonalPrefs(
+  JSON.parse(localStorage.getItem(PERSONAL_KEY)||"null"))}catch(e){}
+function savePersonalPrefs(){
+  try{localStorage.setItem(PERSONAL_KEY,
+    JSON.stringify(personalPrefs))}catch(e){}
+}
+function applyPersonalPrefs(){
+  if(document.documentElement)
+    document.documentElement.dataset.fontsize=personalPrefs.fontSize;
+  if(document.body){
+    document.body.classList.toggle("four-color",personalPrefs.fourColor);
+    document.body.classList.toggle("perf-mode",personalPrefs.perfMode);
+  }
+  if(personalPrefs.perfMode){
+    var hb=$("heartbeatFx");if(hb)hb.classList.remove("on");
+    var fp=$("festParticles");if(fp)fp.innerHTML="";
+  }else if(typeof renderFestiveParticles==="function"){
+    renderFestiveParticles();
+  }
+  syncPrefUi();
+}
+function syncPrefUi(){
+  document.querySelectorAll("[data-fontsize-pick]").forEach(function(b){
+    var on=b.dataset.fontsizePick===personalPrefs.fontSize;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  var fc=$("fourColorBtn"),pf=$("perfModeBtn");
+  if(fc){fc.textContent="四色牌面："+(personalPrefs.fourColor?"開":"關");
+    fc.classList.toggle("selected",personalPrefs.fourColor);
+    fc.setAttribute("aria-pressed",String(personalPrefs.fourColor))}
+  if(pf){pf.textContent="效能模式："+(personalPrefs.perfMode?"開":"關");
+    pf.classList.toggle("selected",personalPrefs.perfMode);
+    pf.setAttribute("aria-pressed",String(personalPrefs.perfMode))}
+}
+function renderPresetEditor(){
+  var box=$("presetEditBox");if(!box)return;
+  var modeOpts=[["min","最小加注"],["bb","大盲倍數"],
+    ["pot","底池比例"],["allin","All-in"]];
+  box.innerHTML=personalPrefs.betPresets.map(function(p,i){
+    var opts=modeOpts.map(function(m){
+      return '<option value="'+m[0]+'"'+
+        (p.mode===m[0]?" selected":"")+">"+m[1]+"</option>"}).join("");
+    var val=(p.mode==="bb"||p.mode==="pot")?p.value:
+      (i===1?2.5:0.5);
+    return '<div class="preset-edit-row"><span>快捷 '+(i+1)+'</span>'+
+      '<select data-preset-mode="'+i+'" aria-label="快捷 '+(i+1)+' 類型">'+
+      opts+"</select>"+
+      '<input type="number" step="0.1" min="0" data-preset-value="'+i+
+      '" value="'+val+'"'+
+      ((p.mode==="bb"||p.mode==="pot")?"":" disabled")+
+      ' aria-label="快捷 '+(i+1)+' 數值"></div>';
+  }).join("");
+}
+function collectPresetEditor(){
+  var raw=[];
+  for(var i=0;i<4;i++){
+    var sel=document.querySelector('[data-preset-mode="'+i+'"]');
+    var inp=document.querySelector('[data-preset-value="'+i+'"]');
+    raw.push({mode:sel?sel.value:"min",
+      value:inp?Number(inp.value):0});
+  }
+  return sanitizeBetPresets(raw);
+}
+
+/* ---- backup export / import (this device's records) ---- */
+function collectBackupText(){
+  var map={};
+  BACKUP_KEYS.forEach(function(k){
+    try{var v=localStorage.getItem(k);if(v!=null)map[k]=v}catch(e){}
+  });
+  return JSON.stringify(buildBackup(map,new Date().toISOString()));
+}
+function sanitizeBackupValue(key,value){
+  /* returns the string to store, or null to skip this key */
+  function json(){try{return JSON.parse(value)}catch(e){return undefined}}
+  switch(key){
+    case "poker_client_id":
+      return (value.length>=4&&value.length<=64)?value:null;
+    case "poker_name":return value.slice(0,16);
+    case "poker_avatar":return validAvatar(value);
+    case "poker_theme":
+      return THEME_CHOICES.indexOf(value)>=0?value:null;
+    case "poker_card_back":
+      return CARD_BACK_CHOICES.indexOf(value)>=0?value:null;
+    case "poker_frame_v1":return validFrameKey(value);
+    case "poker_music":case "poker_heartbeat":
+      return (value==="on"||value==="off")?value:null;
+    case "poker_music_vol":{
+      var v=parseFloat(value);
+      return isFinite(v)?String(Math.max(0,Math.min(1,v))):null}
+    case "poker_notes_v1":{
+      var n=json();return n===undefined?null:
+        JSON.stringify(sanitizeNotes(n))}
+    case "poker_trophies_v1":{
+      var t=json();return t===undefined?null:
+        JSON.stringify(sanitizeTrophyStore(t))}
+    case "poker_fav_hands_v1":{
+      var f=json();if(!Array.isArray(f))return null;
+      return JSON.stringify(f.map(sanitizeFavoriteHand)
+        .filter(Boolean).slice(0,30))}
+    case "poker_muted_v1":{
+      var m=json();return m===undefined?null:
+        JSON.stringify(sanitizeMuted(m))}
+    case "poker_friend_board_v1":{
+      var b=json();if(!b||typeof b!=="object")return null;
+      return JSON.stringify({board:sanitizeFriendBoard(b.board),
+        applied:(b.applied&&typeof b.applied==="object")?b.applied:{}})}
+    case "poker_personal_v1":{
+      var pp=json();return pp===undefined?null:
+        JSON.stringify(sanitizePersonalPrefs(pp))}
+    case "poker_mixer_v1":{
+      var mx=json();return mx===undefined?null:
+        JSON.stringify(sanitizeMixerPrefs(mx,true))}
+    case "poker_titles_v1":{
+      var ti=json();if(!ti||typeof ti!=="object")return null;
+      var unlocked={};
+      if(ti.unlocked&&typeof ti.unlocked==="object")
+        Object.keys(ti.unlocked).forEach(function(k){
+          if(validTitleKey(k))unlocked[k]=1});
+      var sel=validTitleKey(ti.selected);
+      if(sel&&!unlocked[sel])sel=null;
+      return JSON.stringify({unlocked:unlocked,selected:sel})}
+    case "poker_ach_wall_v1":case "poker_myheat_v1":
+    case "poker_settings_v1":{
+      var o=json();
+      return (o&&typeof o==="object"&&!Array.isArray(o))?
+        JSON.stringify(o):null}
+    case "poker_quick_phrases":{
+      var q=json();if(!Array.isArray(q))return null;
+      return JSON.stringify(q.slice(0,12).map(function(x){
+        return String(x||"").slice(0,40)}))}
+    case "poker_fortune_v1":{
+      var fo=json();var sf=sanitizeFortune(fo);
+      return sf?JSON.stringify(sf):null}
+    default:return null;
+  }
+}
+function applyBackupData(data){
+  var applied=[],skipped=[];
+  Object.keys(data||{}).forEach(function(k){
+    var clean=sanitizeBackupValue(k,data[k]);
+    if(clean==null||clean===""){skipped.push(k);return}
+    try{localStorage.setItem(k,clean);applied.push(k)}
+    catch(e){skipped.push(k)}
+  });
+  return{applied:applied,skipped:skipped};
+}
+
 /* Opponent notes (v42, device-keyed since v45): private notes +
    quick tags stored only in this browser, never sent anywhere.
    Human players are keyed by their device player ID ("dev:<id>"),
@@ -6018,6 +6454,7 @@ function sanitizeFavoriteHand(raw){
     winners:winners,actions:actions,revealed:revealed,
     handNames:handNames,positions:positions,participants:participants,
     savedAt:Math.max(0,Math.floor(Number(raw.savedAt)||0)),
+    cat:!!raw.cat,riverKill:!!raw.riverKill,
     roomLabel:String(raw.roomLabel||"").slice(0,40)};
 }
 /* V44_PURE_END */
@@ -6095,6 +6532,7 @@ function handSummaryOf(lh){
         return{id:x.id,name:String(x.name||"玩家"),seat:x.seat}}):[],
     handNames:(lh.handNames&&typeof lh.handNames==="object")
       ?Object.assign({},lh.handNames):{},
+    cat:!!lh.cat,riverKill:!!lh.riverKill,
     resultText:String(lh.resultText||"").slice(0,500)};
 }
 function handSearchText(h){
@@ -6949,7 +7387,7 @@ function applyMyHandResult(msg){
   c.net+=Math.floor(Number(msg.net)||0);
   myHeat.cells[label]=c;
   persistMyHeat();
-  if(recordsOpen)renderMyHeat();
+  if(dataTab==="heat")renderMyHeat();
 }
 /* Host: at hand end, privately tell each human their own hole-card
    cell + net for the hand. Nobody else's cards ever travel. */
@@ -7052,7 +7490,8 @@ function updateTableFx(equityData,squeezing,heldPot){
   var vst=view.settings||DEFAULT_SETTINGS;
   var light=$("tableLight");
   if(light){
-    var lv=potLightLevel(heldPot,vst.startChips);
+    var lv=(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)
+      ?0:potLightLevel(heldPot,vst.startChips);
     light.style.opacity=String(Math.round((0.1+lv*0.8)*100)/100);
   }
   var shares=[];
@@ -7064,14 +7503,17 @@ function updateTableFx(equityData,squeezing,heldPot){
   }
   var hb=$("heartbeatFx");
   if(hb){
-    var on=heartbeatOn&&!reducedMotion()&&heartbeatActive(shares);
+    var on=heartbeatOn&&!reducedMotion()&&
+      !(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)&&
+      heartbeatActive(shares);
     hb.classList.toggle("on",!!on);
     if(on)hb.style.animationDuration=
       heartbeatPeriodMs(view.phase)+"ms";
   }
   var cb=$("centerBox");
   if(cb)cb.classList.toggle("river-focus",
-    !!(squeezing&&view.riverSlowMo));
+    !!(squeezing&&view.riverSlowMo&&
+      !(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)));
 }
 
 /* ---------- Intermission / cheer / gift boxes (client UI) -------- */
@@ -7405,6 +7847,8 @@ function enterGame(){
     $("inviteLink").textContent=inviteUrl();
     $("copyBtn").classList.remove("hidden");
   }
+  var inv=$("invitePanel");
+  if(inv)inv.open=(role==="host"&&!soloMode);
   if(role==="host"){$("hostTools").classList.remove("hidden");$("hostMainBtn").classList.remove("hidden");
     $("addBotLevel").value=$("setBotLevel").value}
   else{$("hostTools").classList.add("hidden");$("hostMainBtn").classList.add("hidden")}
@@ -8104,6 +8548,7 @@ if(view.highlights&&(view.highlights.biggest||view.highlights.upset)){
 hlBox.innerHTML=highlightsBoxHtml(view.highlights);
 hlBox.classList.remove("hidden");
 }else{hlBox.innerHTML="";hlBox.classList.add("hidden")}
+renderKeyHands($("settleKeyHands"),true);
 var bpBox=$("settleBiggestPot");
   var bpText=biggestPotLine(view.biggestPot);
   if(bpText){bpBox.textContent=bpText;bpBox.classList.remove("hidden")}
@@ -8150,6 +8595,7 @@ function openSettlement(){
   modal.scrollTop=0;
 }
 function closeSettlement(){
+  stopKeyPlay();keyPlay.active=false;
   $("settleModal").classList.add("hidden");
   $("chatPanel").style.visibility="";
 }
@@ -9761,6 +10207,8 @@ function recordLastHand(pot){
     revealed:JSON.parse(JSON.stringify(H.revealed||{})),
     handNames:Object.assign({},H.handNames),
     positions:Object.assign({},H.positions||{}),
+    cat:!!(H.catDance&&H.catDance.handId===H.handId),
+    riverKill:!!(H.riverKill&&H.riverKill.handId===H.handId),
     participants:H.players.filter(function(p){return p.inHand})
       .map(function(p){return{id:p.id,name:p.name,seat:p.seat}})};
   syncHandHistory();
@@ -12109,7 +12557,7 @@ function startGuestAttempt(){
   sess.timeout=setTimeout(function(){
     if(stale()||welcomed)return;
     scheduleGuestReconnect("連線逾時");
-  },12000);
+  },8000);
   thisPeer.on("open",function(){
     if(stale())return;
     var conn=thisPeer.connect("dz-poker-"+sess.code.toLowerCase(),{reliable:true});
@@ -12179,10 +12627,10 @@ function scheduleGuestReconnect(reason){
     }
     return;
   }
-  var delay=Math.min(1000*Math.pow(2,sess.attempt-1),15000);
+  var delay=reconnectDelayMs(sess.attempt);
   var secs=Math.max(1,Math.round(delay/1000));
   if(sess.everConnected){
-    setConn(false,"斷線重連中…");
+    setConn(false,"重連中…（第 "+(sess.attempt+1)+" 次）");
     showBanner(reason+"，正在自動重連回原座位（第 "+(sess.attempt+1)+
       " 次，約 "+secs+" 秒後）…座位、籌碼與手牌保留中，不用換連結。",false,true);
   }else{
@@ -12258,7 +12706,7 @@ function guestOnData(msg){
   else if(msg.t==="handReplay"){
     if(msg.hand&&msg.hand.handId===msg.handId)
       searchReplayCache[msg.handId]=msg.hand;
-    if(recordsOpen)renderHandSearch();
+    if(replayOpen)renderHandSearch();
   }
   else if(msg.t==="wishList"){applyWishList(msg.wishes)}
   else if(msg.t==="voiceRoster"){applyVoiceRoster(msg.members)}
@@ -17773,7 +18221,8 @@ $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("")
     ?view.finalPot:view.pot;
   var bigPot=heldPot>=(vst.startChips||1500)*2;
    $("potText").classList.toggle("big-pot",bigPot);
-var flameLvl=potFlameLevel(heldPot,vst.startChips);
+var flameLvl=(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)
+  ?0:potFlameLevel(heldPot,vst.startChips);
 $("potText").dataset.flame=String(flameLvl);
 $("potText").innerHTML='<span class="pot-label">'+(bigPot?"🔥 大底池":"底池")+
 '</span>'+(flameLvl>0
@@ -17970,7 +18419,7 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
 ?"\n🎥 河牌慢動作，大底池咪牌中…":"\n河牌咪牌中…";
     else{
       var turnP=view.players.find(function(p){return p.id===view.toActId});
-      if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（離線中）");
+      if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（重連中）");
       else if(view.toActId===null)phaseLine+="\nAll-in，正在發完公共牌…";
     }
   }
@@ -18043,7 +18492,7 @@ var mySeat=me?me.seat:0;
       badges+=positionBadgeHtml(positionsNow[p.id]);
     if(view.straddleId===p.id&&view.phase!=="lobby")badges+='<span class="badge blind">Straddle</span>';
     if(p.allIn&&p.inHand)badges+='<span class="badge allin">ALL-IN</span>';
-    if(!p.connected&&!p.isBot)badges+='<span class="badge off">離線</span>';
+    if(!p.connected&&!p.isBot)badges+='<span class="badge off">重連中</span>';
     if(p.eliminated)badges+='<span class="badge eliminated">已淘汰 · 第 '+(p.place||"?")+' 名</span>';
     else if(tourney&&tourney.finished&&tourney.champion&&tourney.champion.id===p.id)
       badges+='<span class="badge champion">🏆 冠軍</span>';
@@ -18416,7 +18865,7 @@ hb.disabled=view.players.length<1;
     var turnPlayer=view.players.find(function(p){return p.id===view.toActId});
     var showForce=turnPlayer&&!turnPlayer.connected&&!turnPlayer.isBot;
     $("forceBtn").classList.toggle("hidden",!showForce);
-    if(showForce)$("forceBtn").textContent="讓離線的 "+turnPlayer.name+" 過牌／棄牌";
+    if(showForce)$("forceBtn").textContent="讓重連中的 "+turnPlayer.name+" 過牌／棄牌";
   }
 
   if(role!=="host")$("pauseBtn").classList.add("hidden");
@@ -18653,7 +19102,7 @@ hb.disabled=view.players.length<1;
     var tHtmlRows=tRows.map(function(r){
       var pl=view.players.find(function(x){return x.id===r.id});
       var status=r.status+(r.isBot?" · 電腦":"")+
-        (pl&&!pl.connected&&!pl.isBot?" · 離線":"")+
+        (pl&&!pl.connected&&!pl.isBot?" · 重連中":"")+
         (pl&&pl.sittingOut?" · 站起（扣盲）":"")+
         (pl&&pl.removePending?" · 本局後移除":"")+
         (pl&&pl.lastAction?" · "+pl.lastAction:"");
@@ -18685,7 +19134,7 @@ var muteBtnT=muteBtnHtml(pl||r);
   }else{
     var rows=view.players.slice().sort(function(a,b){return b.chips-a.chips}).map(function(p){
       var net=p.chips-vst.startChips*(1+p.rebuys);
-      var status=(p.isBot?("電腦・"+(BOT_LEVELS[p.difficulty]||"普通")):(!p.connected?"離線":(p.id===myPlayerId?"你":"在線")))+
+      var status=(p.isBot?("電腦・"+(BOT_LEVELS[p.difficulty]||"普通")):(!p.connected?"重連中":(p.id===myPlayerId?"你":"在線")))+
         (p.sittingOut?" · 站起中":(p.sitOutPending?" · 本局後站起":""))+
         (p.removePending?" · 本局後移除":"")+
         (p.lastAction?" · "+p.lastAction:"")+(p.timeBankUsed?" · 時間銀行已用":"");
@@ -18732,7 +19181,7 @@ var muteBtn=muteBtnHtml(p);
       (x.stats&&x.stats.voteHits?" 🎯猜中"+x.stats.voteHits:"")+
       (x.id===myPlayerId?"（你）":"")+
       (svm?(svm.muted?" 🔇":" 🎤"):"")+
-      (x.connected?"":"（離線）")+rm+muteBtnHtml(x)+"</span>";
+      (x.connected?"":"（重連中）")+rm+muteBtnHtml(x)+"</span>";
   }).join("");
   /* mission panel (v43): small, in the side column, never over felt */
   var missionPanel=$("missionPanel");
@@ -18770,7 +19219,7 @@ var muteBtn=muteBtnHtml(p);
           return '<span class="ready-chip '+(ok?"ok":"wait")+'">'+
             (ok?"✅ ":"⏳ ")+esc(p.name)+
             (p.id===myPlayerId?"（你）":"")+
-            (p.connected?"":"（離線）")+"</span>";
+            (p.connected?"":"（重連中）")+"</span>";
         }).join("")+"</div>"+
       '<div class="ready-btns">'+
       (me?'<button class="primary" data-ready-act="ready"'+
@@ -18839,7 +19288,7 @@ var replayHandId=null,replayStep=0;
 var favReplayKey=null,favReplayStep=0;
 var searchReplayKey=null,searchReplayStep=0;
 function replayBoxHtml(lh,streetZh,mode){
-  var isFav=mode==="fav",isSearch=mode==="search";
+  var isFav=mode==="fav",isSearch=mode==="search",isKey=mode==="key";
   var steps=replayStepsFor(lh);
   if(steps.length<2)return"";
   var curStep;
@@ -18851,6 +19300,9 @@ function replayBoxHtml(lh,streetZh,mode){
     if(searchReplayKey!==lh.handId){searchReplayKey=lh.handId;searchReplayStep=0}
     searchReplayStep=Math.max(0,Math.min(steps.length-1,searchReplayStep));
     curStep=searchReplayStep;
+  }else if(isKey){
+    keyPlay.step=Math.max(0,Math.min(steps.length-1,keyPlay.step));
+    curStep=keyPlay.step;
   }else{
     if(replayHandId!==lh.handId){replayHandId=lh.handId;replayStep=0}
     replayStep=Math.max(0,Math.min(steps.length-1,replayStep));
@@ -18860,7 +19312,7 @@ function replayBoxHtml(lh,streetZh,mode){
   var isLast=curStep===steps.length-1;
   /* same squeeze mask as the summary above: never name the river early */
   var board=step.board;
-  if(!isFav&&!isSearch&&boardSqueezing&&lh.handId===view.handId)board=board.slice(0,4);
+  if((isKey||(!isFav&&!isSearch))&&boardSqueezing&&lh.handId===view.handId)board=board.slice(0,4);
   var boardHtml="";
   for(var i=0;i<5;i++)
     boardHtml+=board[i]?cardHtml(board[i],"mini"):cardHtml(null,"mini");
@@ -18885,11 +19337,12 @@ function replayBoxHtml(lh,streetZh,mode){
       (isLast&&lh.handNames&&lh.handNames[pt.id]
         ?"（"+esc(lh.handNames[pt.id])+"）":"")+"</span>";
   }).join("");
-  var btnAttr=isFav?"data-fav-replay":(isSearch?"data-search-replay":"data-replay");
+  var btnAttr=isFav?"data-fav-replay":(isSearch?"data-search-replay":(isKey?"data-key-replay":"data-replay"));
   return '<div class="replay-box"><div class="replay-head">'+
     (isFav?"<b>⭐ 收藏重播（第 "+lh.handId+" 局）</b>"
       :(isSearch?"<b>🔍 第 "+lh.handId+" 局重播</b>"
-      :"<b>▶ 上一局重播</b>"))+
+      :(isKey?"<b>"+esc(keyPlay.label||"關鍵局")+"（第 "+lh.handId+" 局）</b>"
+      :"<b>▶ 上一局重播</b>")))+
     '<span class="replay-step">步驟 '+(curStep+1)+" / "+steps.length+
     " · "+(streetZh[step.street]||step.street)+
     (step.pot!=null?" · 底池 "+fmt(step.pot):"")+"</span></div>"+
@@ -19038,8 +19491,157 @@ function renderHandSearch(){
       "</div>";
   }).join("");
 }
+/* ---- v56: opponent tendency hints (private) + key hands ---- */
+function renderHints(){
+  var box=$("hintsBox");if(!box||!view)return;
+  var people=(view.players||[]).filter(function(p){
+    return p.id!==myPlayerId});
+  (view.departedPlayers||[]).forEach(function(d){
+    if(d.id!==myPlayerId&&!people.some(function(x){return x.id===d.id}))
+      people.push(d)});
+  var rows=people.map(function(p){
+    return{p:p,hints:opponentHints(p.stats||{})};
+  }).filter(function(r){return r.hints.length});
+  if(!rows.length){
+    var maxHands=people.reduce(function(m,p){
+      return Math.max(m,(p.stats&&p.stats.hands)||0)},0);
+    box.innerHTML='<div class="muted small" style="margin-bottom:10px">'+
+      (maxHands<20
+        ?"對手傾向：樣本不足（每位對手至少打 20 局才提示，只給你看）。"
+        :"對手傾向：目前沒有明顯傾向（只給你看）。")+"</div>";
+    return;
+  }
+  box.innerHTML='<div class="hint-list">'+rows.map(function(r){
+    return '<div class="hint-row"><b>'+esc(r.p.name)+"</b>"+
+      r.hints.map(function(h){
+        return '<span class="hint-chip">'+esc(h)+"</span>"}).join("")+
+      "</div>";
+  }).join("")+"</div>";
+}
+var keyPlay={idx:0,step:0,playing:false,timer:null,active:false,
+  label:""};
+function keyPicks(){
+  return pickKeyHands(view?view.handHistory:null);
+}
+function stopKeyPlay(){
+  keyPlay.playing=false;
+  if(keyPlay.timer){clearTimeout(keyPlay.timer);keyPlay.timer=null}
+}
+function refreshKeyHands(){
+  if(replayOpen)renderKeyHands($("keyHandsBox"),false);
+  var sm=$("settleModal");
+  if(sm&&!sm.classList.contains("hidden"))
+    renderKeyHands($("settleKeyHands"),true);
+}
+function keyAdvance(){
+  var picks=keyPicks();
+  if(!picks.length){stopKeyPlay();return}
+  var pick=picks[Math.min(keyPlay.idx,picks.length-1)];
+  var full=searchFullHand(pick.hand.handId);
+  var total=full?replayStepsFor(full).length:1;
+  if(keyPlay.step<total-1){keyPlay.step++}
+  else if(keyPlay.idx<picks.length-1){
+    keyPlay.idx++;keyPlay.step=0;
+  }else{stopKeyPlay();keyPlay.active=false;refreshKeyHands();return}
+  refreshKeyHands();
+  if(keyPlay.playing)
+    keyPlay.timer=setTimeout(keyAdvance,1600);
+}
+function startKeyPlay(fromIdx){
+  var picks=keyPicks();
+  if(!picks.length)return;
+  keyPlay.idx=Math.max(0,Math.min(picks.length-1,fromIdx||0));
+  keyPlay.step=0;keyPlay.active=true;keyPlay.playing=true;
+  refreshKeyHands();
+  if(keyPlay.timer)clearTimeout(keyPlay.timer);
+  keyPlay.timer=setTimeout(keyAdvance,1600);
+}
+function renderKeyHands(box,inSettle){
+  if(!box)return;
+  var picks=keyPicks();
+  if(!picks.length){
+    box.innerHTML=inSettle?"":'<b>本場關鍵局</b><div class="muted" '+
+      'style="margin-top:6px">還沒有完成的牌局。打完幾局後，結算會自動挑最大底池、最歪與 River Kill 共 3 局逐步播放。</div>';
+    if(inSettle)box.classList.add("hidden");
+    return;
+  }
+  if(inSettle)box.classList.remove("hidden");
+  keyPlay.idx=Math.max(0,Math.min(picks.length-1,keyPlay.idx));
+  var streetZh={preflop:"翻牌前",flop:"翻牌圈",turn:"轉牌圈",
+    river:"河牌圈",ended:"結算"};
+  var list=picks.map(function(pk,i){
+    var winners=(pk.hand.winners||[]).map(function(w){
+      return esc(w.name)+" +"+fmt(w.amount)}).join("、");
+    return '<div class="key-hand"><div class="kh-head">'+
+      '<span class="kh-tag">'+esc(pk.label)+"</span>"+
+      "<span>第 "+pk.hand.handId+" 局 · 底池 "+fmt(pk.hand.pot)+
+      "</span><span class=\"spacer\"></span>"+
+      '<button type="button" class="mini-btn" data-key-act="open" '+
+      'data-key-idx="'+i+'">播放這一局</button></div>'+
+      (winners?'<div class="muted small">贏家：'+winners+"</div>":"")+
+      "</div>";
+  }).join("");
+  var player="";
+  if(keyPlay.active){
+    var pick=picks[keyPlay.idx];
+    keyPlay.label=pick.label;
+    var full=searchFullHand(pick.hand.handId);
+    if(!full&&role==="guest"&&hostConn&&hostConn.open){
+      try{hostConn.send({t:"handReplayReq",
+        handId:pick.hand.handId})}catch(e){}
+    }
+    player='<div style="margin-top:10px">'+
+      (full?replayBoxHtml(full,streetZh,"key")
+        :'<div class="muted">向房主讀取第 '+pick.hand.handId+
+          ' 局紀錄中…</div>')+
+      '<div class="replay-btns" style="margin-top:8px">'+
+      (keyPlay.playing
+        ?'<button type="button" data-key-act="pause">暫停</button>'
+        :'<button type="button" data-key-act="resume">繼續播放</button>')+
+      '<button type="button" data-key-act="stop">停止</button>'+
+      '<span class="muted small">關鍵局 '+(keyPlay.idx+1)+" / "+
+      picks.length+"</span></div></div>";
+  }
+  box.innerHTML="<b>本場關鍵局</b>"+
+    '<div class="key-hands">'+list+"</div>"+
+    '<button type="button" class="primary" data-key-act="play" '+
+    'style="width:100%;margin-top:10px;min-height:46px">'+
+    "依序播放 3 個關鍵局</button>"+player;
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("button[data-key-act]"):null;
+  if(!btn)return;
+  var act=btn.dataset.keyAct;
+  if(act==="play")startKeyPlay(0);
+  else if(act==="open")startKeyPlay(Number(btn.dataset.keyIdx)||0);
+  else if(act==="pause"){stopKeyPlay();refreshKeyHands()}
+  else if(act==="resume"){
+    keyPlay.playing=true;refreshKeyHands();
+    if(keyPlay.timer)clearTimeout(keyPlay.timer);
+    keyPlay.timer=setTimeout(keyAdvance,1600);
+  }
+  else if(act==="stop"){
+    stopKeyPlay();keyPlay.active=false;refreshKeyHands();
+  }
+});
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("button[data-key-replay]"):null;
+  if(!btn||!keyPlay.active)return;
+  var picks=keyPicks();if(!picks.length)return;
+  var full=searchFullHand(picks[keyPlay.idx].hand.handId);
+  if(!full)return;
+  var total=replayStepsFor(full).length;
+  var act=btn.dataset.keyReplay;
+  stopKeyPlay();
+  if(act==="start")keyPlay.step=0;
+  else if(act==="prev")keyPlay.step=Math.max(0,keyPlay.step-1);
+  else if(act==="next")keyPlay.step=Math.min(total-1,keyPlay.step+1);
+  else if(act==="end")keyPlay.step=total-1;
+  refreshKeyHands();
+});
+
 function renderRecords(vst){
-  if(!recordsOpen)return; /* filled when expanded; render() runs often */
+  if(replayOpen){ /* replay contents only when expanded */
   var lh=view.lastHand;
   var box=$("lastHandBox");
   if(!lh){
@@ -19086,16 +19688,22 @@ function renderRecords(vst){
   }
   renderHandSearch();
   $("highlightBox").innerHTML=highlightsBoxHtml(view.highlights);
-$("chipChartBox").innerHTML=chipChartHtml();
- renderMyHeat();
+  renderKeyHands($("keyHandsBox"),false);
+  $("favBox").innerHTML=favListHtml();
+  }
+  if(dataTab==="ev")$("chipChartBox").innerHTML=chipChartHtml();
+  if(dataTab==="heat")renderMyHeat();
+  if(dataTab==="radar")$("radarBox").innerHTML=radarBoxHtml();
+  if(dataTab==="rank"){
+    $("predictionBox").innerHTML=predictionBoxHtml();
+    $("friendBoardBox").innerHTML=
+      friendBoardHtml(loadFriendBoardStore().board);
+  }
+  if(dataTab!=="stats")return;
+  renderHints();
   var bpHtml='<div class="biggest-pot-line" style="margin:0 0 10px">'+
     esc(biggestPotLine(view.biggestPot)||
       "💰 本場最大底池：還沒有完成的牌局")+"</div>";
-  $("favBox").innerHTML=favListHtml();
-  $("predictionBox").innerHTML=predictionBoxHtml();
-  $("radarBox").innerHTML=radarBoxHtml();
-  $("friendBoardBox").innerHTML=
-    friendBoardHtml(loadFriendBoardStore().board);
   if(viewIsTournament()){
     var tRows2=tournamentRows();
     var statById={};
@@ -19167,13 +19775,13 @@ function setupRaiseControls(me){
   /* pot-sized raise: call first, then raise the resulting pot */
   var toCall=Math.max(0,view.currentBet-me.bet);
   var potAfterCall=view.pot+toCall;
-  var presets=[
-    ["最小加注",minTo],
-    ["½ 底池",view.currentBet+Math.round(potAfterCall/2/10)*10],
-    ["滿池",view.currentBet+Math.round(potAfterCall/10)*10],
-    ["All-in",maxTo]
-  ];
-  var presetSig=turnSig+"|"+minTo+"|"+maxTo+"|"+view.pot;
+  var presetCtx={minTo:minTo,maxTo:maxTo,currentBet:view.currentBet,
+    potAfterCall:potAfterCall,
+    bb:(view.blinds&&view.blinds.bb)||(view.settings&&view.settings.bb)||20};
+  var presets=personalPrefs.betPresets.map(function(pr){
+    return[betPresetLabel(pr),betPresetAmount(pr,presetCtx)]});
+  var presetSig=turnSig+"|"+minTo+"|"+maxTo+"|"+view.pot+"|"+
+    JSON.stringify(personalPrefs.betPresets);
   if($("raisePresets").dataset.sig!==presetSig){
     $("raisePresets").dataset.sig=presetSig;
     $("raisePresets").innerHTML=presets.map(function(pr){
@@ -19435,7 +20043,10 @@ var hbEl=$("heartbeatFx");if(hbEl)hbEl.classList.remove("on");
 $("readyBox").classList.add("hidden");$("readyBox").innerHTML="";
 $("missionList").innerHTML="";
 $("missionPanel").dataset.sig="";
-$("highlightBox").innerHTML="";
+  $("highlightBox").innerHTML="";
+  stopKeyPlay();keyPlay.active=false;keyPlay.idx=0;keyPlay.step=0;
+  $("keyHandsBox").innerHTML="";$("settleKeyHands").innerHTML="";
+  $("hintsBox").innerHTML="";
 missionKnown=null;missionKnownKey="";
 closePlayerCard();
   $("achToasts").innerHTML="";
@@ -19858,7 +20469,7 @@ $("lastHandBox").addEventListener("click",function(e){
 });
 function refreshFavUi(){
   renderLobbyBoards();
-  if(view&&recordsOpen)render();
+  if(view&&replayOpen)render();
 }
 document.addEventListener("click",function(e){
   var favBtn=e.target.closest("button[data-fav-last-hand]");
@@ -19919,12 +20530,25 @@ document.addEventListener("click",function(e){
     refreshFavUi();
   }
 });
-$("recordsToggle").addEventListener("click",function(){
-  recordsOpen=!recordsOpen;
-  $("recordsBody").classList.toggle("hidden",!recordsOpen);
-  $("recordsToggle").setAttribute("aria-expanded",String(recordsOpen));
-  $("recordsToggleLabel").textContent=recordsOpen?"收合 ▴":"展開 ▾";
-  if(recordsOpen)render();
+$("replayToggle").addEventListener("click",function(){
+  replayOpen=!replayOpen;
+  $("replayBody").classList.toggle("hidden",!replayOpen);
+  $("replayToggle").setAttribute("aria-expanded",String(replayOpen));
+  $("replayToggleLabel").textContent=replayOpen?"收合 ▴":"展開 ▾";
+  if(replayOpen)render();
+});
+$("dataTabs").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-data-tab]");if(!btn)return;
+  dataTab=btn.dataset.dataTab;
+  document.querySelectorAll("[data-data-tab]").forEach(function(b){
+    var on=b.dataset.dataTab===dataTab;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-selected",String(on));
+  });
+  document.querySelectorAll("[data-data-pane]").forEach(function(pn){
+    pn.classList.toggle("hidden",pn.dataset.dataPane!==dataTab);
+  });
+  if(view)render();
 });
 /* v47 wiring: hand search, host announcement, mute, fortune */
 $("handSearchInput").addEventListener("input",function(e){
@@ -20395,7 +21019,145 @@ $("themeBtn").addEventListener("click",function(){
     (THEME_CHOICES.indexOf(myTheme)+1)%THEME_CHOICES.length]);
 });
 /* card-back picker (v42) */
+/* ---- v56 personal settings wiring ---- */
+var backupImportArmed=false;
+function setBackupStatus(text,isErr){
+  var el=$("backupStatus");if(!el)return;
+  el.textContent=text||"";
+  el.style.color=isErr?"#f3c1c1":"#bfe3c8";
+}
+function openPrefModal(){
+  renderPresetEditor();syncPrefUi();
+  backupImportArmed=false;
+  $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+  setBackupStatus("");
+  $("prefModal").classList.remove("hidden");
+}
+function closePrefModal(){
+  $("prefModal").classList.add("hidden");
+}
+$("prefBtn").addEventListener("click",openPrefModal);
+$("prefBtnLobby").addEventListener("click",openPrefModal);
+$("prefCloseBtn").addEventListener("click",closePrefModal);
+$("prefModal").addEventListener("click",function(e){
+  if(e.target===$("prefModal"))closePrefModal();
+});
+document.querySelectorAll("[data-fontsize-pick]").forEach(function(b){
+  b.addEventListener("click",function(){
+    personalPrefs.fontSize=b.dataset.fontsizePick;
+    savePersonalPrefs();applyPersonalPrefs();
+    if(view)render();
+  });
+});
+$("fourColorBtn").addEventListener("click",function(){
+  personalPrefs.fourColor=!personalPrefs.fourColor;
+  savePersonalPrefs();applyPersonalPrefs();
+  if(view)render();
+});
+$("perfModeBtn").addEventListener("click",function(){
+  personalPrefs.perfMode=!personalPrefs.perfMode;
+  savePersonalPrefs();applyPersonalPrefs();
+  if(view)render();
+});
+$("presetEditBox").addEventListener("change",function(e){
+  var sel=e.target.closest?e.target.closest("[data-preset-mode]"):null;
+  if(!sel)return;
+  var inp=document.querySelector(
+    '[data-preset-value="'+sel.dataset.presetMode+'"]');
+  if(inp)inp.disabled=!(sel.value==="bb"||sel.value==="pot");
+});
+$("presetSaveBtn").addEventListener("click",function(){
+  personalPrefs.betPresets=collectPresetEditor();
+  savePersonalPrefs();renderPresetEditor();
+  setBackupStatus("加注快捷已儲存："+
+    personalPrefs.betPresets.map(betPresetLabel).join("、"));
+  var me=(typeof myViewPlayer==="function")?myViewPlayer():null;
+  if(me&&view)setupRaiseControls(me);
+});
+$("presetResetBtn").addEventListener("click",function(){
+  personalPrefs.betPresets=defaultBetPresets();
+  savePersonalPrefs();renderPresetEditor();
+  setBackupStatus("加注快捷已恢復預設。");
+});
+$("backupExportBtn").addEventListener("click",function(){
+  $("backupText").value=collectBackupText();
+  backupImportArmed=false;
+  $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+  setBackupStatus("備份已產生。複製文字或下載檔案保存，換手機時貼回來匯入。請勿公開分享。");
+});
+$("backupCopyBtn").addEventListener("click",function(){
+  if(!$("backupText").value)$("backupText").value=collectBackupText();
+  var text=$("backupText").value;
+  function done(){setBackupStatus("備份文字已複製。請勿公開分享。")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      fallbackCopy(text,done)});
+  }else fallbackCopy(text,done);
+});
+$("backupDownloadBtn").addEventListener("click",function(){
+  if(!$("backupText").value)$("backupText").value=collectBackupText();
+  try{
+    var blob=new Blob([$("backupText").value],
+      {type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download="德州撲克備份.txt";
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    setBackupStatus("備份檔已下載。請勿公開分享。");
+  }catch(e){
+    setBackupStatus("下載失敗，請改用複製備份文字保存。",true);
+  }
+});
+$("backupFileBtn").addEventListener("click",function(){
+  $("backupFileInput").click();
+});
+$("backupFileInput").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    $("backupText").value=String(reader.result||"");
+    backupImportArmed=false;
+    $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+    setBackupStatus("已讀取備份檔，確認後按「匯入還原」。");
+  };
+  reader.onerror=function(){
+    setBackupStatus("讀取備份檔失敗，請改貼上備份文字。",true)};
+  reader.readAsText(file);
+  e.target.value="";
+});
+$("backupImportBtn").addEventListener("click",function(){
+  var parsed=parseBackup($("backupText").value);
+  if(!parsed.ok){
+    backupImportArmed=false;
+    $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+    setBackupStatus("匯入失敗："+parsed.error+"。目前資料沒有被改動。",true);
+    return;
+  }
+  if(!backupImportArmed){
+    backupImportArmed=true;
+    $("backupImportBtn").textContent="確定覆蓋還原？再按一次";
+    setBackupStatus("這份備份包含 "+parsed.keys.length+
+      " 項資料"+(parsed.exportedAt?
+        "（匯出於 "+parsed.exportedAt.slice(0,10)+"）":"")+
+      "。還原會覆蓋目前裝置上的排行榜、成就、稱號、頭像框、獎盃、筆記與收藏，之後自動重新整理。再按一次確定。");
+    return;
+  }
+  var res=applyBackupData(parsed.data);
+  backupImportArmed=false;
+  if(!res.applied.length){
+    setBackupStatus("匯入失敗：備份內容無法還原，目前資料沒有被改動。",true);
+    $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+    return;
+  }
+  setBackupStatus("還原完成（"+res.applied.length+
+    " 項），正在重新整理…");
+  setTimeout(function(){location.reload()},700);
+});
 applyCardBack(myCardBack);
+applyPersonalPrefs();
 document.querySelectorAll("[data-cardback-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){
     applyCardBack(btn.dataset.cardbackPick)});
@@ -20466,8 +21228,13 @@ if(d.rebuys)cells+=cell("Rebuy",d.rebuys+" 次");
 $("pcGrid").innerHTML=cells||
 '<div class="muted">還沒有本場數據，打幾局後再來看。</div>';
 var badges=achievementBadgesHtml(st,vst.startChips);
-$("pcBadges").innerHTML=badges
-?"<b>成就徽章</b><br>"+badges:"";
+var pcHints=isMe?[]:opponentHints(st);
+$("pcBadges").innerHTML=(badges
+?"<b>成就徽章</b><br>"+badges:"")+
+(pcHints.length?'<div style="margin-top:8px"><b>對手傾向</b>'+
+'<span class="muted small">（只給你看）</span><br>'+
+pcHints.map(function(h){
+return '<span class="hint-chip">'+esc(h)+"</span>"}).join("")+"</div>":"");
 var noteBox=$("pcNote"),noteBtn=$("pcNoteBtn");
 if(isMe){
 var unlockedN=TITLE_DEFS.filter(function(t){
