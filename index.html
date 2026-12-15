@@ -23,6 +23,10 @@ body[data-theme="red"]{--felt:#5c1a24;--felt2:#3d0f18;--felt-hi:#8f2a3a;--felt-l
    nothing covers information or buttons and phones stay smooth. */
 body[data-theme="christmas"]{--felt:#0e4d2e;--felt2:#08331d;--felt-hi:#177245;--felt-lo:#062e1a;--felt-deep:#031f10}
 body[data-theme="newyear"]{--felt:#7a1420;--felt2:#540d16;--felt-hi:#a81f2d;--felt-lo:#4a0a12;--felt-deep:#2e050b}
+/* v48 themes: Vegas neon / ocean / black-gold casino (own screen only) */
+body[data-theme="vegas"]{--felt:#3b1654;--felt2:#270d3d;--felt-hi:#5b2480;--felt-lo:#220a36;--felt-deep:#14061f}
+body[data-theme="ocean"]{--felt:#0d4a63;--felt2:#08344a;--felt-hi:#17708f;--felt-lo:#062a3d;--felt-deep:#031a26}
+body[data-theme="blackgold"]{--felt:#232323;--felt2:#141414;--felt-hi:#383838;--felt-lo:#101010;--felt-deep:#050505}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1d3328 0%,var(--bg) 60%);color:var(--text);
@@ -2934,6 +2938,130 @@ body[data-cardback="newyear"] .sq-back::after,
 .fortune-note{color:var(--muted);font-size:.82rem;margin-top:4px}
 .fortune-result.pop{animation:ach-toast-in .5s cubic-bezier(.2,1.4,.36,1) both}
 @media(prefers-reduced-motion:reduce){.announce-banner,.fortune-result.pop{animation:none}}
+
+/* ===== v48: settle card / join banner / avatar frames / ach wall /
+   vegas+ocean+blackgold themes / emoji wheel / trophies ===== */
+.frame-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.frame-row button{min-height:44px;padding:5px 12px;border-radius:999px;font-weight:900;font-size:.88rem}
+.frame-row button.selected{border-color:var(--gold);background:rgba(227,185,89,.22);
+  box-shadow:0 0 0 2px rgba(227,185,89,.55)}
+.frame-row button.locked{opacity:.55}
+.trophy-lobby{margin-top:10px;padding:10px 13px;border-radius:12px;font-weight:900;
+  border:1.5px solid rgba(240,205,114,.7);color:#ffe9a8;line-height:1.6;
+  background:linear-gradient(165deg,rgba(122,90,20,.45),rgba(22,30,20,.65))}
+.trophy-lobby .trophy-dates{display:block;color:var(--muted);font-size:.82rem;font-weight:700}
+.avatar{position:relative}
+.avatar.frame-gold{border-color:#ffd968!important;
+  box-shadow:0 0 0 2px #b8860b,0 0 10px rgba(255,217,104,.85)}
+.avatar.frame-flame{border-color:#ff8c42!important;
+  box-shadow:0 0 0 2px #c1440e,0 0 12px rgba(255,110,40,.95);
+  animation:frame-flame-pulse 1s ease-in-out infinite alternate}
+@keyframes frame-flame-pulse{from{box-shadow:0 0 0 2px #c1440e,0 0 7px rgba(255,110,40,.7)}
+  to{box-shadow:0 0 0 2px #ff8c42,0 0 16px rgba(255,140,66,1)}}
+.avatar.frame-cat{border-color:#ffb7d5!important;
+  box-shadow:0 0 0 2px #d96aa0,0 0 10px rgba(255,183,213,.85)}
+.avatar.frame-cat::after{content:"🐱";position:absolute;right:-7px;top:-9px;
+  font-size:.62rem;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.avatar.frame-diamond{border-color:#bdf3ff!important;
+  box-shadow:0 0 0 2px #4fb8d9,0 0 12px rgba(140,230,255,.95)}
+.avatar.frame-champion{border-color:#fff3c4!important;
+  box-shadow:0 0 0 2px #d9a93f,0 0 0 4px rgba(255,243,196,.55),0 0 16px rgba(255,217,104,1)}
+.seat-trophies{display:inline-block;margin-top:1px;padding:0 7px;border-radius:999px;
+  background:rgba(90,64,10,.85);border:1px solid rgba(240,205,114,.75);
+  color:#ffe9a8;font-size:.68rem;font-weight:900;line-height:1.55}
+.ach-wall-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:560px){.ach-wall-grid{grid-template-columns:1fr}}
+.ach-wall-item{border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+  background:rgba(0,0,0,.2);line-height:1.55}
+.ach-wall-item.unlocked{border-color:rgba(240,205,114,.75);
+  background:linear-gradient(165deg,rgba(122,90,20,.35),rgba(0,0,0,.2))}
+.ach-wall-item.locked{opacity:.72}
+.ach-wall-item b{display:block}
+.ach-wall-item .aw-sub{color:var(--muted);font-size:.82rem}
+.ach-wall-item .aw-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.14);
+  margin-top:6px;overflow:hidden}
+.ach-wall-item .aw-fill{height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#c99a35,#ffd968)}
+.join-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);
+  transform:translateX(-50%);z-index:160;width:min(480px,calc(100vw - 24px));
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  padding:13px 18px;border-radius:999px;font-weight:900;font-size:1.05rem;
+  color:#fff3d6;background:linear-gradient(165deg,#245c3a,#12351f);
+  border:1.5px solid rgba(240,205,114,.9);box-shadow:0 20px 50px rgba(0,0,0,.6);
+  animation:join-pop .45s cubic-bezier(.2,1.5,.36,1) both;pointer-events:none;
+  text-align:center}
+.join-banner .join-avatar{font-size:2rem;line-height:1;display:inline-block;
+  animation:join-bounce .55s ease-in-out 4 alternate}
+@keyframes join-pop{from{opacity:0;transform:translateX(-50%) translateY(-18px) scale(.9)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes join-bounce{from{transform:translateY(0) rotate(-6deg)}
+  to{transform:translateY(-9px) rotate(6deg)}}
+.emoji-wheel{position:fixed;z-index:170;width:196px;height:196px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,33,28,.96) 0 34%,rgba(13,21,18,.92) 62%,rgba(13,21,18,.78) 100%);
+  border:1.5px solid rgba(240,205,114,.8);box-shadow:0 24px 60px rgba(0,0,0,.7);
+  animation:join-pop-wheel .28s cubic-bezier(.2,1.5,.36,1) both;touch-action:none}
+@keyframes join-pop-wheel{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+.emoji-wheel .ew-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:86px;text-align:center;font-weight:900;font-size:.82rem;line-height:1.4;
+  color:#ffe9a8;pointer-events:none;word-break:break-word}
+.emoji-wheel button{position:absolute;width:52px;height:52px;min-height:52px;padding:0;
+  border-radius:50%;font-size:1.55rem;line-height:1;transform:translate(-50%,-50%);
+  background:rgba(28,42,35,.95);border:1.5px solid rgba(255,255,255,.28)}
+.emoji-wheel button:active,.emoji-wheel button:hover{border-color:var(--gold);
+  background:rgba(227,185,89,.3)}
+.seat{-webkit-touch-callout:none}
+.settle-card-box{margin-top:14px;text-align:center}
+.settle-card-box img{width:min(100%,460px);border-radius:14px;
+  border:1.5px solid rgba(240,205,114,.7);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.settle-card-box .sc-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.settle-card-box .sc-actions a,.settle-card-box .sc-actions button{min-height:44px;
+  display:inline-flex;align-items:center;padding:8px 16px;border-radius:10px;font-weight:900;
+  text-decoration:none}
+.settle-card-box .sc-actions a{background:linear-gradient(180deg,#f0cd72,#d9a93f);
+  color:#2a1f05;border:1px solid #a97e24}
+.settle-card-box .sc-hint{color:var(--muted);font-size:.84rem;margin-top:7px;line-height:1.6}
+/* v48 table themes dressing (decor layer, pointer-events none) */
+body[data-theme="vegas"] .fest-decor,body[data-theme="ocean"] .fest-decor,
+body[data-theme="blackgold"] .fest-decor{display:block}
+body[data-theme="vegas"] .table{box-shadow:inset 0 0 120px rgba(0,0,0,.68),
+  inset 0 0 0 3px rgba(255,110,220,.65),inset 0 0 0 7px rgba(90,40,160,.55),
+  inset 0 0 0 10px rgba(110,230,255,.4),0 0 34px rgba(255,80,200,.35),
+  0 30px 60px rgba(0,0,0,.55)}
+body[data-theme="ocean"] .table{box-shadow:inset 0 0 120px rgba(0,0,0,.6),
+  inset 0 0 0 3px rgba(140,230,255,.5),inset 0 0 0 8px rgba(20,110,150,.45),
+  0 30px 60px rgba(0,0,0,.55)}
+body[data-theme="blackgold"] .table{box-shadow:inset 0 0 130px rgba(0,0,0,.85),
+  inset 0 0 0 3px rgba(240,205,114,.85),inset 0 0 0 7px rgba(60,48,16,.7),
+  inset 0 0 0 10px rgba(240,205,114,.35),0 30px 60px rgba(0,0,0,.65)}
+.theme-sign{position:absolute;left:0;right:0;top:2.2%;display:none;text-align:center;
+  font-size:clamp(22px,4.4vw,38px);letter-spacing:.35em;line-height:1}
+body[data-theme="vegas"] .theme-sign.vegas{display:block;
+  filter:drop-shadow(0 0 9px rgba(255,110,220,.95)) drop-shadow(0 0 22px rgba(110,230,255,.6));
+  animation:fest-twinkle 1.5s ease-in-out infinite alternate}
+body[data-theme="ocean"] .theme-sign.ocean{display:block;opacity:.92;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+body[data-theme="blackgold"] .theme-sign.blackgold{display:block;color:rgba(240,205,114,.9);
+  font-family:"Songti TC","Noto Serif TC",serif;font-weight:900;
+  text-shadow:0 0 14px rgba(240,205,114,.55)}
+.theme-waves{position:absolute;left:4%;right:4%;bottom:1.2%;height:38px;display:none;
+  background:
+   radial-gradient(circle at 22px 34px,transparent 15px,rgba(170,240,255,.55) 16px,transparent 18px),
+   radial-gradient(circle at 58px 34px,transparent 15px,rgba(170,240,255,.35) 16px,transparent 18px);
+  background-size:80px 38px;background-repeat:repeat-x}
+body[data-theme="ocean"] .theme-waves{display:block}
+.theme-glow{position:absolute;inset:0;display:none}
+body[data-theme="vegas"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 55% 34% at 50% 0%,rgba(255,110,220,.22),transparent 70%),
+  radial-gradient(ellipse 40% 30% at 8% 90%,rgba(110,230,255,.14),transparent 70%),
+  radial-gradient(ellipse 40% 30% at 92% 90%,rgba(255,217,104,.14),transparent 70%)}
+body[data-theme="ocean"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 60% 36% at 50% -4%,rgba(170,240,255,.2),transparent 70%),
+  radial-gradient(ellipse 46% 30% at 50% 108%,rgba(30,160,200,.18),transparent 70%)}
+body[data-theme="blackgold"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 52% 34% at 50% 42%,rgba(240,205,114,.13),transparent 68%)}
+@media(prefers-reduced-motion:reduce){
+  .avatar.frame-flame,.join-banner,.join-banner .join-avatar,
+  .emoji-wheel,body[data-theme="vegas"] .theme-sign.vegas{animation:none}}
 </style>
 </head>
 <body>
@@ -2952,6 +3080,9 @@ body[data-cardback="newyear"] .sq-back::after,
     <div class="avatar-row" id="avatarRow" role="group" aria-labelledby="avatarLabel"></div>
     <label id="titleLabel">👑 稱號（依成就解鎖，顯示在名字旁，全桌都看得到）</label>
     <div class="title-row" id="titleRow" role="group" aria-labelledby="titleLabel"></div>
+    <label id="frameLabel">🖼️ 頭像框（依成就解鎖，顯示在座位頭像外，全桌都看得到）</label>
+    <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
+    <div class="trophy-lobby" id="trophyLobby" aria-live="polite">🏆 我的獎盃 ×0</div>
     <div class="theme-row" role="group" aria-label="牌桌主題顏色（只影響你的畫面）">
       <span class="theme-label">🎨 牌桌顏色</span>
       <button type="button" data-theme-pick="green">🟢 綠絨布</button>
@@ -2959,6 +3090,9 @@ body[data-cardback="newyear"] .sq-back::after,
       <button type="button" data-theme-pick="red">🔴 紅絨布</button>
       <button type="button" data-theme-pick="christmas">🎄 聖誕</button>
       <button type="button" data-theme-pick="newyear">🧧 新年</button>
+      <button type="button" data-theme-pick="vegas">🎰 拉斯維加斯霓虹</button>
+      <button type="button" data-theme-pick="ocean">🌊 海洋</button>
+      <button type="button" data-theme-pick="blackgold">🖤 黑金賭場</button>
     </div>
     <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
       <span class="theme-label">🎴 牌背</span>
@@ -2992,6 +3126,10 @@ body[data-cardback="newyear"] .sq-back::after,
       <summary>🏆 朋友排行榜・⭐ 收藏牌局（存在這台裝置）</summary>
       <div id="lobbyFriendBoard"></div>
       <div id="lobbyFavBox"></div>
+    </details>
+    <details class="board-details" id="lobbyAchWall">
+      <summary>🏅 成就牆（成就・稱號・頭像框・獎盃，存在這台裝置）</summary>
+      <div id="achWall"></div>
     </details>
     <div class="eq-lobby-row"><button id="eqBtnLobby" aria-haspopup="dialog" title="13×13 所有起手牌組合的翻牌前勝率">📊 翻牌前勝率表</button> <button id="rankBtnLobby" aria-haspopup="dialog" title="牌型大小由大到小，附範例牌面">🃏 牌型大小</button></div>
     <div class="music-row">
@@ -3113,14 +3251,15 @@ body[data-cardback="newyear"] .sq-back::after,
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.47</h2>
+<h2>最新更新 v2026.12.15.48</h2>
 <ul>
-<li>🎄 聖誕桌大升級：桌緣彩色燈串呼吸閃爍、角落聖誕樹／禮物／花圈／鈴鐺、紅金緞帶邊框，還有緩慢飄落的少量雪花（不擋牌、不吃點擊，減少動態偏好會自動關閉）。</li>
-<li>🧧 新年桌大升級：兩側春聯「福星高照／春風得意」、桌緣燈籠輕輕搖晃、桌中央淡金「福」字、祥雲紋與金幣點綴，少量金色光點緩緩上升。兩款牌背也同步加了燈串雪花與燈籠祥雲。</li>
-<li>📢 房主公告：房主按上方「公告」打一句話，全桌上方橫幅顯示約 8 秒（可手動關閉），客人不能發。</li>
-<li>🔍 牌局搜尋：紀錄／統計裡搜玩家名、牌型（如「同花順」）、底池金額或「最大底池」，點開就能逐步重播那一局。</li>
-<li>🔇 靜音某人：玩家名單或名片裡可靜音某位玩家，只影響你的畫面（看不到他的聊天氣泡與丟表情），隨時可解除。</li>
-<li>🧧 每日手氣籤：大廳每天抽一次大吉／中吉／小吉／凶＋一句牌桌籤詩，隔天可再抽，純趣味不影響牌局。</li>
+<li>🖼️ 結算圖卡：結算與錦標賽冠軍畫面可產生圖卡（日期、每人淨損益／名次、MVP、最大底池），下載 PNG 或用系統分享，手機也可長按圖片儲存。</li>
+<li>🚪 入場特效：朋友新加入房間時全桌跳「🎉 XXX 加入牌局」＋頭像彈跳約 2.5 秒；重連回座不會重複跳。</li>
+<li>🖼️ 頭像框：金框、火焰框、貓咪框、鑽石框、冠軍框依成就解鎖，大廳選擇後座位頭像外顯示、全桌同步；未解鎖會顯示條件。</li>
+<li>🏅 成就牆：大廳新增成就牆，列全部成就、稱號與頭像框的解鎖狀態、進度與解鎖日期（存在這台裝置）。</li>
+<li>🎰 新牌桌主題：🎰 拉斯維加斯霓虹、🌊 海洋、🖤 黑金賭場，與現有主題並列，只影響你的畫面。</li>
+<li>🎡 表情轉盤：長按座位跳出圓形表情轉盤，點一個直接丟向該玩家；也可以先點「丟表情」選好再點座位。</li>
+<li>🏆 錦標賽冠軍獎盃：奪冠獲得一座獎盃，記錄在你的裝置與朋友排行榜（以裝置 ID 累計，同一場只計一次，單機奪冠也算）；大廳顯示「🏆 我的獎盃 ×N」，座位與玩家名片也會顯示小獎盃數。</li>
 </ul>
     </div>
   </section>
@@ -3144,7 +3283,7 @@ body[data-cardback="newyear"] .sq-back::after,
       <button id="alertToggleBtn" aria-expanded="false" aria-controls="mixerPanel" title="聲音混音器：音樂／音效／語音播報開關與音量">🎚️ 聲音</button>
       <button id="hostPauseBtn" class="hidden" title="中場休息：行動倒數與升盲計時凍結，全桌休息，聊天照常；休息中全部人可點桌上空位換座">☕ 中場休息</button>
       <button id="announceBtn" class="hidden" aria-expanded="false" aria-controls="announcePanel" title="房主公告：打一句話，全桌上方橫幅顯示約 8 秒">📢 公告</button>
-      <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年，只影響你的畫面）">🎨 綠絨布</button>
+      <button id="themeBtn" title="切換牌桌顏色（綠／藍／紅／🎄聖誕／🧧新年／🎰霓虹／🌊海洋／🖤黑金，只影響你的畫面）">🎨 綠絨布</button>
       <span class="music-ctl"><button class="music-toggle-btn" title="背景音樂開關（倪子岡 - Superman，與提示音分開）">👆 點一下開啟音樂</button><input class="music-vol" type="range" min="0" max="100" step="1" value="55" aria-label="背景音樂音量"><button class="yt-expand-btn" aria-expanded="false" title="展開／隱藏 YouTube 播放器（平常隱藏，只留音樂）">播放器</button></span>
       <button id="leaveBtn" class="ghost mini-btn">離開房間</button>
     </div>
@@ -3173,6 +3312,11 @@ body[data-cardback="newyear"] .sq-back::after,
             <div class="fest-fu">福</div>
             <div class="fest-clouds"></div>
             <span class="fest-coin c1">🪙</span><span class="fest-coin c2">🧧</span>
+            <div class="theme-glow"></div>
+            <div class="theme-sign vegas">🎰 ✨ 🎲 ✨ 🎰</div>
+            <div class="theme-sign ocean">🌊 🐚 🌊 🪸 🌊</div>
+            <div class="theme-sign blackgold">♠ ♥ ♣ ♦</div>
+            <div class="theme-waves"></div>
             <div class="fest-particles" id="festParticles"></div>
           </div>
           <div class="center" id="centerBox">
@@ -3226,7 +3370,7 @@ body[data-cardback="newyear"] .sq-back::after,
             <div class="throw-title">丟表情到玩家身上</div>
             <div class="throw-emojis" id="throwEmojis" aria-label="選擇要丟的表情"></div>
             <div class="throw-targets hidden" id="throwTargets"></div>
-            <div class="throw-hint" id="throwHint">先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）。</div>
+            <div class="throw-hint" id="throwHint">先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）；或長按座位用表情轉盤直接丟。</div>
           </div>
           <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="ready-box hidden" id="readyBox"></div>
@@ -3361,11 +3505,13 @@ body[data-cardback="newyear"] .sq-back::after,
       <div class="settle-status" id="settleStatus" aria-live="polite"></div>
       <div class="settle-actions">
         <button id="settleCopyBtn" class="primary">📋 複製結算文字</button>
+        <button id="settleCardBtn">🖼️ 產生結算圖卡</button>
         <button id="settleShareBtn" class="hidden">分享…</button>
         <button id="settleRematchBtn" class="primary hidden">🔁 再來一場（同房間重開錦標賽）</button>
  <button id="settleRefreshBtn">依目前籌碼重新計算</button>
         <button id="settleCloseBtn">關閉</button>
       </div>
+      <div class="settle-card-box hidden" id="settleCardBox"></div>
       <div class="settle-actions hidden" id="settleEndRow">
         <button id="settleEndBtn" class="danger">結算完成，關閉房間（二次確認，清除紀錄）</button>
       </div>
@@ -3379,6 +3525,7 @@ body[data-cardback="newyear"] .sq-back::after,
         <h2 id="championTitle">錦標賽冠軍</h2>
         <div class="champion-name" id="championName">—</div>
         <div class="champion-sub" id="championSub"></div>
+        <div class="champion-sub" id="championTrophy" style="color:#ffd968;font-weight:900"></div>
       </div>
       <h3>完整名次</h3>
       <div id="championRanks"></div>
@@ -3388,9 +3535,11 @@ body[data-cardback="newyear"] .sq-back::after,
       <div class="settle-actions">
         <button id="championRematchBtn" class="primary hidden">🔁 再來一場（同房間重開）</button>
  <button id="championCopyBtn" class="primary">📋 複製名次結果</button>
+        <button id="championCardBtn">🖼️ 產生冠軍圖卡</button>
         <button id="championShareBtn" class="hidden">分享…</button>
         <button id="championCloseBtn">關閉，看牌桌</button>
       </div>
+      <div class="settle-card-box hidden" id="championCardBox"></div>
     </div>
   </div>
 
@@ -3583,8 +3732,10 @@ body[data-cardback="newyear"] .sq-back::after,
     </div>
   </div>
   <div class="ach-toasts" id="achToasts" aria-live="polite"></div>
+  <div class="join-banner hidden" id="joinBanner" role="status" aria-live="polite"></div>
+  <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.47</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.48</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3819,12 +3970,13 @@ function chipStackHtml(amount,maxCols){
     }).join("")+'</span>';
 }
 function avatarHtml(p){
+  var frameCls=(p&&validFrameKey(p.frame))?" frame-"+p.frame:"";
   if(p&&validAvatar(p.avatar))
-    return '<span class="avatar emoji" aria-hidden="true">'+p.avatar+'</span>';
+    return '<span class="avatar emoji'+frameCls+'" aria-hidden="true">'+p.avatar+'</span>';
   var name=String(p.name||"?").replace(/^電腦・/,"");
   var ch=Array.from(name)[0]||"?";
   var hue=0; for(var i=0;i<name.length;i++)hue=(hue*31+name.charCodeAt(i))%360;
-  return '<span class="avatar" aria-hidden="true" style="background:linear-gradient(145deg,hsl('+
+  return '<span class="avatar'+frameCls+'" aria-hidden="true" style="background:linear-gradient(145deg,hsl('+
     hue+',46%,44%),hsl('+hue+',52%,27%))">'+esc(ch)+'</span>';
 }
 function cmpEv(a,b){
@@ -3991,9 +4143,10 @@ function saveMixerPrefs(){
 }
 /* Personal preferences (v37): avatar + table theme, this device only.
    Festive Christmas / New Year themes added in v45. */
-var THEME_CHOICES=["green","blue","red","christmas","newyear"];
+var THEME_CHOICES=["green","blue","red","christmas","newyear","vegas","ocean","blackgold"];
 var THEME_LABELS={green:"🎨 綠絨布",blue:"🎨 藍絨布",red:"🎨 紅絨布",
-  christmas:"🎄 聖誕桌",newyear:"🧧 新年桌"};
+  christmas:"🎄 聖誕桌",newyear:"🧧 新年桌",vegas:"🎰 拉斯維加斯霓虹",
+  ocean:"🌊 海洋桌",blackgold:"🖤 黑金賭場"};
 var myAvatar=null,myTheme="green";
 try{
   myAvatar=validAvatar(localStorage.getItem("poker_avatar"));
@@ -4211,10 +4364,17 @@ TITLE_DEFS.forEach(function(d){
 if(!myUnlockedTitles[d.key]&&
 titleUnlockedByStats(d.key,stats,startChips)){
 myUnlockedTitles[d.key]=1;fresh.push(d);
+if(typeof achWall!=="undefined"&&!achWall.dates["title:"+d.key])
+achWall.dates["title:"+d.key]=achDateText();
 }
 });
 if(myTitle&&!myUnlockedTitles[myTitle])myTitle=null;
-if(fresh.length)persistTitles();
+if(fresh.length){persistTitles();persistAchWall()}
+if(typeof refreshLifetimeProgress==="function")
+refreshLifetimeProgress(stats,startChips)
+.forEach(function(f){
+if(typeof showMissionToast==="function")
+showMissionToast("🖼️ 解鎖頭像框："+f.label+"（回大廳可戴上）")});
 return fresh;
 }
 function renderTitleRow(){
@@ -4244,6 +4404,262 @@ locked.map(function(d){return esc(d.label)+"（"+esc(d.cond)+"）"})
 function titleChipHtml(key){
 var label=titleLabel(key);
 return label?'<span class="title-chip">'+esc(label)+"</span>":"";
+}
+
+/* ================= v48: avatar frames / trophies / achievement wall ==
+   Frames unlock from lifetime achievement progress (best single-
+   session values merged on this device, same thresholds as titles)
+   plus tournament trophies. The chosen frame key and trophy count
+   travel with the join message; the host only whitelists / clamps
+   them (local honour record, same trust level as title/avatar).
+   A tournament champion earns one trophy, recorded on their own
+   device exactly once per tournament session (reconnect / reopening
+   settlement never double-counts) and mirrored into the friend
+   leaderboard champion column via the settlement delta. */
+/* V48_PURE_START */
+var FRAME_DEFS=[
+{key:"gold",label:"🥇 金框",cond:"贏下 1 局（首勝）"},
+{key:"flame",label:"🔥 火焰框",cond:"單場連贏 3 局"},
+{key:"cat",label:"🐱 貓咪框",cond:"用爛牌攤牌單獨打贏 1 次（歪爆）"},
+{key:"diamond",label:"💎 鑽石框",cond:"攤牌打出同花順 1 次"},
+{key:"champion",label:"🏆 冠軍框",cond:"拿下錦標賽冠軍（獲得獎盃）"}];
+function frameDef(key){
+return FRAME_DEFS.find(function(f){return f.key===key})||null;
+}
+function validFrameKey(v){
+return (typeof v==="string"&&frameDef(v))?v:null;
+}
+function sanitizeTrophyCount(v){
+v=Math.floor(Number(v)||0);
+return Math.max(0,Math.min(9999,v));
+}
+function frameUnlockedByProgress(key,progress,trophies){
+var pr=progress||{};
+switch(key){
+case "gold":return (pr.wins||0)>=1;
+case "flame":return (pr.bestStreak||0)>=3;
+case "cat":return (pr.cat||0)>=1;
+case "diamond":return (pr.sf||0)>=1;
+case "champion":return sanitizeTrophyCount(trophies)>=1||(pr.champion||0)>=1;
+default:return false;
+}
+}
+function sanitizeTrophyStore(raw){
+var out={count:0,awarded:{},dates:[]};
+if(!raw||typeof raw!=="object")return out;
+out.count=sanitizeTrophyCount(raw.count);
+if(raw.awarded&&typeof raw.awarded==="object")
+Object.keys(raw.awarded).slice(-200).forEach(function(k){
+if(typeof k==="string"&&k)out.awarded[k.slice(0,120)]=1});
+if(Array.isArray(raw.dates))
+out.dates=raw.dates.filter(function(d){return typeof d==="string"})
+.map(function(d){return d.slice(0,24)}).slice(-50);
+if(out.count<Object.keys(out.awarded).length)
+out.count=Object.keys(out.awarded).length;
+return out;
+}
+/* Award one trophy for a tournament key; pure, idempotent. */
+function awardTrophyOnce(store,key,dateText){
+var out=sanitizeTrophyStore(store);
+if(!key||typeof key!=="string")
+return{store:out,awarded:false,count:out.count};
+key=key.slice(0,120);
+if(out.awarded[key])return{store:out,awarded:false,count:out.count};
+out.awarded[key]=1;
+var keys=Object.keys(out.awarded);
+while(keys.length>200){delete out.awarded[keys.shift()]}
+out.count=sanitizeTrophyCount(out.count+1);
+if(dateText)out.dates.push(String(dateText).slice(0,24));
+out.dates=out.dates.slice(-50);
+return{store:out,awarded:true,count:out.count};
+}
+var ACH_WALL_DEFS=[
+{key:"firstWin",label:"🏅 首勝",field:"wins",target:1,cond:"贏下 1 局"},
+{key:"streak3",label:"🔥 3 連勝",field:"bestStreak",target:3,cond:"單場連贏 3 局"},
+{key:"sf",label:"🌈 同花順",field:"sf",target:1,cond:"攤牌打出同花順 1 次"},
+{key:"cat",label:"🐱 歪爆王",field:"cat",target:1,cond:"用爛牌攤牌單獨打贏 1 次"},
+{key:"bluff",label:"🎭 詐唬大師",field:"bluffs",target:1,cond:"爛牌逼退全桌並亮牌 1 次"},
+{key:"bigPot",label:"💰 大底池",field:"biggestPot",target:3000,cond:"贏下至少 2 倍起始籌碼的底池"},
+{key:"mission",label:"📜 任務完成",field:"missionsDone",target:1,cond:"完成 1 個本場任務"},
+{key:"voteHit",label:"🎯 神預測",field:"voteHits",target:1,cond:"All-in 預測猜中 1 次"},
+{key:"champion",label:"🏆 錦標賽冠軍",field:"champion",target:1,cond:"拿下錦標賽冠軍，獲得獎盃"}];
+/* V48_PURE_END */
+var TROPHY_STORE_KEY="poker_trophies_v1";
+var FRAME_STORE_KEY="poker_frame_v1";
+var ACH_WALL_KEY="poker_ach_wall_v1";
+var myTrophies=sanitizeTrophyStore(null),myFrame=null;
+var achWall={progress:{},dates:{}};
+try{
+myTrophies=sanitizeTrophyStore(
+JSON.parse(localStorage.getItem(TROPHY_STORE_KEY)||"null"));
+myFrame=validFrameKey(localStorage.getItem(FRAME_STORE_KEY));
+var savedWall=JSON.parse(localStorage.getItem(ACH_WALL_KEY)||"null");
+if(savedWall&&typeof savedWall==="object"){
+if(savedWall.progress&&typeof savedWall.progress==="object")
+Object.keys(savedWall.progress).forEach(function(k){
+achWall.progress[k]=Math.max(0,
+Math.floor(Number(savedWall.progress[k])||0))});
+if(savedWall.dates&&typeof savedWall.dates==="object")
+Object.keys(savedWall.dates).forEach(function(k){
+if(typeof savedWall.dates[k]==="string")
+achWall.dates[k]=savedWall.dates[k].slice(0,24)});
+}
+}catch(e){}
+function persistTrophies(){
+try{localStorage.setItem(TROPHY_STORE_KEY,
+JSON.stringify(myTrophies))}catch(e){}
+}
+function persistAchWall(){
+try{localStorage.setItem(ACH_WALL_KEY,
+JSON.stringify(achWall))}catch(e){}
+}
+function frameUnlocked(key){
+return frameUnlockedByProgress(key,achWall.progress,myTrophies.count);
+}
+if(myFrame&&!frameUnlocked(myFrame))myFrame=null;
+function achDateText(){
+var d=new Date();
+function pad(n){return (n<10?"0":"")+n}
+return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate());
+}
+/* Merge this session's stats into lifetime progress (best values),
+   stamp unlock dates the first time each achievement / title /
+   frame is observed unlocked. Returns newly unlocked frames. */
+function refreshLifetimeProgress(stats,startChips){
+var st=stats||{},changed=false,freshFrames=[];
+["wins","bestStreak","sf","cat","bluffs","biggestPot","voteHits",
+"kills","missionsDone","champion"].forEach(function(k){
+var v=Math.max(0,Math.floor(Number(st[k])||0));
+if(v>(achWall.progress[k]||0)){achWall.progress[k]=v;changed=true}
+});
+if(myTrophies.count>(achWall.progress.champion||0)){
+achWall.progress.champion=myTrophies.count;changed=true}
+var today=achDateText();
+ACH_WALL_DEFS.forEach(function(d){
+var done=d.key==="bigPot"
+?achievementKeys(st,startChips).some(function(a){return a.key==="bigPot"})||
+(achWall.progress.biggestPot||0)>=3000
+:(achWall.progress[d.field]||0)>=d.target;
+if(done&&!achWall.dates["ach:"+d.key]){
+achWall.dates["ach:"+d.key]=today;changed=true}
+});
+TITLE_DEFS.forEach(function(d){
+if(myUnlockedTitles[d.key]&&!achWall.dates["title:"+d.key]){
+/* pre-v48 unlocks have no recorded date; only stamp titles
+   unlocked from now on (refreshMyTitles stamps those itself) */
+}
+});
+FRAME_DEFS.forEach(function(d){
+if(frameUnlocked(d.key)&&!achWall.dates["frame:"+d.key]){
+achWall.dates["frame:"+d.key]=today;changed=true;
+freshFrames.push(d)}
+});
+if(myFrame&&!frameUnlocked(myFrame))myFrame=null;
+if(changed){persistAchWall();renderFrameRow();renderAchWall();
+renderTrophyLobby()}
+return freshFrames;
+}
+function renderTrophyLobby(){
+var el=$("trophyLobby");if(!el)return;
+var n=myTrophies.count;
+el.innerHTML="🏆 我的獎盃 ×"+n+(n
+?"<span class=\"trophy-dates\">錦標賽冠軍獎盃累計 "+n+" 座"+
+(myTrophies.dates.length
+?"（最近："+esc(myTrophies.dates.slice(-3).join("、"))+"）":"")+
+"，座位名字旁也會顯示。</span>"
+:"<span class=\"trophy-dates\">拿下錦標賽冠軍（單機也算）就獲得一座獎盃，累計在這台裝置。</span>");
+}
+function renderFrameRow(){
+var row=$("frameRow");if(!row)return;
+var sig=FRAME_DEFS.map(function(d){
+return d.key+(frameUnlocked(d.key)?"1":"0")+
+(myFrame===d.key?"*":"")}).join(",");
+if(row.dataset.sig===sig)return;
+row.dataset.sig=sig;
+var locked=FRAME_DEFS.filter(function(d){return!frameUnlocked(d.key)});
+row.innerHTML='<button type="button" data-frame-pick=""'+
+(!myFrame?' class="selected" aria-pressed="true"':' aria-pressed="false"')+
+'>不戴頭像框</button>'+
+FRAME_DEFS.map(function(d){
+var on=frameUnlocked(d.key);
+return '<button type="button" data-frame-pick="'+d.key+'"'+
+(on?"":' class="locked" disabled')+
+(myFrame===d.key?' class="selected" aria-pressed="true"'
+:' aria-pressed="false"')+
+' title="'+esc(on?d.label+"（已解鎖）":"🔒 "+d.cond)+'">'+
+(on?esc(d.label):"🔒 "+esc(d.label))+"</button>";
+}).join("")+
+(locked.length?'<span class="title-cond">未解鎖：'+
+locked.map(function(d){return esc(d.label)+"（"+esc(d.cond)+"）"})
+.join("；")+"</span>":"");
+}
+function achWallItemHtml(label,unlocked,date,progressText,pct,cond){
+return '<div class="ach-wall-item '+(unlocked?"unlocked":"locked")+'">'+
+"<b>"+(unlocked?"✅ ":"🔒 ")+esc(label)+"</b>"+
+'<span class="aw-sub">'+esc(cond)+"</span><br>"+
+'<span class="aw-sub">'+(unlocked
+?("已解鎖"+(date?" · "+esc(date):"（解鎖日期未記錄）"))
+:("進度 "+esc(progressText)))+"</span>"+
+'<div class="aw-bar"><div class="aw-fill" style="width:'+
+Math.max(0,Math.min(100,Math.round(pct||0)))+'%"></div></div></div>';
+}
+function renderAchWall(){
+var box=$("achWall");if(!box)return;
+var pr=achWall.progress;
+var achHtml=ACH_WALL_DEFS.map(function(d){
+var cur=d.key==="champion"
+?Math.max(pr.champion||0,myTrophies.count):(pr[d.field]||0);
+var unlocked=!!achWall.dates["ach:"+d.key]||cur>=d.target;
+var curText=d.key==="bigPot"?fmt(cur)+" / "+fmt(d.target)
+:cur+" / "+d.target;
+return achWallItemHtml(d.label,unlocked,achWall.dates["ach:"+d.key],
+curText,d.target?cur/d.target*100:0,d.cond);
+}).join("");
+var titleHtml=TITLE_DEFS.map(function(d){
+var unlocked=!!myUnlockedTitles[d.key];
+return achWallItemHtml(d.label,unlocked,achWall.dates["title:"+d.key],
+unlocked?"1 / 1":"0 / 1",unlocked?100:0,d.cond);
+}).join("");
+var frameHtml=FRAME_DEFS.map(function(d){
+var unlocked=frameUnlocked(d.key);
+return achWallItemHtml(d.label,unlocked,achWall.dates["frame:"+d.key],
+unlocked?"1 / 1":"0 / 1",unlocked?100:0,d.cond);
+}).join("");
+box.innerHTML='<p class="note" style="margin-top:8px">🏆 我的獎盃 ×'+
+myTrophies.count+"（錦標賽冠軍累計，同一場只計一次）"+
+(myTrophies.dates.length
+?" · 獲得日期："+esc(myTrophies.dates.join("、")):"")+"</p>"+
+"<h3>成就</h3><div class=\"ach-wall-grid\">"+achHtml+"</div>"+
+"<h3 style=\"margin-top:14px\">👑 稱號</h3><div class=\"ach-wall-grid\">"+
+titleHtml+"</div>"+
+"<h3 style=\"margin-top:14px\">🖼️ 頭像框</h3><div class=\"ach-wall-grid\">"+
+frameHtml+"</div>"+
+'<p class="note">進度以單場最佳紀錄累計在本機；換裝置或清除瀏覽器資料會重新開始。</p>';
+}
+/* Award my trophy if I just won this tournament. Called on every
+   render; the session key makes it exactly-once across reconnects,
+   settlement reopens and champion-modal replays. Solo counts too. */
+function maybeAwardMyTrophy(){
+if(!view||roomEnded)return false;
+var t=view.tournament;
+if(!t||!t.finished||!t.champion||t.champion.isBot)return false;
+if(t.champion.id!==myPlayerId)return false;
+var key="trophy:"+(view.sessionId||((roomCode||"solo")+":"+
+(t.finishedAt||view.handId)));
+var res=awardTrophyOnce(myTrophies,key,achDateText());
+if(!res.awarded)return false;
+myTrophies=res.store;
+persistTrophies();
+refreshLifetimeProgress({champion:1},
+(view.settings||DEFAULT_SETTINGS).startChips);
+renderTrophyLobby();renderFrameRow();renderAchWall();
+showMissionToast("🏆 獲得錦標賽冠軍獎盃！累計 "+res.count+" 座");
+return true;
+}
+function trophyBadgeHtml(count){
+var n=sanitizeTrophyCount(count);
+return n?'<span class="seat-trophies" title="錦標賽冠軍獎盃 ×'+n+
+'">🏆×'+n+"</span>":"";
 }
 
 /* ================= Session missions (v43) =================
@@ -4506,6 +4922,7 @@ var p=(v.players||[]).find(function(x){return x.id===id});
 if(p){
 var tourney=v.tournament||null;
 return{id:p.id,name:p.name,avatar:p.avatar,title:p.title||null,
+frame:p.frame||null,trophies:sanitizeTrophyCount(p.trophies),
 isBot:!!p.isBot,isSpectator:false,chips:p.chips,rebuys:p.rebuys||0,
 net:tourney?null:p.chips-vst.startChips*(1+(p.rebuys||0)),
 stats:p.stats||{},connected:!!p.connected,
@@ -4518,6 +4935,7 @@ status:p.isBot?("電腦玩家・"+(BOT_LEVELS[p.difficulty]||"普通"))
 var sp=(v.spectators||[]).find(function(x){return x.id===id});
 if(sp){
 return{id:sp.id,name:sp.name,avatar:sp.avatar,title:sp.title||null,
+frame:sp.frame||null,trophies:sanitizeTrophyCount(sp.trophies),
 isBot:false,isSpectator:true,chips:null,rebuys:0,net:null,
 stats:sp.stats||{},connected:!!sp.connected,
 eliminated:!!sp.eliminatedPlace,place:sp.eliminatedPlace||null,
@@ -4529,7 +4947,8 @@ status:sp.eliminatedPlace
 var dep=(v.departedPlayers||[]).find(function(x){return x.id===id});
 if(dep){
 return{id:dep.id,name:dep.name,avatar:dep.avatar,
-title:dep.title||null,isBot:!!dep.isBot,isSpectator:false,
+title:dep.title||null,frame:dep.frame||null,
+trophies:sanitizeTrophyCount(dep.trophies),isBot:!!dep.isBot,isSpectator:false,
 chips:dep.chips,rebuys:dep.rebuys||0,
 net:dep.chips-vst.startChips*(1+(dep.rebuys||0)),
 stats:dep.stats||{},connected:false,eliminated:false,place:null,
@@ -4954,7 +5373,7 @@ function saveFriendBoardStore(store){
 function friendBoardHtml(board){
   var rows=friendBoardRows(board);
   if(!rows.length)
-    return '<div class="muted">還沒有跨場紀錄。打完一場按「結算」後，每位真人玩家的淨贏、勝場、歪爆、詐唬與冠軍會累計到這裡（以裝置 ID 對應，改名字也沿用，存在這台裝置）。</div>';
+    return '<div class="muted">還沒有跨場紀錄。打完一場按「結算」後，每位真人玩家的淨贏、勝場、歪爆、詐唬與冠軍獎盃會累計到這裡（以裝置 ID 對應，改名字也沿用，存在這台裝置）。</div>';
   return '<div class="friend-list">'+rows.map(function(r,i){
     return '<div class="friend-row"><span class="rk">'+(i+1)+'</span>'+
       '<b>'+esc(r.name)+'</b>'+
@@ -4964,7 +5383,7 @@ function friendBoardHtml(board){
       '<span class="net '+(r.net>0?"pos":r.net<0?"neg":"")+'">'+
         signedFmt(r.net)+'</span>'+
       '<span class="sub muted small">勝場 '+r.wins+' 局 · 🐱歪爆 '+
-        r.cat+' · 🎭詐唬 '+r.bluffs+' · 🏆冠軍 '+r.champion+
+        r.cat+' · 🎭詐唬 '+r.bluffs+' · 🏆獎盃 ×'+r.champion+
         ' · 共 '+r.sessions+' 場</span></div>';
   }).join("")+"</div>"+
   '<p class="note" style="margin-top:6px">以裝置 ID 對應真人玩家（不含個人資訊）：改名字紀錄沿用、顯示最新名字，同名不同裝置是不同人。存在這台裝置，結算時自動更新、重開結算不會重複計算；清除瀏覽器資料或換裝置會是新身分。</p>';
@@ -5671,6 +6090,8 @@ function tournamentRows(){
      rows.push({id:t.champion.id,name:t.champion.name,
 avatar:champ?champ.avatar:null,
 title:champ?champ.title:t.champion.title,
+frame:champ?champ.frame:t.champion.frame,
+trophies:sanitizeTrophyCount(champ?champ.trophies:t.champion.trophies),
 stats:champ?champ.stats:null,
       isBot:!!t.champion.isBot,
       place:1,placeLabel:"🏆 第 1 名（冠軍）",status:"冠軍",
@@ -5679,6 +6100,7 @@ stats:champ?champ.stats:null,
     alive.slice().sort(function(a,b){return b.chips-a.chips||a.seat-b.seat})
       .forEach(function(pl,i){
         rows.push({id:pl.id,name:pl.name,avatar:pl.avatar,title:pl.title,
+frame:pl.frame,trophies:sanitizeTrophyCount(pl.trophies),
 stats:pl.stats,
           isBot:!!pl.isBot,place:null,
           placeLabel:t.started?("進行中（籌碼第 "+(i+1)+"）"):"等待開賽",
@@ -5689,6 +6111,7 @@ stats:pl.stats,
       (b.handStartChips||0)-(a.handStartChips||0)||String(a.name).localeCompare(String(b.name))})
     .forEach(function(x){
       rows.push({id:x.id,name:x.name,avatar:x.avatar,title:x.title,
+frame:x.frame,trophies:sanitizeTrophyCount(x.trophies),
 stats:x.stats,
         isBot:!!x.isBot,place:x.place||null,
         placeLabel:x.place?("第 "+x.place+" 名"):"已淘汰",
@@ -6062,11 +6485,14 @@ function publicTournamentState(){
     aliveCount:t.started?tournamentAlivePlayers().length:H.players.length,
     eliminated:(t.eliminated||[]).map(function(x){return{
       id:x.id,name:x.name,avatar:validAvatar(x.avatar),title:validTitleKey(x.title),
+      frame:validFrameKey(x.frame),trophies:sanitizeTrophyCount(x.trophies),
       isBot:!!x.isBot,place:x.place||null,
       stats:x.stats||null,
       handId:x.handId||null,handStartChips:x.handStartChips||0}}),
     champion:t.champion?{id:t.champion.id,name:t.champion.name,
       title:validTitleKey(t.champion.title),
+      frame:validFrameKey(t.champion.frame),
+      trophies:sanitizeTrophyCount(t.champion.trophies),
       isBot:!!t.champion.isBot,chips:t.champion.chips||0}:null,
     finishedAt:t.finishedAt||null};
 }
@@ -6132,6 +6558,7 @@ function publicState(){
     chipHistory:H.chipHistory||[],
     spectators:H.spectators.map(function(x){return{id:x.id,name:x.name,
       avatar:validAvatar(x.avatar),title:validTitleKey(x.title),
+      frame:validFrameKey(x.frame),trophies:sanitizeTrophyCount(x.trophies),
       connected:x.connected,
       connQ:soloMode?null:connQuality(x._rtt,x.connected,
         x._lastPongAt?nowMs-x._lastPongAt:null),
@@ -6140,11 +6567,13 @@ function publicState(){
       eliminatedPlace:x.eliminatedPlace||null}}),
     departedPlayers:(H.departedPlayers||[]).map(function(x){return{
       id:x.id,name:x.name,avatar:validAvatar(x.avatar),title:validTitleKey(x.title),
+      frame:validFrameKey(x.frame),trophies:sanitizeTrophyCount(x.trophies),
       chips:x.chips,rebuys:x.rebuys,isBot:!!x.isBot,
       stats:x.stats||null,
       totalBet:x.totalBet||0,departed:true,handIdAtRemoval:x.handIdAtRemoval}}),
     players:H.players.map(function(p){return{
       id:p.id,name:p.name,avatar:validAvatar(p.avatar),title:validTitleKey(p.title),
+      frame:validFrameKey(p.frame),trophies:sanitizeTrophyCount(p.trophies),
       chips:p.chips,rebuys:p.rebuys,seat:p.seat,
       connected:p.connected,isBot:!!p.isBot,difficulty:p.isBot?(p.difficulty||"normal"):null,
       folded:p.folded,allIn:p.allIn,
@@ -6197,13 +6626,15 @@ function uniqueName(name){
         H.spectators.some(function(x){return x.name===n})){n=base+" "+k;k++}
   return n;
 }
-function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,preferredSeat){
+function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,preferredSeat,frame,trophies){
   if(H.tournament&&(H.tournament.started||H.tournament.finished))return null;
   var seat=seatIsFree(preferredSeat,id)?preferredSeat:freeSeat();
   if(seat<0)return null;
   var p={id:id,name:uniqueName(cleanPlayerName(name,isBot?"電腦玩家":"玩家")),
     avatar:validAvatar(avatar)||(isBot?BOT_AVATARS[Math.floor(Math.random()*BOT_AVATARS.length)]:null),
     title:isBot?null:validTitleKey(title),
+    frame:isBot?null:validFrameKey(frame),
+    trophies:isBot?0:sanitizeTrophyCount(trophies),
     chips:H.settings.startChips,rebuys:0,seat:seat,
     connected:true,isBot:!!isBot,difficulty:isBot?(BOT_LEVELS[difficulty]?difficulty:"normal"):null,
     conn:conn||null,authToken:isBot?null:(authToken||null),
@@ -6219,9 +6650,10 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,pref
     (p.isBot?"，電腦難度："+BOT_LEVELS[p.difficulty]:"")+"）");
   return p;
 }
-function hostAddSpectator(id,name,conn,authToken,avatar,title){
+function hostAddSpectator(id,name,conn,authToken,avatar,title,frame,trophies){
   var sp={id:id,name:uniqueName(cleanPlayerName(name,"旁觀者")),
     avatar:validAvatar(avatar),title:validTitleKey(title),
+    frame:validFrameKey(frame),trophies:sanitizeTrophyCount(trophies),
     connected:true,conn:conn||null,
     authToken:authToken||null,isSpectator:true,eliminatedPlace:null,
     stats:{voteHits:0,votePoints:0,missionsDone:0},_rtt:null,_lastPongAt:null};
@@ -6420,7 +6852,7 @@ p._vpipCounted=false;p._pfrCounted=false;
 });
 returningSpecs.forEach(function(sp){
 H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
-var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title);
+var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,null,sp.frame,sp.trophies);
 if(!p){H.spectators.push(sp);return}
 p.voicePeerId=sp.voicePeerId||null;
 p.voiceMuted=!!sp.voiceMuted;p.voiceSpeaking=!!sp.voiceSpeaking;
@@ -6452,7 +6884,10 @@ function declareTournamentChampion(champ){
   champ.stats.champion=1;
   t.finished=true;t.finishedAt=Date.now();
   t.champion={id:champ.id,name:champ.name,title:validTitleKey(champ.title),
+    frame:validFrameKey(champ.frame),
+    trophies:sanitizeTrophyCount(champ.trophies)+(!champ.isBot?1:0),
     isBot:!!champ.isBot,chips:champ.chips};
+  if(!champ.isBot)champ.trophies=sanitizeTrophyCount(champ.trophies)+1;
   t.nextLevelAt=null;t.pendingLevelUp=false;
   clearTimeout(tournamentClockTimer);tournamentClockTimer=null;
   var champLine="🏆 錦標賽冠軍："+champ.name+"（籌碼 "+fmt(champ.chips)+"）";
@@ -6486,7 +6921,8 @@ function processTournamentAfterHand(){
       p.lastAction="已淘汰 · 第 "+p.place+" 名（旁觀中）";
       if(!t.eliminated.some(function(x){return x.id===p.id})){
         t.eliminated.push({id:p.id,name:p.name,avatar:validAvatar(p.avatar),
-          title:validTitleKey(p.title),
+          title:validTitleKey(p.title),frame:validFrameKey(p.frame),
+          trophies:sanitizeTrophyCount(p.trophies),
           isBot:!!p.isBot,stats:Object.assign({},p.stats),
           place:p.place,handId:H.handId,
           handStartChips:p.handStartChips||0});
@@ -6539,7 +6975,8 @@ function convertEliminatedToSpectators(){
       return;
     }
     var sp={id:p.id,name:p.name,avatar:validAvatar(p.avatar),
-      title:validTitleKey(p.title),
+      title:validTitleKey(p.title),frame:validFrameKey(p.frame),
+      trophies:sanitizeTrophyCount(p.trophies),
       connected:p.connected,conn:p.conn||null,
       authToken:p.authToken||null,isSpectator:true,
       eliminatedPlace:p.place||null,stats:Object.assign({},p.stats),
@@ -8296,7 +8733,8 @@ function hostRemovePlayer(id){
   if(!H.tournament){
     if(!H.departedPlayers)H.departedPlayers=[];
     H.departedPlayers.push({id:p.id,name:p.name,avatar:validAvatar(p.avatar),
-      title:validTitleKey(p.title),
+      title:validTitleKey(p.title),frame:validFrameKey(p.frame),
+      trophies:sanitizeTrophyCount(p.trophies),
       chips:p.chips,rebuys:p.rebuys,stats:Object.assign({},p.stats),
       isBot:!!p.isBot,totalBet:p.totalBet||0,handIdAtRemoval:H.handId});
   }
@@ -8320,7 +8758,7 @@ function hostSitDown(sp,seat){
   if(seat!=null&&!seatIsFree(seat,sp.id))
     return"該座位已被占用或有人預約，請選其他空位";
   H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
-  var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,seat);
+  var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,seat,sp.frame,sp.trophies);
   if(!p){H.spectators.push(sp);return"沒有空位了，先繼續旁觀"}
   p.voicePeerId=sp.voicePeerId||null;
   p.voiceMuted=!!sp.voiceMuted;
@@ -8758,6 +9196,8 @@ function deserializeHostSave(raw,now){
     pl.name=cleanPlayerName(pl.name,"玩家");
     pl.avatar=validAvatar(pl.avatar);
     pl.title=validTitleKey(pl.title);
+    pl.frame=validFrameKey(pl.frame);
+    pl.trophies=sanitizeTrophyCount(pl.trophies);
     pl.hole=cleanCards(pl.hole||[],2);
     if(!pl.hole)return{error:"invalid"};
     pl.conn=null;
@@ -8802,6 +9242,7 @@ function deserializeHostSave(raw,now){
       .slice(0,9).map(function(x){return{id:x.id,
         name:String(x.name||"玩家").slice(0,24),isBot:!!x.isBot,
         avatar:validAvatar(x.avatar),title:validTitleKey(x.title),
+        frame:validFrameKey(x.frame),trophies:sanitizeTrophyCount(x.trophies),
         stats:(x.stats&&typeof x.stats==="object")?x.stats:null,
         place:(Number.isInteger(x.place)&&x.place>=1&&x.place<=9)?x.place:null,
         handId:Math.max(0,Math.floor(Number(x.handId)||0)),
@@ -8811,6 +9252,8 @@ function deserializeHostSave(raw,now){
        typeof tt.champion.id==="string"&&tt.champion.id){
       champ={id:tt.champion.id,name:String(tt.champion.name||"玩家").slice(0,24),
         title:validTitleKey(tt.champion.title),
+        frame:validFrameKey(tt.champion.frame),
+        trophies:sanitizeTrophyCount(tt.champion.trophies),
         isBot:!!tt.champion.isBot,
         chips:Math.max(0,Math.floor(Number(tt.champion.chips)||0))};
     }
@@ -8931,6 +9374,8 @@ function deserializeHostSave(raw,now){
     sp.name=cleanPlayerName(sp.name,"旁觀者");
     sp.avatar=validAvatar(sp.avatar);
     sp.title=validTitleKey(sp.title);
+    sp.frame=validFrameKey(sp.frame);
+    sp.trophies=sanitizeTrophyCount(sp.trophies);
     sp.conn=null;sp.connected=false;sp.isSpectator=true;
     sp.eliminatedPlace=(Number.isInteger(sp.eliminatedPlace)&&
       sp.eliminatedPlace>=1&&sp.eliminatedPlace<=9)?sp.eliminatedPlace:null;
@@ -9360,7 +9805,7 @@ function startHostPeer(opts){
       creatingRoom=false;$("soloBtn").disabled=false;
       clearHostSave(); /* the new clean room replaces any old save */
       H=newHostState(opts.settings);myPlayerId=myClientId;
-      hostAddPlayer(myPlayerId,opts.name,null,false,null,null,myAvatar,myTitle);
+      hostAddPlayer(myPlayerId,opts.name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count);
       setConn(true,"你是房主，房間已開啟");
       enterGame();broadcast();
       showBanner("房間已建立！複製邀請連結傳給朋友，人到齊後按「開始牌局」。"+
@@ -9445,6 +9890,9 @@ function hostOnGuestData(conn,msg){
       replaceConn(existing);
       if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
       if(validTitleKey(msg.title))existing.title=validTitleKey(msg.title);
+      existing.frame=validFrameKey(msg.frame);
+      existing.trophies=Math.max(sanitizeTrophyCount(existing.trophies),
+        sanitizeTrophyCount(msg.trophies));
       hLog(existing.name+" 已重連回座位");
       conn.send({t:"welcome",playerId:existing.id,spectator:false,
         name:existing.name,reconnected:true,
@@ -9475,6 +9923,9 @@ function hostOnGuestData(conn,msg){
       }else replaceConn(existingSpec);
       if(validAvatar(msg.avatar))existingSpec.avatar=validAvatar(msg.avatar);
       if(validTitleKey(msg.title))existingSpec.title=validTitleKey(msg.title);
+      existingSpec.frame=validFrameKey(msg.frame);
+      existingSpec.trophies=Math.max(sanitizeTrophyCount(existingSpec.trophies),
+        sanitizeTrophyCount(msg.trophies));
       hLog(existingSpec.name+" 已重連回旁觀");
       conn.send({t:"welcome",playerId:existingSpec.id,spectator:true,
         name:existingSpec.name,reconnected:true,
@@ -9490,7 +9941,7 @@ function hostOnGuestData(conn,msg){
     var full=H.players.length>=H.settings.maxPlayers;
     var tourneyStarted2=!!(H.tournament&&(H.tournament.started||H.tournament.finished));
     if(wantSpectate||full||tourneyStarted2){
-      var sp=hostAddSpectator(joinDeviceId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title);
+      var sp=hostAddSpectator(joinDeviceId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title,msg.frame,msg.trophies);
       conn._playerId=sp.id;
       conn.send({t:"welcome",playerId:sp.id,spectator:true,name:sp.name,
         message:tourneyStarted2
@@ -9502,7 +9953,7 @@ function hostOnGuestData(conn,msg){
       broadcast();return;
     }
     var p=hostAddPlayer(joinDeviceId,cleanPlayerName(msg.name,"玩家"),conn,false,null,joinToken,msg.avatar,msg.title,
-      Number.isInteger(msg.seat)?msg.seat:null);
+      Number.isInteger(msg.seat)?msg.seat:null,msg.frame,msg.trophies);
     conn._playerId=p.id;
     conn.send({t:"welcome",playerId:p.id,spectator:false,name:p.name,
       message:"已加入房間。本房設定："+settingsText(H.settings)});
@@ -9741,7 +10192,7 @@ function startGuestAttempt(){
     conn.on("open",function(){
       if(stale())return;
       conn.send({t:"join",clientId:myClientId,deviceId:myClientId,token:sess.token,
-        name:sess.name,avatar:myAvatar,title:myTitle,mode:sess.mode,reconnect:sess.everConnected});
+        name:sess.name,avatar:myAvatar,title:myTitle,frame:myFrame,trophies:myTrophies.count,mode:sess.mode,reconnect:sess.everConnected});
     });
     conn.on("data",function(msg){
       if(stale())return;
@@ -13973,6 +14424,13 @@ function renderChampionModal(){
     " 人參賽，打了 "+view.handId+" 局，Level "+(t.level||1)+
     " 盲注 "+fmt((view.blinds||view.settings).sb)+" / "+
     fmt((view.blinds||view.settings).bb)+"。";
+  maybeAwardMyTrophy();
+  updateFriendBoardFromSettlement(snap);
+  var champIsMe=t.champion.id===myPlayerId&&!t.champion.isBot;
+  $("championTrophy").textContent=champIsMe
+    ?"🎉 獲得獎盃！累計 "+myTrophies.count+" 座"
+    :(t.champion.isBot?"":"🏆 "+t.champion.name+" 獲得一座冠軍獎盃（累計 "+
+      sanitizeTrophyCount(t.champion.trophies)+" 座）");
   $("championRanks").innerHTML=tournamentRankTableHtml(snap.rows);
   $("championText").value=snap.text;
   $("championStatus").textContent="";
@@ -14009,6 +14467,209 @@ function maybeChampionCelebration(){
   championShownKey=key;
   openChampionModal();
   playLevelUpSound();
+}
+
+
+/* ================= v48: join entrance / emoji wheel / settle card == */
+/* Entrance effect: diff human ids between states. First state of a
+   session is the baseline (existing players + myself never banner);
+   a reconnect keeps the same id in the list, so it never replays.
+   Bots never banner. Queue so simultaneous joins show one by one. */
+var joinKnownIds=null,joinKnownKey="",joinQueue=[],joinShowing=false;
+function noteJoinEntrances(state){
+if(!state||soloMode)return;
+var key=state.sessionId||roomCode||"";
+var humans=(state.players||[]).filter(function(x){return!x.isBot})
+.concat(state.spectators||[]);
+if(joinKnownIds===null||joinKnownKey!==key){
+joinKnownIds={};joinKnownKey=key;
+humans.forEach(function(x){joinKnownIds[x.id]=1});
+return;
+}
+humans.forEach(function(x){
+if(!joinKnownIds[x.id]){
+joinKnownIds[x.id]=1;
+if(x.id!==myPlayerId)joinQueue.push(x);
+}
+});
+showNextJoinBanner();
+}
+function showNextJoinBanner(){
+if(joinShowing||!joinQueue.length)return;
+var x=joinQueue.shift();
+var el=$("joinBanner");if(!el)return;
+joinShowing=true;
+el.innerHTML='<span class="join-avatar" aria-hidden="true">'+
+(validAvatar(x.avatar)?esc(x.avatar):"🎉")+"</span>"+
+"<span>🎉 "+esc(x.name)+" 加入牌局</span>";
+el.classList.remove("hidden");
+setTimeout(function(){
+el.classList.add("hidden");joinShowing=false;showNextJoinBanner();
+},2500);
+}
+/* Emoji wheel: long-press a seat, tap an emoji to throw it there. */
+var emojiWheelTarget=null,emojiWheelSuppressClickUntil=0;
+function openEmojiWheel(playerId,clientX,clientY){
+var wheel=$("emojiWheel");if(!wheel||!view)return;
+var target=(view.players||[]).find(function(x){return x.id===playerId});
+if(!target)return;
+emojiWheelTarget=playerId;
+var R=72,size=196;
+wheel.innerHTML='<div class="ew-center">丟給<br>'+esc(target.name)+"</div>"+
+THROW_EMOJIS.map(function(e,i){
+var ang=(i/THROW_EMOJIS.length)*Math.PI*2-Math.PI/2;
+var x=size/2+Math.cos(ang)*R,y=size/2+Math.sin(ang)*R;
+return '<button type="button" data-wheel-emoji="'+e+
+'" aria-label="丟 '+e+' 給 '+esc(target.name)+
+'" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px">'+e+"</button>";
+}).join("");
+var left=Math.max(8,Math.min(window.innerWidth-size-8,clientX-size/2));
+var top=Math.max(8,Math.min(window.innerHeight-size-8,clientY-size/2));
+wheel.style.left=left+"px";wheel.style.top=top+"px";
+wheel.classList.remove("hidden");
+}
+function closeEmojiWheel(){
+emojiWheelTarget=null;
+var wheel=$("emojiWheel");
+if(wheel)wheel.classList.add("hidden");
+}
+/* Settlement card (canvas PNG): date, per-player net / tournament
+   places, MVP and biggest pot. Download or system-share; on phones
+   the preview image can also be long-pressed to save. */
+function settleCardModel(snap){
+if(!snap)return null;
+if(snap.tournament){
+var t=(view&&view.tournament)||{};
+return{title:t.finished?"🏆 錦標賽冠軍":"🏆 錦標賽名次",
+date:snap.dateText,
+hero:(t.finished&&t.champion)?("🏆 "+t.champion.name):"",
+rows:(snap.rows||[]).map(function(r){
+return{name:(validAvatar(r.avatar)?r.avatar+" ":"")+r.name,
+left:r.placeLabel,right:fmt(r.chips),
+win:r.place===1}}),
+foot:[biggestPotLine(view&&view.biggestPot),
+predictionKingLine(predictionRows(view&&view.players,
+view&&view.spectators,view&&view.departedPlayers))]
+.filter(Boolean)};
+}
+var calc=snap.calc||{};
+var rows=(calc.humans||[]).concat(calc.bots||[]).map(function(m){
+return{name:(m.avatar?m.avatar+" ":"")+m.name+(m.isBot?"（電腦）":""),
+left:"籌碼 "+fmt(m.chips)+"／買入 "+fmt(m.buyIn),
+right:signedFmt(m.net),win:isMvpEntry(calc,m),
+pos:m.net>0,neg:m.net<0}});
+return{title:"🃏 德州撲克結算",date:snap.dateText,
+hero:(calc.mvp&&calc.mvp.length)
+?("⭐ 本場 MVP："+calc.mvp.map(function(m){return m.name}).join("、")):"",
+rows:rows,
+foot:[biggestPotLine(view&&view.biggestPot)].filter(Boolean)};
+}
+function drawSettleCard(snap){
+var model=settleCardModel(snap);
+if(!model||!model.rows.length)return null;
+var W=1080,rowH=86;
+var H=330+(model.hero?92:0)+model.rows.length*rowH+
+model.foot.length*56+110;
+var canvas=document.createElement("canvas");
+canvas.width=W;canvas.height=H;
+var ctx=canvas.getContext("2d");
+if(!ctx)return null;
+var grad=ctx.createRadialGradient(W/2,H*0.32,80,W/2,H*0.5,W*0.75);
+grad.addColorStop(0,"#1e7a42");grad.addColorStop(0.55,"#14532d");
+grad.addColorStop(1,"#062a17");
+ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ctx.strokeStyle="rgba(240,205,114,.95)";ctx.lineWidth=6;
+ctx.strokeRect(26,26,W-52,H-52);
+ctx.strokeStyle="rgba(240,205,114,.4)";ctx.lineWidth=2;
+ctx.strokeRect(44,44,W-88,H-88);
+ctx.textAlign="center";ctx.fillStyle="#ffe9a8";
+ctx.font="900 74px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillText(model.title,W/2,138);
+ctx.font="700 38px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle="#dcead9";
+ctx.fillText(model.date,W/2,198);
+ctx.font="900 44px system-ui,sans-serif";
+ctx.fillStyle="rgba(255,233,168,.75)";
+ctx.fillText("♠ ♥ ♦ ♣",W/2,262);
+var y=330;
+if(model.hero){
+ctx.font="900 54px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle="#ffd968";
+ctx.fillText(model.hero.slice(0,26),W/2,y+20);
+y+=92;
+}
+model.rows.forEach(function(r,i){
+var top=y+i*rowH;
+if(r.win){
+ctx.fillStyle="rgba(240,205,114,.2)";
+ctx.fillRect(76,top-52,W-152,rowH-8);
+}
+ctx.textAlign="left";
+ctx.font="900 42px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle=r.win?"#ffe9a8":"#f2ede1";
+ctx.fillText(String(r.name).slice(0,16),100,top);
+ctx.font="700 30px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle="rgba(220,234,217,.8)";
+ctx.fillText(String(r.left).slice(0,30),100,top+38);
+ctx.textAlign="right";
+ctx.font="900 48px system-ui,sans-serif";
+ctx.fillStyle=r.pos?"#7be495":(r.neg?"#ff9d9d":"#ffe9a8");
+ctx.fillText(String(r.right),W-100,top+8);
+});
+y+=model.rows.length*rowH+26;
+ctx.textAlign="center";
+ctx.font="700 34px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle="#dcead9";
+model.foot.forEach(function(line){
+ctx.fillText(String(line).slice(0,40),W/2,y);y+=56});
+ctx.font="700 30px system-ui,'PingFang TC','Noto Sans TC',sans-serif";
+ctx.fillStyle="rgba(255,233,168,.8)";
+ctx.fillText("德州撲克遊戲",W/2,H-72);
+return canvas;
+}
+var settleCardBlobUrl=null;
+function generateSettleCard(kind){
+var snap=kind==="champion"
+?(championSnapshot||(renderChampionModal()?championSnapshot:null))
+:(settleSnapshot||(renderSettlement()?settleSnapshot:null));
+var box=$(kind==="champion"?"championCardBox":"settleCardBox");
+var status=$(kind==="champion"?"championStatus":"settleStatus");
+if(!snap||!box){if(status)status.textContent="還沒有可產生圖卡的結算資料。";return}
+var canvas=null;
+try{canvas=drawSettleCard(snap)}catch(e){canvas=null}
+if(!canvas){if(status)status.textContent="圖卡產生失敗，請改用複製文字。";return}
+var dataUrl=canvas.toDataURL("image/png");
+var fileName=(kind==="champion"?"錦標賽冠軍":"德州撲克結算")+"-"+
+snap.dateText.replace(/[^0-9]/g,"").slice(0,12)+".png";
+box.innerHTML='<img alt="結算圖卡預覽" src="'+dataUrl+'">'+
+'<div class="sc-actions"><a href="'+dataUrl+'" download="'+
+esc(fileName)+'">⬇️ 下載 PNG</a>'+
+'<button type="button" data-card-share="'+kind+'">分享圖卡…</button></div>'+
+'<div class="sc-hint">手機可長按上方圖片儲存，或按「分享圖卡」傳到 LINE。</div>';
+box.classList.remove("hidden");
+box.dataset.dataUrl=dataUrl;
+box.dataset.fileName=fileName;
+if(status)status.textContent="✅ 圖卡已產生，可下載或分享。";
+try{box.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+}
+function shareSettleCard(kind){
+var box=$(kind==="champion"?"championCardBox":"settleCardBox");
+if(!box||!box.dataset.dataUrl)return;
+var status=$(kind==="champion"?"championStatus":"settleStatus");
+function fallback(){
+if(status)status.textContent=
+"此裝置不支援直接分享圖片，請下載 PNG 或長按圖片儲存後再傳送。";
+}
+try{
+var parts=box.dataset.dataUrl.split(",");
+var bin=atob(parts[1]),bytes=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+var file=new File([bytes],box.dataset.fileName||"settle.png",
+{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+navigator.share({files:[file],title:"德州撲克結算圖卡"}).catch(function(){});
+}else fallback();
+}catch(e){fallback()}
 }
 
 /* ================= Rendering ================= */
@@ -15053,6 +15714,8 @@ function render(){
   }
   var me=myViewPlayer();
   var vst=view.settings||DEFAULT_SETTINGS;
+  noteJoinEntrances(view);
+  maybeAwardMyTrophy();
   if(!soloMode&&roomCode){
     var linkNow=inviteUrl();
     if($("inviteLink").textContent!==linkNow)$("inviteLink").textContent=linkNow;
@@ -15439,9 +16102,10 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
       (vm?'<span class="voice-ico'+(vm.muted?" muted":"")+(vSpeaking?" speaking":"")+
         '" data-voice-ico="'+esc(p.id)+'" title="'+(vm.muted?"語音已靜音":"語音中")+'">'+
         (vm.muted?"🔇":"🎤")+"</span>":"")+'</div>'+
-      (titleLabel(p.title)
-        ?'<div><span class="seat-title">'+esc(titleLabel(p.title))+
-          "</span></div>":"")+
+      ((titleLabel(p.title)||sanitizeTrophyCount(p.trophies))
+        ?'<div>'+(titleLabel(p.title)
+          ?'<span class="seat-title">'+esc(titleLabel(p.title))+"</span>":"")+
+          trophyBadgeHtml(p.trophies)+"</div>":"")+
       '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
       handName+equityHtml+voteLine+timerHtml+'<div class="badges-row">'+badges+'</div></div>'+
       (betAmt>0?'<div class="bet-stack" aria-label="下注 '+fmt(betAmt)+'">'+chipStackHtml(betAmt,2)+
@@ -16277,6 +16941,7 @@ function radarBoxHtml(){
     '<p class="note" style="margin-top:6px">鬆緊＝VPIP、翻前攻擊＝PFR、加注率＝每局平均加注次數、攤牌率、勝局率、詐唬＝爛牌逼退全桌亮牌次數（3 次滿格）。</p>';
 }
 function renderLobbyBoards(){
+  renderTrophyLobby();renderFrameRow();renderAchWall();
   var fb=$("lobbyFriendBoard"),fv=$("lobbyFavBox");
   if(fb)fb.innerHTML="<h3>🏆 朋友排行榜（跨場）</h3>"+
     friendBoardHtml(loadFriendBoardStore().board);
@@ -16651,7 +17316,7 @@ function startSolo(){
   if(typed){try{localStorage.setItem("poker_name",typed)}catch(e){}}
   soloMode=true;roomEnded=false;roomCode="單機";amSpectator=false;
   role="host";H=newHostState(settings);myPlayerId=myClientId;
-  hostAddPlayer(myPlayerId,name,null,false,null,null,myAvatar,myTitle);
+  hostAddPlayer(myPlayerId,name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count);
   var level=$("setBotLevel").value;
   for(var i=0;i<5;i++)
     hostAddPlayer("bot"+Math.random().toString(36).slice(2),BOT_NAMES[i],null,true,level);
@@ -17351,6 +18016,7 @@ $("throwTargets").addEventListener("click",function(e){
   doThrow(btn.dataset.throwTarget);
 });
 $("seats").addEventListener("click",function(e){
+if(Date.now()<emojiWheelSuppressClickUntil)return;
 if(onSeatPickClick(e)&&e.target.closest("button[data-seat-pick]"))return;
 var seatEl=e.target.closest("[data-player-id]");if(!seatEl)return;
 if(throwPick){doThrow(seatEl.dataset.playerId);return}
@@ -17534,6 +18200,78 @@ $("titleRow").addEventListener("click",function(e){
     ?"👑 已戴上稱號「"+titleLabel(myTitle)+"」，進房後顯示在名字旁"
     :"已取消稱號",false,true);
 });
+/* avatar frame picker (v48) */
+renderFrameRow();renderTrophyLobby();renderAchWall();
+$("frameRow").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-frame-pick]");
+  if(!btn||btn.disabled)return;
+  var key=validFrameKey(btn.dataset.framePick);
+  myFrame=(key&&frameUnlocked(key))?key:null;
+  try{
+    if(myFrame)localStorage.setItem(FRAME_STORE_KEY,myFrame);
+    else localStorage.removeItem(FRAME_STORE_KEY);
+  }catch(err){}
+  renderFrameRow();
+  showBanner(myFrame
+    ?"🖼️ 已戴上頭像框「"+frameDef(myFrame).label+"」，進房後顯示在座位頭像外"
+    :"已取消頭像框",false,true);
+});
+/* settle / champion card buttons (v48) */
+$("settleCardBtn").addEventListener("click",function(){
+  generateSettleCard("settle")});
+$("championCardBtn").addEventListener("click",function(){
+  generateSettleCard("champion")});
+document.addEventListener("click",function(e){
+  var shareBtn=e.target.closest("button[data-card-share]");
+  if(shareBtn){shareSettleCard(shareBtn.dataset.cardShare);return}
+  if(emojiWheelTarget&&!e.target.closest("#emojiWheel")&&
+     !e.target.closest("[data-player-id]"))closeEmojiWheel();
+});
+$("emojiWheel").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-wheel-emoji]");
+  if(!btn||!emojiWheelTarget)return;
+  var target=emojiWheelTarget;
+  closeEmojiWheel();
+  sendThrow(btn.dataset.wheelEmoji,target);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeEmojiWheel();
+});
+/* long-press a seat opens the emoji wheel (v48); a normal tap still
+   opens the player card, and throwPick tap-to-throw still works. */
+(function(){
+  var pressTimer=null,pressSeat=null,pressX=0,pressY=0;
+  var seatsEl=$("seats");
+  function clearPress(){
+    if(pressTimer)clearTimeout(pressTimer);
+    pressTimer=null;pressSeat=null;
+  }
+  seatsEl.addEventListener("pointerdown",function(e){
+    var seatEl=e.target.closest("[data-player-id]");
+    if(!seatEl||throwPick)return;
+    pressSeat=seatEl.dataset.playerId;
+    pressX=e.clientX;pressY=e.clientY;
+    clearTimeout(pressTimer);
+    pressTimer=setTimeout(function(){
+      if(pressSeat){
+        emojiWheelSuppressClickUntil=Date.now()+700;
+        openEmojiWheel(pressSeat,pressX,pressY);
+        if(navigator.vibrate)navigator.vibrate(15);
+      }
+      pressTimer=null;
+    },450);
+  });
+  seatsEl.addEventListener("pointermove",function(e){
+    if(pressTimer&&Math.hypot(e.clientX-pressX,e.clientY-pressY)>14)
+      clearPress();
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    seatsEl.addEventListener(ev,clearPress);
+  });
+  seatsEl.addEventListener("contextmenu",function(e){
+    if(e.target.closest("[data-player-id]"))e.preventDefault();
+  });
+})();
 /* ready check buttons (v43) */
 $("readyBox").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-ready-act]");
@@ -17633,8 +18371,7 @@ if(!d){closePlayerCard();return}
 var vst=view.settings||DEFAULT_SETTINGS;
 var st=d.stats||{};
 var isMe=d.id===myPlayerId;
-$("pcAvatar").innerHTML=validAvatar(d.avatar)
-?esc(d.avatar):avatarHtml(d);
+$("pcAvatar").innerHTML=avatarHtml(d);
 $("pcName").textContent=d.name+(isMe?"（你）":"");
 $("pcTitle").innerHTML=titleChipHtml(d.title);
 $("pcSub").textContent=d.status;
@@ -17649,6 +18386,8 @@ cells+=cell("淨損益（本場）",
 '<span class="'+(d.net>0?"pos":d.net<0?"neg":"")+'">'+
 signedFmt(d.net)+"</span>");
 if(d.place)cells+=cell("錦標賽名次","第 "+d.place+" 名");
+if(!d.isBot)cells+=cell("🏆 冠軍獎盃","×"+sanitizeTrophyCount(d.trophies));
+if(frameDef(d.frame))cells+=cell("🖼️ 頭像框",esc(frameDef(d.frame).label));
 if(!d.isSpectator||st.hands){
 cells+=cell("VPIP",pctOrDash(st.vpip||0,st.hands||0)+
 "（"+(st.hands||0)+" 局）");
