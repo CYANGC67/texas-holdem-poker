@@ -3468,6 +3468,71 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
   .phase{max-width:min(280px,44vw);font-size:.7rem;padding:2px 8px}
   .board .card{width:34px}
 }
+
+/* v52: celebration banners hang below the top bar, never clipped by
+   the top edge or covering its buttons. --banner-top is measured in
+   JS from the actual top bar (plus tournament / pause strips when
+   shown); the fallback covers the lobby and first paint. The cat
+   stage used to centre on the felt, so on wide short screens the
+   title rode up over the toolbar and off-screen; it is now a fixed
+   column under the toolbar whose title, winner line and video all
+   shrink to the height actually available. */
+:root{--banner-top:calc(env(safe-area-inset-top,0px) + 64px)}
+.cat-layer{position:fixed;inset:0;z-index:125;display:flex;
+  justify-content:center;align-items:flex-start;box-sizing:border-box;
+  padding:var(--banner-top) 12px
+    calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cat-stage{position:relative;left:auto;top:auto;transform:none;
+  width:min(560px,100%);max-height:100%;display:flex;
+  flex-direction:column;align-items:center;
+  animation:cat-stage-in52 .55s cubic-bezier(.18,1.5,.36,1) both}
+@keyframes cat-stage-in52{0%{opacity:0;transform:translateY(-16px) scale(.9)}
+  60%{opacity:1;transform:translateY(3px) scale(1.03)}
+  100%{opacity:1;transform:translateY(0) scale(1)}}
+.cat-stage br{display:none}
+.cat-banner-title,.cat-stage.video .cat-banner-title{
+  font-size:clamp(26px,min(9vw,8dvh),50px);max-width:100%}
+.cat-banner-sub{max-width:min(94vw,560px);overflow-wrap:anywhere;
+  text-align:center}
+.cat-video-wrap{width:min(300px,72vw,
+  max(120px,calc((100dvh - var(--banner-top) - 168px)*0.5625)))}
+.cat-video-frame{max-height:min(430px,
+  max(120px,calc(100dvh - var(--banner-top) - 168px)))}
+.cat-row{width:min(480px,94vw)}
+.cat{max-width:min(152px,34dvh)}
+.bonus-banner,.tournament-banner{top:var(--banner-top);
+  transform:translateX(-50%);
+  max-height:calc(100dvh - var(--banner-top) - 12px);overflow-y:auto}
+@keyframes bonus-pop{from{opacity:0;
+    transform:translateX(-50%) translateY(-12px) scale(.85)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes tournament-banner-pop{from{opacity:0;
+    transform:translateX(-50%) translateY(-12px) scale(.85)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.ach-toasts,.join-banner,.announce-banner{top:var(--banner-top)}
+@media(max-width:640px){
+  .cat-stage{width:100%}
+  .cat-video-wrap{width:min(238px,64vw,
+    max(120px,calc((100dvh - var(--banner-top) - 156px)*0.5625)))}
+  .cat-video-frame{max-height:min(360px,
+    max(120px,calc(100dvh - var(--banner-top) - 156px)))}
+  .cat-banner-sub{font-size:.82rem}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .cat-banner-title,.cat-stage.video .cat-banner-title{
+    font-size:clamp(22px,7dvh,34px)}
+  .cat-banner-sub{font-size:.8rem;padding:2px 11px;margin-top:4px}
+  .cat-video-wrap{margin-top:6px;width:min(300px,44vw,
+    max(96px,calc((100dvh - var(--banner-top) - 132px)*0.5625)))}
+  .cat-video-frame{max-height:max(96px,
+    calc(100dvh - var(--banner-top) - 132px))}
+  .cat-video-source{margin-top:4px;padding:2px 9px;font-size:.74rem}
+  .cat{max-width:min(120px,30dvh)}
+  .bonus-banner,.tournament-banner{padding:10px 18px}
+  .bonus-banner .bb-title,.tournament-banner .tb-title{
+    font-size:clamp(1.2rem,6dvh,1.7rem)}
+}
+@media(prefers-reduced-motion:reduce){.cat-stage{animation:none}}
 </style>
 </head>
 <body>
@@ -3656,9 +3721,9 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.51</h2>
+<h2>最新更新 v2026.12.15.52</h2>
 <ul>
-<li>修正中央階段資訊框壓住自己名牌：資訊框縮小、長名字自動換行，中央區塊會自動上移避開下方名牌與倒數，2 人到 9 人、手機直式／橫式與電腦都不重疊。</li>
+<li>修正「歪爆你啦！」大字被畫面最上緣切掉、壓住頂部工具列：橫幅、贏家資訊條與三貓影片改為完整顯示在工具列下方，影片與字級依可用高度自動縮放，電腦寬畫面、手機直式與橫式都不重疊、不被切。同花順獎金、錦標賽冠軍／升盲、任務完成等橫幅也一併改到工具列下方顯示。</li>
 </ul>
     </div>
   </section>
@@ -4144,7 +4209,7 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.51</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.52</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -20506,9 +20571,45 @@ function syncDockOffset(){
   var ab=$("actionbar");
   var h=ab?ab.getBoundingClientRect().height:0;
   document.documentElement.style.setProperty("--actionbar-h",h+"px");
+  syncBannerTop();
 }
-if(window.ResizeObserver)new ResizeObserver(syncDockOffset).observe($("actionbar"));
+/* v52: celebration banners (cat dance, straight-flush bonus,
+   tournament champion / level-up, task & achievement toasts, host
+   announcement, join banner) hang below the top bar instead of
+   riding over it or off the top edge. Measure the real toolbar
+   bottom — it wraps to two rows on wide screens and one swipeable
+   row on phones — plus the tournament / pause strips when shown.
+   In the lobby there is no toolbar, so the CSS fallback applies. */
+function syncBannerTop(){
+  var game=$("game"),top=0;
+  if(game&&!game.classList.contains("hidden")){
+    var tb=document.querySelector(".topbar");
+    if(tb)top=Math.max(top,tb.getBoundingClientRect().bottom);
+    ["tournamentBar","pauseBanner"].forEach(function(id){
+      var el=$(id);
+      if(el&&!el.classList.contains("hidden")){
+        var r=el.getBoundingClientRect();
+        if(r.height)top=Math.max(top,r.bottom);
+      }
+    });
+  }
+  if(top>0)document.documentElement.style.setProperty(
+    "--banner-top",Math.ceil(top+8)+"px");
+  else document.documentElement.style.removeProperty("--banner-top");
+}
+if(window.ResizeObserver){
+  new ResizeObserver(syncDockOffset).observe($("actionbar"));
+  var bannerTopObserver=new ResizeObserver(syncBannerTop);
+  var topbarEl=document.querySelector(".topbar");
+  if(topbarEl)bannerTopObserver.observe(topbarEl);
+  ["tournamentBar","pauseBanner"].forEach(function(id){
+    var el=$(id);if(el)bannerTopObserver.observe(el);
+  });
+}
 window.addEventListener("resize",syncDockOffset);
+window.addEventListener("orientationchange",function(){
+  setTimeout(syncBannerTop,60);
+});
 syncDockOffset();
 
 /* invite link landing */
