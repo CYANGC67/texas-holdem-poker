@@ -3533,6 +3533,81 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
     font-size:clamp(1.2rem,6dvh,1.7rem)}
 }
 @media(prefers-reduced-motion:reduce){.cat-stage{animation:none}}
+
+/* v53: settlement never flattens the table. Root cause: #game was a
+   fixed 100dvh column and .table was flex:1 with min-height:0, so
+   every intermission panel that appeared in the dock (celebrate /
+   vote / rps / gift) stole its height from the felt until the table
+   was a flat strip with plates, WIN, centre text and bubbles all
+   stacked on each other. Now the felt has a real height of its own
+   and the page scrolls when the dock grows; the intermission boxes
+   are one compact row each, and the side rail sticks with its own
+   scroll instead of stretching or clipping its text. */
+#game{height:auto;min-height:calc(100dvh - 20px)}
+.game{flex:0 0 auto;align-items:start}
+.table-zone{height:auto}
+.table{flex:none;height:clamp(350px,calc(100dvh - 370px),580px);
+  min-height:350px;margin:44px 2px 54px}
+.game>aside{position:sticky;top:58px;height:auto;
+  max-height:calc(100dvh - 68px);overflow-y:auto;overflow-x:hidden;
+  padding-bottom:16px}
+.game>aside .panel{min-width:0;overflow-wrap:break-word}
+.mission-head{flex-wrap:wrap}
+.mission-head .m-prog{margin-left:auto}
+.invite-link{overflow-wrap:anywhere}
+table.stand td:first-child{overflow-wrap:anywhere}
+/* intermission boxes: title + controls on one wrapping row */
+.vote-box,.fun-box,.celebrate-bar,.ready-box{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  padding:8px 0 0;margin:0 0 8px}
+.vote-title,.fun-title,.celebrate-title,.ready-title{flex:0 1 auto}
+.vote-sub,.fun-status,.ready-sub{flex:1 1 180px;margin:0}
+.vote-btns,.fun-btns,.ready-btns{flex:2 1 240px;display:flex;
+  flex-wrap:wrap;gap:6px;margin:0}
+.vote-btns button,.fun-btns button,.ready-btns button{
+  flex:1 1 auto;min-height:40px;padding:5px 10px;width:auto}
+.ready-list{flex:1 1 100%;margin:0}
+.celebrate-btns{flex:1 1 240px;display:flex;gap:6px;margin:0}
+.celebrate-btns button{flex:1 1 0;min-height:40px;font-size:1.25rem;
+  padding:2px 0}
+.gift-target{padding:2px 4px 2px 10px}
+.gift-target button{min-height:36px;min-width:40px}
+.rps-picks button{flex-direction:row;gap:6px;padding:5px 10px;
+  font-size:1.15rem}
+/* WIN sits in front of the winner without covering the board or the
+   centre text; chat bubbles read above it */
+.win-banner .win-word{font-size:clamp(32px,5vw,48px)}
+.bubbles{z-index:74}
+.phase{max-width:min(300px,72vw)}
+@media(max-width:900px){
+  #game{min-height:calc(100dvh - 16px)}
+  .game{display:block;overflow:visible}
+  .table-zone{height:auto}
+  .table{height:clamp(340px,52dvh,520px);min-height:340px;
+    margin:40px 2px 50px}
+  .game>aside{position:static;height:auto;max-height:none;
+    overflow:visible;padding-bottom:76px}
+}
+@media(max-width:768px) and (orientation:portrait){
+  .table{height:clamp(330px,50dvh,500px);min-height:330px;
+    margin:36px 0 40px}
+  .win-banner .win-word{font-size:clamp(24px,7.6vw,34px)}
+  .vote-btns,.fun-btns,.ready-btns,.celebrate-btns{flex-basis:100%}
+}
+/* landscape phones keep the one-screen row: dock on the right
+   scrolls internally, the felt keeps the full height */
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  #game{height:calc(100dvh - 14px);min-height:0}
+  .game{display:grid;flex:1 1 auto;min-height:0;overflow-y:auto;
+    align-items:stretch}
+  .table-zone{flex-direction:row;height:100%}
+  .table{flex:1 1 auto;height:auto;min-height:0;align-self:stretch;
+    margin:30px 0 22px}
+  .game>aside{position:static;height:auto;max-height:none;
+    overflow:visible}
+  .actionbar{overflow-y:auto}
+  .win-banner .win-word{font-size:clamp(24px,7dvh,36px)}
+}
 </style>
 </head>
 <body>
@@ -3721,9 +3796,9 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.52</h2>
+<h2>最新更新 v2026.12.15.53</h2>
 <ul>
-<li>修正「歪爆你啦！」大字被畫面最上緣切掉、壓住頂部工具列：橫幅、贏家資訊條與三貓影片改為完整顯示在工具列下方，影片與字級依可用高度自動縮放，電腦寬畫面、手機直式與橫式都不重疊、不被切。同花順獎金、錦標賽冠軍／升盲、任務完成等橫幅也一併改到工具列下方顯示。</li>
+<li>修正結算時牌桌被壓成一條扁橢圓、名牌與 WIN 大字和中央資訊全疊在一起：牌桌改為固定合理高度，不再被下方猜拳、送花送酒、慶祝表情等局間面板擠壓，內容超出時改為頁面捲動；局間面板改為緊湊一列，WIN 大字、聊天氣泡、公共牌與贏家金額互不重疊，右側任務／邀請面板文字不再被切。電腦寬畫面、手機直式與橫式、2 人與 6–9 人都適用。</li>
 </ul>
     </div>
   </section>
@@ -4209,7 +4284,7 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.52</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.53</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -16551,8 +16626,10 @@ function showWinBanners(winners){
     if(!pl)return;
     var slot=(pl.seat-mySeat+MAX_PLAYERS)%MAX_PLAYERS;
     var pos=seatPos(slot);
-    /* in front of the seat: pulled from the seat toward table centre */
-    var x=pos[0]+(50-pos[0])*0.34, y=pos[1]+(46-pos[1])*0.34;
+    /* in front of the seat: pulled toward table centre, less on
+       narrow tables so WIN clears the board and centre text (v53) */
+    var pull=layer.clientWidth&&layer.clientWidth<560?0.18:0.30;
+    var x=pos[0]+(50-pos[0])*pull, y=pos[1]+(46-pos[1])*pull;
     var el=document.createElement("div");
     el.className="win-banner";
     el.style.left=x+"%";el.style.top=y+"%";
