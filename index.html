@@ -484,6 +484,20 @@ table.stand th{color:var(--muted);font-size:.78rem}
 .chat-text{line-height:1.5;word-break:break-word;white-space:pre-wrap;font-size:.95rem}
 .chat-text.big-emoji{font-size:1.9rem;line-height:1.25}
 .quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.voice-quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.voice-quick-label{flex:1 1 100%;font-size:.85rem;font-weight:700;opacity:.85}
+.voice-quick-row button{min-height:38px;padding:5px 8px;border-radius:999px;font-size:.95rem;flex:1 1 21%;white-space:nowrap}
+.voice-quick-row button:disabled{opacity:.45}
+.backup-remind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border:1px solid var(--gold2,#c9a227);border-radius:12px;background:rgba(201,162,39,.12);font-size:.92rem;line-height:1.5}
+.backup-remind-btns{display:flex;gap:8px;flex-wrap:wrap}
+.backup-remind-btns button{min-height:40px;border-radius:999px;padding:6px 14px}
+.preflop-gauge{margin:4px 0 2px;max-width:340px}
+.preflop-gauge .pf-label{display:block;font-size:.82rem;line-height:1.4}
+.preflop-gauge .pf-track{display:block;height:8px;border-radius:999px;background:rgba(127,127,127,.35);overflow:hidden;margin-top:3px}
+.preflop-gauge .pf-fill{display:block;height:100%;border-radius:999px;transition:width .3s ease}
+.pf-s{background:#e5484d}.pf-a{background:#f08c2e}.pf-b{background:#e3b505}
+.pf-c{background:#8a9a3a}.pf-d{background:#4c8a7d}.pf-e{background:#5b7a99}
+@media(prefers-reduced-motion:reduce){.preflop-gauge .pf-fill{transition:none}}
 .quick-row button{min-height:38px;padding:5px 8px;border-radius:999px;font-size:.95rem;flex:1 1 28%;white-space:nowrap}
 .emoji-row{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}
 .emoji-row button{min-height:42px;min-width:0;padding:4px 0;font-size:1.3rem;line-height:1;border-radius:10px}
@@ -3870,6 +3884,10 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
     <label id="frameLabel">頭像框</label>
     <div class="frame-row" id="frameRow" role="group" aria-labelledby="frameLabel"></div>
     <div class="trophy-lobby" id="trophyLobby" aria-live="polite">獎盃 ×0</div>
+    <div class="backup-remind hidden" id="backupRemind" role="status">
+      <span>💾 你有成就／獎盃等紀錄，超過 7 天沒備份了。匯出備份存起來，換手機或換網址都不會遺失。</span>
+      <span class="backup-remind-btns"><button type="button" id="backupRemindExportBtn" class="primary">一鍵匯出備份</button><button type="button" id="backupRemindCloseBtn">關閉</button></span>
+    </div>
     <div class="theme-row" role="group" aria-label="牌桌主題顏色（只影響你的畫面）">
       <span class="theme-label">牌桌</span>
       <button type="button" data-theme-pick="green">綠絨布</button>
@@ -4038,9 +4056,9 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.58</h2>
+<h2>最新更新 v2026.12.15.59</h2>
 <ul>
-<li>贏家專屬進場：有稱號或錦標賽冠軍獎盃的朋友進房時，全桌跳金光升級版入場橫幅，顯示他的稱號與獎盃數；一般入場維持原樣，重連不會重播。位置數據：右邊數據分頁新增「位置」，只看你自己每個位置（BTN／SB／BB／UTG／MP／HJ／CO）的局數、勝率與淨損益，分本場與跨場累計（存這台裝置，也含在資料備份裡）。本場稱號結算：結算依本場數據頒限定稱號——歪爆王、河殺之神、詐唬大師、連勝王、大底池王、最衰玩家，門檻夠難、沒達標不頒，顯示在結算畫面與 LINE 文字裡。以上都是提示、紀錄與畫面效果，玩法與規則不變。</li>
+<li>語音快捷：聊天面板新增一排語音按鈕（加注！／全下！／跟了！／含住！／那不可能！／想騙喔！／處理！／棄了！），點一下全桌聽得到語音、座位氣泡同步顯示，3 秒冷卻防洗版，跟隨你的語音播報開關與音量（被你靜音的人不會播）。備份提醒：你有成就／獎盃等紀錄且超過 7 天沒備份時，大廳會小提醒一鍵匯出，可關閉（關閉後 7 天內不再提醒）。本場最長思考：統計每位真人玩家單次行動最長思考時間，結算畫面與 LINE 文字頒「⏱️ 本場想最久」（含平均秒數，中場休息凍結時間不算）。翻牌前強弱儀表：翻牌前在你的手牌旁顯示起手牌對目前對手人數的勝率儀表與強弱等級，只有你自己看得到。本場里程碑：第 25／50／100 局、單局底池破 5,000／10,000、本場總下注量破 20,000／50,000 時全桌慶祝提示（門檻依起始籌碼等比調整，起始 1,500 就是上述數字）。以上都是提示、紀錄與畫面效果，玩法與規則不變。</li>
 </ul>
     </div>
   </section>
@@ -4135,6 +4153,7 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
             <div class="ab-info">
               <div><span class="turn-msg" id="turnMsg">—</span><span class="turn-clock" id="turnClockText"></span></div>
               <div id="myHandLabel" class="hand-label hidden"></div>
+              <div id="preflopGauge" class="preflop-gauge hidden" aria-live="polite"></div>
               <div id="oddsHint" class="odds-hint hidden" aria-live="polite"></div>
               <div class="muted small" id="myInfo"></div>
             </div>
@@ -4384,6 +4403,17 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
       <div class="chat-msgs" id="chatMsgs" aria-live="polite">
         <div class="chat-empty" id="chatEmpty">還沒有訊息，說句話吧<br>點下面的快捷用語或表情也能直接送出</div>
       </div>
+      <div class="voice-quick-row" id="voiceQuickRow" aria-label="語音快捷">
+        <span class="voice-quick-label">🗣️ 語音快捷（全桌聽得到，3 秒冷卻）</span>
+        <button type="button" data-voice-quick="加注！">加注！</button>
+        <button type="button" data-voice-quick="全下！">全下！</button>
+        <button type="button" data-voice-quick="跟了！">跟了！</button>
+        <button type="button" data-voice-quick="含住！">含住！</button>
+        <button type="button" data-voice-quick="那不可能！">那不可能！</button>
+        <button type="button" data-voice-quick="想騙喔！">想騙喔！</button>
+        <button type="button" data-voice-quick="處理！">處理！</button>
+        <button type="button" data-voice-quick="棄了！">棄了！</button>
+      </div>
       <div class="quick-row" id="quickRow" aria-label="快捷用語">
         <button data-chat-send="含住">含住</button>
         <button data-chat-send="處理">處理</button>
@@ -4619,7 +4649,7 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.58</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.59</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4635,7 +4665,7 @@ body.perf-mode.final-table .table{box-shadow:inset 0 0 110px rgba(0,0,0,.65)}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.58";
+var APP_VERSION="v2026.12.15.59";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -5542,6 +5572,123 @@ function sessionTitleLines(titles){
   return lines;
 }
 /* V58_PURE_END */
+
+/* ================= v59 pure helpers =================
+   Voice quick phrases, backup reminder gate, session milestones
+   (thresholds scaled to the starting stack: at 1,500 chips the
+   single-pot marks are 5,000 / 10,000 and total wagered 20,000 /
+   50,000 — never a 100,000 pot), longest thinker and the preflop
+   strength gauge. Pure so they can be unit-tested by extraction.
+   All prompts / records / visuals only: no rule changes. */
+/* V59_PURE_START */
+var VOICE_QUICK_PHRASES=["加注！","全下！","跟了！","含住！",
+  "那不可能！","想騙喔！","處理！","棄了！"];
+var VOICE_QUICK_COOLDOWN_MS=3000;
+function validVoiceQuick(v){
+  return VOICE_QUICK_PHRASES.indexOf(v)>=0?v:null;
+}
+var BACKUP_REMIND_MS=7*24*60*60*1000;
+/* Due only when this device actually holds records worth saving
+   (achievements / trophies / titles / friend board) and the last
+   export (or the last dismissal) is at least 7 days ago. Never
+   backed up counts as due; dismissing snoozes for 7 days. */
+function backupReminderDue(info){
+  var o=info||{};
+  if(!o.hasRecords)return false;
+  var now=Number(o.now)||0;
+  if(!now)return false;
+  var last=Number(o.lastBackupAt)||0;
+  var dismissed=Number(o.dismissedAt)||0;
+  if(last&&now-last<BACKUP_REMIND_MS)return false;
+  if(dismissed&&now-dismissed<BACKUP_REMIND_MS)return false;
+  return true;
+}
+function msFmt(n){
+  return String(Math.max(0,Math.floor(Number(n)||0)))
+    .replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function milestoneDefs(startChips){
+  var sc=Math.max(100,Math.floor(Number(startChips)||1500));
+  var scale=sc/1500;
+  function scaled(base){
+    return Math.max(100,Math.round(base*scale/100)*100)}
+  return[
+    {key:"hands25",kind:"hands",at:25,
+     label:"🎉 本場里程碑：第 25 局！"},
+    {key:"hands50",kind:"hands",at:50,
+     label:"🎉 本場里程碑：第 50 局！"},
+    {key:"hands100",kind:"hands",at:100,
+     label:"🏁 本場里程碑：第 100 局，馬拉松牌局！"},
+    {key:"pot5k",kind:"pot",at:scaled(5000),
+     label:"💰 本場里程碑：單局底池破 "+msFmt(scaled(5000))+"！"},
+    {key:"pot10k",kind:"pot",at:scaled(10000),
+     label:"🔥 本場里程碑：單局底池破 "+msFmt(scaled(10000))+
+       "，超大底池！"},
+    {key:"wager20k",kind:"wagered",at:scaled(20000),
+     label:"🎉 本場里程碑：本場總下注量破 "+msFmt(scaled(20000))+"！"},
+    {key:"wager50k",kind:"wagered",at:scaled(50000),
+     label:"🏆 本場里程碑：本場總下注量破 "+msFmt(scaled(50000))+
+       "，打好打滿！"}];
+}
+/* state {hands,pot,wagered} + already-fired map -> newly crossed. */
+function milestonesCrossed(defs,state,fired){
+  var st=state||{},f=fired||{};
+  return (defs||[]).filter(function(d){
+    if(!d||f[d.key])return false;
+    var v=d.kind==="hands"?st.hands:
+      (d.kind==="pot"?st.pot:st.wagered);
+    return (Number(v)||0)>=d.at;
+  });
+}
+/* Longest single think (humans only, bots excluded), ties share.
+   Below 5s nobody really thought, so no award. */
+function longestThinker(entries){
+  var list=(entries||[]).filter(function(e){
+    return e&&e.id!=null&&!e.isBot});
+  var best=0;
+  list.forEach(function(e){
+    best=Math.max(best,
+      Math.floor(Number((e.stats||{}).thinkMaxMs)||0))});
+  if(best<5000)return null;
+  return{maxMs:best,holders:list.filter(function(e){
+    return Math.floor(Number((e.stats||{}).thinkMaxMs)||0)===best;
+  }).map(function(e){
+    var st=e.stats||{};
+    var cnt=Math.max(0,Math.floor(Number(st.thinkCount)||0));
+    return{id:e.id,name:String(e.name||"玩家"),
+      avatar:e.avatar||null,count:cnt,
+      avgMs:cnt?Math.round((Number(st.thinkTotalMs)||0)/cnt):0};
+  })};
+}
+function thinkSecondsText(ms){
+  return (Math.round((Number(ms)||0)/100)/10).toFixed(1);
+}
+function longestThinkerLine(entries){
+  var t=longestThinker(entries);
+  if(!t)return null;
+  var first=t.holders[0];
+  return "⏱️ 本場想最久："+t.holders.map(function(h){
+      return (h.avatar?h.avatar+" ":"")+h.name}).join("、")+
+    "（單次思考 "+thinkSecondsText(t.maxMs)+" 秒"+
+    (first.count>1
+      ?"，平均 "+thinkSecondsText(first.avgMs)+" 秒／次":"")+"）";
+}
+/* Preflop gauge: equity pct vs the fair share 100/(opp+1), so the
+   tier means the same thing heads-up or against five. */
+function preflopGaugeInfo(pct,oppCount){
+  var p=Math.max(0,Math.min(100,Number(pct)||0));
+  var opp=Math.max(1,Math.floor(Number(oppCount)||1));
+  var ratio=p/(100/(opp+1));
+  var tier,label;
+  if(ratio>=1.6){tier="s";label="超強"}
+  else if(ratio>=1.3){tier="a";label="強"}
+  else if(ratio>=1.1){tier="b";label="中上"}
+  else if(ratio>=0.9){tier="c";label="中等"}
+  else if(ratio>=0.7){tier="d";label="偏弱"}
+  else{tier="e";label="弱"}
+  return{pct:p,widthPct:Math.round(p),tier:tier,label:label,opp:opp};
+}
+/* V59_PURE_END */
 
 
 /* V56_PURE_END */
@@ -8834,6 +8981,8 @@ function buildTournamentSettlement(){
   var titleLinesT=sessionTitleLines(titlesT);
   if(titleLinesT.length){lines.push("");
     titleLinesT.forEach(function(l){lines.push(l)})}
+  var thinkLineT=longestThinkerLine(rows);
+  if(thinkLineT){if(!titleLinesT.length)lines.push("");lines.push(thinkLineT)}
   var luckLineT=luckSummaryLine(rows);
   if(luckLineT){lines.push("");lines.push(luckLineT)}
    var bpLineT=biggestPotLine(view.biggestPot);
@@ -8855,7 +9004,7 @@ if(repLinesT.length){lines.push("");lines.push("【🎓 本場成績單】");rep
   }
   return{calc:{tournamentRows:rows,humans:[],bots:[],transfers:[],residuals:[]},
     meta:meta,warn:warn,text:lines.join("\n"),dateText:settleDateText(now),
-    titles:titlesT,
+    titles:titlesT,thinkLine:thinkLineT,
     handActive:handActive,tournament:true,rows:rows};
 }
 function buildSettlement(){
@@ -8902,6 +9051,8 @@ if(!calc.humans.length)lines.push("（沒有真人玩家）");
   var titleLines=sessionTitleLines(titles);
   if(titleLines.length){lines.push("");
     titleLines.forEach(function(l){lines.push(l)})}
+  var thinkLine=longestThinkerLine(calc.humans.concat(calc.bots));
+  if(thinkLine){if(!titleLines.length)lines.push("");lines.push(thinkLine)}
   var luckLine=luckSummaryLine(calc.humans);
   if(luckLine){lines.push("");lines.push(luckLine)}
    var bpLine=biggestPotLine(view.biggestPot);
@@ -8951,7 +9102,7 @@ lines.push("");
     });
   }
   return{calc:calc,meta:meta,warn:warn,text:lines.join("\n"),
-    titles:titles,
+    titles:titles,thinkLine:thinkLine,
     dateText:settleDateText(now),handActive:handActive};
 }
 function isMvpEntry(calc,m){
@@ -9076,13 +9227,15 @@ return (m.avatar?m.avatar+" ":"")+m.name+"（淨贏 "+signedFmt(m.net)+"）";
 mvpBox.classList.remove("hidden");
 }else{mvpBox.textContent="";mvpBox.classList.add("hidden")}
   var titlesBox=$("settleTitles");
-  if(snap.titles&&snap.titles.length){
-    titlesBox.innerHTML="<b>🏅 本場稱號結算</b>"+
-      snap.titles.map(function(t){
+  var titleRows=(snap.titles||[]).map(function(t){
         return esc(t.label)+"："+t.holders.map(function(h){
           return (validAvatar(h.avatar)?esc(h.avatar)+" ":"")+
             esc(h.name)+(h.isBot?"（電腦）":"")}).join("、")+
-          "（"+esc(t.detail)+"）"}).join("<br>");
+          "（"+esc(t.detail)+"）"});
+  if(snap.thinkLine)titleRows.push(esc(snap.thinkLine));
+  if(titleRows.length){
+    titlesBox.innerHTML="<b>🏅 本場稱號結算</b>"+
+      titleRows.join("<br>");
     titlesBox.classList.remove("hidden");
   }else{titlesBox.innerHTML="";titlesBox.classList.add("hidden")}
   var missionBox=$("settleMissions");
@@ -9186,7 +9339,8 @@ function newHostState(settings){
     missions:pickMissions(),highlights:{biggest:null,upset:null},
     readyCheck:null,chatSeq:0,chatMsgs:[],pinnedChatId:null,
     sessionId:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
-    paused:false,pauseInfo:null,runoutDeadline:null,rps:null,rpsSeq:0,cheer:{},riverSlowMo:false,riverSqueezeMs:3000};
+    paused:false,pauseInfo:null,runoutDeadline:null,rps:null,rpsSeq:0,cheer:{},riverSlowMo:false,riverSqueezeMs:3000,
+    milestones:{fired:{},totalWagered:0,lastCountedHandId:0},turnStartedAt:null};
 }
 function hSpectator(id){return H.spectators.find(function(x){return x.id===id})||null}
 /* Each recorded action snapshots the board and pot as they stand right
@@ -9380,7 +9534,7 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,pref
     eliminated:false,place:null,entrant:false,handStartChips:0,
     inHand:false,bet:0,totalBet:0,lastAction:"",acted:false,canRaise:true,timeBankUsed:false,
     seatChangeTo:null,_rtt:null,_lastPongAt:null,
-    stats:{hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0},
+    stats:{hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0,thinkMaxMs:0,thinkTotalMs:0,thinkCount:0},
     _vpipCounted:false,_pfrCounted:false};
   H.players.push(p); H.players.sort(function(a,b){return a.seat-b.seat});
   hLog(p.name+" 入座（起始籌碼 "+fmt(H.settings.startChips)+
@@ -9393,7 +9547,7 @@ function hostAddSpectator(id,name,conn,authToken,avatar,title,frame,trophies){
     frame:validFrameKey(frame),trophies:sanitizeTrophyCount(trophies),
     connected:true,conn:conn||null,appVersion:null,
     authToken:authToken||null,isSpectator:true,eliminatedPlace:null,
-    stats:{voteHits:0,votePoints:0,missionsDone:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0},_rtt:null,_lastPongAt:null};
+    stats:{voteHits:0,votePoints:0,missionsDone:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0,thinkMaxMs:0,thinkTotalMs:0,thinkCount:0},_rtt:null,_lastPongAt:null};
   H.spectators.push(sp);
   hLog(sp.name+" 加入旁觀");
   return sp;
@@ -9584,7 +9738,7 @@ p.sittingOut=false;p.sitOutPending=false;p.removePending=false;p.seatChangeTo=nu
 p.eliminated=false;p.place=null;p.entrant=false;
 p.handStartChips=p.chips;
 p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,raises:0,showdowns:0,
-biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0};
+biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0,thinkMaxMs:0,thinkTotalMs:0,thinkCount:0};
 p._vpipCounted=false;p._pfrCounted=false;
 });
 returningSpecs.forEach(function(sp){
@@ -9844,6 +9998,7 @@ pendingBotRemovalTimer].forEach(function(t){clearTimeout(t)});
   }
   var info=H.pauseInfo||{};
   var dur=Math.max(0,now-(info.since||now));
+  if(H.turnStartedAt)H.turnStartedAt+=dur; /* break time is not think time */
   function shift(remaining){return remaining!=null?now+remaining:null}
   if(H.turnDeadline&&info.turnRemainingMs!=null)
     H.turnDeadline=shift(info.turnRemainingMs);
@@ -10182,8 +10337,8 @@ function scheduleActionTimer(){
 }
 function setToAct(p){
   H.toActId=p?p.id:null;
-  if(p){H.turnDurationMs=hostActionSeconds()*1000;H.turnDeadline=Date.now()+H.turnDurationMs}
-  else{H.turnDeadline=null;H.turnDurationMs=0}
+  if(p){H.turnDurationMs=hostActionSeconds()*1000;H.turnDeadline=Date.now()+H.turnDurationMs;H.turnStartedAt=Date.now()}
+  else{H.turnDeadline=null;H.turnDurationMs=0;H.turnStartedAt=null}
   scheduleActionTimer();
   scheduleAbsentFold(p);
 }
@@ -10839,6 +10994,7 @@ pl.stats.bigPotWins=(pl.stats.bigPotWins||0)+1;
        H.catDance.winners.length)
       hostMissionEvent("catWin",1,hPlayer(H.catDance.winners[0].id));
   }
+  hostCheckMilestones(pot);
 }
 function endUncontested(){
   H._showdown=false;H._winnerCats={};
@@ -11241,6 +11397,48 @@ function hostCanStraddle(player){
     H.utgId===player.id&&H.toActId===player.id&&H.currentBet===bb&&
     player.bet===0&&player.chips>bb*2&&!player.folded&&!player.allIn);
 }
+/* Longest-think stats (v59): host-measured from setToAct to the
+   accepted action, humans only (bot delays are not thinking).
+   Timeout auto-actions count their full clock; break time is
+   excluded by shifting turnStartedAt on resume. */
+function hostRecordThink(player){
+  if(!player||player.isBot||!H.turnStartedAt)return;
+  var ms=Date.now()-H.turnStartedAt;
+  if(!(ms>0))return;
+  ms=Math.min(ms,180000);
+  if(!player.stats)player.stats={};
+  player.stats.thinkMaxMs=Math.max(player.stats.thinkMaxMs||0,ms);
+  player.stats.thinkTotalMs=(player.stats.thinkTotalMs||0)+ms;
+  player.stats.thinkCount=(player.stats.thinkCount||0)+1;
+}
+/* Session milestones (v59): checked once per finished hand on the
+   host; each mark fires once per session (fired map survives host
+   refresh via the room save) and is celebrated table-wide with a
+   toast + a system chat record. Total wagered is the sum of
+   settled pots. */
+function hostCheckMilestones(pot){
+  if(!H.milestones||typeof H.milestones!=="object")
+    H.milestones={fired:{},totalWagered:0,lastCountedHandId:0};
+  var ms=H.milestones;
+  if(!ms.fired||typeof ms.fired!=="object")ms.fired={};
+  if(ms.lastCountedHandId!==H.handId){
+    ms.lastCountedHandId=H.handId;
+    ms.totalWagered=(ms.totalWagered||0)+Math.max(0,Math.floor(pot||0));
+  }
+  var crossed=milestonesCrossed(
+    milestoneDefs(H.settings.startChips),
+    {hands:H.handId,pot:pot,wagered:ms.totalWagered},ms.fired);
+  if(!crossed.length)return;
+  crossed.forEach(function(d){ms.fired[d.key]=1});
+  var labels=crossed.map(function(d){return d.label});
+  H.players.concat(H.spectators).forEach(function(pl){
+    if(pl.conn&&pl.connected){
+      try{pl.conn.send({t:"milestone",labels:labels})}catch(e){}}});
+  labels.forEach(function(l){
+    queueToast(l);
+    hostSystemChat(l,"🎉 本場里程碑");
+  });
+}
 function hostApplyAction(player,action,amount){
   if(H.paused)return"☕ 中場休息中：房主按「結束休息」恢復後才能行動";
   if(player&&player.eliminated)return"你已淘汰，現在是旁觀身分";
@@ -11264,6 +11462,7 @@ function hostApplyAction(player,action,amount){
     player.stats.raises=(player.stats.raises||0)+1;
     hLog(player.name+" Straddle 到 "+fmt(player.bet)+"（2 倍大盲）");
     recordAction(player.name+" Straddle 到 "+fmt(player.bet));
+    hostRecordThink(player);
     afterAction(player);
     return null;
   }
@@ -11316,6 +11515,7 @@ function hostApplyAction(player,action,amount){
     // short all-in raise: others must respond (bet<currentBet) but raising not reopened
   }else return"未知動作";
   if(player.isBot&&player.allIn)maybeBotTrash(player,"allin");
+  hostRecordThink(player);
   afterAction(player);
   return null;
 }
@@ -12107,8 +12307,8 @@ function deserializeHostSave(raw,now){
     pl.timeBankUsed=!!pl.timeBankUsed;
     pl.lastAction=String(pl.lastAction||"");
     if(!pl.stats||typeof pl.stats!=="object")
-       pl.stats={hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0};
-["hands","vpip","pfr","raises","showdowns","wins","streak","bestStreak","sf","cat","bluffs","biggestPot","voteHits","votePoints","luckHands","kills","missionsDone","champion","bigPotWins","streak3Count","rpsWins","rpsLosses","rpsDraws","rpsPoints","riverKills","riverKilled"].forEach(function(k){
+       pl.stats={hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,riverKills:0,riverKilled:0,thinkMaxMs:0,thinkTotalMs:0,thinkCount:0};
+["hands","vpip","pfr","raises","showdowns","wins","streak","bestStreak","sf","cat","bluffs","biggestPot","voteHits","votePoints","luckHands","kills","missionsDone","champion","bigPotWins","streak3Count","rpsWins","rpsLosses","rpsDraws","rpsPoints","riverKills","riverKilled","thinkMaxMs","thinkTotalMs","thinkCount"].forEach(function(k){
       pl.stats[k]=Math.max(0,Math.floor(Number(pl.stats[k])||0));
     });
     pl.stats.luckExpected=Math.max(0,Math.min(10000,Number(pl.stats.luckExpected)||0));
@@ -12253,6 +12453,16 @@ Math.floor(Number(pl.stats.evAdj)||0)));
             return String(x||"玩家").slice(0,24)}).slice(0,9):[]};
   }else st.biggestPot=null;
   st.announceSeq=Math.max(0,Math.floor(Number(st.announceSeq)||0));
+  var msRaw=(st.milestones&&typeof st.milestones==="object")?st.milestones:{};
+  var msFired={};
+  if(msRaw.fired&&typeof msRaw.fired==="object")
+    milestoneDefs(1500).forEach(function(d){
+      if(msRaw.fired[d.key])msFired[d.key]=1});
+  st.milestones={fired:msFired,
+    totalWagered:Math.max(0,Math.floor(Number(msRaw.totalWagered)||0)),
+    lastCountedHandId:Math.max(0,
+      Math.floor(Number(msRaw.lastCountedHandId)||0))};
+  st.turnStartedAt=null; /* restored turn: think time not counted */
   st.announceKind=["check","call","bet","raise","allin","fold"].indexOf(st.announceKind)>=0
     ?st.announceKind:null;
   st.flopHoldPending=false;st.riverSqueezePending=false;
@@ -12950,6 +13160,11 @@ function hostOnGuestData(conn,msg){
     if(errCR)conn.send({t:"chatError",message:errCR});
     return;
   }
+  if(msg.t==="voiceQuick"){
+    var errVQ=hostVoiceQuick(sender,msg.phrase);
+    if(errVQ)conn.send({t:"chatError",message:errVQ});
+    return;
+  }
   if(msg.t==="handReplayReq"){
     var wantId=Math.floor(Number(msg.handId)||0);
     var full=(H.handHistory||[]).find(function(h){
@@ -13308,6 +13523,10 @@ function guestOnData(msg){
   }
   else if(msg.t==="hole"){myHole=msg.cards;render()}
   else if(msg.t==="chat"){appendChatMsg(msg.msg)}
+  else if(msg.t==="milestone"){
+    (Array.isArray(msg.labels)?msg.labels:[]).slice(0,4)
+      .forEach(function(l){queueToast(String(l).slice(0,80))});
+  }
   else if(msg.t==="chatSync"){
     (msg.msgs||[]).forEach(function(m){
       if(m.id&&chatReactionsById[m.id])
@@ -14127,6 +14346,7 @@ function sanitizeChatMsgs(raw){
         seat:(Number.isInteger(m.seat)&&m.seat>=0&&m.seat<9)?m.seat:null,
         text:cleanChatText(m.text),
         sticker:validSticker(m.sticker)||undefined,
+        voice:!!m.voice,
         ts:(typeof m.ts==="number"&&m.ts>0)?m.ts:Date.now(),
         system:!!m.system,
         reactions:sanitizeReactions(m.reactions)};
@@ -14245,6 +14465,26 @@ function hostChat(player,rawText,stickerId){
 /* System announcement in chat (e.g. straight-flush bonus): broadcast
    like a chat message so every client keeps the record, flagged
    system so no speech bubble pops over a seat. */
+/* Voice quick (v59): whitelist phrases only, 3s per-player
+   cooldown on the host, broadcast as a chat message flagged
+   voice so every client speaks it (following its own voice
+   toggle / mute list) and pops the seat bubble. */
+function hostVoiceQuick(sender,phrase){
+  if(!sender||sender.isBot)return "無法送出語音快捷";
+  var text=validVoiceQuick(phrase);
+  if(!text)return "請選一句語音快捷";
+  var now=Date.now();
+  if(sender._voiceQuickAt&&
+     now-sender._voiceQuickAt<VOICE_QUICK_COOLDOWN_MS)
+    return "語音快捷冷卻中，稍等一下再喊";
+  sender._voiceQuickAt=now;
+  var msg={playerId:sender.id,name:sender.name,
+    avatar:validAvatar(sender.avatar),
+    seat:(typeof sender.seat==="number")?sender.seat:null,
+    text:text,ts:now,voice:true};
+  hostStoreChat(msg);
+  return null;
+}
 function hostSystemChat(text,name){
   var msg={playerId:"system",name:name||"🎉 同花順獎金",seat:null,
     text:text,ts:Date.now(),system:true};
@@ -14366,6 +14606,33 @@ function sendChatSticker(stickerId){
   showChatHint("");
   return true;
 }
+var voiceQuickCooldown=false;
+function sendVoiceQuick(phrase){
+  var text=validVoiceQuick(phrase);
+  if(!text)return false;
+  if(!role){showChatHint("先建立或加入房間，進房後就能喊語音快捷");return false}
+  if(roomEnded){showChatHint("房間已結束，無法再喊");return false}
+  if(voiceQuickCooldown){showChatHint("語音快捷冷卻中，稍等一下再喊");return false}
+  if(role==="host"){
+    var err=hostVoiceQuick(hPlayer(myPlayerId)||hSpectator(myPlayerId),text);
+    if(err){showChatHint(err);return false}
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"voiceQuick",phrase:text});
+  }else{
+    showChatHint("尚未連線到房主，語音快捷送不出去");
+    return false;
+  }
+  voiceQuickCooldown=true;
+  document.querySelectorAll("[data-voice-quick]").forEach(function(b){
+    b.disabled=true});
+  setTimeout(function(){
+    voiceQuickCooldown=false;
+    document.querySelectorAll("[data-voice-quick]").forEach(function(b){
+      b.disabled=false});
+  },VOICE_QUICK_COOLDOWN_MS);
+  showChatHint("");
+  return true;
+}
 function chatTimeText(ts){
   var d=new Date(ts||Date.now());
   function pad(n){return (n<10?"0":"")+n}
@@ -14440,6 +14707,12 @@ function appendChatMsg(msg,opts){
     String(msg.name||"玩家").slice(0,24)+(isMe?"（你）":"");
   meta.appendChild(nameEl);
   meta.appendChild(document.createTextNode("　"+chatTimeText(msg.ts)));
+  if(msg.voice){
+    var voiceTag=document.createElement("span");
+    voiceTag.className="mute-tag";
+    voiceTag.textContent="　🗣️ 語音快捷";
+    meta.appendChild(voiceTag);
+  }
   if(mutedSender){
     var muteTag=document.createElement("span");
     muteTag.className="mute-tag";
@@ -14491,6 +14764,7 @@ function appendChatMsg(msg,opts){
      the single arrival point for host, guest, and solo messages.
      System announcements skip the bubble (the banner covers it). */
   if(!msg.system&&!mutedSender)showChatBubble(msg,text);
+  if(msg.voice&&!msg.system&&!mutedSender)speakVoiceQuick(text);
 }
 function clearChatBubbles(){
   Object.keys(chatBubbles).forEach(function(id){
@@ -16505,6 +16779,21 @@ function speakAction(kind){
     var u=new SpeechSynthesisUtterance(text);
     u.lang="en-US";u.rate=1.05;u.pitch=1;u.volume=announceVol;
     if(speechVoice)u.voice=speechVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* Voice-quick speech (v59): zh-TW, follows the same voice toggle
+   and volume as action announcements; interrupts, never queues. */
+function speakVoiceQuick(text){
+  if(!validVoiceQuick(text)||!announceOn||!speechUnlocked||
+     !window.speechSynthesis)return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-TW";u.rate=1.02;u.pitch=1.05;u.volume=announceVol;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var zh=voices.find(function(v){return /^zh/i.test(v.lang||"")});
+    if(zh)u.voice=zh;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -19515,6 +19804,26 @@ adjustCenterClearance();
   handLabelEl.textContent=myHandLabel;
   handLabelEl.classList.toggle("hidden",!myHandLabel);
   handLabelEl.classList.toggle("made-glow",!!madeGlow);
+  /* Preflop strength gauge (v59): my hole cards only, computed
+     locally from the equity tables, never broadcast. Table picked
+     by opponents still in the hand (1 / 3 / 5). */
+  var gaugeEl=$("preflopGauge");
+  var gaugeCell=(myHole&&me&&me.inHand&&!me.folded&&
+    view.phase==="preflop")?myEqCell():null;
+  if(gaugeEl&&gaugeCell){
+    var oppN=Math.max(1,view.players.filter(function(pl){
+      return pl.inHand&&!pl.folded&&pl.id!==myPlayerId}).length);
+    var eqTable=oppN>=4?EQ5:(oppN>=2?EQ3:EQ1);
+    var gInfo=preflopGaugeInfo(eqTable[gaugeCell.i][gaugeCell.j],oppN);
+    gaugeEl.innerHTML='<span class="pf-label">起手牌 <b>'+
+      esc(gaugeCell.label)+'</b> · 對 '+oppN+' 人勝率約 '+
+      gInfo.pct.toFixed(1)+'%（'+gInfo.label+'）</span>'+
+      '<span class="pf-track"><span class="pf-fill pf-'+gInfo.tier+
+      '" style="width:'+gInfo.widthPct+'%"></span></span>';
+    gaugeEl.classList.remove("hidden");
+  }else if(gaugeEl){
+    gaugeEl.innerHTML="";gaugeEl.classList.add("hidden");
+  }
   var myPosLabel=(me&&me.inHand&&view.phase!=="lobby")
     ?positionsNow[myPlayerId]:null;
   var effInfo=(me&&me.inHand&&!me.folded&&
@@ -21970,16 +22279,80 @@ $("presetResetBtn").addEventListener("click",function(){
   savePersonalPrefs();renderPresetEditor();
   setBackupStatus("加注快捷已恢復預設。");
 });
+/* Backup reminder (v59): lobby nudge when this device holds
+   achievements / trophies / titles / friend-board records and no
+   export happened in 7+ days. Meta is device-local (not part of
+   the backup itself); dismissing snoozes for 7 days. */
+var BACKUP_META_KEY="poker_backup_meta_v1";
+function loadBackupMeta(){
+  try{
+    var m=JSON.parse(localStorage.getItem(BACKUP_META_KEY)||"null");
+    return (m&&typeof m==="object")?m:{};
+  }catch(e){return{}}
+}
+function saveBackupMeta(m){
+  try{localStorage.setItem(BACKUP_META_KEY,JSON.stringify(m))}catch(e){}
+}
+function markBackupDone(){
+  var m=loadBackupMeta();
+  m.lastBackupAt=Date.now();
+  saveBackupMeta(m);
+  renderBackupReminder();
+}
+function hasBackupWorthyRecords(){
+  if(myTrophies&&myTrophies.count>0)return true;
+  if(myUnlockedTitles&&Object.keys(myUnlockedTitles).length)return true;
+  if(achWall&&achWall.dates&&Object.keys(achWall.dates).length)return true;
+  try{
+    var b=loadFriendBoardStore().board;
+    if(b&&Object.keys(b).length)return true;
+  }catch(e){}
+  return false;
+}
+function renderBackupReminder(){
+  var box=$("backupRemind");
+  if(!box)return;
+  var m=loadBackupMeta();
+  var due=backupReminderDue({
+    hasRecords:hasBackupWorthyRecords(),
+    lastBackupAt:m.lastBackupAt,dismissedAt:m.dismissedAt,
+    now:Date.now()});
+  box.classList.toggle("hidden",!due);
+}
+$("backupRemindExportBtn").addEventListener("click",function(){
+  try{
+    var blob=new Blob([collectBackupText()],
+      {type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download="德州撲克備份.txt";
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    markBackupDone();
+    showBanner("備份檔已下載，存好它，換手機或換網址時在個人設定匯入還原。");
+  }catch(e){
+    showBanner("下載失敗，請到個人設定用複製備份文字保存。",true);
+  }
+});
+$("backupRemindCloseBtn").addEventListener("click",function(){
+  var m=loadBackupMeta();
+  m.dismissedAt=Date.now();
+  saveBackupMeta(m);
+  renderBackupReminder();
+});
+renderBackupReminder();
 $("backupExportBtn").addEventListener("click",function(){
   $("backupText").value=collectBackupText();
   backupImportArmed=false;
   $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
+  markBackupDone();
   setBackupStatus("備份已產生。複製文字或下載檔案保存，換手機時貼回來匯入。請勿公開分享。");
 });
 $("backupCopyBtn").addEventListener("click",function(){
   if(!$("backupText").value)$("backupText").value=collectBackupText();
   var text=$("backupText").value;
-  function done(){setBackupStatus("備份文字已複製。請勿公開分享。")}
+  function done(){markBackupDone();setBackupStatus("備份文字已複製。請勿公開分享。")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(function(){
       fallbackCopy(text,done)});
@@ -21996,6 +22369,7 @@ $("backupDownloadBtn").addEventListener("click",function(){
     document.body.appendChild(a);a.click();
     document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    markBackupDone();
     setBackupStatus("備份檔已下載。請勿公開分享。");
   }catch(e){
     setBackupStatus("下載失敗，請改用複製備份文字保存。",true);
@@ -22043,6 +22417,7 @@ $("backupImportBtn").addEventListener("click",function(){
     $("backupImportBtn").textContent="匯入還原（覆蓋目前資料）";
     return;
   }
+  markBackupDone();
   setBackupStatus("還原完成（"+res.applied.length+
     " 項），正在重新整理…");
   setTimeout(function(){location.reload()},700);
@@ -22490,6 +22865,12 @@ $("chatInput").addEventListener("keydown",function(e){
    the host broadcast comes back (instant for host/solo). On phones the
    open panel covers the table, so collapse it after sending to reveal
    the bubble; on desktop the panel sits clear of the seats. */
+$("voiceQuickRow").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-voice-quick]");if(!btn)return;
+  if(sendVoiceQuick(btn.dataset.voiceQuick)&&
+     window.matchMedia&&window.matchMedia("(max-width:900px)").matches)
+    setChatCollapsed(true);
+});
 [$("quickRow"),$("emojiRow")].forEach(function(row){
   row.addEventListener("click",function(e){
     var btn=e.target.closest("button[data-chat-send]");if(!btn)return;
