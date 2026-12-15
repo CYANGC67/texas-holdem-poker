@@ -3062,6 +3062,138 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
 @media(prefers-reduced-motion:reduce){
   .avatar.frame-flame,.join-banner,.join-banner .join-avatar,
   .emoji-wheel,body[data-theme="vegas"] .theme-sign.vegas{animation:none}}
+
+/* ---------- v49: heartbeat / pot flame / dynamic light / cheer /
+   gifts / RPS / report card / own-hand heatmap ---------- */
+.heartbeat-fx{position:fixed;inset:0;pointer-events:none;z-index:60;
+  opacity:0;box-shadow:inset 0 0 90px 34px rgba(220,38,38,.55),
+  inset 0 0 22px 6px rgba(220,38,38,.5)}
+.heartbeat-fx.on{animation:heartbeat-pulse 1.1s ease-in-out infinite}
+@keyframes heartbeat-pulse{
+  0%,100%{opacity:.14}
+  12%{opacity:.85}
+  24%{opacity:.3}
+  38%{opacity:.7}
+  55%{opacity:.16}}
+.table-light{position:absolute;inset:6% 4%;border-radius:50%/46%;
+  pointer-events:none;z-index:1;opacity:.1;transition:opacity .8s ease;
+  background:radial-gradient(ellipse 58% 50% at 50% 44%,
+  rgba(255,232,170,.5) 0%,rgba(255,214,120,.22) 46%,
+  rgba(255,214,120,0) 74%)}
+.pot-flame{display:inline-flex;letter-spacing:-.18em;line-height:1;
+  filter:drop-shadow(0 0 6px rgba(255,140,0,.8));
+  animation:pot-flame-flicker .55s ease-in-out infinite alternate}
+.pot-flame.lvl1{font-size:.95rem}
+.pot-flame.lvl2{font-size:1.1rem}
+.pot-flame.lvl3{font-size:1.3rem}
+.pot-flame.lvl4{font-size:1.5rem;
+  filter:drop-shadow(0 0 12px rgba(255,110,0,.95))}
+@keyframes pot-flame-flicker{
+  from{transform:scale(1) rotate(-2deg)}
+  to{transform:scale(1.14) rotate(2deg)}}
+.pot[data-flame="2"] .pot-amt{box-shadow:0 0 16px rgba(255,160,60,.55),
+  0 4px 14px rgba(0,0,0,.45)}
+.pot[data-flame="4"] .pot-amt{border-color:#ffb347;color:#fff3c4;
+  box-shadow:0 0 34px rgba(255,120,0,.85),
+  0 4px 14px rgba(0,0,0,.45)}
+.center.river-focus{transform:translate(-50%,-50%) scale(1.055);
+  transition:transform .9s ease}
+.center{transition:transform .9s ease}
+.center.river-focus .board{filter:drop-shadow(0 0 14px
+  rgba(255,217,104,.55))}
+.seat.winner .box{box-shadow:0 0 0 3px rgba(227,185,89,.65),
+  0 0 52px rgba(255,205,80,.95),0 10px 24px rgba(0,0,0,.5)}
+.cheer-bar{position:relative;height:15px;margin-top:5px;
+  border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.25);overflow:hidden}
+.cheer-fill{position:absolute;left:0;top:0;bottom:0;width:0;
+  border-radius:999px;transition:width .25s ease;
+  background:linear-gradient(90deg,#ffb26b,#ff7a45,#e63b2e)}
+.cheer-bar.hot .cheer-fill{
+  background:linear-gradient(90deg,#ffd968,#ff8a3d,#e63b2e);
+  box-shadow:0 0 12px rgba(255,120,40,.9)}
+.cheer-heat{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:.68rem;font-weight:900;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1}
+.fun-box{margin-top:8px;padding:10px 12px;border-radius:14px;
+  background:linear-gradient(165deg,rgba(30,46,37,.92),
+  rgba(10,19,14,.94));border:1px solid rgba(227,185,89,.4)}
+.fun-title{font-weight:900;color:#ffe9a8;display:flex;flex-wrap:wrap;
+  gap:4px 10px;align-items:baseline}
+.fun-sub{font-size:.78rem;color:var(--muted);font-weight:600}
+.fun-status{margin-top:6px;font-size:.92rem}
+.fun-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fun-btns button{min-height:44px;flex:1 1 42%;width:auto}
+.rps-picks button{font-size:1.5rem;display:inline-flex;
+  flex-direction:column;align-items:center;gap:0;padding:6px 16px}
+.rps-picks button small{font-size:.72rem;font-weight:800}
+.rps-result{font-size:1.02rem}
+.cheer-btn-heat{font-weight:900;color:#ffb26b}
+.gift-target{display:inline-flex;align-items:center;gap:5px;
+  padding:4px 6px 4px 10px;border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;background:rgba(255,255,255,.06)}
+.gift-target button{min-height:40px;min-width:44px;font-size:1.15rem;
+  border-radius:999px;padding:2px 8px}
+.gift-pop{position:absolute;transform:translate(-50%,-50%);
+  font-size:3rem;pointer-events:none;z-index:8;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
+  animation:gift-pop 2.5s ease both}
+@keyframes gift-pop{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}
+  16%{opacity:1;transform:translate(-50%,-62%) scale(1.25)}
+  30%{transform:translate(-50%,-58%) scale(1)}
+  78%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-95%) scale(1.05)}}
+.gift-particle{position:absolute;transform:translate(-50%,-50%);
+  font-size:1.15rem;pointer-events:none;z-index:8;opacity:0;
+  animation:gift-particle 2.2s ease-out both}
+@keyframes gift-particle{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),
+    calc(-50% + var(--dy,-50px))) scale(1.15)}}
+.settle-report{margin-top:12px;padding:10px 12px;border-radius:14px;
+  background:rgba(227,185,89,.1);border:1px solid rgba(227,185,89,.4)}
+.report-row{margin-top:8px}
+.report-grade{font-weight:900;padding:1px 9px;border-radius:999px;
+  background:rgba(255,255,255,.12)}
+.report-grade.grade-A{background:rgba(245,197,66,.35);color:#ffe9a8}
+.report-grade.grade-B{background:rgba(111,211,231,.28)}
+.report-grade.grade-F{background:rgba(230,59,46,.32)}
+.report-comment{font-size:.86rem;color:#dcead9;margin-top:2px}
+.my-heat-grid{display:grid;grid-template-columns:repeat(13,1fr);
+  gap:2px;margin-top:6px}
+.mh-cell{aspect-ratio:1;border-radius:4px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.38);
+  overflow:hidden;line-height:1.05;padding:1px 0}
+.mh-label{font-size:.58rem;font-weight:800}
+.mh-net{font-size:.56rem;font-weight:900}
+.mh-n{font-size:.5rem;opacity:.85}
+.mh-cell.played{color:#fff}
+.mh-cell.played.win{background:linear-gradient(160deg,#2e7d4f,#1d5c39);
+  box-shadow:inset 0 0 0 1px rgba(155,225,93,.55)}
+.mh-cell.played.loss{background:linear-gradient(160deg,#a83a32,#7c2721);
+  box-shadow:inset 0 0 0 1px rgba(255,143,163,.5)}
+.mh-cell.played.even{background:linear-gradient(160deg,#6b6f4e,#4c4f36);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+@media(max-width:640px){
+  .fun-box{padding:8px 10px}
+  .gift-pop{font-size:2.4rem}
+  .mh-label{font-size:.52rem}
+  .mh-net{font-size:.5rem}
+  .heartbeat-fx{box-shadow:inset 0 0 54px 20px rgba(220,38,38,.5),
+    inset 0 0 14px 4px rgba(220,38,38,.45)}
+}
+@media(prefers-reduced-motion:reduce){
+  .heartbeat-fx.on,.pot-flame,.gift-pop,.gift-particle{animation:none}
+  .heartbeat-fx{display:none}
+  .center,.center.river-focus{transition:none}
+  .center.river-focus{transform:translate(-50%,-50%)}
+  .table-light{transition:none}
+  .cheer-fill{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -3251,15 +3383,18 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
       <p class="note" style="margin-top:8px">旁觀：先看牌局和聊天、也能丟表情，不用入座；房間人滿時按「加入房間」也會自動改為旁觀，有空位時再入座。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.48</h2>
+<h2>最新更新 v2026.12.15.49</h2>
 <ul>
-<li>🖼️ 結算圖卡：結算與錦標賽冠軍畫面可產生圖卡（日期、每人淨損益／名次、MVP、最大底池），下載 PNG 或用系統分享，手機也可長按圖片儲存。</li>
-<li>🚪 入場特效：朋友新加入房間時全桌跳「🎉 XXX 加入牌局」＋頭像彈跳約 2.5 秒；重連回座不會重複跳。</li>
-<li>🖼️ 頭像框：金框、火焰框、貓咪框、鑽石框、冠軍框依成就解鎖，大廳選擇後座位頭像外顯示、全桌同步；未解鎖會顯示條件。</li>
-<li>🏅 成就牆：大廳新增成就牆，列全部成就、稱號與頭像框的解鎖狀態、進度與解鎖日期（存在這台裝置）。</li>
-<li>🎰 新牌桌主題：🎰 拉斯維加斯霓虹、🌊 海洋、🖤 黑金賭場，與現有主題並列，只影響你的畫面。</li>
-<li>🎡 表情轉盤：長按座位跳出圓形表情轉盤，點一個直接丟向該玩家；也可以先點「丟表情」選好再點座位。</li>
-<li>🏆 錦標賽冠軍獎盃：奪冠獲得一座獎盃，記錄在你的裝置與朋友排行榜（以裝置 ID 累計，同一場只計一次，單機奪冠也算）；大廳顯示「🏆 我的獎盃 ×N」，座位與玩家名片也會顯示小獎盃數。</li>
+<li>💓 心跳特效：All-in 跑馬勝率接近（40–60%）時畫面邊緣紅色光暈跟著心跳律動，越接近河牌越快；🎚️ 聲音面板可關閉。</li>
+<li>🎥 河牌慢動作：大底池（≥2 倍起始籌碼）河牌咪牌拉長、公共牌區微放大聚焦；快速速度模式會縮短。</li>
+<li>🔥 底池火焰＋💡 動態燈光：底池越大火焰與牌桌中央光暈越強，贏家座位聚光燈加強；小底池不顯示火焰。</li>
+<li>✂️ 局間猜拳：等待室／兩局之間向真人（單機可跟電腦）發起猜拳，接受後同時出拳，贏 +3 分、平手各 +1 分，本場與朋友排行榜累計，不影響籌碼；猜拳進行中會延後自動發牌。</li>
+<li>📣 加油 meter：旁觀與已棄牌者連點加油，目標座位熱度條上升、全桌同步、音效漸熱鬧，局末重置。</li>
+<li>🎁 送花送酒：局間送虛擬花束／香檳給朋友，座位前跳特效全桌可見，純趣味不扣籌碼。</li>
+<li>📈 EV 走勢圖：籌碼走勢加期望值虛線（依 All-in 勝率期望調整），看你是打得好還是運氣好。</li>
+<li>🎓 本場成績單：結算給每位真人 A–F 評分（鬆緊、攻擊、攤牌、詐唬、運氣）＋一句評語，LINE 文字也看得到。</li>
+<li>🔥 我的手牌熱力圖：紀錄面板 13×13 表標出你自己本場玩過的手牌與贏輸，只看自己的。</li>
+<li>🏅 成就／👑 稱號／🖼️ 頭像框門檻拉高：成就改累計次數（累計10勝、三連勝×3、同花順×2、歪爆×3、大底池×5、神預測×10、詐唬×3…），稱號更難（歪爆王10次、詐唬大師10次、連勝王5連勝、獵人淘汰20人或獎盃3座…），頭像框比照稱號難度（冠軍框獎盃3座）；成就牆顯示進度，已解鎖的舊成就／稱號／頭像框保留不回收。</li>
 </ul>
     </div>
   </section>
@@ -3319,7 +3454,8 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
             <div class="theme-waves"></div>
             <div class="fest-particles" id="festParticles"></div>
           </div>
-          <div class="center" id="centerBox">
+          <div class="table-light" id="tableLight" aria-hidden="true"></div>
+ <div class="center" id="centerBox">
             <div class="pot" id="potText">底池 0</div>
             <div class="board-label hidden" id="board1Label">第一次</div>
             <div class="board" id="board"></div>
@@ -3375,6 +3511,9 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
           <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="ready-box hidden" id="readyBox"></div>
           <div class="vote-box hidden" id="voteBox"></div>
+<div class="fun-box hidden" id="cheerBox"></div>
+<div class="fun-box hidden" id="rpsBox"></div>
+<div class="fun-box hidden" id="giftBox"></div>
           <div class="rit-box hidden" id="ritBox"></div>
           <div class="sitout-choice hidden" id="sitOutChoice">
             <span class="sc-title">站起方式：</span>
@@ -3472,6 +3611,8 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
             <div id="friendBoardBox"></div>
             <h2 style="margin-top:14px">📈 籌碼走勢（真人玩家）</h2>
             <div id="chipChartBox" class="chip-chart"></div>
+<h2 style="margin-top:14px">🔥 我的手牌熱力圖（只看自己的）</h2>
+<div id="myHeatBox"></div>
             <p class="note">VPIP：翻牌前自願投入籌碼的比例（不含被迫盲注與 ante）；PFR：翻牌前加注（或 straddle）的比例。</p>
           </div>
         </div>
@@ -3494,6 +3635,7 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
  <div class="biggest-pot-line hidden" id="settleBiggestPot"></div>
  <div class="settle-missions hidden" id="settleMissions"></div>
 <div class="settle-pred hidden" id="settlePrediction"></div>
+<div class="settle-report hidden" id="settleReport"></div>
  <div class="highlight-box hidden" id="settleHighlights"></div>
       <h3 id="settleHumansTitle">每位真人玩家</h3>
       <div id="settleHumans"></div>
@@ -3682,9 +3824,13 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
     <div class="mixer-row">
       <span class="mix-label">🗣️ 語音播報<small>Check／Bet／All in…</small></span>
       <button class="mixer-toggle" id="mixVoiceToggle" aria-pressed="true">開</button>
-      <input type="range" id="mixVoiceVol" min="0" max="100" step="1" value="90" aria-label="語音播報音量">
-    </div>
-    <p class="mixer-note">三路聲音各自獨立，設定會存在這台裝置，下次打開自動套用。</p>
+       <input type="range" id="mixVoiceVol" min="0" max="100" step="1" value="90" aria-label="語音播報音量">
+</div>
+<div class="mixer-row">
+<span class="mix-label">💓 心跳特效<small>All-in 勝率接近時畫面邊緣律動</small></span>
+<button class="mixer-toggle" id="mixHeartbeatToggle" aria-pressed="true">開</button>
+</div>
+    <p class="mixer-note">三路聲音各自獨立，心跳特效也可開關，設定會存在這台裝置，下次打開自動套用。</p>
   </div>
   <div class="eq-overlay hidden" id="rankOverlay">
     <div class="eq-panel rank-panel" role="dialog" aria-modal="true" aria-label="牌型大小說明">
@@ -3735,7 +3881,8 @@ body[data-theme="blackgold"] .theme-glow{display:block;background:
   <div class="join-banner hidden" id="joinBanner" role="status" aria-live="polite"></div>
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.48</div>
+<div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.49</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -3936,14 +4083,16 @@ function flipCardHtml(card,cls,delayMs,runout){
 /* River squeeze （咪牌）: the back peels diagonally from the top-left
    corner over ~3s, uncovering the corner rank first, then the suit.
    The aria label stays neutral until the squeeze is over. */
-function squeezeCardHtml(card,delayMs){
-  var red=(card.s===1||card.s===2);
-  return '<div class="card squeeze-card'+(red?" red":"")+'" role="img" aria-label="河牌咪牌中"'+
-    ' style="animation-delay:'+delayMs+'ms">'+
-    '<div class="sq-face" aria-hidden="true" style="animation-delay:'+delayMs+'ms">'+
-    cardInnerHtml(card)+'</div>'+
-    '<div class="sq-back" aria-hidden="true" style="animation-delay:'+delayMs+'ms"></div>'+
-    '</div>';
+function squeezeCardHtml(card,delayMs,durMs){
+var red=(card.s===1||card.s===2);
+var dur=(durMs>=2000&&durMs<=7000)?durMs:3000;
+var style='animation-delay:'+delayMs+'ms;animation-duration:'+dur+'ms';
+return '<div class="card squeeze-card'+(red?" red":"")+'" role="img" aria-label="河牌咪牌中"'+
+' style="'+style+'">'+
+'<div class="sq-face" aria-hidden="true" style="'+style+'">'+
+cardInnerHtml(card)+'</div>'+
+'<div class="sq-back" aria-hidden="true" style="'+style+'"></div>'+
+'</div>';
 }
 function cardBackHtml(cls,delay){
   return '<div class="card back '+(cls||"")+'" aria-hidden="true"'+
@@ -4306,15 +4455,15 @@ the join message and the host broadcasts it next to the name; the
 host only whitelists the key (unlock state is a local honour
 record, same trust level as the avatar choice). */
 var TITLE_DEFS=[
-{key:"catKing",label:"🐱 歪爆王",cond:"用爛牌攤牌單獨打贏 1 次（小貓跳舞）"},
-{key:"bluffMaster",label:"🎭 詐唬大師",cond:"爛牌逼退全桌並亮牌 1 次"},
-{key:"streakKing",label:"🔥 連勝王",cond:"單場連贏 3 局"},
-{key:"hunter",label:"🎯 獵人",cond:"錦標賽累計淘汰 2 位玩家"},
-{key:"flushMaster",label:"🌈 同花順大師",cond:"攤牌打出同花順 1 次"},
-{key:"bigPotKing",label:"💰 大底池王",cond:"贏下至少 2 倍起始籌碼的底池"},
-{key:"sniper",label:"🔮 神預測手",cond:"All-in 預測累計猜中 3 次"},
-{key:"missionMaster",label:"📜 任務達人",cond:"累計完成 2 個本場任務"},
-{key:"champion",label:"👑 冠軍",cond:"拿下錦標賽冠軍"}];
+{key:"catKing",label:"🐱 歪爆王",field:"cat",target:10,cond:"累計歪爆 10 次（爛牌攤牌單獨打贏）"},
+{key:"bluffMaster",label:"🎭 詐唬大師",field:"bluffs",target:10,cond:"累計詐唬成功亮牌 10 次"},
+{key:"streakKing",label:"🔥 連勝王",field:"bestStreak",target:5,cond:"單場連贏 5 局"},
+{key:"hunter",label:"🎯 獵人",field:"kills",target:20,cond:"錦標賽累計淘汰 20 人，或冠軍獎盃 3 座"},
+{key:"flushMaster",label:"🌈 同花順大師",field:"sf",target:5,cond:"累計攤牌打出同花順 5 次"},
+{key:"bigPotKing",label:"💰 大底池王",field:"bigPotWins",target:15,cond:"累計贏下 15 次大底池（至少 2 倍起始籌碼）"},
+{key:"sniper",label:"🔮 神預測手",field:"voteHits",target:30,cond:"All-in 預測累計猜中 30 次"},
+{key:"missionMaster",label:"📜 任務達人",field:"missionsDone",target:15,cond:"累計完成 15 個本場任務"},
+{key:"champion",label:"👑 冠軍",field:"champion",target:3,cond:"錦標賽冠軍獎盃累計 3 座"}];
 function titleDef(key){
 return TITLE_DEFS.find(function(t){return t.key===key})||null;
 }
@@ -4324,21 +4473,27 @@ return (typeof v==="string"&&titleDef(v))?v:null;
 function titleLabel(key){
 var d=titleDef(key);return d?d.label:null;
 }
-/* Does this session's stats satisfy a title's condition? Pure. */
-function titleUnlockedByStats(key,stats,startChips){
-var st=stats||{};
+/* Title thresholds (v49, deliberately hard): lifetime cumulative
+   counts across sessions on this device, plus best single-session
+   streak and tournament trophies. Pure. */
+function titleUnlockedByProgress(key,cum,progress,trophies){
+var c=cum||{},pr=progress||{};
 switch(key){
-case "catKing":return (st.cat||0)>=1;
-case "bluffMaster":return (st.bluffs||0)>=1;
-case "streakKing":return (st.bestStreak||0)>=3;
-case "hunter":return (st.kills||0)>=2;
-case "flushMaster":return (st.sf||0)>=1;
-case "bigPotKing":return (st.biggestPot||0)>=(startChips||1500)*2;
-case "sniper":return (st.voteHits||0)>=3;
-case "missionMaster":return (st.missionsDone||0)>=2;
-case "champion":return (st.champion||0)>=1;
+case "catKing":return (c.cat||0)>=10;
+case "bluffMaster":return (c.bluffs||0)>=10;
+case "streakKing":return (pr.bestStreak||0)>=5;
+case "hunter":return (c.kills||0)>=20||sanitizeTrophyCount(trophies)>=3;
+case "flushMaster":return (c.sf||0)>=5;
+case "bigPotKing":return (c.bigPotWins||0)>=15;
+case "sniper":return (c.voteHits||0)>=30;
+case "missionMaster":return (c.missionsDone||0)>=15;
+case "champion":return sanitizeTrophyCount(trophies)>=3;
 default:return false;
 }
+}
+function titleUnlockedByStats(key,stats,startChips){
+var st=stats||{};
+return titleUnlockedByProgress(key,st,st,st.champion||0);
 }
 var TITLE_STORE_KEY="poker_titles_v1";
 var myUnlockedTitles={},myTitle=null;
@@ -4360,9 +4515,22 @@ try{localStorage.setItem(TITLE_STORE_KEY,JSON.stringify(
 returns the newly unlocked defs (for the toast). */
 function refreshMyTitles(stats,startChips){
 var fresh=[];
+var life=(typeof refreshLifetimeProgress==="function")
+?refreshLifetimeProgress(stats,startChips):null;
+if(life){
+(life.achievements||[]).forEach(function(d){
+if(typeof showMissionToast==="function")
+showMissionToast("🏅 解鎖成就："+d.label+"（成就牆看得到）")});
+(life.frames||[]).forEach(function(f){
+if(typeof showMissionToast==="function")
+showMissionToast("🖼️ 解鎖頭像框："+f.label+"（回大廳可戴上）")});
+}
 TITLE_DEFS.forEach(function(d){
 if(!myUnlockedTitles[d.key]&&
-titleUnlockedByStats(d.key,stats,startChips)){
+titleUnlockedByProgress(d.key,
+(typeof achWall!=="undefined"?achWall.cum:null),
+(typeof achWall!=="undefined"?achWall.progress:null),
+(typeof myTrophies!=="undefined"?myTrophies.count:0))){
 myUnlockedTitles[d.key]=1;fresh.push(d);
 if(typeof achWall!=="undefined"&&!achWall.dates["title:"+d.key])
 achWall.dates["title:"+d.key]=achDateText();
@@ -4370,11 +4538,6 @@ achWall.dates["title:"+d.key]=achDateText();
 });
 if(myTitle&&!myUnlockedTitles[myTitle])myTitle=null;
 if(fresh.length){persistTitles();persistAchWall()}
-if(typeof refreshLifetimeProgress==="function")
-refreshLifetimeProgress(stats,startChips)
-.forEach(function(f){
-if(typeof showMissionToast==="function")
-showMissionToast("🖼️ 解鎖頭像框："+f.label+"（回大廳可戴上）")});
 return fresh;
 }
 function renderTitleRow(){
@@ -4418,11 +4581,11 @@ return label?'<span class="title-chip">'+esc(label)+"</span>":"";
    leaderboard champion column via the settlement delta. */
 /* V48_PURE_START */
 var FRAME_DEFS=[
-{key:"gold",label:"🥇 金框",cond:"贏下 1 局（首勝）"},
-{key:"flame",label:"🔥 火焰框",cond:"單場連贏 3 局"},
-{key:"cat",label:"🐱 貓咪框",cond:"用爛牌攤牌單獨打贏 1 次（歪爆）"},
-{key:"diamond",label:"💎 鑽石框",cond:"攤牌打出同花順 1 次"},
-{key:"champion",label:"🏆 冠軍框",cond:"拿下錦標賽冠軍（獲得獎盃）"}];
+{key:"gold",label:"🥇 金框",field:"wins",target:50,cond:"累計贏下 50 局"},
+{key:"flame",label:"🔥 火焰框",field:"bestStreak",target:5,cond:"單場連贏 5 局"},
+{key:"cat",label:"🐱 貓咪框",field:"cat",target:10,cond:"累計歪爆 10 次"},
+{key:"diamond",label:"💎 鑽石框",field:"sf",target:5,cond:"累計攤牌打出同花順 5 次"},
+{key:"champion",label:"🏆 冠軍框",field:"champion",target:3,cond:"錦標賽冠軍獎盃累計 3 座"}];
 function frameDef(key){
 return FRAME_DEFS.find(function(f){return f.key===key})||null;
 }
@@ -4433,14 +4596,14 @@ function sanitizeTrophyCount(v){
 v=Math.floor(Number(v)||0);
 return Math.max(0,Math.min(9999,v));
 }
-function frameUnlockedByProgress(key,progress,trophies){
-var pr=progress||{};
+function frameUnlockedByProgress(key,cum,progress,trophies){
+var c=cum||{},pr=progress||{};
 switch(key){
-case "gold":return (pr.wins||0)>=1;
-case "flame":return (pr.bestStreak||0)>=3;
-case "cat":return (pr.cat||0)>=1;
-case "diamond":return (pr.sf||0)>=1;
-case "champion":return sanitizeTrophyCount(trophies)>=1||(pr.champion||0)>=1;
+case "gold":return (c.wins||0)>=50;
+case "flame":return (pr.bestStreak||0)>=5;
+case "cat":return (c.cat||0)>=10;
+case "diamond":return (c.sf||0)>=5;
+case "champion":return sanitizeTrophyCount(trophies)>=3;
 default:return false;
 }
 }
@@ -4474,21 +4637,70 @@ out.dates=out.dates.slice(-50);
 return{store:out,awarded:true,count:out.count};
 }
 var ACH_WALL_DEFS=[
-{key:"firstWin",label:"🏅 首勝",field:"wins",target:1,cond:"贏下 1 局"},
-{key:"streak3",label:"🔥 3 連勝",field:"bestStreak",target:3,cond:"單場連贏 3 局"},
-{key:"sf",label:"🌈 同花順",field:"sf",target:1,cond:"攤牌打出同花順 1 次"},
-{key:"cat",label:"🐱 歪爆王",field:"cat",target:1,cond:"用爛牌攤牌單獨打贏 1 次"},
-{key:"bluff",label:"🎭 詐唬大師",field:"bluffs",target:1,cond:"爛牌逼退全桌並亮牌 1 次"},
-{key:"bigPot",label:"💰 大底池",field:"biggestPot",target:3000,cond:"贏下至少 2 倍起始籌碼的底池"},
-{key:"mission",label:"📜 任務完成",field:"missionsDone",target:1,cond:"完成 1 個本場任務"},
-{key:"voteHit",label:"🎯 神預測",field:"voteHits",target:1,cond:"All-in 預測猜中 1 次"},
-{key:"champion",label:"🏆 錦標賽冠軍",field:"champion",target:1,cond:"拿下錦標賽冠軍，獲得獎盃"}];
+{key:"firstWin",label:"🏅 累計10勝",field:"wins",target:10,cond:"累計贏下 10 局（跨場）"},
+{key:"streak3",label:"🔥 三連勝×3",field:"streak3Count",target:3,cond:"累計達成 3 次三連勝（跨場）"},
+{key:"sf",label:"🌈 同花順×2",field:"sf",target:2,cond:"累計攤牌打出同花順 2 次"},
+{key:"cat",label:"🐱 歪爆×3",field:"cat",target:3,cond:"累計歪爆 3 次（爛牌攤牌單獨打贏）"},
+{key:"bluff",label:"🎭 詐唬×3",field:"bluffs",target:3,cond:"累計詐唬成功亮牌 3 次"},
+{key:"bigPot",label:"💰 大底池×5",field:"bigPotWins",target:5,cond:"累計贏下 5 次大底池（至少 2 倍起始籌碼）"},
+{key:"mission",label:"📜 任務×5",field:"missionsDone",target:5,cond:"累計完成 5 個本場任務"},
+{key:"voteHit",label:"🎯 神預測×10",field:"voteHits",target:10,cond:"All-in 預測累計猜中 10 次"},
+{key:"champion",label:"🏆 冠軍獎盃×2",field:"champion",target:2,cond:"錦標賽冠軍獎盃累計 2 座"}];
+/* Lifetime cumulative fields (v49): summed across sessions on this
+   device via per-session deltas, so reopening / reconnecting the
+   same session never double-counts. */
+var CUM_FIELDS=["wins","sf","cat","bluffs","voteHits","kills",
+"missionsDone","bigPotWins","streak3Count"];
+function applyCumDelta(cum,applied,stats){
+var outCum={},outApplied={};
+CUM_FIELDS.forEach(function(k){
+outCum[k]=Math.max(0,Math.floor(Number(cum&&cum[k])||0));
+outApplied[k]=Math.max(0,Math.floor(Number(applied&&applied[k])||0));
+});
+var st=stats||{};
+CUM_FIELDS.forEach(function(k){
+var v=Math.max(0,Math.floor(Number(st[k])||0));
+if(v<outApplied[k])outApplied[k]=0; /* stats reset: new epoch */
+outCum[k]+=v-outApplied[k];
+outApplied[k]=v;
+});
+return{cum:outCum,applied:outApplied};
+}
+/* Pre-v49 unlocks are grandfathered: anything that met the old
+   one-time thresholds (from the best-session progress already on
+   this device, recorded unlock dates, or the frame being worn)
+   stays unlocked forever. Pure. */
+function grandfatherUnlocks(progress,trophies,selectedFrame,dates){
+var pr=progress||{},d=dates||{};
+var t=sanitizeTrophyCount(trophies);
+var ach=[],titles=[],frames=[];
+function has(map,key){return !!map[key]}
+var achOld={firstWin:(pr.wins||0)>=1,streak3:(pr.bestStreak||0)>=3,
+sf:(pr.sf||0)>=1,cat:(pr.cat||0)>=1,bluff:(pr.bluffs||0)>=1,
+bigPot:(pr.biggestPot||0)>=3000,mission:(pr.missionsDone||0)>=1,
+voteHit:(pr.voteHits||0)>=1,champion:t>=1||(pr.champion||0)>=1};
+Object.keys(achOld).forEach(function(k){
+if(achOld[k]||has(d,"ach:"+k))ach.push(k)});
+var titleOld={catKing:(pr.cat||0)>=1,bluffMaster:(pr.bluffs||0)>=1,
+streakKing:(pr.bestStreak||0)>=3,hunter:(pr.kills||0)>=2,
+flushMaster:(pr.sf||0)>=1,bigPotKing:(pr.biggestPot||0)>=3000,
+sniper:(pr.voteHits||0)>=3,missionMaster:(pr.missionsDone||0)>=2,
+champion:t>=1||(pr.champion||0)>=1};
+Object.keys(titleOld).forEach(function(k){
+if(titleOld[k]||has(d,"title:"+k))titles.push(k)});
+var frameOld={gold:(pr.wins||0)>=1,flame:(pr.bestStreak||0)>=3,
+cat:(pr.cat||0)>=1,diamond:(pr.sf||0)>=1,
+champion:t>=1||(pr.champion||0)>=1};
+Object.keys(frameOld).forEach(function(k){
+if(frameOld[k]||has(d,"frame:"+k)||selectedFrame===k)frames.push(k)});
+return{ach:ach,titles:titles,frames:frames};
+}
 /* V48_PURE_END */
 var TROPHY_STORE_KEY="poker_trophies_v1";
 var FRAME_STORE_KEY="poker_frame_v1";
 var ACH_WALL_KEY="poker_ach_wall_v1";
 var myTrophies=sanitizeTrophyStore(null),myFrame=null;
-var achWall={progress:{},dates:{}};
+var achWall={progress:{},dates:{},cum:{},appliedSessions:{},unlockedFrames:{},v49Migrated:false};
 try{
 myTrophies=sanitizeTrophyStore(
 JSON.parse(localStorage.getItem(TROPHY_STORE_KEY)||"null"));
@@ -4503,6 +4715,17 @@ if(savedWall.dates&&typeof savedWall.dates==="object")
 Object.keys(savedWall.dates).forEach(function(k){
 if(typeof savedWall.dates[k]==="string")
 achWall.dates[k]=savedWall.dates[k].slice(0,24)});
+if(savedWall.cum&&typeof savedWall.cum==="object")
+CUM_FIELDS.forEach(function(k){
+achWall.cum[k]=Math.max(0,Math.floor(Number(savedWall.cum[k])||0))});
+if(savedWall.appliedSessions&&typeof savedWall.appliedSessions==="object")
+Object.keys(savedWall.appliedSessions).slice(-20).forEach(function(k){
+var a=savedWall.appliedSessions[k];
+if(a&&typeof a==="object")achWall.appliedSessions[String(k).slice(0,80)]=a});
+if(savedWall.unlockedFrames&&typeof savedWall.unlockedFrames==="object")
+Object.keys(savedWall.unlockedFrames).forEach(function(k){
+if(validFrameKey(k))achWall.unlockedFrames[k]=1});
+achWall.v49Migrated=!!savedWall.v49Migrated;
 }
 }catch(e){}
 function persistTrophies(){
@@ -4513,8 +4736,38 @@ function persistAchWall(){
 try{localStorage.setItem(ACH_WALL_KEY,
 JSON.stringify(achWall))}catch(e){}
 }
+/* v49 migration (runs once): seed lifetime cumulative counts from
+   the best-session progress already stored (as far as it can be
+   known), and grandfather every pre-v49 unlock so nothing already
+   earned is ever taken away. */
+function migrateAchWallV49(){
+if(achWall.v49Migrated)return;
+CUM_FIELDS.forEach(function(k){
+if(typeof achWall.cum[k]!=="number")
+achWall.cum[k]=Math.max(0,Math.floor(Number(achWall.progress[k])||0));
+});
+if(!achWall.cum.bigPotWins&&(achWall.progress.biggestPot||0)>=3000)
+achWall.cum.bigPotWins=1;
+if(!achWall.cum.streak3Count&&(achWall.progress.bestStreak||0)>=3)
+achWall.cum.streak3Count=1;
+var g=grandfatherUnlocks(achWall.progress,myTrophies.count,myFrame,
+achWall.dates);
+g.ach.forEach(function(k){
+if(!achWall.dates["ach:"+k])achWall.dates["ach:"+k]="舊門檻保留"});
+g.titles.forEach(function(k){
+myUnlockedTitles[k]=1;
+if(!achWall.dates["title:"+k])achWall.dates["title:"+k]="舊門檻保留"});
+g.frames.forEach(function(k){
+achWall.unlockedFrames[k]=1;
+if(!achWall.dates["frame:"+k])achWall.dates["frame:"+k]="舊門檻保留"});
+achWall.v49Migrated=true;
+persistAchWall();persistTitles();
+}
+migrateAchWallV49();
 function frameUnlocked(key){
-return frameUnlockedByProgress(key,achWall.progress,myTrophies.count);
+if(achWall.unlockedFrames&&achWall.unlockedFrames[key])return true;
+return frameUnlockedByProgress(key,achWall.cum,achWall.progress,
+myTrophies.count);
 }
 if(myFrame&&!frameUnlocked(myFrame))myFrame=null;
 function achDateText(){
@@ -4525,39 +4778,46 @@ return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate());
 /* Merge this session's stats into lifetime progress (best values),
    stamp unlock dates the first time each achievement / title /
    frame is observed unlocked. Returns newly unlocked frames. */
-function refreshLifetimeProgress(stats,startChips){
-var st=stats||{},changed=false,freshFrames=[];
+function refreshLifetimeProgress(stats,startChips,sessionKey){
+var st=stats||{},changed=false,freshFrames=[],freshAch=[];
 ["wins","bestStreak","sf","cat","bluffs","biggestPot","voteHits",
-"kills","missionsDone","champion"].forEach(function(k){
+"kills","missionsDone","champion","bigPotWins","streak3Count"]
+.forEach(function(k){
 var v=Math.max(0,Math.floor(Number(st[k])||0));
 if(v>(achWall.progress[k]||0)){achWall.progress[k]=v;changed=true}
 });
 if(myTrophies.count>(achWall.progress.champion||0)){
 achWall.progress.champion=myTrophies.count;changed=true}
+/* lifetime cumulative counts via per-session deltas */
+var key=sessionKey;
+if(!key&&typeof view!=="undefined"&&view&&view.sessionId&&
+typeof myPlayerId!=="undefined"&&myPlayerId)
+key=view.sessionId+":"+myPlayerId;
+if(key){
+var before=JSON.stringify(achWall.cum);
+var res=applyCumDelta(achWall.cum,achWall.appliedSessions[key],st);
+achWall.cum=res.cum;
+achWall.appliedSessions[key]=res.applied;
+var keys=Object.keys(achWall.appliedSessions);
+while(keys.length>20)delete achWall.appliedSessions[keys.shift()];
+if(JSON.stringify(achWall.cum)!==before)changed=true;
+}
 var today=achDateText();
 ACH_WALL_DEFS.forEach(function(d){
-var done=d.key==="bigPot"
-?achievementKeys(st,startChips).some(function(a){return a.key==="bigPot"})||
-(achWall.progress.biggestPot||0)>=3000
-:(achWall.progress[d.field]||0)>=d.target;
-if(done&&!achWall.dates["ach:"+d.key]){
-achWall.dates["ach:"+d.key]=today;changed=true}
-});
-TITLE_DEFS.forEach(function(d){
-if(myUnlockedTitles[d.key]&&!achWall.dates["title:"+d.key]){
-/* pre-v48 unlocks have no recorded date; only stamp titles
-   unlocked from now on (refreshMyTitles stamps those itself) */
-}
+var cur=d.key==="champion"?myTrophies.count:(achWall.cum[d.field]||0);
+if(cur>=d.target&&!achWall.dates["ach:"+d.key]){
+achWall.dates["ach:"+d.key]=today;changed=true;freshAch.push(d)}
 });
 FRAME_DEFS.forEach(function(d){
 if(frameUnlocked(d.key)&&!achWall.dates["frame:"+d.key]){
 achWall.dates["frame:"+d.key]=today;changed=true;
+achWall.unlockedFrames[d.key]=1;
 freshFrames.push(d)}
 });
 if(myFrame&&!frameUnlocked(myFrame))myFrame=null;
 if(changed){persistAchWall();renderFrameRow();renderAchWall();
-renderTrophyLobby()}
-return freshFrames;
+renderTrophyLobby();renderTitleRow()}
+return{frames:freshFrames,achievements:freshAch};
 }
 function renderTrophyLobby(){
 var el=$("trophyLobby");if(!el)return;
@@ -4603,38 +4863,50 @@ return '<div class="ach-wall-item '+(unlocked?"unlocked":"locked")+'">'+
 '<div class="aw-bar"><div class="aw-fill" style="width:'+
 Math.max(0,Math.min(100,Math.round(pct||0)))+'%"></div></div></div>';
 }
+function achProgressFor(field){
+if(field==="champion")return myTrophies.count;
+if(field==="bestStreak")return achWall.progress.bestStreak||0;
+return achWall.cum[field]||0;
+}
 function renderAchWall(){
 var box=$("achWall");if(!box)return;
-var pr=achWall.progress;
 var achHtml=ACH_WALL_DEFS.map(function(d){
-var cur=d.key==="champion"
-?Math.max(pr.champion||0,myTrophies.count):(pr[d.field]||0);
+var cur=achProgressFor(d.field);
 var unlocked=!!achWall.dates["ach:"+d.key]||cur>=d.target;
-var curText=d.key==="bigPot"?fmt(cur)+" / "+fmt(d.target)
-:cur+" / "+d.target;
 return achWallItemHtml(d.label,unlocked,achWall.dates["ach:"+d.key],
-curText,d.target?cur/d.target*100:0,d.cond);
+Math.min(cur,d.target)+" / "+d.target,
+d.target?cur/d.target*100:0,d.cond);
 }).join("");
 var titleHtml=TITLE_DEFS.map(function(d){
 var unlocked=!!myUnlockedTitles[d.key];
+var cur=achProgressFor(d.field);
+var progressText=Math.min(cur,d.target)+" / "+d.target;
+var pct=d.target?cur/d.target*100:0;
+if(d.key==="hunter"){
+progressText="淘汰 "+Math.min(cur,20)+" / 20 或獎盃 "+
+Math.min(myTrophies.count,3)+" / 3";
+pct=Math.max(cur/20*100,myTrophies.count/3*100);
+}
 return achWallItemHtml(d.label,unlocked,achWall.dates["title:"+d.key],
-unlocked?"1 / 1":"0 / 1",unlocked?100:0,d.cond);
+progressText,unlocked?100:pct,d.cond);
 }).join("");
 var frameHtml=FRAME_DEFS.map(function(d){
 var unlocked=frameUnlocked(d.key);
+var cur=achProgressFor(d.field);
 return achWallItemHtml(d.label,unlocked,achWall.dates["frame:"+d.key],
-unlocked?"1 / 1":"0 / 1",unlocked?100:0,d.cond);
+Math.min(cur,d.target)+" / "+d.target,
+unlocked?100:(d.target?cur/d.target*100:0),d.cond);
 }).join("");
 box.innerHTML='<p class="note" style="margin-top:8px">🏆 我的獎盃 ×'+
 myTrophies.count+"（錦標賽冠軍累計，同一場只計一次）"+
 (myTrophies.dates.length
 ?" · 獲得日期："+esc(myTrophies.dates.join("、")):"")+"</p>"+
-"<h3>成就</h3><div class=\"ach-wall-grid\">"+achHtml+"</div>"+
-"<h3 style=\"margin-top:14px\">👑 稱號</h3><div class=\"ach-wall-grid\">"+
+"<h3>成就（累計門檻，跨場計算）</h3><div class=\"ach-wall-grid\">"+achHtml+"</div>"+
+"<h3 style=\"margin-top:14px\">👑 稱號（門檻更高）</h3><div class=\"ach-wall-grid\">"+
 titleHtml+"</div>"+
-"<h3 style=\"margin-top:14px\">🖼️ 頭像框</h3><div class=\"ach-wall-grid\">"+
+"<h3 style=\"margin-top:14px\">🖼️ 頭像框（比照稱號難度）</h3><div class=\"ach-wall-grid\">"+
 frameHtml+"</div>"+
-'<p class="note">進度以單場最佳紀錄累計在本機；換裝置或清除瀏覽器資料會重新開始。</p>';
+'<p class="note">成就、稱號與頭像框都改為累計次數門檻（跨場存在這台裝置，進度如上）；已解鎖的舊成就／稱號／頭像框保留不回收。換裝置或清除瀏覽器資料會重新開始。</p>';
 }
 /* Award my trophy if I just won this tournament. Called on every
    render; the session key makes it exactly-once across reconnects,
@@ -5041,13 +5313,14 @@ function sanitizeFriendBoard(raw){
       wins:Math.max(0,Math.floor(Number(r.wins)||0)),
       cat:Math.max(0,Math.floor(Number(r.cat)||0)),
       bluffs:Math.max(0,Math.floor(Number(r.bluffs)||0)),
-      champion:Math.max(0,Math.floor(Number(r.champion)||0)),
-      sessions:Math.max(0,Math.floor(Number(r.sessions)||0))};
+       champion:Math.max(0,Math.floor(Number(r.champion)||0)),
+rps:Math.max(0,Math.floor(Number(r.rps)||0)),
+sessions:Math.max(0,Math.floor(Number(r.sessions)||0))};
     var outKey=id?"dev:"+id:"name:"+name;
     if(board[outKey]){
       /* two stored keys normalised to one record: merge, never drop */
       var cur=board[outKey];
-      ["net","wins","cat","bluffs","champion","sessions"]
+      ["net","wins","cat","bluffs","champion","rps","sessions"]
         .forEach(function(k){cur[k]+=rec[k]});
       rec.formerNames.forEach(function(n){
         if(n!==cur.name&&cur.formerNames.indexOf(n)<0)
@@ -5066,8 +5339,9 @@ function sanitizeFriendEntry(e){
     net:Math.floor(Number(e.net)||0),
     wins:Math.max(0,Math.floor(Number(e.wins)||0)),
     cat:Math.max(0,Math.floor(Number(e.cat)||0)),
-    bluffs:Math.max(0,Math.floor(Number(e.bluffs)||0)),
-    champion:Math.max(0,Math.floor(Number(e.champion)||0))};
+     bluffs:Math.max(0,Math.floor(Number(e.bluffs)||0)),
+champion:Math.max(0,Math.floor(Number(e.champion)||0)),
+rps:Math.max(0,Math.floor(Number(e.rps)||0))};
 }
 function friendEntryKey(e){
   return e.id?"dev:"+e.id:"name:"+e.name;
@@ -5098,11 +5372,11 @@ function applyFriendBoardDelta(board,prevEntries,nextEntries){
     return null;
   }
   function blank(e){
-    return{id:e.id||null,name:e.name,formerNames:[],net:0,wins:0,
-      cat:0,bluffs:0,champion:0,sessions:0};
+     return{id:e.id||null,name:e.name,formerNames:[],net:0,wins:0,
+cat:0,bluffs:0,champion:0,rps:0,sessions:0};
   }
   function applyDelta(cur,a,b){
-    ["net","wins","cat","bluffs","champion"].forEach(function(k){
+    ["net","wins","cat","bluffs","champion","rps"].forEach(function(k){
       cur[k]+=(b?b[k]:0)-(a?a[k]:0);
       if(k!=="net"&&cur[k]<0)cur[k]=0;
     });
@@ -5145,8 +5419,8 @@ function friendBoardRows(board){
   return Object.keys(clean).map(function(key){
     var r=clean[key];
     return{id:r.id,name:r.name,formerNames:r.formerNames.slice(),
-      net:r.net,wins:r.wins,cat:r.cat,bluffs:r.bluffs,
-      champion:r.champion,sessions:r.sessions};
+       net:r.net,wins:r.wins,cat:r.cat,bluffs:r.bluffs,
+champion:r.champion,rps:r.rps||0,sessions:r.sessions};
   }).sort(function(a,b){return b.net-a.net||b.wins-a.wins||
     a.name.localeCompare(b.name)});
 }
@@ -5384,7 +5658,7 @@ function friendBoardHtml(board){
         signedFmt(r.net)+'</span>'+
       '<span class="sub muted small">勝場 '+r.wins+' 局 · 🐱歪爆 '+
         r.cat+' · 🎭詐唬 '+r.bluffs+' · 🏆獎盃 ×'+r.champion+
-        ' · 共 '+r.sessions+' 場</span></div>';
+        ' · ✂️猜拳 '+(r.rps||0)+' 分 · 共 '+r.sessions+' 場</span></div>';
   }).join("")+"</div>"+
   '<p class="note" style="margin-top:6px">以裝置 ID 對應真人玩家（不含個人資訊）：改名字紀錄沿用、顯示最新名字，同名不同裝置是不同人。存在這台裝置，結算時自動更新、重開結算不會重複計算；清除瀏覽器資料或換裝置會是新身分。</p>';
 }
@@ -5529,6 +5803,910 @@ function radarSvgHtml(name,stats){
     '<div class="radar-vals">'+esc(vals)+'</div></div>';
 }
 
+
+/* ================= v49: heartbeat / slow-mo river / pot flame /
+   intermission rock-paper-scissors / cheer meter / gifts / EV chart /
+   report card / own-hand heatmap / dynamic lighting =================
+   Pure helpers first (unit-tested), then host-authoritative RPS /
+   cheer / gift logic (same pattern as vote / throw / celebrate) and
+   the client renderers. No game rules change: RPS points, cheer heat
+   and gifts never touch chips. */
+/* V49_PURE_START */
+var RPS_PICKS=["rock","scissors","paper"];
+var RPS_EMOJI={rock:"✊",scissors:"✌️",paper:"🖐️"};
+var RPS_ZH={rock:"石頭",scissors:"剪刀",paper:"布"};
+function rpsJudge(a,b){
+  if(RPS_PICKS.indexOf(a)<0||RPS_PICKS.indexOf(b)<0)return null;
+  if(a===b)return "draw";
+  var beats={rock:"scissors",scissors:"paper",paper:"rock"};
+  return beats[a]===b?"a":"b";
+}
+function rpsPointsFor(result){
+  return result==="win"?3:(result==="draw"?1:0);
+}
+/* Cheer heat: +4 per cheer, capped at 100. Cooldown: at most 8 cheers
+   in any 3s window and at least 250ms between cheers, per sender. */
+function cheerHeatAfter(heat){
+  return Math.min(100,Math.max(0,Math.floor(Number(heat)||0))+4);
+}
+function cheerCooldownOk(times,now){
+  var recent=(times||[]).filter(function(t){return now-t<3000});
+  if(recent.length>=8)return false;
+  if(recent.length&&now-recent[recent.length-1]<250)return false;
+  return true;
+}
+function giftCooldownOk(lastAt,now){
+  return !lastAt||now-lastAt>=5000;
+}
+/* Pot flame tiers by pot / starting stack: small pots stay clean. */
+function potFlameLevel(pot,startChips){
+  var r=(Number(pot)||0)/Math.max(1,Number(startChips)||1500);
+  if(r>=4)return 4;
+  if(r>=2)return 3;
+  if(r>=1)return 2;
+  if(r>=0.5)return 1;
+  return 0;
+}
+/* Dynamic table light: 0..1, logarithmic in pot / starting stack. */
+function potLightLevel(pot,startChips){
+  var r=(Number(pot)||0)/Math.max(1,Number(startChips)||1500);
+  if(r<=0)return 0;
+  return Math.min(1,Math.log(1+r)/Math.log(9));
+}
+/* Heartbeat: any all-in contender's expected share inside 40-60%. */
+function heartbeatActive(shares){
+  return (shares||[]).some(function(s){
+    return typeof s==="number"&&isFinite(s)&&s>=0.4&&s<=0.6});
+}
+function heartbeatPeriodMs(phase){
+  return phase==="river"?620:(phase==="turn"?800:
+    (phase==="flop"?950:1100));
+}
+/* EV adjustment for one all-in runout: how many chips expectation
+   says you "should" have won beyond what you actually won. Positive
+   = you were sucked out on (EV line above the actual line). */
+function evDelta(expected,actual,pot){
+  return Math.round(((Number(expected)||0)-(Number(actual)||0))*
+    (Number(pot)||0));
+}
+/* River squeeze duration (client peel): big pots (>= 2x starting
+   stack) get the slow-motion peel; fast pace shortens it. */
+function riverSqueezeMsFor(pot,startChips,pace){
+  var big=(Number(pot)||0)>=(Number(startChips)||1500)*2;
+  if(!big)return 3000;
+  return pace==="fast"?3800:5200;
+}
+/* Own hole cards -> 13x13 matrix cell (same layout as the equity
+   table: pairs diagonal, suited upper-right, offsuit lower-left). */
+function handCellFor(cards){
+  if(!cards||cards.length!==2)return null;
+  var a=cards[0],b=cards[1];
+  if(!a||!b||typeof a.r!=="number"||typeof b.r!=="number")return null;
+  var R="AKQJT98765432";
+  var hi=Math.max(a.r,b.r),lo=Math.min(a.r,b.r);
+  var i=14-hi,j=14-lo;
+  if(hi===lo)return{i:i,j:i,label:R[i]+R[i]};
+  if(a.s===b.s)return{i:i,j:j,label:R[i]+R[j]+"s"};
+  return{i:j,j:i,label:R[i]+R[j]+"o"};
+}
+function gradeLetter(score){
+  return score>=85?"A":(score>=70?"B":(score>=55?"C":
+    (score>=40?"D":"F")));
+}
+function clampScore(v){return Math.max(0,Math.min(100,Math.round(v)))}
+/* Session report card (v49): five 0-100 dimensions from host-tracked
+   stats + an overall grade and one comment. Pure and deterministic. */
+function reportCard(stats,net){
+  var st=stats||{};
+  var hands=Math.max(0,Math.floor(Number(st.hands)||0));
+  function rate(n){
+    return hands?Math.max(0,Math.min(1,(Number(n)||0)/hands)):0;
+  }
+  var vpip=rate(st.vpip),pfr=rate(st.pfr);
+  var raisesPerHand=hands?Math.max(0,(Number(st.raises)||0)/hands):0;
+  var showdowns=Math.max(0,Math.floor(Number(st.showdowns)||0));
+  var wins=Math.max(0,Math.floor(Number(st.wins)||0));
+  var bluffs=Math.max(0,Math.floor(Number(st.bluffs)||0));
+  var luckHands=Math.max(0,Math.floor(Number(st.luckHands)||0));
+  var luckAvg=luckHands
+    ?((Number(st.luckActual)||0)-(Number(st.luckExpected)||0))/luckHands
+    :0;
+  var tight=hands?clampScore(100-Math.abs(vpip-0.27)*320):60;
+  var ratio=vpip>0?pfr/vpip:0;
+  var attack=hands
+    ?clampScore(100-Math.abs(ratio-0.65)*160+
+      Math.min(10,raisesPerHand*8))
+    :60;
+  var showdown=showdowns
+    ?clampScore(35+Math.min(1,wins/showdowns)*65):60;
+  var bluff=bluffs>=3?95:(bluffs===2?88:(bluffs===1?76:
+    (hands>=40?48:62)));
+  var luck=luckHands?clampScore(62+luckAvg*130):62;
+  var dims=[
+    {key:"tight",label:"鬆緊",score:tight,grade:gradeLetter(tight)},
+    {key:"attack",label:"攻擊",score:attack,grade:gradeLetter(attack)},
+    {key:"showdown",label:"攤牌",score:showdown,
+      grade:gradeLetter(showdown)},
+    {key:"bluff",label:"詐唬",score:bluff,grade:gradeLetter(bluff)},
+    {key:"luck",label:"運氣",score:luck,grade:gradeLetter(luck)}];
+  var overall=clampScore(tight*0.2+attack*0.25+showdown*0.25+
+    bluff*0.1+luck*0.2);
+  var comment;
+  if(hands<5){
+    comment="局數還少，成績單僅供參考，多打幾局會更準。";
+  }else{
+    var weakest=dims.slice().sort(function(a,b){
+      return a.score-b.score})[0];
+    if(overall>=85)comment="打法成熟又穩定，是全桌最不想碰的對手。";
+    else if(weakest.key==="tight")
+      comment=vpip>0.35
+        ?"玩太多手牌了，收緊起手牌範圍會更穩。"
+        :"打得太緊，適當放寬範圍偷盲、拿價值。";
+    else if(weakest.key==="attack")
+      comment="攻擊性不足，強牌要主動加注拿價值，別只跟注。";
+    else if(weakest.key==="showdown")
+      comment="攤牌勝率偏低，河牌跟注前多想一秒，對手在演什麼。";
+    else if(weakest.key==="bluff")
+      comment=bluffs===0
+        ?"幾乎不詐唬，對手太容易讀你，偶爾秀一手爛牌。"
+        :"詐唬有威脅，但小心被抓到，挑對時機再出手。";
+    else
+      comment=luckAvg<0
+        ?"運氣站在對面，別上頭追損，期望值會回來的。"
+        :"運氣不錯，記得見好就收，別把贏的送回去。";
+    if((Number(net)||0)>0&&overall<85)
+      comment+="本場淨贏，繼續保持。";
+    else if((Number(net)||0)<0&&overall>=70)
+      comment+="打法沒問題，只是這場運氣差一點。";
+  }
+  return{dims:dims,overall:overall,grade:gradeLetter(overall),
+    comment:comment,hands:hands};
+}
+function reportLines(entries){
+  return (entries||[]).filter(function(e){return e&&!e.isBot})
+    .map(function(e){
+      var rc=reportCard(e.stats,e.net);
+      return e.name+"：總評 "+rc.grade+"（"+
+        rc.dims.map(function(d){return d.label+" "+d.grade}).join("・")+
+        "）"+rc.comment;
+    });
+}
+/* V49_PURE_END */
+
+/* Heartbeat toggle (this device only, mixer panel). */
+var heartbeatOn=true;
+try{heartbeatOn=localStorage.getItem("poker_heartbeat")!=="off"}
+catch(e){}
+function setHeartbeatOn(on){
+  heartbeatOn=!!on;
+  try{localStorage.setItem("poker_heartbeat",heartbeatOn?"on":"off")}
+  catch(e){}
+  if(!heartbeatOn){
+    var hb=$("heartbeatFx");
+    if(hb)hb.classList.remove("on");
+  }
+  syncMixerUi();
+}
+
+/* ---------- Intermission rock-paper-scissors (host) ---------- */
+var RPS_INVITE_MS=30000,RPS_PICK_MS=20000,RPS_DONE_MS=8000;
+var rpsTimer=null;
+function rpsPerson(id){
+  return hPlayer(id)||hSpectator(id)||null;
+}
+function ensureRpsStats(p){
+  if(!p.stats||typeof p.stats!=="object")p.stats={};
+  ["rpsWins","rpsLosses","rpsDraws","rpsPoints"].forEach(function(k){
+    if(typeof p.stats[k]!=="number"||!isFinite(p.stats[k]))
+      p.stats[k]=0;
+  });
+  return p.stats;
+}
+function rpsPhaseOk(){
+  return !!H&&(H.phase==="lobby"||H.phase==="ended");
+}
+function scheduleRpsTimer(ms){
+  clearTimeout(rpsTimer);rpsTimer=null;
+  if(!H||!H.rps)return;
+  if(H.paused){
+    if(H.pauseInfo)H.pauseInfo.rpsRemainingMs=Math.max(0,ms);
+    return;
+  }
+  var hostRef=H,id=H.rps.id;
+  rpsTimer=setTimeout(function(){
+    if(H!==hostRef||!H.rps||H.rps.id!==id)return;
+    hostRpsTimeout();
+  },Math.max(0,ms));
+}
+function hostRpsTimeout(){
+  var r=H.rps;
+  if(!r)return;
+  if(r.stage==="done"){H.rps=null;broadcast();return}
+  var line="✂️ 猜拳取消："+r.fromName+" vs "+r.toName+"（逾時未回應）";
+  H.rps=null;
+  hLog(line);
+  hostSystemChat(line,"✂️ 局間猜拳");
+  scheduleAutoDeal();
+  broadcast();
+}
+function clearRps(){
+  if(H&&H.rps)H.rps=null;
+  clearTimeout(rpsTimer);rpsTimer=null;
+}
+function hostRpsChallenge(sender,targetId){
+  if(!sender||sender.isBot)return "無法發起猜拳";
+  if(!rpsPhaseOk())return "猜拳只能在等待室或兩局之間玩";
+  if(H.rps&&H.rps.stage!=="done")
+    return "已經有一場猜拳進行中，等它結束再來";
+  var target=rpsPerson(targetId);
+  if(!target)return "找不到對手";
+  if(target.id===sender.id)return "不能跟自己猜拳";
+  if(target.isBot&&!soloMode)
+    return "朋友房間請找真人猜拳（單機才能跟電腦猜）";
+  if(!target.isBot&&!target.connected)
+    return target.name+" 目前離線，無法猜拳";
+  H.rpsSeq=(H.rpsSeq||0)+1;
+  H.rps={id:H.rpsSeq,fromId:sender.id,fromName:sender.name,
+    toId:target.id,toName:target.name,stage:"invite",picks:{},
+    winnerId:null,deadline:Date.now()+RPS_INVITE_MS};
+  if(target.isBot){
+    /* solo bot accepts at once and secretly locks its pick; the
+       pick is never broadcast until both sides are in */
+    H.rps.stage="pick";
+    H.rps.picks[target.id]=
+      RPS_PICKS[Math.floor(Math.random()*RPS_PICKS.length)];
+    H.rps.deadline=Date.now()+RPS_PICK_MS;
+    hLog("✂️ "+sender.name+" 向 "+target.name+
+      " 發起猜拳，電腦接受了，選你的拳！");
+  }else{
+    hLog("✂️ "+sender.name+" 向 "+target.name+" 發起猜拳挑戰");
+    hostSystemChat("✂️ "+sender.name+" 向 "+target.name+
+      " 發起猜拳！"+target.name+" 快按接受（30 秒內）","✂️ 局間猜拳");
+  }
+  scheduleRpsTimer(H.rps.deadline-Date.now());
+  scheduleAutoDeal();
+  broadcast();
+  return null;
+}
+function hostRpsAccept(sender){
+  var r=H.rps;
+  if(!r||r.stage!=="invite")return "目前沒有待接受的猜拳";
+  if(!sender||sender.id!==r.toId)return "只有被挑戰的人可以接受";
+  r.stage="pick";
+  r.deadline=Date.now()+RPS_PICK_MS;
+  hLog("✂️ "+sender.name+" 接受猜拳，雙方同時出拳！");
+  scheduleRpsTimer(RPS_PICK_MS);
+  broadcast();
+  return null;
+}
+function hostRpsDecline(sender){
+  var r=H.rps;
+  if(!r||r.stage!=="invite")return "目前沒有待接受的猜拳";
+  if(!sender||sender.id!==r.toId)return "只有被挑戰的人可以拒絕";
+  var line="✂️ "+sender.name+" 拒絕了 "+r.fromName+" 的猜拳挑戰";
+  H.rps=null;clearTimeout(rpsTimer);rpsTimer=null;
+  hLog(line);
+  hostSystemChat(line,"✂️ 局間猜拳");
+  scheduleAutoDeal();
+  broadcast();
+  return null;
+}
+function hostRpsCancel(sender){
+  var r=H.rps;
+  if(!r)return "目前沒有猜拳";
+  if(r.stage==="done"){
+    if(sender&&(sender.id===r.fromId||sender.id===r.toId)){
+      H.rps=null;clearTimeout(rpsTimer);rpsTimer=null;broadcast();
+    }
+    return null;
+  }
+  if(!sender||(sender.id!==r.fromId&&sender.id!==r.toId))
+    return "只有猜拳雙方可以取消";
+  var line="✂️ 猜拳取消："+sender.name+" 取消了這場猜拳";
+  H.rps=null;clearTimeout(rpsTimer);rpsTimer=null;
+  hLog(line);
+  hostSystemChat(line,"✂️ 局間猜拳");
+  scheduleAutoDeal();
+  broadcast();
+  return null;
+}
+function resolveRps(){
+  var r=H.rps;
+  var a=r.picks[r.fromId],b=r.picks[r.toId];
+  var res=rpsJudge(a,b);
+  r.stage="done";
+  r.deadline=Date.now()+RPS_DONE_MS;
+  var from=rpsPerson(r.fromId),to=rpsPerson(r.toId);
+  var line;
+  if(res==="draw"){
+    r.winnerId="draw";
+    [from,to].forEach(function(p){
+      if(p&&!p.isBot){
+        var st=ensureRpsStats(p);
+        st.rpsDraws++;st.rpsPoints+=rpsPointsFor("draw");
+      }
+    });
+    line="✂️ 猜拳："+r.fromName+" "+RPS_EMOJI[a]+" vs "+
+      r.toName+" "+RPS_EMOJI[b]+"，平手！各 +1 分";
+  }else{
+    var winner=res==="a"?from:to;
+    var loser=res==="a"?to:from;
+    r.winnerId=winner?winner.id:null;
+    if(winner&&!winner.isBot){
+      var stw=ensureRpsStats(winner);
+      stw.rpsWins++;stw.rpsPoints+=rpsPointsFor("win");
+    }
+    if(loser&&!loser.isBot)ensureRpsStats(loser).rpsLosses++;
+    line="✂️ 猜拳："+r.fromName+" "+RPS_EMOJI[a]+" vs "+
+      r.toName+" "+RPS_EMOJI[b]+"，"+
+      (winner?winner.name:"贏家")+" 勝！+3 分";
+  }
+  hLog(line);
+  hostSystemChat(line,"✂️ 局間猜拳");
+  scheduleRpsTimer(RPS_DONE_MS);
+  scheduleAutoDeal();
+}
+function hostRpsPick(sender,pick){
+  var r=H.rps;
+  if(!r||r.stage!=="pick")return "目前不是出拳階段";
+  if(!sender||(sender.id!==r.fromId&&sender.id!==r.toId))
+    return "你不在這場猜拳裡";
+  if(RPS_PICKS.indexOf(pick)<0)return "請選石頭、剪刀或布";
+  if(r.picks[sender.id])return "你已經出拳了，等對方出拳";
+  r.picks[sender.id]=pick;
+  if(r.picks[r.fromId]&&r.picks[r.toId])resolveRps();
+  broadcast();
+  return null;
+}
+/* Public RPS state: picks stay secret until the result is done. */
+function publicRps(){
+  if(!H||!H.rps)return null;
+  var r=H.rps;
+  var frozen=H.paused&&H.pauseInfo?H.pauseInfo:null;
+  return{id:r.id,fromId:r.fromId,fromName:r.fromName,
+    toId:r.toId,toName:r.toName,stage:r.stage,
+    picked:Object.keys(r.picks||{}),
+    picks:r.stage==="done"?Object.assign({},r.picks):null,
+    winnerId:r.winnerId||null,
+    deadlineRemainingMs:r.deadline
+      ?(frozen&&frozen.rpsRemainingMs!=null
+        ?frozen.rpsRemainingMs
+        :Math.max(0,r.deadline-Date.now()))
+      :null};
+}
+function rpsRemainingMs(){
+  if(!view||!view.rps)return null;
+  if(typeof rpsAnchor!=="undefined"&&rpsAnchor&&
+     rpsAnchor.id===view.rps.id){
+    if(rpsAnchor.frozen!=null)return Math.max(0,rpsAnchor.frozen);
+    return Math.max(0,rpsAnchor.until-Date.now());
+  }
+  return view.rps.deadlineRemainingMs!=null
+    ?view.rps.deadlineRemainingMs:null;
+}
+function sendRps(action,targetId,pick){
+  if(roomEnded){showBanner("房間已結束，無法猜拳。",true);return}
+  if(role==="host"){
+    var sender=hPlayer(myPlayerId)||hSpectator(myPlayerId);
+    var err=null;
+    if(action==="challenge")err=hostRpsChallenge(sender,targetId);
+    else if(action==="accept")err=hostRpsAccept(sender);
+    else if(action==="decline")err=hostRpsDecline(sender);
+    else if(action==="cancel"||action==="close")
+      err=hostRpsCancel(sender);
+    else if(action==="pick")err=hostRpsPick(sender,pick);
+    if(err)showBanner(err,true);else showBanner("");
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"rps",action:action,targetId:targetId,pick:pick});
+  }else showBanner("尚未連線到房主。",true);
+}
+
+/* ---------- Cheer meter (host + client) ---------- */
+function hostCheer(sender,targetId){
+  if(!sender||sender.isBot)return "無法加油";
+  if(["preflop","flop","turn","river"].indexOf(H.phase)<0)
+    return "牌局進行中才能加油";
+  var canCheer=!!sender.isSpectator||!!sender.eliminated||
+    !sender.inHand||!!sender.folded;
+  if(!canCheer)return "只有旁觀與已棄牌玩家可以加油";
+  var target=hPlayer(targetId);
+  if(!target||!target.inHand||target.folded)
+    return "只能為還在局中的玩家加油";
+  if(target.id===sender.id)return "不能為自己加油";
+  var now=Date.now();
+  sender._cheerTimes=(sender._cheerTimes||[]).filter(function(t){
+    return now-t<3000});
+  if(!cheerCooldownOk(sender._cheerTimes,now))
+    return "加油太快了，休息一下再連點";
+  sender._cheerTimes.push(now);
+  if(!H.cheer)H.cheer={};
+  H.cheer[target.id]=cheerHeatAfter(H.cheer[target.id]||0);
+  var msg={targetId:target.id,heat:H.cheer[target.id],
+    fromId:sender.id,handId:H.handId};
+  H.players.concat(H.spectators).forEach(function(x){
+    if(x.conn&&x.connected){
+      try{x.conn.send({t:"cheer",msg:msg})}catch(e){}
+    }
+  });
+  applyCheerMsg(msg);
+  return null;
+}
+var lastCheerSentAt=0;
+function sendCheer(targetId){
+  if(roomEnded)return;
+  var nowMs=Date.now();
+  if(nowMs-lastCheerSentAt<260)return;
+  lastCheerSentAt=nowMs;
+  if(role==="host"){
+    var err=hostCheer(hPlayer(myPlayerId)||hSpectator(myPlayerId),
+      targetId);
+    if(err)showBanner(err,true);
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"cheer",targetId:targetId});
+  }
+}
+var lastCheerSoundAt=0;
+function playCheerSound(heat){
+  if(!sfxOn)return;
+  var now=Date.now();
+  if(now-lastCheerSoundAt<140)return;
+  lastCheerSoundAt=now;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return;
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.01;
+    var osc=ctx.createOscillator(),g=ctx.createGain();
+    osc.type="triangle";
+    osc.frequency.setValueAtTime(520+heat*5,t0);
+    osc.frequency.exponentialRampToValueAtTime(760+heat*7,t0+0.09);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(
+      Math.max(0.0001,(0.05+heat/100*0.09)*sfxVol),t0+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+0.16);
+    osc.connect(g);g.connect(bus);
+    osc.start(t0);osc.stop(t0+0.18);
+  }catch(e){}
+}
+function paintCheer(targetId,heat){
+  var seat=document.querySelector(
+    '[data-player-id="'+CSS.escape(String(targetId))+'"]');
+  if(seat){
+    var bar=seat.querySelector(".cheer-bar");
+    if(!bar&&heat>0){
+      var boxEl=seat.querySelector(".box");
+      if(boxEl){
+        bar=document.createElement("div");
+        bar.className="cheer-bar";
+        bar.innerHTML='<span class="cheer-fill"></span>'+
+          '<span class="cheer-heat"></span>';
+        boxEl.appendChild(bar);
+      }
+    }
+    if(bar){
+      var fill=bar.querySelector(".cheer-fill");
+      var label=bar.querySelector(".cheer-heat");
+      if(fill)fill.style.width=heat+"%";
+      if(label)label.textContent="📣 "+heat;
+      bar.classList.toggle("hot",heat>=70);
+    }
+  }
+  var btn=document.querySelector(
+    'button[data-cheer-target="'+CSS.escape(String(targetId))+'"] '+
+    ".cheer-btn-heat");
+  if(btn)btn.textContent=heat>0?("熱度 "+heat):"";
+}
+function applyCheerMsg(msg){
+  if(!msg||!view||msg.handId!==view.handId)return;
+  if(!view.cheer)view.cheer={};
+  view.cheer[msg.targetId]=msg.heat;
+  paintCheer(msg.targetId,msg.heat);
+  if(!isMutedPlayerId(msg.fromId))playCheerSound(msg.heat);
+}
+
+/* ---------- Gifts: flowers / champagne (host + client) ---------- */
+var GIFT_KINDS={flower:"💐",champagne:"🍾"};
+var GIFT_ZH={flower:"送花",champagne:"送香檳"};
+function hostGift(sender,kind,targetId){
+  if(!sender||sender.isBot)return "無法送禮";
+  if(!GIFT_KINDS[kind])return "請選花束或香檳";
+  if(H.phase!=="lobby"&&H.phase!=="ended")
+    return "送花送酒只能在兩局之間";
+  var target=hPlayer(targetId);
+  if(!target)return "找不到要送的玩家";
+  if(target.id===sender.id)return "不能送給自己";
+  var now=Date.now();
+  if(!giftCooldownOk(sender._giftAt,now))
+    return "送太快了，休息幾秒再送";
+  sender._giftAt=now;
+  var msg={fromId:sender.id,fromName:sender.name,kind:kind,
+    targetId:target.id,targetName:target.name,
+    targetSeat:target.seat,ts:now};
+  H.players.concat(H.spectators).forEach(function(x){
+    if(x.conn&&x.connected){
+      try{x.conn.send({t:"gift",msg:msg})}catch(e){}
+    }
+  });
+  hLog(GIFT_KINDS[kind]+" "+sender.name+" "+GIFT_ZH[kind]+
+    "給 "+target.name+"（純趣味，不扣籌碼）");
+  animateGift(msg);
+  return null;
+}
+function sendGift(kind,targetId){
+  if(roomEnded){showBanner("房間已結束，無法送禮。",true);return}
+  if(role==="host"){
+    var err=hostGift(hPlayer(myPlayerId)||hSpectator(myPlayerId),
+      kind,targetId);
+    if(err)showBanner(err,true);else showBanner("");
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"gift",kind:kind,targetId:targetId});
+  }else showBanner("尚未連線到房主。",true);
+}
+function playGiftSound(kind){
+  if(!sfxOn)return;
+  try{
+    var ctx=ensureAudioCtx();
+    if(!ctx||ctx.state!=="running")return;
+    var bus=chipBus(ctx),t0=ctx.currentTime+0.02;
+    var notes=kind==="champagne"
+      ?[1318.5,1760,2217.5]:[1046.5,1318.5,1568];
+    notes.forEach(function(freq,i){
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type="sine";osc.frequency.value=freq;
+      var t=t0+i*0.08;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(
+        Math.max(0.0001,0.11*sfxVol),t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);
+      osc.connect(g);g.connect(bus);
+      osc.start(t);osc.stop(t+0.55);
+    });
+  }catch(e){}
+}
+function animateGift(msg){
+  if(!msg||!GIFT_KINDS[msg.kind])return;
+  if(isMutedPlayerId(msg.fromId))return;
+  var layer=$("throws");
+  if(!layer)return;
+  var pt=seatPoint(typeof msg.targetSeat==="number"
+    ?msg.targetSeat:null);
+  var el=document.createElement("div");
+  el.className="gift-pop";
+  el.textContent=GIFT_KINDS[msg.kind];
+  el.style.left=pt[0]+"%";el.style.top=pt[1]+"%";
+  layer.appendChild(el);
+  var bits=msg.kind==="champagne"
+    ?["🫧","✨","🥂","🫧","✨"]:["🌸","🌷","✨","🌸","💮"];
+  bits.forEach(function(bit,i){
+    var p=document.createElement("span");
+    p.className="gift-particle";
+    p.textContent=bit;
+    p.style.left=pt[0]+"%";p.style.top=pt[1]+"%";
+    p.style.setProperty("--dx",((i-2)*34)+"px");
+    p.style.setProperty("--dy",(-46-Math.abs(i-2)*10)+"px");
+    p.style.animationDelay=(i*90)+"ms";
+    layer.appendChild(p);
+    setTimeout(function(){
+      if(p.parentNode)p.parentNode.removeChild(p)},2600);
+  });
+  playGiftSound(msg.kind);
+  setTimeout(function(){
+    if(el.parentNode)el.parentNode.removeChild(el)},2600);
+}
+
+/* ---------- Own-hand heatmap (private, this device) ---------- */
+var MY_HEAT_KEY="poker_myheat_v1";
+var myHeat={sessionId:null,cells:{},applied:[]};
+try{
+  var savedHeat=JSON.parse(localStorage.getItem(MY_HEAT_KEY)||"null");
+  if(savedHeat&&typeof savedHeat==="object"&&
+     savedHeat.cells&&typeof savedHeat.cells==="object"){
+    myHeat={sessionId:savedHeat.sessionId||null,
+      cells:savedHeat.cells,
+      applied:Array.isArray(savedHeat.applied)
+        ?savedHeat.applied.slice(-300):[]};
+  }
+}catch(e){}
+function persistMyHeat(){
+  try{localStorage.setItem(MY_HEAT_KEY,JSON.stringify(myHeat))}
+  catch(e){}
+}
+function syncMyHeatSession(){
+  if(!view||!view.sessionId)return;
+  if(myHeat.sessionId&&myHeat.sessionId!==view.sessionId){
+    myHeat={sessionId:view.sessionId,cells:{},applied:[]};
+    persistMyHeat();
+  }else if(!myHeat.sessionId){
+    myHeat.sessionId=view.sessionId;
+  }
+}
+function applyMyHandResult(msg){
+  if(!msg||!msg.cell||!msg.cell.label)return;
+  var sid=msg.sessionId||(view&&view.sessionId)||null;
+  if(sid&&myHeat.sessionId!==sid)
+    myHeat={sessionId:sid,cells:{},applied:[]};
+  if(myHeat.applied.indexOf(msg.handId)>=0)return;
+  myHeat.applied.push(msg.handId);
+  if(myHeat.applied.length>300)myHeat.applied.shift();
+  var label=String(msg.cell.label).slice(0,4);
+  var c=myHeat.cells[label]||{n:0,net:0};
+  c.n+=1;
+  c.net+=Math.floor(Number(msg.net)||0);
+  myHeat.cells[label]=c;
+  persistMyHeat();
+  if(recordsOpen)renderMyHeat();
+}
+/* Host: at hand end, privately tell each human their own hole-card
+   cell + net for the hand. Nobody else's cards ever travel. */
+function hostSendMyHandResults(){
+  var won={},bonus={},stNet={};
+  (H.winners||[]).forEach(function(w){
+    won[w.id]=(won[w.id]||0)+w.amount});
+  if(H.bonus&&H.bonus.payouts)
+    H.bonus.payouts.forEach(function(p){
+      bonus[p.id]=(bonus[p.id]||0)+p.amount});
+  if(H.sevenTwo&&H.sevenTwo.payouts)
+    H.sevenTwo.payouts.forEach(function(p){
+      stNet[p.toId]=(stNet[p.toId]||0)+p.amount;
+      stNet[p.fromId]=(stNet[p.fromId]||0)-p.amount;
+    });
+  H.players.forEach(function(p){
+    if(p.isBot||!p.inHand||!p.hole||p.hole.length!==2)return;
+    var cell=handCellFor(p.hole);
+    if(!cell)return;
+    var net=(won[p.id]||0)+(bonus[p.id]||0)+(stNet[p.id]||0)-
+      (p.totalBet||0);
+    var msg={handId:H.handId,sessionId:H.sessionId,cell:cell,net:net};
+    if(p.id===myPlayerId)applyMyHandResult(msg);
+    else if(p.conn&&p.connected){
+      try{p.conn.send({t:"myHandResult",msg:msg})}catch(e){}
+    }
+  });
+}
+function compactNet(n){
+  var abs=Math.abs(n);
+  var s=abs>=10000?Math.round(abs/1000)+"k"
+    :(abs>=1000?(Math.round(abs/100)/10)+"k":String(abs));
+  return (n>0?"+":(n<0?"−":"±"))+s;
+}
+function myHeatHtml(){
+  var played=Object.keys(myHeat.cells).length;
+  var totalN=0,totalNet=0;
+  Object.keys(myHeat.cells).forEach(function(k){
+    totalN+=myHeat.cells[k].n;totalNet+=myHeat.cells[k].net});
+  if(!totalN)
+    return '<div class="muted">還沒有紀錄。打完一局後，你自己的起手牌會標在這張 13×13 表上（綠色淨贏、紅色淨輸），只有你看得到。</div>';
+  var R="AKQJT98765432";
+  var html='<div class="my-heat-grid" role="img" aria-label="我的手牌熱力圖：本場 '+
+    totalN+' 局，淨損益 '+signedFmt(totalNet)+'">';
+  for(var i=0;i<13;i++)for(var j=0;j<13;j++){
+    var label=i===j?R[i]+R[i]:(i<j?R[i]+R[j]+"s":R[j]+R[i]+"o");
+    var c=myHeat.cells[label];
+    if(!c){
+      html+='<div class="mh-cell" title="'+label+'：本場沒玩過">'+
+        '<span class="mh-label">'+label+'</span></div>';
+    }else{
+      var cls=c.net>0?"win":(c.net<0?"loss":"even");
+      html+='<div class="mh-cell played '+cls+'" title="'+label+
+        '：玩了 '+c.n+' 局，淨損益 '+signedFmt(c.net)+'">'+
+        '<span class="mh-label">'+label+'</span>'+
+        '<span class="mh-net">'+compactNet(c.net)+'</span>'+
+        '<span class="mh-n">×'+c.n+'</span></div>';
+    }
+  }
+  html+="</div>";
+  html+='<p class="note" style="margin-top:6px">本場共 '+totalN+
+    ' 局、淨損益 '+signedFmt(totalNet)+
+    '。對角線是口袋對子、右上同花、左下不同花；只記錄你自己的手牌，存在這台裝置。</p>';
+  return html;
+}
+function renderMyHeat(){
+  var box=$("myHeatBox");
+  if(box)box.innerHTML=myHeatHtml();
+}
+
+/* ---------- Table FX: heartbeat / dynamic light / river focus --- */
+function updateTableFx(equityData,squeezing,heldPot){
+  if(!view)return;
+  var vst=view.settings||DEFAULT_SETTINGS;
+  var light=$("tableLight");
+  if(light){
+    var lv=potLightLevel(heldPot,vst.startChips);
+    light.style.opacity=String(Math.round((0.1+lv*0.8)*100)/100);
+  }
+  var shares=[];
+  if(view.runningOut&&equityData&&equityData.byId){
+    Object.keys(equityData.byId).forEach(function(id){
+      var e=equityData.byId[id]&&equityData.byId[id][0];
+      if(e)shares.push(e.win+e.tie/2);
+    });
+  }
+  var hb=$("heartbeatFx");
+  if(hb){
+    var on=heartbeatOn&&!reducedMotion()&&heartbeatActive(shares);
+    hb.classList.toggle("on",!!on);
+    if(on)hb.style.animationDuration=
+      heartbeatPeriodMs(view.phase)+"ms";
+  }
+  var cb=$("centerBox");
+  if(cb)cb.classList.toggle("river-focus",
+    !!(squeezing&&view.riverSlowMo));
+}
+
+/* ---------- Intermission / cheer / gift boxes (client UI) -------- */
+function myViewStats(){
+  var me=myViewPlayer();
+  if(me)return me.stats||{};
+  var sp=(view.spectators||[]).find(function(x){
+    return x.id===myPlayerId});
+  return sp?(sp.stats||{}):{};
+}
+function renderRpsBox(){
+  var box=$("rpsBox");
+  if(!box||!view)return;
+  var between=view.phase==="lobby"||view.phase==="ended";
+  if(roomEnded||(!between&&!view.rps)){
+    box.classList.add("hidden");box.dataset.sig="";return;
+  }
+  var r=view.rps;
+  var targets=[];
+  if(!r||r.stage==="done"){
+    (view.players||[]).concat(view.spectators||[]).forEach(function(p){
+      if(p.id===myPlayerId)return;
+      if(p.isBot&&!soloMode)return;
+      if(!p.isBot&&!p.connected)return;
+      targets.push({id:p.id,name:p.name,isBot:!!p.isBot});
+    });
+  }
+  var st=myViewStats();
+  var rSig=r?{id:r.id,stage:r.stage,fromId:r.fromId,toId:r.toId,
+    picked:r.picked,picks:r.picks,winnerId:r.winnerId}:null;
+  var sig=JSON.stringify([rSig,targets,st.rpsPoints||0,
+    st.rpsWins||0,st.rpsLosses||0,st.rpsDraws||0,between]);
+  if(box.dataset.sig===sig){
+    box.classList.remove("hidden");return;
+  }
+  box.dataset.sig=sig;
+  var html='<div class="fun-title">✂️ 局間猜拳'+
+    '<span class="fun-sub">贏 +3 分、平手各 +1 分（本場 '+
+    (st.rpsPoints||0)+' 分・勝 '+(st.rpsWins||0)+' 敗 '+
+    (st.rpsLosses||0)+' 平 '+(st.rpsDraws||0)+
+    '，朋友排行榜累計）</span></div>';
+  if(r&&r.stage==="invite"){
+    var secs=Math.max(0,Math.ceil((rpsRemainingMs()||0)/1000));
+    html+='<div class="fun-status">✂️ <b>'+esc(r.fromName)+
+      '</b> 向 <b>'+esc(r.toName)+'</b> 發起猜拳（剩 '+
+      '<span id="rpsCountdown">'+secs+'</span> 秒）</div>';
+    if(myPlayerId===r.toId)
+      html+='<div class="fun-btns">'+
+        '<button class="primary" data-rps-act="accept">接受挑戰</button>'+
+        '<button data-rps-act="decline">拒絕</button></div>';
+    else if(myPlayerId===r.fromId)
+      html+='<div class="fun-btns">'+
+        '<button data-rps-act="cancel">取消挑戰</button></div>';
+    else html+='<div class="fun-sub">等 '+esc(r.toName)+' 回應…</div>';
+  }else if(r&&r.stage==="pick"){
+    var secs2=Math.max(0,Math.ceil((rpsRemainingMs()||0)/1000));
+    var iAmIn=myPlayerId===r.fromId||myPlayerId===r.toId;
+    var iPicked=r.picked.indexOf(myPlayerId)>=0;
+    var otherPicked=r.picked.some(function(id){
+      return id!==myPlayerId});
+    html+='<div class="fun-status">✂️ <b>'+esc(r.fromName)+
+      '</b> vs <b>'+esc(r.toName)+'</b> 同時出拳（剩 '+
+      '<span id="rpsCountdown">'+secs2+'</span> 秒）'+
+      (iAmIn?(iPicked?"・你已出拳（保密）":"・選你的拳！"):"")+
+      (otherPicked&&iAmIn&&!iPicked?"・對方已出拳":"")+'</div>';
+    if(iAmIn&&!iPicked)
+      html+='<div class="fun-btns rps-picks">'+
+        RPS_PICKS.map(function(pick){
+          return '<button data-rps-act="pick" data-rps-pick="'+pick+
+            '" aria-label="出'+RPS_ZH[pick]+'">'+RPS_EMOJI[pick]+
+            '<small>'+RPS_ZH[pick]+'</small></button>';
+        }).join("")+'</div>';
+    if(iAmIn)
+      html+='<div class="fun-btns">'+
+        '<button data-rps-act="cancel">取消這場</button></div>';
+  }else{
+    if(r&&r.stage==="done"&&r.picks){
+      var resultText=r.winnerId==="draw"
+        ?"平手！各 +1 分"
+        :((r.winnerId===r.fromId?r.fromName:r.toName)+" 勝！+3 分");
+      html+='<div class="fun-status rps-result">'+esc(r.fromName)+' '+
+        (RPS_EMOJI[r.picks[r.fromId]]||"")+' vs '+esc(r.toName)+' '+
+        (RPS_EMOJI[r.picks[r.toId]]||"")+'・<b>'+esc(resultText)+
+        '</b></div>';
+    }
+    if(between){
+      if(targets.length)
+        html+='<div class="fun-btns">'+targets.map(function(t){
+          return '<button data-rps-act="challenge" data-rps-target="'+
+            esc(t.id)+'">✂️ 向 '+esc(t.name)+
+            (t.isBot?"（電腦）":"")+' 猜拳</button>';
+        }).join("")+'</div>';
+      else
+        html+='<div class="fun-sub">等朋友加入後就能猜拳'+
+          (soloMode?"":"（單機可跟電腦猜）")+'。</div>';
+    }
+  }
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+}
+function renderCheerBox(){
+  var box=$("cheerBox");
+  if(!box||!view)return;
+  var handActive=["preflop","flop","turn","river"]
+    .indexOf(view.phase)>=0;
+  var me=myViewPlayer();
+  var canCheer=!roomEnded&&handActive&&
+    ((amSpectator&&!me)||
+     (me&&(me.eliminated||!me.inHand||me.folded)));
+  var targets=canCheer
+    ?(view.players||[]).filter(function(p){
+        return p.inHand&&!p.folded&&p.id!==myPlayerId})
+    :[];
+  if(!canCheer||!targets.length){
+    box.classList.add("hidden");box.dataset.sig="";return;
+  }
+  var sig=targets.map(function(p){return p.id+":"+p.name}).join("|");
+  if(box.dataset.sig===sig){
+    box.classList.remove("hidden");return;
+  }
+  box.dataset.sig=sig;
+  box.innerHTML='<div class="fun-title">📣 加油 meter'+
+    '<span class="fun-sub">連點為還在局中的玩家加油，熱度條全桌同步、局末重置（有冷卻防洗版）</span></div>'+
+    '<div class="fun-btns">'+targets.map(function(p){
+      var heat=(view.cheer&&view.cheer[p.id])||0;
+      return '<button data-cheer-target="'+esc(p.id)+'">📣 為 '+
+        esc(p.name)+' 加油 <span class="cheer-btn-heat">'+
+        (heat>0?("熱度 "+heat):"")+'</span></button>';
+    }).join("")+'</div>';
+  box.classList.remove("hidden");
+}
+function renderGiftBox(){
+  var box=$("giftBox");
+  if(!box||!view)return;
+  var between=view.phase==="ended";
+  var targets=between&&!roomEnded
+    ?(view.players||[]).filter(function(p){
+        return p.id!==myPlayerId})
+    :[];
+  if(!between||!targets.length){
+    box.classList.add("hidden");box.dataset.sig="";return;
+  }
+  var sig=view.phase+"|"+targets.map(function(p){
+    return p.id+":"+p.name}).join("|");
+  if(box.dataset.sig===sig){
+    box.classList.remove("hidden");return;
+  }
+  box.dataset.sig=sig;
+  box.innerHTML='<div class="fun-title">🎁 送花送酒'+
+    '<span class="fun-sub">局間送虛擬花束／香檳給朋友，座位前跳特效（純趣味不扣籌碼，5 秒冷卻）</span></div>'+
+    '<div class="fun-btns gift-btns">'+targets.map(function(p){
+      return '<span class="gift-target"><b>'+esc(p.name)+'</b>'+
+        '<button data-gift-kind="flower" data-gift-target="'+
+        esc(p.id)+'" aria-label="送花給 '+esc(p.name)+'">💐</button>'+
+        '<button data-gift-kind="champagne" data-gift-target="'+
+        esc(p.id)+'" aria-label="送香檳給 '+esc(p.name)+'">🍾</button>'+
+        '</span>';
+    }).join("")+'</div>';
+  box.classList.remove("hidden");
+}
+function reportBoxHtml(entries){
+  var humans=(entries||[]).filter(function(e){
+    return e&&!e.isBot});
+  if(!humans.length)return "";
+  return "<b>🎓 本場成績單</b>"+humans.map(function(e){
+    var rc=reportCard(e.stats,e.net);
+    return '<div class="report-row"><b>'+esc(e.name)+
+      '</b> <span class="report-grade grade-'+rc.grade+'">總評 '+
+      rc.grade+'</span> <span class="muted small">'+
+      rc.dims.map(function(d){
+        return d.label+" "+d.grade}).join("・")+
+      '</span><div class="report-comment">'+esc(rc.comment)+
+      '</div></div>';
+  }).join("");
+}
+
+
 var prevToActId=null, prevRitAlertKey="", audioCtx=null;
 var hostPingAt=0;
 /* disconnect-recovery client state */
@@ -5607,7 +6785,7 @@ function tournamentRemainingMs(){
    run-it-twice negotiation, auto-deal countdown): each client counts
    down on its own clock, immune to host/guest clock skew (v37). */
 var winHoldAnchor=null,ritAnchor=null,autoDealAnchor=null,sessionAnchor=null;
-var voteAnchor=null;
+var voteAnchor=null,rpsAnchor=null;
 function noteServerClocks(state){
   var now=Date.now();
   var frozen=!!(state&&state.paused);
@@ -5620,9 +6798,12 @@ function noteServerClocks(state){
   autoDealAnchor=(state&&state.autoDeal&&state.autoDeal.remainingMs!=null)
     ?{handId:state.handId,until:now+state.autoDeal.remainingMs,
       frozen:frozen?state.autoDeal.remainingMs:null}:null;
-  voteAnchor=(state&&state.vote&&state.vote.deadlineRemainingMs!=null)
-    ?{handId:state.handId,until:now+state.vote.deadlineRemainingMs,
-      frozen:frozen?state.vote.deadlineRemainingMs:null}:null;
+   voteAnchor=(state&&state.vote&&state.vote.deadlineRemainingMs!=null)
+?{handId:state.handId,until:now+state.vote.deadlineRemainingMs,
+frozen:frozen?state.vote.deadlineRemainingMs:null}:null;
+rpsAnchor=(state&&state.rps&&state.rps.deadlineRemainingMs!=null)
+?{id:state.rps.id,until:now+state.rps.deadlineRemainingMs,
+frozen:frozen?state.rps.deadlineRemainingMs:null}:null;
   /* session elapsed arrives as a duration, anchored to our own clock */
   if(state&&state.sessionElapsedMs!=null)
     sessionAnchor={elapsed:state.sessionElapsedMs,at:now};
@@ -5814,8 +6995,10 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     var key=(e.isBot?"bot:":"human:")+e.id;
     if(!merged[key]){
       merged[key]={id:String(e.id),name:String(e.name||"玩家"),isBot:!!e.isBot,
-        avatar:null,title:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,kills:0,missionsDone:0,champion:0,
-          luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0},
+         avatar:null,title:null,stats:{wins:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,kills:0,missionsDone:0,champion:0,
+hands:0,vpip:0,pfr:0,raises:0,showdowns:0,bigPotWins:0,streak3Count:0,evAdj:0,
+rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0,
+luckHands:0,luckExpected:0,luckActual:0},
         chips:0,rawChips:0,refund:0,buyIn:0,rebuys:0,departed:false,stints:0};
       list.push(merged[key]);
     }
@@ -5827,8 +7010,11 @@ function computeSettlement(entries,startChips,handActive,currentHandId){
     if(validAvatar(e.avatar))m.avatar=validAvatar(e.avatar);
     if(validTitleKey(e.title))m.title=validTitleKey(e.title);
     if(e.stats&&typeof e.stats==="object"){
-      ["wins","sf","cat","bluffs","voteHits","votePoints","kills","missionsDone","champion"].forEach(function(k){
-        m.stats[k]+=Math.max(0,Math.floor(Number(e.stats[k])||0))});
+       ["wins","sf","cat","bluffs","voteHits","votePoints","kills","missionsDone","champion",
+"hands","vpip","pfr","raises","showdowns","bigPotWins","streak3Count",
+"rpsWins","rpsLosses","rpsDraws","rpsPoints"].forEach(function(k){
+m.stats[k]+=Math.max(0,Math.floor(Number(e.stats[k])||0))});
+m.stats.evAdj+=Math.floor(Number(e.stats.evAdj)||0);
       ["bestStreak","biggestPot"].forEach(function(k){
         m.stats[k]=Math.max(m.stats[k],
           Math.max(0,Math.floor(Number(e.stats[k])||0)))});
@@ -5866,26 +7052,25 @@ function signedFmt(n){return (n>0?"+":n<0?"-":"±")+fmt(Math.abs(n))}
 /* Session achievement badges (v37), derived from host-tracked stats.
    Shown in settlement / standings and in the copied LINE text. */
 function achievementKeys(stats,startChips){
-  var st=stats||{},out=[];
-  if((st.wins||0)>=1)out.push({key:"firstWin",label:"🏅 首勝",toast:"首勝"});
-  if((st.bestStreak||0)>=3)
-    out.push({key:"streak3",label:"🔥 "+st.bestStreak+" 連勝",toast:"3 連勝"});
-  if((st.sf||0)>=1)
-    out.push({key:"sf",label:"🌈 同花順"+(st.sf>1?"×"+st.sf:""),toast:"同花順"});
-  if((st.cat||0)>=1)
-    out.push({key:"cat",label:"🐱 歪爆王"+(st.cat>1?"×"+st.cat:""),toast:"歪爆王"});
-  if((st.bluffs||0)>=1)
-    out.push({key:"bluff",label:"🎭 詐唬大師"+(st.bluffs>1?"×"+st.bluffs:""),toast:"🎭 詐唬大師"});
-  if((st.biggestPot||0)>=(startChips||1500)*2)
-    out.push({key:"bigPot",label:"💰 大底池 "+fmt(st.biggestPot),toast:"大底池"});
-  if((st.missionsDone||0)>=1)
-    out.push({key:"mission",
-      label:"📜 任務完成"+(st.missionsDone>1?"×"+st.missionsDone:""),
-      toast:"任務完成"});
-  if((st.voteHits||0)>=1)
-    out.push({key:"voteHit",
-      label:"🎯 神預測"+(st.voteHits>1?"×"+st.voteHits:""),toast:"神預測"});
-  return out;
+var st=stats||{},out=[];
+if((st.wins||0)>=10)out.push({key:"firstWin",label:"🏅 累計10勝",toast:"累計10勝"});
+if((st.streak3Count||0)>=3)
+out.push({key:"streak3",label:"🔥 三連勝×"+st.streak3Count,toast:"三連勝×3"});
+if((st.sf||0)>=2)
+out.push({key:"sf",label:"🌈 同花順×"+st.sf,toast:"同花順×2"});
+if((st.cat||0)>=3)
+out.push({key:"cat",label:"🐱 歪爆×"+st.cat,toast:"歪爆×3"});
+if((st.bluffs||0)>=3)
+out.push({key:"bluff",label:"🎭 詐唬×"+st.bluffs,toast:"詐唬×3"});
+if((st.bigPotWins||0)>=5)
+out.push({key:"bigPot",label:"💰 大底池×"+st.bigPotWins,toast:"大底池×5"});
+if((st.missionsDone||0)>=5)
+out.push({key:"mission",
+label:"📜 任務×"+st.missionsDone,toast:"任務×5"});
+if((st.voteHits||0)>=10)
+out.push({key:"voteHit",
+label:"🎯 神預測×"+st.voteHits,toast:"神預測×10"});
+return out;
 }
 /* Luck index (v41): for every all-in runout the host records each
    human contender's expected share (win% + half the tie%, from the
@@ -6181,6 +7366,8 @@ lines.push("");
 lines.push("【📜 本場任務】");
 mLinesT.forEach(function(l){lines.push(l)});
 }
+var repLinesT=reportLines(rows.map(function(r){return{name:r.name,isBot:r.isBot,stats:r.stats,net:r.chips-vst.startChips}}));
+if(repLinesT.length){lines.push("");lines.push("【🎓 本場成績單】");repLinesT.forEach(function(l){lines.push(l)});}
   if(t.finished&&t.champion){
     lines.push("");
     lines.push("🏆 冠軍："+t.champion.name);
@@ -6242,6 +7429,8 @@ lines.push("");
 lines.push("【📜 本場任務】");
 mLines.forEach(function(l){lines.push(l)});
 }
+var repLines=reportLines(calc.humans);
+if(repLines.length){lines.push("");lines.push("【🎓 本場成績單】");repLines.forEach(function(l){lines.push(l)});}
 lines.push("");
 lines.push("");
   if(!calc.transfers.length)lines.push("無需轉帳，大家剛好打平。");
@@ -6306,14 +7495,14 @@ function updateFriendBoardFromSettlement(snap){
     entries=(snap.rows||[]).filter(function(r){return !r.isBot})
       .map(function(r){
         var st=r.stats||{};
-        return{id:r.id,name:r.name,net:0,wins:st.wins||0,cat:st.cat||0,
-          bluffs:st.bluffs||0,
-          champion:(finished&&r.place===1)?1:0}});
+         return{id:r.id,name:r.name,net:0,wins:st.wins||0,cat:st.cat||0,
+bluffs:st.bluffs||0,rps:st.rpsPoints||0,
+champion:(finished&&r.place===1)?1:0}});
   }else{
     entries=(snap.calc.humans||[]).map(function(m){
       var st=m.stats||{};
-      return{id:m.id,name:m.name,net:m.net,wins:st.wins||0,cat:st.cat||0,
-        bluffs:st.bluffs||0,champion:0}});
+       return{id:m.id,name:m.name,net:m.net,wins:st.wins||0,cat:st.cat||0,
+bluffs:st.bluffs||0,rps:st.rpsPoints||0,champion:0}});
   }
   if(!entries.length)return null;
   var key=view.sessionId||roomCode||"solo";
@@ -6370,6 +7559,9 @@ if(predKing){
   predBox.textContent=predKing+"（猜中 +1 分，冷門加分）";
   predBox.classList.remove("hidden");
 }else{predBox.textContent="";predBox.classList.add("hidden")}
+var repBox=$("settleReport");
+var repHtml=snap.tournament?reportBoxHtml((snap.rows||[]).map(function(r){return{name:r.name,isBot:r.isBot,stats:r.stats,net:r.chips-(view.settings||DEFAULT_SETTINGS).startChips}})):reportBoxHtml(snap.calc.humans);
+if(repHtml){repBox.innerHTML=repHtml;repBox.classList.remove("hidden")}else{repBox.innerHTML="";repBox.classList.add("hidden")}
 var hlBox=$("settleHighlights");
 if(view.highlights&&(view.highlights.biggest||view.highlights.upset)){
 hlBox.innerHTML=highlightsBoxHtml(view.highlights);
@@ -6452,7 +7644,7 @@ function newHostState(settings){
     missions:pickMissions(),highlights:{biggest:null,upset:null},
     readyCheck:null,chatSeq:0,chatMsgs:[],pinnedChatId:null,
     sessionId:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
-    paused:false,pauseInfo:null,runoutDeadline:null};
+    paused:false,pauseInfo:null,runoutDeadline:null,rps:null,rpsSeq:0,cheer:{},riverSlowMo:false,riverSqueezeMs:3000};
 }
 function hSpectator(id){return H.spectators.find(function(x){return x.id===id})||null}
 /* Each recorded action snapshots the board and pot as they stand right
@@ -6556,6 +7748,9 @@ function publicState(){
         ?(frozen&&frozen.voteRemainingMs!=null?frozen.voteRemainingMs
           :Math.max(0,H.vote.deadline-nowMs)):null}:null,
     chipHistory:H.chipHistory||[],
+rps:publicRps(),cheer:H.cheer||{},
+riverSlowMo:!!H.riverSlowMo,
+riverSqueezeMs:H.riverSqueezeMs||3000,
     spectators:H.spectators.map(function(x){return{id:x.id,name:x.name,
       avatar:validAvatar(x.avatar),title:validTitleKey(x.title),
       frame:validFrameKey(x.frame),trophies:sanitizeTrophyCount(x.trophies),
@@ -6643,7 +7838,7 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,pref
     eliminated:false,place:null,entrant:false,handStartChips:0,
     inHand:false,bet:0,totalBet:0,lastAction:"",acted:false,canRaise:true,timeBankUsed:false,
     seatChangeTo:null,_rtt:null,_lastPongAt:null,
-    stats:{hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0},
+    stats:{hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0},
     _vpipCounted:false,_pfrCounted:false};
   H.players.push(p); H.players.sort(function(a,b){return a.seat-b.seat});
   hLog(p.name+" 入座（起始籌碼 "+fmt(H.settings.startChips)+
@@ -6656,7 +7851,7 @@ function hostAddSpectator(id,name,conn,authToken,avatar,title,frame,trophies){
     frame:validFrameKey(frame),trophies:sanitizeTrophyCount(trophies),
     connected:true,conn:conn||null,
     authToken:authToken||null,isSpectator:true,eliminatedPlace:null,
-    stats:{voteHits:0,votePoints:0,missionsDone:0},_rtt:null,_lastPongAt:null};
+    stats:{voteHits:0,votePoints:0,missionsDone:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0},_rtt:null,_lastPongAt:null};
   H.spectators.push(sp);
   hLog(sp.name+" 加入旁觀");
   return sp;
@@ -6833,7 +8028,7 @@ H.readyCheck=null;
 H.luckPending=null;H.celebrated={};
 H.winHoldUntil=null;H.finalPot=0;H.finalBets={};
 H.rabbitCards=[];H.rabbitAvailable=false;H.handActions=[];H.lastHand=null;H.handHistory=[];
-H.departedPlayers=[];H.chipHistory=[];
+H.departedPlayers=[];H.chipHistory=[];H.cheer={};clearRps();H.riverSlowMo=false;H.riverSqueezeMs=3000;
 H.autoDeal={paused:false,deadline:null,reason:null};
 H.paused=false;H.pauseInfo=null;H.runoutDeadline=null;
 H.sessionId="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -6847,7 +8042,7 @@ p.sittingOut=false;p.sitOutPending=false;p.removePending=false;p.seatChangeTo=nu
 p.eliminated=false;p.place=null;p.entrant=false;
 p.handStartChips=p.chips;
 p.stats={hands:0,vpip:0,pfr:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,raises:0,showdowns:0,
-biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0};
+biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0};
 p._vpipCounted=false;p._pfrCounted=false;
 });
 returningSpecs.forEach(function(sp){
@@ -7026,6 +8221,11 @@ function scheduleAutoDeal(remainingOverrideMs){
   if(!H.autoDeal)H.autoDeal={paused:false,deadline:null,reason:null};
   if(H.phase!=="ended"){H.autoDeal.deadline=null;H.autoDeal.reason=null;return}
   if(H.autoDeal.paused){H.autoDeal.deadline=null;H.autoDeal.reason=null;return}
+  if(H.rps&&H.rps.stage!=="done"){
+    H.autoDeal.deadline=null;
+    H.autoDeal.reason="✂️ 猜拳進行中，猜完自動發下一局";
+    return;
+  }
   var reason=autoDealReason();
   if(reason){H.autoDeal.deadline=null;H.autoDeal.reason=reason;return}
   H.autoDeal.reason=null;
@@ -7085,12 +8285,13 @@ function hostTogglePause(){
       flopRemainingMs:H.flopHoldPending?rem(H.flopHoldUntil):null,
       riverRemainingMs:H.riverSqueezePending
         ?rem(H.riverSqueezeUntil):null,
-      runoutRemainingMs:H.runningOut?rem(H.runoutDeadline):null};
+      runoutRemainingMs:H.runningOut?rem(H.runoutDeadline):null,
+rpsRemainingMs:H.rps?rem(H.rps.deadline):null};
     H.paused=true;
-    [actionTimer,botTimer,absentFoldTimer,runoutTimer,ritTimer,
-     flopHoldTimer,riverSqueezeTimer,autoDealTimer,
-     tournamentClockTimer,eliminatedConvertTimer,
-     pendingBotRemovalTimer].forEach(function(t){clearTimeout(t)});
+     [actionTimer,botTimer,absentFoldTimer,runoutTimer,ritTimer,
+flopHoldTimer,riverSqueezeTimer,autoDealTimer,rpsTimer,
+tournamentClockTimer,eliminatedConvertTimer,
+pendingBotRemovalTimer].forEach(function(t){clearTimeout(t)});
     botTimer=null;botTimerKey=null;
     hLog("☕ 房主按了中場休息，全桌休息中（行動倒數與升盲計時凍結，現在可點空位換座）");
     hostSystemChat("☕ 中場休息：倒數凍結，聊天照常，現在可以點桌上空位換座；房主按「結束休息」後恢復牌局並鎖定座位。",
@@ -7119,8 +8320,10 @@ function hostTogglePause(){
     H.flopHoldUntil=shift(info.flopRemainingMs);
   if(H.riverSqueezePending&&info.riverRemainingMs!=null)
     H.riverSqueezeUntil=shift(info.riverRemainingMs);
-  if(H.runningOut&&info.runoutRemainingMs!=null)
-    H.runoutDeadline=shift(info.runoutRemainingMs);
+   if(H.runningOut&&info.runoutRemainingMs!=null)
+H.runoutDeadline=shift(info.runoutRemainingMs);
+if(H.rps&&info.rpsRemainingMs!=null)
+H.rps.deadline=shift(info.rpsRemainingMs);
   H.paused=false;H.pauseInfo=null;
   hLog("▶ 房主結束休息，牌局恢復，座位鎖定");
   hostSystemChat("▶ 結束休息，牌局恢復，座位鎖定。","☕ 中場休息");
@@ -7137,8 +8340,10 @@ function hostTogglePause(){
   if(H.riverSqueezePending)
     holdRiverSqueeze(info.riverRemainingMs!=null
       ?info.riverRemainingMs:RIVER_SQUEEZE_HOST_MS);
-  scheduleActionTimer();
-  scheduleBot();
+   if(H.rps)scheduleRpsTimer(info.rpsRemainingMs!=null
+?info.rpsRemainingMs:1000);
+scheduleActionTimer();
+scheduleBot();
   var toAct=hPlayer(H.toActId);
   if(toAct)scheduleAbsentFold(toAct);
   scheduleAutoDeal(info.autoDealRemainingMs!=null
@@ -7344,6 +8549,7 @@ function hostStartHand(){
   H.winners=[];H.resultText="";H.runningOut=false;H.bonus=null;H.sevenTwo=null;H.currentBet=0;H.minRaise=H.blinds.bb;
   H.winHoldUntil=null;H.finalPot=0;H.finalBets={};H.catDance=null;
   H.rit=null;H.utgId=null;H.straddleId=null;H.vote=null;
+clearRps();H.cheer={};H.riverSlowMo=false;H.riverSqueezeMs=3000;
   if(!H.chipHistory||!H.chipHistory.length)
     recordChipSnapshot(Math.max(0,H.handId-1));
   H.handActions=[];H.rabbitCards=[];H.rabbitAvailable=false;
@@ -7517,11 +8723,15 @@ function advanceStreet(){
     return; /* betting (and the action clock) starts after the dwell */
   }
   else if(H.phase==="flop"){H.phase="turn";H.board.push(H.deck.pop());hLog("轉牌："+cardText(H.board[3]));recordAction("轉牌 "+cardText(H.board[3]))}
-  else if(H.phase==="turn"){
-    H.phase="river";H.board.push(H.deck.pop());
-    holdRiverSqueeze(RIVER_SQUEEZE_HOST_MS);
-    return; /* betting starts only after the squeeze （咪牌） finishes */
-  }
+   else if(H.phase==="turn"){
+H.phase="river";H.board.push(H.deck.pop());
+H.riverSqueezeMs=riverSqueezeMsFor(potTotal(),
+H.settings.startChips,sanitizePace(H.settings.pace));
+H.riverSlowMo=H.riverSqueezeMs>3000;
+if(H.riverSlowMo)hLog("🎥 大底池河牌慢動作：咪牌拉長，全桌屏息…");
+holdRiverSqueeze(H.riverSqueezeMs+250);
+return; /* betting starts only after the squeeze （咪牌） finishes */
+}
   else if(H.phase==="river"){showdown();return}
   var first=nextSeatPlayer(H.dealerSeat,function(p){return p.inHand&&!p.folded&&!p.allIn});
   beginBetting(first);
@@ -7657,11 +8867,15 @@ function resolveAllInVote(){
    light. Players who join later simply start their line later. */
 function recordChipSnapshot(handId){
   if(!H.chipHistory)H.chipHistory=[];
-  var chips={};
-  H.players.forEach(function(pl){if(!pl.isBot)chips[pl.id]=pl.chips});
-  var last=H.chipHistory[H.chipHistory.length-1];
-  if(last&&last.handId===handId){last.chips=chips;return}
-  H.chipHistory.push({handId:handId,chips:chips});
+   var chips={},ev={};
+H.players.forEach(function(pl){
+if(pl.isBot)return;
+chips[pl.id]=pl.chips;
+ev[pl.id]=pl.chips+Math.floor(Number(pl.stats&&pl.stats.evAdj)||0);
+});
+var last=H.chipHistory[H.chipHistory.length-1];
+if(last&&last.handId===handId){last.chips=chips;last.ev=ev;return}
+H.chipHistory.push({handId:handId,chips:chips,ev:ev});
   if(H.chipHistory.length>240)H.chipHistory.shift();
 }
 /* Luck tracking (v41): at runout start, snapshot every contender's
@@ -7687,7 +8901,7 @@ function recordLuckExpectation(contenders){
       H.luckPending={handId:H.handId,expected:expected};
   }catch(err){H.luckPending=null}
 }
-function applyLuckResults(contenders,boardEvalsList){
+function applyLuckResults(contenders,boardEvalsList,pot){
   var pending=H.luckPending;
   H.luckPending=null;
   if(!pending||pending.handId!==H.handId||!boardEvalsList.length)return;
@@ -7712,6 +8926,8 @@ function applyLuckResults(contenders,boardEvalsList){
       x.stats.luckHands=(x.stats.luckHands||0)+1;
       x.stats.luckExpected=(x.stats.luckExpected||0)+exp;
       x.stats.luckActual=(x.stats.luckActual||0)+(actual[x.id]||0);
+x.stats.evAdj=(x.stats.evAdj||0)+
+evDelta(exp,actual[x.id]||0,pot||0);
     }
     /* favourite bot sucked out on: occasional 「那不可能！」 */
     if(x.isBot&&exp>=0.6&&(actual[x.id]||0)===0)
@@ -7833,8 +9049,9 @@ function runoutDelayMs(){
   else base=twice?4600:4200;                     /* river squeeze (~3s) -> settlement */
   /* fast pace shortens every street pause, but never below the river
      squeeze animation on the last step */
-  var ms=Math.round(base*hostPaceFactor());
-  if(H.phase==="river")ms=Math.max(ms,RIVER_SQUEEZE_HOST_MS+250);
+   var ms=Math.round(base*hostPaceFactor());
+if(H.phase==="river")
+ms=Math.max(ms,(H.riverSqueezeMs||3000)+450);
   return ms;
 }
 function scheduleRunoutStep(delayOverrideMs){
@@ -7872,9 +9089,13 @@ function scheduleRunoutStep(delayOverrideMs){
                  :"轉牌："+cardText(H.board[3]);
       hLog(turnLog);recordAction(turnLog);
     }
-    else if(H.phase==="turn"){
-      H.phase="river";H.board.push(H.deck.pop());
-      if(second)second.push(H.deck.pop());
+     else if(H.phase==="turn"){
+H.phase="river";H.board.push(H.deck.pop());
+if(second)second.push(H.deck.pop());
+H.riverSqueezeMs=riverSqueezeMsFor(potTotal(),
+H.settings.startChips,sanitizePace(H.settings.pace));
+H.riverSlowMo=H.riverSqueezeMs>3000;
+if(H.riverSlowMo)hLog("🎥 大底池河牌慢動作：咪牌拉長，全桌屏息…");
       /* River squeeze: clients peel the river(s) open for ~3s; the log
          must not name the card before that, and settlement (next step,
          4.2-4.6s away) only happens after the squeeze. handNames are
@@ -7886,10 +9107,10 @@ function scheduleRunoutStep(delayOverrideMs){
          can name the river now; the public log still waits out the
          squeeze */
       recordAction(riverLog);
-      setTimeout(function(){
-        if(H!==hostRef||H.handId!==handId)return;
-        hLog(riverLog);
-      },RIVER_SQUEEZE_HOST_MS);
+       setTimeout(function(){
+if(H!==hostRef||H.handId!==handId)return;
+hLog(riverLog);
+},(H.riverSqueezeMs||3000)+250);
     }
     activePlayers().forEach(function(p){
       H.handNames[p.id]=second
@@ -7914,7 +9135,8 @@ function finishHandCleanup(){
   H.players.forEach(function(p){if(p.bet>0)H.finalBets[p.id]=p.bet});
   H.winHoldUntil=(H.winners&&H.winners.length)
     ?Date.now()+WIN_HOLD_MS+(H.catDance?CAT_DANCE_MS:0):null;
-  H.phase="ended";setToAct(null);H.runningOut=false;H.currentBet=0;
+  hostSendMyHandResults();H.cheer={};
+H.phase="ended";setToAct(null);H.runningOut=false;H.currentBet=0;
   H.players.forEach(function(p){p.bet=0;p.totalBet=0});
   /* "sit out after this hand" takes effect now, before the auto-deal
      countdown is computed, so badges and dealable counts are right. */
@@ -7983,11 +9205,15 @@ function recordLastHand(pot){
   H.winners.forEach(function(w){
     winnerIds[w.id]=1;
     var pl=hPlayer(w.id);if(!pl)return;
-    pl.stats.wins++;
-    pl.stats.streak=(pl.stats.streak||0)+1;
-    if(pl.stats.streak>(pl.stats.bestStreak||0))
-      pl.stats.bestStreak=pl.stats.streak;
-    if(pot>(pl.stats.biggestPot||0))pl.stats.biggestPot=pot;
+     pl.stats.wins++;
+pl.stats.streak=(pl.stats.streak||0)+1;
+if(pl.stats.streak===3)
+pl.stats.streak3Count=(pl.stats.streak3Count||0)+1;
+if(pl.stats.streak>(pl.stats.bestStreak||0))
+pl.stats.bestStreak=pl.stats.streak;
+if(pot>(pl.stats.biggestPot||0))pl.stats.biggestPot=pot;
+if(pot>=(H.settings.startChips||1500)*2)
+pl.stats.bigPotWins=(pl.stats.bigPotWins||0)+1;
   });
   H.players.forEach(function(pl){
     if(pl.inHand&&!winnerIds[pl.id])pl.stats.streak=0;
@@ -8342,7 +9568,7 @@ function showdown(){
   H.resultText=lines.join("\n");
   H.rabbitAvailable=false;H.rabbitCards=[];
   recordAction("攤牌結算，底池 "+fmt(potTotal()));
-  applyLuckResults(contenders,luckBoards);
+  applyLuckResults(contenders,luckBoards,potTotal());
   recordLastHand(potTotal());
   finishHandCleanup();
 }
@@ -9136,10 +10362,11 @@ var HOST_SAVE_TTL_MS=12*60*60*1000;
 var GUEST_LAST_KEY="poker_guest_last_room";
 function serializeHostSave(state,code,hostPlayerId,now){
   var clone=JSON.parse(JSON.stringify(state,function(k,v){
-    if(k==="conn"||k==="_chatTimes"||k==="_throwTimes"||k==="_reactTimes"||k==="_rtt"||k==="_lastPongAt")return undefined;
+    if(k==="conn"||k==="_chatTimes"||k==="_throwTimes"||k==="_reactTimes"||k==="_rtt"||k==="_lastPongAt"||k==="_cheerTimes"||k==="_giftAt")return undefined;
     return v;
   }));
-  var turnRemainingMs=(clone.paused&&clone.pauseInfo&&
+  if(clone.rps)clone.rps=null; /* RPS never survives a host refresh */
+var turnRemainingMs=(clone.paused&&clone.pauseInfo&&
       clone.pauseInfo.turnRemainingMs!=null)
     ?clone.pauseInfo.turnRemainingMs
     :(clone.turnDeadline&&clone.toActId)
@@ -9218,12 +10445,14 @@ function deserializeHostSave(raw,now){
     pl.timeBankUsed=!!pl.timeBankUsed;
     pl.lastAction=String(pl.lastAction||"");
     if(!pl.stats||typeof pl.stats!=="object")
-      pl.stats={hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0};
-    ["hands","vpip","pfr","raises","showdowns","wins","streak","bestStreak","sf","cat","bluffs","biggestPot","voteHits","votePoints","luckHands","kills","missionsDone","champion"].forEach(function(k){
+       pl.stats={hands:0,vpip:0,pfr:0,raises:0,showdowns:0,wins:0,streak:0,bestStreak:0,sf:0,cat:0,bluffs:0,biggestPot:0,voteHits:0,votePoints:0,luckHands:0,luckExpected:0,luckActual:0,kills:0,missionsDone:0,champion:0,bigPotWins:0,streak3Count:0,evAdj:0,rpsWins:0,rpsLosses:0,rpsDraws:0,rpsPoints:0};
+["hands","vpip","pfr","raises","showdowns","wins","streak","bestStreak","sf","cat","bluffs","biggestPot","voteHits","votePoints","luckHands","kills","missionsDone","champion","bigPotWins","streak3Count","rpsWins","rpsLosses","rpsDraws","rpsPoints"].forEach(function(k){
       pl.stats[k]=Math.max(0,Math.floor(Number(pl.stats[k])||0));
     });
     pl.stats.luckExpected=Math.max(0,Math.min(10000,Number(pl.stats.luckExpected)||0));
     pl.stats.luckActual=Math.max(0,Math.min(10000,Number(pl.stats.luckActual)||0));
+pl.stats.evAdj=Math.max(-10000000,Math.min(10000000,
+Math.floor(Number(pl.stats.evAdj)||0)));
   }
   var host=st.players.find(function(x){return x.id===raw.hostPlayerId});
   if(!host||host.isBot)return{error:"invalid"};
@@ -9368,8 +10597,16 @@ function deserializeHostSave(raw,now){
         Number(sp.stats&&sp.stats.voteHits)||0)),
       votePoints:Math.max(0,Math.floor(
         Number(sp.stats&&sp.stats.votePoints)||0)),
-      missionsDone:Math.max(0,Math.floor(
-        Number(sp.stats&&sp.stats.missionsDone)||0))};
+       missionsDone:Math.max(0,Math.floor(
+Number(sp.stats&&sp.stats.missionsDone)||0)),
+rpsWins:Math.max(0,Math.floor(
+Number(sp.stats&&sp.stats.rpsWins)||0)),
+rpsLosses:Math.max(0,Math.floor(
+Number(sp.stats&&sp.stats.rpsLosses)||0)),
+rpsDraws:Math.max(0,Math.floor(
+Number(sp.stats&&sp.stats.rpsDraws)||0)),
+rpsPoints:Math.max(0,Math.floor(
+Number(sp.stats&&sp.stats.rpsPoints)||0))};
     sp._rtt=null;sp._lastPongAt=null;
     sp.name=cleanPlayerName(sp.name,"旁觀者");
     sp.avatar=validAvatar(sp.avatar);
@@ -9426,8 +10663,13 @@ function deserializeHostSave(raw,now){
         Object.keys(e.chips).slice(0,12).forEach(function(id){
           chips[String(id).slice(0,64)]=
             Math.max(0,Math.floor(Number(e.chips[id])||0))});
-        return{handId:Math.max(0,Math.floor(Number(e.handId)||0)),
-          chips:chips};
+         var evMap={};
+if(e.ev&&typeof e.ev==="object")
+Object.keys(e.ev).slice(0,12).forEach(function(id){
+evMap[String(id).slice(0,64)]=
+Math.floor(Number(e.ev[id])||0)});
+return{handId:Math.max(0,Math.floor(Number(e.handId)||0)),
+chips:chips,ev:evMap};
       })
     :[];
   st.missions=sanitizeMissions(st.missions);
@@ -9450,12 +10692,21 @@ function deserializeHostSave(raw,now){
     ?st.sessionId.slice(0,40)
     :"s"+now.toString(36)+Math.random().toString(36).slice(2,8);
   st.runoutDeadline=null;
+st.rps=null;
+st.rpsSeq=Math.max(0,Math.floor(Number(st.rpsSeq)||0));
+st.cheer={};
+if(st.cheer&&typeof st.cheer==="object"){}
+st.riverSlowMo=!!st.riverSlowMo;
+st.riverSqueezeMs=(Number(st.riverSqueezeMs)>=2000&&
+Number(st.riverSqueezeMs)<=7000)
+?Math.floor(Number(st.riverSqueezeMs)):3000;
   /* host pause survives a refresh: remaining-ms snapshot only */
   if(st.paused&&st.pauseInfo&&typeof st.pauseInfo==="object"){
     var pi=st.pauseInfo,cleanPi={since:now};
     ["turnRemainingMs","ritRemainingMs","voteRemainingMs",
      "tournamentRemainingMs","autoDealRemainingMs","winHoldRemainingMs",
-     "flopRemainingMs","riverRemainingMs","runoutRemainingMs"]
+     "flopRemainingMs","riverRemainingMs","runoutRemainingMs",
+"rpsRemainingMs"]
     .forEach(function(k){
       cleanPi[k]=(pi[k]==null)?null
         :Math.max(0,Math.min(3600000,Math.floor(Number(pi[k])||0)))});
@@ -10057,11 +11308,33 @@ function hostOnGuestData(conn,msg){
     if(errRb)conn.send({t:"error",message:errRb});
     return;
   }
-  if(msg.t==="vote"){
-    var errV=hostVote(sender,msg.targetId);
-    if(errV)conn.send({t:"error",message:errV});
-    return;
-  }
+   if(msg.t==="vote"){
+var errV=hostVote(sender,msg.targetId);
+if(errV)conn.send({t:"error",message:errV});
+return;
+}
+if(msg.t==="rps"){
+var errRps=null;
+if(msg.action==="challenge")errRps=hostRpsChallenge(sender,msg.targetId);
+else if(msg.action==="accept")errRps=hostRpsAccept(sender);
+else if(msg.action==="decline")errRps=hostRpsDecline(sender);
+else if(msg.action==="cancel"||msg.action==="close")
+errRps=hostRpsCancel(sender);
+else if(msg.action==="pick")errRps=hostRpsPick(sender,msg.pick);
+else errRps="未知猜拳動作";
+if(errRps)conn.send({t:"error",message:errRps});
+return;
+}
+if(msg.t==="cheer"){
+var errCh=hostCheer(sender,msg.targetId);
+if(errCh)conn.send({t:"error",message:errCh});
+return;
+}
+if(msg.t==="gift"){
+var errG=hostGift(sender,msg.kind,msg.targetId);
+if(errG)conn.send({t:"error",message:errG});
+return;
+}
   if(msg.t==="sitDown"){
     if(!spectator){conn.send({t:"error",message:"你已經入座了"});return}
     var errSd=hostSitDown(spectator,
@@ -10345,6 +11618,9 @@ function guestOnData(msg){
   }
   else if(msg.t==="throw"){animateThrow(msg.msg)}
   else if(msg.t==="celebrate"){animateCelebrate(msg.msg)}
+else if(msg.t==="cheer"){applyCheerMsg(msg.msg)}
+else if(msg.t==="gift"){animateGift(msg.msg)}
+else if(msg.t==="myHandResult"){applyMyHandResult(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
   else if(msg.t==="error"){
     if(msg.message==="還沒輪到你"&&view&&view.toActId===myPlayerId&&
@@ -13145,6 +14421,8 @@ function syncMixerUi(){
   setToggle("mixMusicToggle",musicOn);
   setToggle("mixSfxToggle",sfxOn);
   setToggle("mixVoiceToggle",announceOn);
+setToggle("mixHeartbeatToggle",
+typeof heartbeatOn!=="undefined"?heartbeatOn:true);
   var mv=$("mixMusicVol");if(mv)mv.value=String(Math.round(musicVol*100));
   var sv=$("mixSfxVol");if(sv)sv.value=String(Math.round(sfxVol*100));
   var vv=$("mixVoiceVol");if(vv)vv.value=String(Math.round(announceVol*100));
@@ -15593,31 +16871,21 @@ function maybeMissionToast(){
   });
 }
 function maybeAchievementToast(){
-  if(!view||roomEnded)return;
-  var me=myViewPlayer(),stats=me?me.stats:null;
-  if(!stats){
-    var sp=(view.spectators||[]).find(function(x){return x.id===myPlayerId});
-    stats=sp?sp.stats:null;
-  }
-  if(!stats)return;
-  /* lifetime title unlocks (v43) merge on every stats change */
-  refreshMyTitles(stats,(view.settings||DEFAULT_SETTINGS).startChips)
-    .forEach(function(d){
-      showMissionToast("👑 解鎖稱號："+d.label+"（回大廳可戴上）");
-    });
-  renderTitleRow();
-  var key=(roomCode||"")+"|"+myPlayerId;
-  var badges=achievementKeys(stats,
-    (view.settings||DEFAULT_SETTINGS).startChips);
-  if(achKnown===null||achKnownKey!==key){
-    achKnown={};
-    badges.forEach(function(b){achKnown[b.key]=1});
-    achKnownKey=key;
-    return;
-  }
-  badges.forEach(function(b){
-    if(!achKnown[b.key]){achKnown[b.key]=1;showAchToast(b.toast)}
-  });
+if(!view||roomEnded)return;
+var me=myViewPlayer(),stats=me?me.stats:null;
+if(!stats){
+var sp=(view.spectators||[]).find(function(x){return x.id===myPlayerId});
+stats=sp?sp.stats:null;
+}
+if(!stats)return;
+/* lifetime cumulative achievements / titles / frames (v49):
+   refreshMyTitles merges this session into the cumulative record
+   and toasts anything newly unlocked at the harder thresholds */
+refreshMyTitles(stats,(view.settings||DEFAULT_SETTINGS).startChips)
+.forEach(function(d){
+showMissionToast("👑 解鎖稱號："+d.label+"（回大廳可戴上）");
+});
+renderTitleRow();
 }
 /* Chip-history chart (v38): pure SVG, one line per human player.
    history = [{handId,chips:{playerId:chips}}] from the host;
@@ -15626,21 +16894,25 @@ var CHART_COLORS=["#f5c542","#6fd3e7","#ff8fa3","#9be15d","#c39bff",
   "#ffb26b","#7ee0c3","#f28b82","#a8c7fa"];
 function chipChartSvg(history,meta,startChips){
   var series=(meta||[]).map(function(m,i){
-    var pts=[];
-    (history||[]).forEach(function(e){
-      if(e&&e.chips&&typeof e.chips[m.id]==="number")
-        pts.push({x:e.handId,y:e.chips[m.id]});
-    });
-    return{id:m.id,name:m.name,color:CHART_COLORS[i%CHART_COLORS.length],
-      pts:pts};
+     var pts=[],evPts=[];
+(history||[]).forEach(function(e){
+if(e&&e.chips&&typeof e.chips[m.id]==="number")
+pts.push({x:e.handId,y:e.chips[m.id]});
+if(e&&e.ev&&typeof e.ev[m.id]==="number")
+evPts.push({x:e.handId,y:e.ev[m.id]});
+});
+return{id:m.id,name:m.name,color:CHART_COLORS[i%CHART_COLORS.length],
+pts:pts,evPts:evPts};
   }).filter(function(sr){return sr.pts.length>0});
   if(!history||history.length<2||!series.length)return "";
   var W=340,H=190,padL=46,padR=12,padT=12,padB=24;
   var xMin=Infinity,xMax=-Infinity,yMin=startChips,yMax=startChips;
-  series.forEach(function(sr){sr.pts.forEach(function(pt){
-    if(pt.x<xMin)xMin=pt.x;if(pt.x>xMax)xMax=pt.x;
-    if(pt.y<yMin)yMin=pt.y;if(pt.y>yMax)yMax=pt.y;
-  })});
+   series.forEach(function(sr){
+sr.pts.concat(sr.evPts||[]).forEach(function(pt){
+if(pt.x<xMin)xMin=pt.x;if(pt.x>xMax)xMax=pt.x;
+if(pt.y<yMin)yMin=pt.y;if(pt.y>yMax)yMax=pt.y;
+});
+});
   if(xMax===xMin)xMax=xMin+1;
   if(yMax===yMin){yMax+=100;yMin=Math.max(0,yMin-100)}
   var yPad=(yMax-yMin)*0.12;yMax+=yPad;yMin=Math.max(0,yMin-yPad);
@@ -15667,14 +16939,24 @@ function chipChartSvg(history,meta,startChips){
   series.forEach(function(sr){
     var points=sr.pts.map(function(pt){
       return X(pt.x).toFixed(1)+","+Y(pt.y).toFixed(1)}).join(" ");
-    out+='<polyline points="'+points+'" fill="none" stroke="'+sr.color+
-      '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+     if(sr.evPts&&sr.evPts.length>1){
+var evPoints=sr.evPts.map(function(pt){
+return X(pt.x).toFixed(1)+","+Y(pt.y).toFixed(1)}).join(" ");
+out+='<polyline points="'+evPoints+'" fill="none" stroke="'+
+sr.color+'" stroke-width="2" stroke-dasharray="5 4" '+
+'stroke-opacity=".75" stroke-linejoin="round" '+
+'stroke-linecap="round"/>';
+}
+out+='<polyline points="'+points+'" fill="none" stroke="'+sr.color+
+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     var last=sr.pts[sr.pts.length-1];
     out+='<circle cx="'+X(last.x).toFixed(1)+'" cy="'+Y(last.y).toFixed(1)+
       '" r="3.5" fill="'+sr.color+'" stroke="#0d1512" stroke-width="1.2"/>';
   });
   out+="</svg>";
-  out+='<div class="chart-legend">'+series.map(function(sr){
+  out+='<div class="chart-legend"><span class="lg">實線＝實際籌碼</span>'+
+'<span class="lg">虛線＝EV 期望籌碼（All-in 勝率期望調整；虛線高於實線代表被歪爆）</span></div>';
+out+='<div class="chart-legend">'+series.map(function(sr){
     var last=sr.pts[sr.pts.length-1];
     return '<span class="lg"><span class="sw" style="background:'+sr.color+
       '"></span>'+esc(sr.name)+" "+fmt(last.y)+"</span>";
@@ -15706,8 +16988,10 @@ function render(){
     $("chatInput").disabled=chatOff;
     $("chatSendBtn").disabled=chatOff;
   }
-  if(!view){
-    $("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("");
+   if(!view){
+var hbOff=$("heartbeatFx");
+if(hbOff)hbOff.classList.remove("on");
+$("board").innerHTML=[0,1,2,3,4].map(function(){return cardHtml(null)}).join("");
     $("myCards").innerHTML=cardBackHtml("big")+cardBackHtml("big");
     $("myStack").innerHTML="";
     return;
@@ -15763,10 +17047,15 @@ function render(){
   var heldPot=(view.phase==="ended"&&winHoldRemainingMs()>0&&view.finalPot>0)
     ?view.finalPot:view.pot;
   var bigPot=heldPot>=(vst.startChips||1500)*2;
-  $("potText").classList.toggle("big-pot",bigPot);
-  $("potText").innerHTML='<span class="pot-label">'+(bigPot?"🔥 大底池":"底池")+
-    '</span>'+chipStackHtml(heldPot,4)+
-    potAmtHtml(heldPot,view.handId);
+   $("potText").classList.toggle("big-pot",bigPot);
+var flameLvl=potFlameLevel(heldPot,vst.startChips);
+$("potText").dataset.flame=String(flameLvl);
+$("potText").innerHTML='<span class="pot-label">'+(bigPot?"🔥 大底池":"底池")+
+'</span>'+(flameLvl>0
+?'<span class="pot-flame lvl'+flameLvl+'" aria-hidden="true">'+
+"🔥".repeat(flameLvl)+'</span>':"")+
+chipStackHtml(heldPot,4)+
+potAmtHtml(heldPot,view.handId);
   /* run-it-twice: second board under the first, both labelled */
   var ritTwice=!!(view.rit&&view.rit.times===2&&view.rit.secondBoard);
   $("centerBox").classList.toggle("rit",ritTwice);
@@ -15819,12 +17108,14 @@ function render(){
       if(fresh&&c&&!(slot&&slot.key===key&&slot.handId===view.handId)){
         var squeezeEligible=i===4&&view.phase!=="ended"&&
           (view.runningOut||view.toActId===null);
-        if(squeezeEligible&&!reducedMotion()){
-          slot={key:key,kind:"squeeze",start:now,dur:SQUEEZE_MS,handId:view.handId};
-          playSqueezeSound();
-          clearTimeout(squeezeRenderTimer);
-          squeezeRenderTimer=setTimeout(function(){if(view)render()},
-            SQUEEZE_MS+40);
+         if(squeezeEligible&&!reducedMotion()){
+var sqMs=(view.riverSqueezeMs>=2000&&view.riverSqueezeMs<=7000)
+?view.riverSqueezeMs:SQUEEZE_MS;
+slot={key:key,kind:"squeeze",start:now,dur:sqMs,handId:view.handId};
+playSqueezeSound();
+clearTimeout(squeezeRenderTimer);
+squeezeRenderTimer=setTimeout(function(){if(view)render()},
+sqMs+40);
           slots[i]=slot;
         }else{
           /* the flip sound plays even when the animation itself is
@@ -15844,7 +17135,7 @@ function render(){
         sigParts.push(slot.kind+":"+key);
         if(slot.kind==="squeeze"){
           squeezing=true;
-          html+=squeezeCardHtml(c,slot.start-now);
+          html+=squeezeCardHtml(c,slot.start-now,slot.dur);
         }else html+=flipCardHtml(c,"",slot.start-now,view.runningOut);
         freshIdx++;
         continue;
@@ -15950,7 +17241,8 @@ remainingBySuit:outsData[bi].remainingBySuit}:null};
     else if(view.runningOut&&ritTwice)phaseLine+="\n全員 All-in，已攤牌，發兩次，依序開兩組公共牌…";
     else if(view.runningOut)phaseLine+="\n全員 All-in，已攤牌，依序開公共牌…"+(squeezing?"（河牌咪牌中…）":"");
     else if(flopHold)phaseLine+="\n翻牌！看清牌面，馬上開始行動…";
-    else if(riverHold)phaseLine+="\n河牌咪牌中…";
+    else if(riverHold)phaseLine+=view.riverSlowMo
+?"\n🎥 河牌慢動作，大底池咪牌中…":"\n河牌咪牌中…";
     else{
       var turnP=view.players.find(function(p){return p.id===view.toActId});
       if(turnP)phaseLine+="\n輪到 "+turnP.name+(turnP.connected?"":"（離線中）");
@@ -16107,7 +17399,12 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
           ?'<span class="seat-title">'+esc(titleLabel(p.title))+"</span>":"")+
           trophyBadgeHtml(p.trophies)+"</div>":"")+
       '<div class="chips'+(p.allIn&&p.inHand?" allin-chips":"")+'"><span class="chip-dot" aria-hidden="true"></span>'+fmt(p.chips)+'</div>'+
-      handName+equityHtml+voteLine+timerHtml+'<div class="badges-row">'+badges+'</div></div>'+
+      handName+equityHtml+voteLine+timerHtml+'<div class="badges-row">'+badges+'</div>'+
+((view.cheer&&view.cheer[p.id]>0)
+?'<div class="cheer-bar'+(view.cheer[p.id]>=70?" hot":"")+'">'+
+'<span class="cheer-fill" style="width:'+view.cheer[p.id]+'%"></span>'+
+'<span class="cheer-heat">📣 '+view.cheer[p.id]+'</span></div>'
+:"")+'</div>'+
       (betAmt>0?'<div class="bet-stack" aria-label="下注 '+fmt(betAmt)+'">'+chipStackHtml(betAmt,2)+
         '<span class="bet-amt">'+fmt(betAmt)+'</span></div>':"")+
       '</div>';
@@ -16259,7 +17556,9 @@ renderOutsPop(runoutPopData);
   else if(ritNegotiating)turnMsg=(view.rit.playerIds.indexOf(myPlayerId)>=0)
     ?"已攤牌，請選擇發 1 次或發 2 次":"兩位玩家協商發一次／發兩次中";
   else if(flopHold)turnMsg="翻牌中，看清牌面後開始行動…";
-  else if(riverHold)turnMsg="河牌咪牌中，咪完才開始行動…";
+  else if(riverHold)turnMsg=view.riverSlowMo
+?"🎥 河牌慢動作咪牌中，咪完才開始行動…"
+:"河牌咪牌中，咪完才開始行動…";
   else if(view.runningOut)turnMsg=(me&&me.inHand&&!me.folded)
     ?(ritTwice?"已攤牌（發兩次），等待依序開兩組公共牌…":"已攤牌，等待依序開公共牌…")
     :"全員 All-in 已攤牌，觀戰開牌中"+
@@ -16798,8 +18097,13 @@ var muteBtn=muteBtnHtml(p);
     }
     battleLevel=Math.min(4,battleLevel);
   }
-  setMusicMode(battle?"tension"
-    :(catDancePhase()==="dance"?"party":"normal"),battleLevel);
+   setMusicMode(battle?"tension"
+:(catDancePhase()==="dance"?"party":"normal"),battleLevel);
+syncMyHeatSession();
+renderCheerBox();
+renderRpsBox();
+renderGiftBox();
+updateTableFx(equityData,squeezing,heldPot);
 }
 function pctOrDash(num,den){
   if(!den)return"—";
@@ -17060,6 +18364,7 @@ function renderRecords(vst){
   renderHandSearch();
   $("highlightBox").innerHTML=highlightsBoxHtml(view.highlights);
 $("chipChartBox").innerHTML=chipChartHtml();
+ renderMyHeat();
   var bpHtml='<div class="biggest-pot-line" style="margin:0 0 10px">'+
     esc(biggestPotLine(view.biggestPot)||
       "💰 本場最大底池：還沒有完成的牌局")+"</div>";
@@ -17079,10 +18384,11 @@ $("chipChartBox").innerHTML=chipChartHtml();
         "<td>"+st2.hands+"</td><td>"+pctOrDash(st2.vpip,st2.hands)+"</td>"+
         "<td>"+pctOrDash(st2.pfr,st2.hands)+"</td><td>"+st2.wins+"</td>"+
         "<td>"+(st2.voteHits||0)+" 次／"+(st2.votePoints||0)+" 分</td>"+
+"<td>"+(st2.rpsPoints||0)+" 分</td>"+
         "<td>"+luckCellHtml(st2,r.isBot)+"</td>"+
         "<td>"+fmt(r.chips)+"</td></tr>";
     }).join("");
-    $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯預測</th><th>🍀幸運</th><th>籌碼</th></tr>'+tStatRows+"</table>";
+    $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯預測</th><th>✂️猜拳</th><th>🍀幸運</th><th>籌碼</th></tr>'+tStatRows+"</table>";
     return;
   }
   var rows=view.players.slice().sort(function(a,b){return b.chips-a.chips}).map(function(pl){
@@ -17093,11 +18399,12 @@ $("chipChartBox").innerHTML=chipChartHtml();
       "<td>"+st.hands+"</td><td>"+pctOrDash(st.vpip,st.hands)+"</td>"+
       "<td>"+pctOrDash(st.pfr,st.hands)+"</td><td>"+st.wins+"</td>"+
       "<td>"+(st.voteHits||0)+" 次／"+(st.votePoints||0)+" 分</td>"+
+"<td>"+(st.rpsPoints||0)+" 分</td>"+
       "<td>"+luckCellHtml(st,pl.isBot)+"</td>"+
       '<td class="'+(net>=0?"pos":"neg")+'">'+(net>=0?"+":"")+fmt(net)+"</td>"+
       "<td>"+pl.rebuys+"</td></tr>";
   }).join("");
-  $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯預測</th><th>🍀幸運</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
+  $("statsBox").innerHTML=bpHtml+'<table class="stats"><tr><th>玩家</th><th>局數</th><th>VPIP</th><th>PFR</th><th>贏局</th><th>🎯預測</th><th>✂️猜拳</th><th>🍀幸運</th><th>淨損益</th><th>Rebuy</th></tr>'+rows+"</table>";
 }
 function updateRaiseHint(){
   var me=myViewPlayer();
@@ -17398,6 +18705,10 @@ function clearSessionRecords(){
   $("hostPauseBtn").classList.add("hidden");
   $("hostPauseBtn2").classList.add("hidden");
   $("voteBox").classList.add("hidden");$("voteBox").innerHTML="";
+["cheerBox","rpsBox","giftBox"].forEach(function(id){
+var el=$(id);if(el){el.classList.add("hidden");el.innerHTML="";
+el.dataset.sig=""}});
+var hbEl=$("heartbeatFx");if(hbEl)hbEl.classList.remove("on");
 $("readyBox").classList.add("hidden");$("readyBox").innerHTML="";
 $("missionList").innerHTML="";
 $("missionPanel").dataset.sig="";
@@ -17689,10 +19000,14 @@ setInterval(function(){
   var el=$("ritCountdown");
   if(el&&view&&view.rit&&!view.rit.times)
     el.textContent=String(Math.max(0,Math.ceil((ritRemainingMs()||0)/1000)));
-  var vEl=$("voteCountdown");
-  if(vEl&&view&&view.vote&&!view.vote.resolved)
-    vEl.textContent=String(Math.max(0,
-      Math.ceil((voteRemainingMs()||0)/1000)));
+   var vEl=$("voteCountdown");
+if(vEl&&view&&view.vote&&!view.vote.resolved)
+vEl.textContent=String(Math.max(0,
+Math.ceil((voteRemainingMs()||0)/1000)));
+var rEl=$("rpsCountdown");
+if(rEl&&view&&view.rps)
+rEl.textContent=String(Math.max(0,
+Math.ceil((rpsRemainingMs()||0)/1000)));
   /* connection-quality heartbeat (v44): host pings every guest
      ~every 4s; the pong handler measures RTT and only rebroadcasts
      when a quality bucket changes */
@@ -18161,6 +19476,24 @@ $("mixVoiceToggle").addEventListener("click",function(){
   }
   if(announceOn){unlockSpeech();speakAction("check")} /* preview */
 });
+$("mixHeartbeatToggle").addEventListener("click",function(){
+setHeartbeatOn(!heartbeatOn);
+});
+document.addEventListener("click",function(e){
+var rpsBtn=e.target.closest("button[data-rps-act]");
+if(rpsBtn){
+sendRps(rpsBtn.dataset.rpsAct,rpsBtn.dataset.rpsTarget,
+rpsBtn.dataset.rpsPick);
+return;
+}
+var cheerBtn=e.target.closest("button[data-cheer-target]");
+if(cheerBtn){sendCheer(cheerBtn.dataset.cheerTarget);return}
+var giftBtn=e.target.closest("button[data-gift-kind]");
+if(giftBtn){
+sendGift(giftBtn.dataset.giftKind,giftBtn.dataset.giftTarget);
+return;
+}
+});
 $("mixVoiceVol").addEventListener("input",function(){
   announceVol=Math.max(0,Math.min(1,Number(this.value)/100));
   if(announceVol>0)announceOn=true;
@@ -18397,6 +19730,9 @@ cells+=cell("勝局",(st.wins||0)+" 局"+
 }
 if(st.biggestPot)cells+=cell("最大底池",fmt(st.biggestPot));
 if(st.voteHits)cells+=cell("🎯 預測猜中",st.voteHits+" 次");
+if(st.rpsPoints||st.rpsWins)cells+=cell("✂️ 猜拳積分",
+(st.rpsPoints||0)+" 分（勝 "+(st.rpsWins||0)+" 敗 "+
+(st.rpsLosses||0)+" 平 "+(st.rpsDraws||0)+"）");
 if(st.missionsDone)cells+=cell("📜 任務完成",st.missionsDone+" 個");
 if(st.kills)cells+=cell("🎯 錦標賽淘汰",st.kills+" 人");
 var luck=luckIndex(st);
