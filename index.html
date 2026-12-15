@@ -3451,6 +3451,23 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
     bottom:auto;transform:translateY(-50%)}
 }
 
+
+/* v51: phase box never covers the bottom nameplates. The centre
+   stack lifts by --center-lift (measured in JS against the actual
+   seat boxes) so the phase line, my plate and its countdown pill
+   stay clear at every head-count and viewport; long names wrap
+   inside a capped-width box instead of stretching over seats. */
+.center{transform:translate(-50%,calc(-50% - var(--center-lift,0px)));
+  transition:transform .35s ease}
+.center.river-focus{transform:translate(-50%,calc(-50% - var(--center-lift,0px))) scale(1.055)}
+.phase{max-width:min(320px,72vw);overflow-wrap:anywhere;line-height:1.4}
+@media(max-width:768px) and (orientation:portrait){
+  .phase{max-width:min(240px,62vw)}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+  .phase{max-width:min(280px,44vw);font-size:.7rem;padding:2px 8px}
+  .board .card{width:34px}
+}
 </style>
 </head>
 <body>
@@ -3639,10 +3656,9 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.50</h2>
+<h2>最新更新 v2026.12.15.51</h2>
 <ul>
-<li>畫面整理：狀態列合併成一行、名牌與 outs 標籤縮小不再蓋牌、預測與加油改緊湊兩欄、任務提示改小並依序顯示。</li>
-<li>文案精簡：刪重複說明與裝飾圖示，標題與按鈕只留需要的字；玩法、規則與功能不變。</li>
+<li>修正中央階段資訊框壓住自己名牌：資訊框縮小、長名字自動換行，中央區塊會自動上移避開下方名牌與倒數，2 人到 9 人、手機直式／橫式與電腦都不重疊。</li>
 </ul>
     </div>
   </section>
@@ -4128,7 +4144,7 @@ body:has(#lobby:not(.hidden)) .version-tag{display:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.50</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.51</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -16276,6 +16292,37 @@ function seatDirSlot(slot){
   var layout=portraitSeatLayout();
   return (layout&&layout[slot])?layout[slot][2]:slot;
 }
+/* v51: measure the phase box against every seat plate below it and
+   lift the centre stack just enough that they never overlap (my
+   plate grows with title/trophies/badges, and short landscape or
+   dock-heavy screens squeeze the felt). Reset first so the measure
+   is from the un-lifted position; cap the lift so the pot stays
+   clear of the top seats. */
+function adjustCenterClearance(){
+  var center=$("centerBox"),phase=$("phaseText");
+  if(!center||!phase)return;
+  center.style.transition="none";
+  center.style.setProperty("--center-lift","0px");
+  void center.offsetHeight;
+  var pr=phase.getBoundingClientRect();
+  if(!pr.height){center.style.transition="";return;}
+  var lift=0;
+  var boxes=document.querySelectorAll("#seats .seat .box,#seats .bet-stack,#seats .turn-timer-sec");
+  for(var i=0;i<boxes.length;i++){
+    var br=boxes[i].getBoundingClientRect();
+    if(!br.height)continue;
+    var xOverlap=br.left<pr.right-4&&br.right>pr.left+4;
+    if(xOverlap&&br.top>=pr.top&&br.top<pr.bottom+6)
+      lift=Math.max(lift,pr.bottom+6-br.top);
+  }
+  lift=Math.min(Math.ceil(lift),72);
+  center.style.setProperty("--center-lift",lift+"px");
+  void center.offsetHeight;
+  center.style.transition="";
+}
+window.addEventListener("resize",function(){
+  if(view)adjustCenterClearance();
+});
 /* Which cards were already on screen, so deal/flip animation plays only
    for newly appearing cards instead of on every re-render. */
 var animPrev={handId:null,board:[],board2:[],rabbit:[],hole:"",revealed:{}};
@@ -17639,6 +17686,7 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
  $("seats").className="players-"+view.players.length;
 $("seats").innerHTML=seatsHtml;
 renderOutsPop(runoutPopData);
+adjustCenterClearance();
 
   /* my cards + info */
   var madeGlow=false;
