@@ -27,6 +27,13 @@ body[data-theme="newyear"]{--felt:#7a1420;--felt2:#540d16;--felt-hi:#a81f2d;--fe
 body[data-theme="vegas"]{--felt:#3b1654;--felt2:#270d3d;--felt-hi:#5b2480;--felt-lo:#220a36;--felt-deep:#14061f}
 body[data-theme="ocean"]{--felt:#0d4a63;--felt2:#08344a;--felt-hi:#17708f;--felt-lo:#062a3d;--felt-deep:#031a26}
 body[data-theme="blackgold"]{--felt:#232323;--felt2:#141414;--felt-hi:#383838;--felt-lo:#101010;--felt-deep:#050505}
+/* v65 themes: sakura / starry / forest / desert / ice / esports */
+body[data-theme="sakura"]{--felt:#6e2a44;--felt2:#4c1c2f;--felt-hi:#9c4668;--felt-lo:#572238;--felt-deep:#381425}
+body[data-theme="starry"]{--felt:#241a4d;--felt2:#170f36;--felt-hi:#3a2a78;--felt-lo:#1b123f;--felt-deep:#0d0824}
+body[data-theme="forest"]{--felt:#2e4423;--felt2:#1e3018;--felt-hi:#44652f;--felt-lo:#24381c;--felt-deep:#14220f}
+body[data-theme="desert"]{--felt:#8a5c22;--felt2:#68430f;--felt-hi:#b07f33;--felt-lo:#75501c;--felt-deep:#4a320e}
+body[data-theme="ice"]{--felt:#9fc3d9;--felt2:#7fa8c4;--felt-hi:#cfe6f2;--felt-lo:#86b0ca;--felt-deep:#5f8aa8}
+body[data-theme="esports"]{--felt:#17181d;--felt2:#0c0d11;--felt-hi:#26272f;--felt-lo:#101116;--felt-deep:#060709}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#1d3328 0%,var(--bg) 60%);color:var(--text);
@@ -4048,6 +4055,337 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
   .eye-duel .ed-pct{font-size:.65rem;line-height:1.05}
   .eye-duel .ed-vs{font-size:.6rem;line-height:1.1;text-align:center}
 }
+/* ===== v65: 6 new table themes + 8 new card backs + lobby
+   grid pickers. Personal preference only (this device), decor sits
+   in the pointer-events-none layer under centre/seats, perf mode
+   and reduced-motion switch the animated parts off. ===== */
+/* Lobby pickers as preview grids */
+.pick-head{display:flex;align-items:baseline;gap:8px;margin:16px 0 8px}
+.pick-head .theme-label{font-weight:900;color:var(--text);font-size:.98rem}
+.pick-note{color:var(--muted);font-size:.8rem;font-weight:700}
+.theme-row,.cardback-row{display:grid;gap:8px;margin-top:0}
+.theme-row{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.cardback-row{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.theme-row button,.cardback-row button{position:relative;display:flex;
+  flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:7px;min-height:80px;padding:10px 6px 8px;border-radius:14px;
+  font-weight:800}
+.cardback-row button{min-height:98px}
+.pick-label{font-size:.86rem;line-height:1.3;text-align:center}
+.theme-row button.selected,.cardback-row button.selected{
+  border-color:var(--gold);background:rgba(227,185,89,.16);
+  box-shadow:0 0 0 2px rgba(227,185,89,.55)}
+.theme-row button.selected::after,.cardback-row button.selected::after{
+  content:"✓" / "";position:absolute;top:5px;right:5px;width:20px;height:20px;
+  border-radius:50%;background:linear-gradient(180deg,#f0cd72,#d9a93f);
+  color:#2a1f05;font-size:.78rem;font-weight:900;display:flex;
+  align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.theme-preview{width:64px;height:40px;border-radius:50%/46%;flex:0 0 auto;
+  border:5px solid #4a2f1a;
+  box-shadow:inset 0 0 0 1.5px rgba(227,185,89,.5),0 4px 10px rgba(0,0,0,.45);
+  background:radial-gradient(ellipse at 50% 42%,#1e7a42,#14532d 60%,#062a17)}
+.theme-preview[data-tp="blue"]{border-color:#2c3e50;
+  background:radial-gradient(ellipse at 50% 42%,#2563a8,#173d63 60%,#061a30)}
+.theme-preview[data-tp="red"]{border-color:#4a1f1f;
+  background:radial-gradient(ellipse at 50% 42%,#8f2a3a,#5c1a24 60%,#2a0a11)}
+.theme-preview[data-tp="sakura"]{border-color:#7a4c38;
+  background:radial-gradient(circle,rgba(255,205,225,.65) 1.6px,transparent 2.4px),
+   radial-gradient(ellipse at 50% 42%,#9c4668,#6e2a44 60%,#381425);
+  background-size:22px 22px,auto}
+.theme-preview[data-tp="starry"]{border-color:#2e2160;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.1px,transparent 1.8px),
+   radial-gradient(ellipse at 50% 42%,#3a2a78,#241a4d 60%,#0d0824);
+  background-size:18px 18px,auto}
+.theme-preview[data-tp="forest"]{border-color:#54341c;
+  background:radial-gradient(circle,rgba(190,230,160,.5) 1.6px,transparent 2.4px),
+   radial-gradient(ellipse at 50% 42%,#44652f,#2e4423 60%,#14220f);
+  background-size:20px 20px,auto}
+.theme-preview[data-tp="desert"]{border-color:#8a651c;
+  background:radial-gradient(circle,rgba(255,226,160,.6) 1.4px,transparent 2.1px),
+   radial-gradient(ellipse at 50% 42%,#b07f33,#8a5c22 60%,#4a320e);
+  background-size:18px 18px,auto}
+.theme-preview[data-tp="ice"]{border-color:#8fb6cc;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 2.2px),
+   radial-gradient(ellipse at 50% 42%,#e6f3fa,#9fc3d9 60%,#5f8aa8);
+  background-size:20px 20px,auto}
+.theme-preview[data-tp="esports"]{border-color:#8f1d2c;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 3px,transparent 3px 7px),
+   radial-gradient(ellipse at 50% 42%,#26272f,#17181d 60%,#060709)}
+.theme-preview[data-tp="christmas"]{border-color:#8f1d2c;
+  background:radial-gradient(circle,rgba(255,255,255,.6) 1.3px,transparent 2px),
+   radial-gradient(ellipse at 50% 42%,#177245,#0e4d2e 60%,#031f10);
+  background-size:18px 18px,auto}
+.theme-preview[data-tp="newyear"]{border-color:#c99a35;
+  background:radial-gradient(circle,rgba(255,215,130,.65) 1.4px,transparent 2.1px),
+   radial-gradient(ellipse at 50% 42%,#a81f2d,#7a1420 60%,#2e050b);
+  background-size:18px 18px,auto}
+.theme-preview[data-tp="vegas"]{border-color:#5b2480;
+  background:radial-gradient(ellipse at 50% 42%,#5b2480,#3b1654 60%,#14061f)}
+.theme-preview[data-tp="ocean"]{border-color:#14507a;
+  background:radial-gradient(ellipse at 50% 42%,#17708f,#0d4a63 60%,#031a26)}
+.theme-preview[data-tp="blackgold"]{border-color:#c99a35;
+  background:radial-gradient(ellipse at 50% 42%,#383838,#232323 60%,#050505)}
+.cardback-row .cb-preview{width:34px}
+@media(max-width:560px){
+  .theme-row{grid-template-columns:repeat(3,1fr)}
+  .cardback-row{grid-template-columns:repeat(4,1fr)}
+  .theme-preview{width:56px;height:36px}
+  .pick-label{font-size:.8rem}
+  .theme-row button{min-height:76px}
+  .cardback-row button{min-height:94px}
+}
+/* New table felts: speckle pattern + themed rail, same layered
+   technique as the festive tables so seats/centre stay on top. */
+body[data-theme="sakura"] .table{background:
+  radial-gradient(circle,rgba(255,205,225,.45) 2px,rgba(255,205,225,0) 3px) padding-box,
+  radial-gradient(circle,rgba(255,255,255,.35) 1.3px,rgba(255,255,255,0) 2px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,226,238,.2) 0%,rgba(255,226,238,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.42) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#8a5a4a 0%,#5c3626 34%,#a9745c 55%,#40251a 78%,#7a4c38 100%) border-box;
+  background-size:130px 130px,86px 86px,auto,auto,auto,auto;
+  background-position:14px 20px,52px 64px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,183,213,.45),
+  inset 0 0 0 7px rgba(122,52,80,.5),0 30px 60px rgba(0,0,0,.55)}
+body[data-theme="starry"] .table{background:
+  radial-gradient(circle,rgba(255,255,255,.8) 1.3px,rgba(255,255,255,0) 2px) padding-box,
+  radial-gradient(circle,rgba(190,170,255,.55) 1.7px,rgba(190,170,255,0) 2.5px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(190,170,255,.18) 0%,rgba(190,170,255,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.48) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#3a2a6e 0%,#1c123f 34%,#55409c 55%,#120a2c 78%,#2e2160 100%) border-box;
+  background-size:96px 96px,158px 158px,auto,auto,auto,auto;
+  background-position:10px 16px,70px 88px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.7),inset 0 0 0 3px rgba(190,170,255,.5),
+  inset 0 0 0 7px rgba(58,42,120,.55),0 30px 60px rgba(0,0,0,.6)}
+body[data-theme="forest"] .table{background:
+  radial-gradient(circle,rgba(190,230,160,.32) 2px,rgba(190,230,160,0) 3px) padding-box,
+  radial-gradient(circle,rgba(255,240,190,.28) 1.3px,rgba(255,240,190,0) 2px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,240,190,.16) 0%,rgba(255,240,190,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.46) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  repeating-linear-gradient(93deg,#6b4526 0 14px,#54341c 14px 28px,#7a5230 28px 42px) border-box;
+  background-size:124px 124px,84px 84px,auto,auto,auto,auto;
+  background-position:16px 22px,48px 70px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.66),inset 0 0 0 3px rgba(190,230,160,.35),
+  inset 0 0 0 7px rgba(46,68,35,.55),0 30px 60px rgba(0,0,0,.55)}
+body[data-theme="desert"] .table{background:
+  radial-gradient(circle,rgba(255,226,160,.5) 1.6px,rgba(255,226,160,0) 2.4px) padding-box,
+  radial-gradient(circle,rgba(255,255,255,.3) 1.1px,rgba(255,255,255,0) 1.8px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,236,180,.24) 0%,rgba(255,236,180,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.44) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#a97e24 0%,#6e4f10 34%,#d9a93f 55%,#543c0c 78%,#8a651c 100%) border-box;
+  background-size:112px 112px,76px 76px,auto,auto,auto,auto;
+  background-position:12px 18px,58px 66px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.58),inset 0 0 0 3px rgba(255,217,104,.5),
+  inset 0 0 0 7px rgba(122,84,20,.5),0 30px 60px rgba(0,0,0,.55)}
+body[data-theme="ice"] .table{background:
+  radial-gradient(circle,rgba(255,255,255,.85) 1.8px,rgba(255,255,255,0) 2.6px) padding-box,
+  radial-gradient(circle,rgba(140,200,240,.5) 1.3px,rgba(140,200,240,0) 2px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 58%,rgba(60,100,130,.35) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#cfe6f2 0%,#8fb6cc 34%,#eef7fc 55%,#6f9ab5 78%,#b9d6e4 100%) border-box;
+  background-size:118px 118px,82px 82px,auto,auto,auto,auto;
+  background-position:14px 20px,54px 68px,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 90px rgba(60,100,130,.45),inset 0 0 0 3px rgba(255,255,255,.75),
+  inset 0 0 0 7px rgba(127,168,196,.5),0 30px 60px rgba(0,0,0,.5)}
+body[data-theme="esports"] .table{background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 6px,rgba(0,0,0,0) 6px 12px) padding-box,
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.025) 0 6px,rgba(0,0,0,0) 6px 12px) padding-box,
+  radial-gradient(ellipse 58% 48% at 50% 40%,rgba(255,90,90,.12) 0%,rgba(255,90,90,0) 62%) padding-box,
+  radial-gradient(ellipse 96% 88% at 50% 50%,rgba(0,0,0,0) 54%,rgba(0,0,0,.55) 100%) padding-box,
+  radial-gradient(ellipse at 50% 42%,var(--felt-hi) 0%,var(--felt) 52%,var(--felt-lo) 82%,var(--felt-deep) 100%) padding-box,
+  linear-gradient(148deg,#2a2b33 0%,#0c0d11 34%,#8f1d2c 52%,#0c0d11 70%,#1d1e26 100%) border-box;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.8),inset 0 0 0 3px rgba(255,90,90,.6),
+  inset 0 0 0 7px rgba(20,20,26,.7),inset 0 0 0 10px rgba(110,230,255,.35),
+  0 0 30px rgba(255,60,60,.28),0 30px 60px rgba(0,0,0,.6)}
+/* Ice felt is light: keep centre text readable */
+body[data-theme="ice"] .pot-label{color:#7a4d00;
+  text-shadow:0 1px 0 rgba(255,255,255,.65)}
+body[data-theme="ice"] .board-label{color:#14507a;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)}
+body[data-theme="ice"] .table::before{border-color:rgba(20,80,122,.42)}
+body[data-theme="ice"] .table::after{border-color:rgba(20,80,122,.24)}
+/* Decor for the new tables: top sign + glow + bottom floor arcs,
+   all inside the pointer-events-none decor layer. */
+body[data-theme="sakura"] .fest-decor,body[data-theme="starry"] .fest-decor,
+body[data-theme="forest"] .fest-decor,body[data-theme="desert"] .fest-decor,
+body[data-theme="ice"] .fest-decor,body[data-theme="esports"] .fest-decor{display:block}
+.theme-sign.sakura,.theme-sign.starry,.theme-sign.forest,
+.theme-sign.desert,.theme-sign.ice,.theme-sign.esports{
+  font-size:clamp(18px,3.4vw,28px);letter-spacing:.5em;opacity:.92}
+body[data-theme="sakura"] .theme-sign.sakura{display:block;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
+body[data-theme="starry"] .theme-sign.starry{display:block;
+  filter:drop-shadow(0 0 9px rgba(190,170,255,.9))}
+body[data-theme="forest"] .theme-sign.forest{display:block;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
+body[data-theme="desert"] .theme-sign.desert{display:block;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
+body[data-theme="ice"] .theme-sign.ice{display:block;
+  filter:drop-shadow(0 2px 5px rgba(20,80,122,.55))}
+body[data-theme="esports"] .theme-sign.esports{display:block;
+  filter:drop-shadow(0 0 9px rgba(255,90,90,.9)) drop-shadow(0 0 18px rgba(110,230,255,.5));
+  animation:fest-twinkle 1.6s ease-in-out infinite alternate}
+body[data-theme="sakura"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 56% 36% at 50% -4%,rgba(255,183,213,.22),transparent 70%)}
+body[data-theme="starry"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 56% 36% at 50% -4%,rgba(150,130,255,.24),transparent 70%),
+  radial-gradient(ellipse 42% 30% at 10% 92%,rgba(110,180,255,.14),transparent 70%)}
+body[data-theme="forest"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 56% 36% at 50% -4%,rgba(190,230,160,.16),transparent 70%)}
+body[data-theme="desert"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 56% 36% at 50% -4%,rgba(255,217,104,.26),transparent 70%)}
+body[data-theme="ice"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 56% 36% at 50% -4%,rgba(255,255,255,.4),transparent 70%)}
+body[data-theme="esports"] .theme-glow{display:block;background:
+  radial-gradient(ellipse 50% 32% at 50% 0%,rgba(255,60,60,.2),transparent 70%),
+  radial-gradient(ellipse 40% 28% at 8% 92%,rgba(110,230,255,.14),transparent 70%),
+  radial-gradient(ellipse 40% 28% at 92% 92%,rgba(255,60,60,.14),transparent 70%)}
+.theme-floor{position:absolute;left:5%;right:5%;bottom:1%;height:40px;display:none}
+body[data-theme="sakura"] .theme-floor{display:block;background:
+  radial-gradient(circle at 22px 38px,transparent 15px,rgba(255,205,225,.5) 16px,transparent 18px),
+  radial-gradient(circle at 58px 38px,transparent 15px,rgba(255,205,225,.32) 16px,transparent 18px);
+  background-size:80px 40px;background-repeat:repeat-x}
+body[data-theme="starry"] .theme-floor{display:block;background:
+  radial-gradient(circle at 22px 38px,transparent 15px,rgba(190,170,255,.45) 16px,transparent 18px),
+  radial-gradient(circle at 58px 38px,transparent 15px,rgba(190,170,255,.28) 16px,transparent 18px);
+  background-size:80px 40px;background-repeat:repeat-x}
+body[data-theme="forest"] .theme-floor{display:block;background:
+  radial-gradient(circle at 22px 38px,transparent 15px,rgba(160,220,140,.42) 16px,transparent 18px),
+  radial-gradient(circle at 58px 38px,transparent 15px,rgba(160,220,140,.26) 16px,transparent 18px);
+  background-size:80px 40px;background-repeat:repeat-x}
+body[data-theme="desert"] .theme-floor{display:block;background:
+  radial-gradient(circle at 22px 38px,transparent 15px,rgba(255,226,160,.55) 16px,transparent 18px),
+  radial-gradient(circle at 58px 38px,transparent 15px,rgba(255,226,160,.34) 16px,transparent 18px);
+  background-size:80px 40px;background-repeat:repeat-x}
+body[data-theme="ice"] .theme-floor{display:block;background:
+  radial-gradient(circle at 22px 38px,transparent 15px,rgba(255,255,255,.75) 16px,transparent 18px),
+  radial-gradient(circle at 58px 38px,transparent 15px,rgba(255,255,255,.5) 16px,transparent 18px);
+  background-size:80px 40px;background-repeat:repeat-x}
+body[data-theme="esports"] .theme-floor{display:block;height:26px;bottom:2%;background:
+  repeating-linear-gradient(90deg,rgba(255,90,90,.55) 0 26px,transparent 26px 40px,
+   rgba(110,230,255,.45) 40px 66px,transparent 66px 80px);
+  background-size:80px 3px;background-repeat:repeat-x;background-position:bottom}
+/* Particles for the new tables (JS spawns them; perf mode and
+   reduced-motion hide the layer entirely). */
+.fest-particles i.petal{color:#ffd7e6;text-shadow:0 0 7px rgba(255,160,200,.7)}
+.fest-particles i.leaf{color:#cdeeb4;text-shadow:0 0 7px rgba(140,220,120,.6)}
+.fest-particles i.star{color:#d9ccff;text-shadow:0 0 8px rgba(170,150,255,.85);
+  animation-name:fest-rise}
+.fest-particles i.ember{color:#ff9a5a;text-shadow:0 0 8px rgba(255,120,40,.85);
+  animation-name:fest-rise}
+body.perf-mode .fest-particles{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  body[data-theme="esports"] .theme-sign.esports{animation:none}}
+/* New card backs (v65): sakura / starry / skull / crown / flame /
+   wave / geo / paw. Lobby previews share the same rules. */
+body[data-cardback="sakura"] .card.back,body[data-cardback="sakura"] .sq-back,
+.cb-preview[data-cb="sakura"]{border-color:#f6c9da;
+  background:radial-gradient(circle,rgba(255,214,232,.55) 1.4px,rgba(255,214,232,0) 2.1px),
+   radial-gradient(circle at 50% 50%,rgba(255,183,213,.45) 0%,rgba(255,183,213,0) 52%),
+   linear-gradient(155deg,#a34a72 0%,#6e2a44 55%,#471a2c 100%);
+  background-size:30px 30px,auto,auto}
+body[data-cardback="sakura"] .card.back::before,
+body[data-cardback="sakura"] .sq-back::before,
+.cb-preview[data-cb="sakura"]::before{content:"🌸";font-size:1.5em;text-shadow:none}
+body[data-cardback="sakura"] .card.back::after,
+body[data-cardback="sakura"] .sq-back::after,
+.cb-preview[data-cb="sakura"]::after{border-color:rgba(255,214,232,.9)}
+body[data-cardback="starry"] .card.back,body[data-cardback="starry"] .sq-back,
+.cb-preview[data-cb="starry"]{border-color:#b9a8ff;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.1px,rgba(255,255,255,0) 1.7px),
+   radial-gradient(circle,rgba(190,170,255,.6) 1.5px,rgba(190,170,255,0) 2.2px),
+   radial-gradient(circle at 50% 50%,rgba(150,130,255,.4) 0%,rgba(150,130,255,0) 52%),
+   linear-gradient(155deg,#3a2a78 0%,#241a4d 55%,#120a2c 100%);
+  background-size:26px 26px,44px 44px,auto,auto}
+body[data-cardback="starry"] .card.back::before,
+body[data-cardback="starry"] .sq-back::before,
+.cb-preview[data-cb="starry"]::before{content:"🌙";font-size:1.5em;text-shadow:none}
+body[data-cardback="starry"] .card.back::after,
+body[data-cardback="starry"] .sq-back::after,
+.cb-preview[data-cb="starry"]::after{border-color:rgba(190,170,255,.9)}
+body[data-cardback="skull"] .card.back,body[data-cardback="skull"] .sq-back,
+.cb-preview[data-cb="skull"]{border-color:#d8d2c4;
+  background:radial-gradient(circle at 50% 50%,rgba(216,210,196,.32) 0%,rgba(216,210,196,0) 52%),
+   repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,0) 2px 9px),
+   repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,0) 2px 9px),
+   linear-gradient(155deg,#3a3a40 0%,#1c1c20 55%,#0a0a0c 100%)}
+body[data-cardback="skull"] .card.back::before,
+body[data-cardback="skull"] .sq-back::before,
+.cb-preview[data-cb="skull"]::before{content:"💀";font-size:1.5em;text-shadow:none}
+body[data-cardback="skull"] .card.back::after,
+body[data-cardback="skull"] .sq-back::after,
+.cb-preview[data-cb="skull"]::after{border-color:rgba(216,210,196,.85)}
+body[data-cardback="crown"] .card.back,body[data-cardback="crown"] .sq-back,
+.cb-preview[data-cb="crown"]{border-color:#f0cd72;
+  background:radial-gradient(circle at 50% 50%,rgba(240,205,114,.45) 0%,rgba(240,205,114,0) 52%),
+   repeating-linear-gradient(45deg,rgba(240,205,114,.13) 0 2px,rgba(0,0,0,0) 2px 10px),
+   repeating-linear-gradient(-45deg,rgba(240,205,114,.13) 0 2px,rgba(0,0,0,0) 2px 10px),
+   linear-gradient(155deg,#4a2a6e 0%,#2e1a4d 55%,#170d2c 100%)}
+body[data-cardback="crown"] .card.back::before,
+body[data-cardback="crown"] .sq-back::before,
+.cb-preview[data-cb="crown"]::before{content:"👑";font-size:1.5em;text-shadow:none}
+body[data-cardback="crown"] .card.back::after,
+body[data-cardback="crown"] .sq-back::after,
+.cb-preview[data-cb="crown"]::after{border-color:rgba(240,205,114,.95);
+  box-shadow:inset 0 0 0 2px rgba(240,205,114,.35)}
+body[data-cardback="flame"] .card.back,body[data-cardback="flame"] .sq-back,
+.cb-preview[data-cb="flame"]{border-color:#ff9a5a;
+  background:radial-gradient(circle at 50% 88%,rgba(255,140,40,.55) 0%,rgba(255,140,40,0) 58%),
+   radial-gradient(circle at 50% 50%,rgba(255,180,80,.32) 0%,rgba(255,180,80,0) 52%),
+   linear-gradient(155deg,#7a1e08 0%,#471106 55%,#1c0703 100%)}
+body[data-cardback="flame"] .card.back::before,
+body[data-cardback="flame"] .sq-back::before,
+.cb-preview[data-cb="flame"]::before{content:"🔥";font-size:1.5em;text-shadow:none}
+body[data-cardback="flame"] .card.back::after,
+body[data-cardback="flame"] .sq-back::after,
+.cb-preview[data-cb="flame"]::after{border-color:rgba(255,154,90,.9)}
+body[data-cardback="wave"] .card.back,body[data-cardback="wave"] .sq-back,
+.cb-preview[data-cb="wave"]{border-color:#a8e6f0;
+  background:radial-gradient(circle at 12px 100%,transparent 8px,rgba(168,230,240,.55) 9px,transparent 11px),
+   radial-gradient(circle at 34px 100%,transparent 8px,rgba(168,230,240,.38) 9px,transparent 11px),
+   radial-gradient(circle at 50% 44%,rgba(140,230,255,.38) 0%,rgba(140,230,255,0) 52%),
+   linear-gradient(155deg,#17708f 0%,#0d4a63 55%,#062a3d 100%);
+  background-size:44px 20px,44px 20px,auto,auto;
+  background-repeat:repeat-x,repeat-x,no-repeat,no-repeat;
+  background-position:bottom,bottom,0 0,0 0}
+body[data-cardback="wave"] .card.back::before,
+body[data-cardback="wave"] .sq-back::before,
+.cb-preview[data-cb="wave"]::before{content:"🌊";font-size:1.5em;text-shadow:none}
+body[data-cardback="wave"] .card.back::after,
+body[data-cardback="wave"] .sq-back::after,
+.cb-preview[data-cb="wave"]::after{border-color:rgba(168,230,240,.9)}
+body[data-cardback="geo"] .card.back,body[data-cardback="geo"] .sq-back,
+.cb-preview[data-cb="geo"]{border-color:#9fb6c9;
+  background:repeating-linear-gradient(45deg,rgba(140,230,255,.16) 0 2px,rgba(0,0,0,0) 2px 11px),
+   repeating-linear-gradient(-45deg,rgba(240,205,114,.14) 0 2px,rgba(0,0,0,0) 2px 11px),
+   radial-gradient(circle at 50% 50%,rgba(140,230,255,.3) 0%,rgba(140,230,255,0) 50%),
+   linear-gradient(155deg,#2c3e50 0%,#1a2733 55%,#0d151d 100%)}
+body[data-cardback="geo"] .card.back::before,
+body[data-cardback="geo"] .sq-back::before,
+.cb-preview[data-cb="geo"]::before{content:"◆";font-size:1.7em;color:#a8e6f0;
+  text-shadow:0 0 10px rgba(140,230,255,.7)}
+body[data-cardback="geo"] .card.back::after,
+body[data-cardback="geo"] .sq-back::after,
+.cb-preview[data-cb="geo"]::after{border-color:rgba(159,182,201,.9)}
+body[data-cardback="paw"] .card.back,body[data-cardback="paw"] .sq-back,
+.cb-preview[data-cb="paw"]{border-color:#f0d9b8;
+  background:radial-gradient(circle at 24% 26%,rgba(255,240,214,.32) 0 6%,rgba(255,240,214,0) 7%),
+   radial-gradient(circle at 76% 72%,rgba(255,240,214,.28) 0 6%,rgba(255,240,214,0) 7%),
+   radial-gradient(circle at 50% 50%,rgba(255,214,160,.4) 0%,rgba(255,214,160,0) 52%),
+   linear-gradient(155deg,#8a5a34 0%,#5f3c20 55%,#38220f 100%)}
+body[data-cardback="paw"] .card.back::before,
+body[data-cardback="paw"] .sq-back::before,
+.cb-preview[data-cb="paw"]::before{content:"🐾";font-size:1.5em;text-shadow:none}
+body[data-cardback="paw"] .card.back::after,
+body[data-cardback="paw"] .sq-back::after,
+.cb-preview[data-cb="paw"]::after{border-color:rgba(240,217,184,.9)}
+.cardback-row .cb-preview[data-cb]::before{font-size:19px}
+
 </style>
 </head>
 <body>
@@ -4075,25 +4413,39 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
       <span>💾 你有成就／獎盃等紀錄，超過 7 天沒備份了。匯出備份存起來，換手機或換網址都不會遺失。</span>
       <span class="backup-remind-btns"><button type="button" id="backupRemindExportBtn" class="primary">一鍵匯出備份</button><button type="button" id="backupRemindCloseBtn">關閉</button></span>
     </div>
-    <div class="theme-row" role="group" aria-label="牌桌主題顏色（只影響你的畫面）">
-      <span class="theme-label">牌桌</span>
-      <button type="button" data-theme-pick="green">綠絨布</button>
-      <button type="button" data-theme-pick="blue">藍絨布</button>
-      <button type="button" data-theme-pick="red">紅絨布</button>
-      <button type="button" data-theme-pick="christmas">🎄 聖誕</button>
-      <button type="button" data-theme-pick="newyear">🧧 新年</button>
-      <button type="button" data-theme-pick="vegas">🎰 拉斯維加斯霓虹</button>
-      <button type="button" data-theme-pick="ocean">🌊 海洋</button>
-      <button type="button" data-theme-pick="blackgold">🖤 黑金賭場</button>
+    <div class="pick-head"><span class="theme-label">牌桌造型</span><span class="pick-note">只影響你的畫面，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="牌桌造型（只影響你的畫面）">
+      <button type="button" data-theme-pick="green" aria-pressed="false"><span class="theme-preview" data-tp="green" aria-hidden="true"></span><span class="pick-label">綠絨布</span></button>
+      <button type="button" data-theme-pick="blue" aria-pressed="false"><span class="theme-preview" data-tp="blue" aria-hidden="true"></span><span class="pick-label">藍絨布</span></button>
+      <button type="button" data-theme-pick="red" aria-pressed="false"><span class="theme-preview" data-tp="red" aria-hidden="true"></span><span class="pick-label">紅絨布</span></button>
+      <button type="button" data-theme-pick="sakura" aria-pressed="false"><span class="theme-preview" data-tp="sakura" aria-hidden="true"></span><span class="pick-label">櫻花粉</span></button>
+      <button type="button" data-theme-pick="starry" aria-pressed="false"><span class="theme-preview" data-tp="starry" aria-hidden="true"></span><span class="pick-label">星空紫</span></button>
+      <button type="button" data-theme-pick="forest" aria-pressed="false"><span class="theme-preview" data-tp="forest" aria-hidden="true"></span><span class="pick-label">森林木紋</span></button>
+      <button type="button" data-theme-pick="desert" aria-pressed="false"><span class="theme-preview" data-tp="desert" aria-hidden="true"></span><span class="pick-label">沙漠金</span></button>
+      <button type="button" data-theme-pick="ice" aria-pressed="false"><span class="theme-preview" data-tp="ice" aria-hidden="true"></span><span class="pick-label">冰雪白</span></button>
+      <button type="button" data-theme-pick="esports" aria-pressed="false"><span class="theme-preview" data-tp="esports" aria-hidden="true"></span><span class="pick-label">電競黑紅</span></button>
+      <button type="button" data-theme-pick="christmas" aria-pressed="false"><span class="theme-preview" data-tp="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
+      <button type="button" data-theme-pick="newyear" aria-pressed="false"><span class="theme-preview" data-tp="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
+      <button type="button" data-theme-pick="vegas" aria-pressed="false"><span class="theme-preview" data-tp="vegas" aria-hidden="true"></span><span class="pick-label">拉斯維加斯霓虹</span></button>
+      <button type="button" data-theme-pick="ocean" aria-pressed="false"><span class="theme-preview" data-tp="ocean" aria-hidden="true"></span><span class="pick-label">海洋</span></button>
+      <button type="button" data-theme-pick="blackgold" aria-pressed="false"><span class="theme-preview" data-tp="blackgold" aria-hidden="true"></span><span class="pick-label">黑金賭場</span></button>
     </div>
+    <div class="pick-head"><span class="theme-label">牌背</span><span class="pick-note">只影響你看到的牌背，記在本機</span></div>
     <div class="cardback-row" role="group" aria-label="牌背設計（只影響你的畫面）">
-      <span class="theme-label">牌背</span>
-      <button type="button" data-cardback-pick="red"><span class="cb-preview" data-cb="red" aria-hidden="true"></span>經典紅</button>
-      <button type="button" data-cardback-pick="blue"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span>藍</button>
-      <button type="button" data-cardback-pick="blackgold"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span>黑金</button>
-      <button type="button" data-cardback-pick="cat"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span>貓咪</button>
-      <button type="button" data-cardback-pick="christmas"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span>🎄 聖誕</button>
-      <button type="button" data-cardback-pick="newyear"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span>🧧 新年</button>
+      <button type="button" data-cardback-pick="red" aria-pressed="false"><span class="cb-preview" data-cb="red" aria-hidden="true"></span><span class="pick-label">經典紅</span></button>
+      <button type="button" data-cardback-pick="blue" aria-pressed="false"><span class="cb-preview" data-cb="blue" aria-hidden="true"></span><span class="pick-label">藍</span></button>
+      <button type="button" data-cardback-pick="blackgold" aria-pressed="false"><span class="cb-preview" data-cb="blackgold" aria-hidden="true"></span><span class="pick-label">黑金</span></button>
+      <button type="button" data-cardback-pick="sakura" aria-pressed="false"><span class="cb-preview" data-cb="sakura" aria-hidden="true"></span><span class="pick-label">櫻花</span></button>
+      <button type="button" data-cardback-pick="starry" aria-pressed="false"><span class="cb-preview" data-cb="starry" aria-hidden="true"></span><span class="pick-label">星空</span></button>
+      <button type="button" data-cardback-pick="skull" aria-pressed="false"><span class="cb-preview" data-cb="skull" aria-hidden="true"></span><span class="pick-label">骷髏</span></button>
+      <button type="button" data-cardback-pick="crown" aria-pressed="false"><span class="cb-preview" data-cb="crown" aria-hidden="true"></span><span class="pick-label">皇冠</span></button>
+      <button type="button" data-cardback-pick="flame" aria-pressed="false"><span class="cb-preview" data-cb="flame" aria-hidden="true"></span><span class="pick-label">火焰</span></button>
+      <button type="button" data-cardback-pick="wave" aria-pressed="false"><span class="cb-preview" data-cb="wave" aria-hidden="true"></span><span class="pick-label">海洋波浪</span></button>
+      <button type="button" data-cardback-pick="geo" aria-pressed="false"><span class="cb-preview" data-cb="geo" aria-hidden="true"></span><span class="pick-label">幾何線條</span></button>
+      <button type="button" data-cardback-pick="paw" aria-pressed="false"><span class="cb-preview" data-cb="paw" aria-hidden="true"></span><span class="pick-label">貓掌</span></button>
+      <button type="button" data-cardback-pick="cat" aria-pressed="false"><span class="cb-preview" data-cb="cat" aria-hidden="true"></span><span class="pick-label">貓咪</span></button>
+      <button type="button" data-cardback-pick="christmas" aria-pressed="false"><span class="cb-preview" data-cb="christmas" aria-hidden="true"></span><span class="pick-label">聖誕</span></button>
+      <button type="button" data-cardback-pick="newyear" aria-pressed="false"><span class="cb-preview" data-cb="newyear" aria-hidden="true"></span><span class="pick-label">新年</span></button>
     </div>
     <div class="pref-row" style="margin-top:12px"><button type="button" id="prefBtnLobby">個人設定（字體／四色牌／效能／快捷下注／備份）</button></div>
     <div class="fortune-box" id="fortuneBox">
@@ -4243,9 +4595,11 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.15.64</h2>
+<h2>最新更新 v2026.12.15.65</h2>
 <ul>
-<li>👀 眼神對決移到右上角黑色處並縮小：桌面在頂欄下方、牌桌右上方的黑色區，手機貼右上角小卡，不擋座位、公共牌、outs 與操作區；一樣挑勝率前二、勝率即時更新。</li>
+<li>🃏 牌桌造型新增 6 款：櫻花粉、星空紫、森林木紋、沙漠金、冰雪白、電競黑紅，各有專屬桌邊、裝飾與飄落粒子（效能模式自動關閉動態裝飾）。</li>
+<li>🎴 牌背新增 8 款：櫻花、星空、骷髏、皇冠、火焰、海洋波浪、幾何線條、貓掌。</li>
+<li>🧩 大廳牌桌／牌背改成格狀預覽，一眼挑好；選擇只影響自己的畫面並記在本機。</li>
 </ul>
     </div>
   </section>
@@ -4303,7 +4657,14 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
             <div class="theme-sign vegas">🎰 ✨ 🎲 ✨ 🎰</div>
             <div class="theme-sign ocean">🌊 🐚 🌊 🪸 🌊</div>
             <div class="theme-sign blackgold">♠ ♥ ♣ ♦</div>
+            <div class="theme-sign sakura">🌸 🌸 🌸</div>
+            <div class="theme-sign starry">🌙 ✨ ⭐ ✨ 🌙</div>
+            <div class="theme-sign forest">🌲 🍃 🌲</div>
+            <div class="theme-sign desert">🌵 ☀️ 🌵</div>
+            <div class="theme-sign ice">❄️ ⛄ ❄️</div>
+            <div class="theme-sign esports">🎮 ⚡ 🏆 ⚡ 🎮</div>
             <div class="theme-waves"></div>
+            <div class="theme-floor"></div>
             <div class="fest-particles" id="festParticles"></div>
           </div>
           <div class="table-light" id="tableLight" aria-hidden="true"></div>
@@ -4839,7 +5200,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.15.64</div>
+<div class="version-tag" aria-hidden="true">v2026.12.15.65</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -4855,7 +5216,7 @@ body.perf-mode .eye-duel .ed-vs{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.15.64";
+var APP_VERSION="v2026.12.15.65";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -5250,8 +5611,11 @@ function saveMixerPrefs(){
 }
 /* Personal preferences (v37): avatar + table theme, this device only.
    Festive Christmas / New Year themes added in v45. */
-var THEME_CHOICES=["green","blue","red","christmas","newyear","vegas","ocean","blackgold"];
+var THEME_CHOICES=["green","blue","red","sakura","starry","forest","desert",
+  "ice","esports","christmas","newyear","vegas","ocean","blackgold"];
 var THEME_LABELS={green:"綠絨布",blue:"藍絨布",red:"紅絨布",
+  sakura:"🌸 櫻花粉桌",starry:"🌌 星空紫桌",forest:"🌲 森林木紋桌",
+  desert:"🏜️ 沙漠金桌",ice:"❄️ 冰雪白桌",esports:"🎮 電競黑紅桌",
   christmas:"🎄 聖誕桌",newyear:"🧧 新年桌",vegas:"🎰 拉斯維加斯霓虹",
   ocean:"🌊 海洋桌",blackgold:"🖤 黑金賭場"};
 var myAvatar=null,myTheme="green";
@@ -5282,21 +5646,32 @@ function renderFestiveParticles(){
   var box=$("festParticles");if(!box)return;
   box.innerHTML="";
   if(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode)return;
-  if(myTheme!=="christmas"&&myTheme!=="newyear")return;
+  /* v65: petals / stars / leaves / sand / snow / embers join the
+     Christmas snow and New Year gold dust. Same cheap transform+
+     opacity drift, modest counts, behind cards and seats. */
+  var conf={
+    christmas:{glyphs:["❄","•","•","•"],count:25,cls:"",rise:false,fs:[7,8]},
+    newyear:{glyphs:["✦"],count:14,cls:"gold",rise:true,fs:[6,7]},
+    sakura:{glyphs:["🌸","✿"],count:14,cls:"petal",rise:false,fs:[10,7]},
+    starry:{glyphs:["✦","✧"],count:16,cls:"star",rise:true,fs:[7,7]},
+    forest:{glyphs:["🍃","•"],count:12,cls:"leaf",rise:false,fs:[10,6]},
+    desert:{glyphs:["✦"],count:12,cls:"gold",rise:true,fs:[6,7]},
+    ice:{glyphs:["❄","•","•"],count:20,cls:"",rise:false,fs:[7,8]},
+    esports:{glyphs:["•"],count:14,cls:"ember",rise:true,fs:[6,7]}
+  }[myTheme];
+  if(!conf)return;
   if(window.matchMedia&&
      window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var snow=myTheme==="christmas";
-  var count=snow?25:14;
-  for(var i=0;i<count;i++){
+  for(var i=0;i<conf.count;i++){
     var el=document.createElement("i");
-    el.textContent=snow?(i%4===0?"❄":"•"):"✦";
-    if(!snow)el.className="gold";
+    el.textContent=conf.glyphs[i%conf.glyphs.length];
+    if(conf.cls)el.className=conf.cls;
     el.style.left=(2+Math.random()*94)+"%";
-    el.style.fontSize=snow?(7+Math.random()*8)+"px":(6+Math.random()*7)+"px";
+    el.style.fontSize=(conf.fs[0]+Math.random()*conf.fs[1])+"px";
     el.style.opacity=String(0.45+Math.random()*0.4);
     el.style.setProperty("--drift",
       ((Math.random()*44-22).toFixed(0))+"px");
-    var dur=snow?16+Math.random()*13:13+Math.random()*9;
+    var dur=conf.rise?13+Math.random()*9:16+Math.random()*13;
     el.style.animationDuration=dur.toFixed(1)+"s";
     el.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
     box.appendChild(el);
@@ -5312,7 +5687,8 @@ function renderAvatarRow(){
 }
 /* Card-back design (v42): personal preference on this device only;
    it recolours every card back on MY screen and is never broadcast. */
-var CARD_BACK_CHOICES=["red","blue","blackgold","cat","christmas","newyear"];
+var CARD_BACK_CHOICES=["red","blue","blackgold","sakura","starry","skull",
+  "crown","flame","wave","geo","paw","cat","christmas","newyear"];
 var myCardBack="red";
 try{
   var savedCardBack=localStorage.getItem("poker_card_back");
