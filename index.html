@@ -5123,6 +5123,101 @@ body.perf-mode .table.table-shake{animation:none}
   .weather-bit,.shout-banner .sb-inner,.allin-big .ab-word,
   .table.table-shake{animation-duration:.01s}
 }
+
+/* ===== v2026.12.18.1: fold styles / nameplates / throw combo /
+   winner crown / shout quick row / light show. Visual + fun only. */
+.fp-preview{display:inline-flex;align-items:center;justify-content:center;
+  gap:3px;min-width:64px;min-height:38px;font-size:1.2rem}
+.np-preview{display:inline-flex;align-items:center;justify-content:center;
+  min-width:64px;min-height:38px;padding:4px 10px;border-radius:10px;
+  font-weight:900;background:linear-gradient(165deg,#1e2e25,#0a130e);
+  border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.seat .name[class*="plate-"]{padding:1px 7px;border-radius:8px}
+.np-preview[data-platestyle="neon"],.seat .name.plate-neon,.my-plate.plate-neon{
+  background:linear-gradient(165deg,#141b3d,#070b22);color:#5ff2ff;
+  border:1.5px solid #2ee6ff;
+  box-shadow:0 0 9px rgba(46,230,255,.55),inset 0 0 8px rgba(46,230,255,.25);
+  text-shadow:0 0 7px rgba(95,242,255,.8)}
+.np-preview[data-platestyle="wood"],.seat .name.plate-wood,.my-plate.plate-wood{
+  background:repeating-linear-gradient(93deg,#6b4423 0 7px,#7d5230 7px 13px,
+  #5d3a1e 13px 20px);color:#ffe9c4;border:1.5px solid #3d2712;
+  box-shadow:inset 0 1px 0 rgba(255,233,196,.45),0 3px 8px rgba(0,0,0,.45);
+  text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.np-preview[data-platestyle="blackgold"],.seat .name.plate-blackgold,.my-plate.plate-blackgold{
+  background:linear-gradient(165deg,#2b2b30,#0c0c0e);color:#f0cd72;
+  border:1.5px solid #c99a35;
+  box-shadow:0 0 0 1px rgba(201,154,53,.45),
+  inset 0 0 10px rgba(240,205,114,.18);text-shadow:0 1px 2px #000}
+.np-preview[data-platestyle="paw"],.seat .name.plate-paw,.my-plate.plate-paw{
+  background:linear-gradient(165deg,#fff6f8,#ffd9e6);color:#a12c55;
+  border:1.5px solid #f2a7c3;border-radius:12px;
+  box-shadow:0 3px 9px rgba(0,0,0,.35)}
+.seat .name.plate-paw::before,.my-plate.plate-paw::before{content:"🐾";font-size:.78em;margin-right:3px}
+.my-plate{display:inline-block;padding:0 7px;border-radius:8px;font-weight:900}
+.fold-fx{position:absolute;z-index:6;transform:translate(-50%,-50%);
+  pointer-events:none}
+.fold-card{position:absolute;width:26px;height:37px;margin:-18px 0 0 -13px;
+  border-radius:4px;background:linear-gradient(160deg,#8a2434,#4a0f18);
+  border:1.5px solid #e8c9a0;box-shadow:0 4px 10px rgba(0,0,0,.5);
+  will-change:transform,opacity}
+.fold-card::after{content:"♠";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;color:rgba(255,233,168,.9);
+  font-size:15px}
+.fold-piece{position:absolute;width:9px;height:12px;background:#f3e9d2;
+  border:1px solid #c9b48a;border-radius:2px;will-change:transform,opacity}
+.fold-flame{position:absolute;font-size:19px;line-height:1;
+  transform:translate(-50%,-50%);will-change:transform,opacity}
+.combo-pop{position:absolute;z-index:7;transform:translate(-50%,-140%);
+  font-weight:1000;font-size:clamp(18px,5vw,28px);white-space:nowrap;
+  color:#ffd166;text-shadow:0 2px 0 #a83c08,0 4px 12px rgba(0,0,0,.65);
+  pointer-events:none;animation:combo-pop .95s ease-out both}
+@keyframes combo-pop{
+  0%{transform:translate(-50%,-90%) scale(.5);opacity:0}
+  25%{transform:translate(-50%,-150%) scale(1.18);opacity:1}
+  100%{transform:translate(-50%,-205%) scale(1);opacity:0}}
+.combo-burst-bit{position:absolute;font-size:22px;line-height:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+  will-change:transform,opacity}
+.crown-drop{position:absolute;z-index:7;font-size:44px;line-height:1;
+  transform:translate(-50%,-122%);pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))
+  drop-shadow(0 0 14px rgba(240,205,114,.75));
+  animation:crown-drop 4.2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes crown-drop{
+  0%{transform:translate(-50%,-340%) rotate(-16deg) scale(1.35);opacity:0}
+  12%{opacity:1}
+  24%{transform:translate(-50%,-112%) rotate(5deg) scale(1)}
+  33%{transform:translate(-50%,-134%) rotate(-4deg)}
+  42%,84%{transform:translate(-50%,-122%) rotate(0);opacity:1}
+  100%{transform:translate(-50%,-122%) rotate(0);opacity:0}}
+.lightshow-layer{position:fixed;inset:0;z-index:87;pointer-events:none;
+  overflow:hidden}
+.light-beam{position:absolute;top:-12%;width:17vw;min-width:74px;height:135%;
+  transform-origin:50% 0;opacity:0;mix-blend-mode:screen;
+  animation:beam-sweep 2.7s ease-in-out both;will-change:transform,opacity}
+@keyframes beam-sweep{
+  0%{transform:rotate(-40deg);opacity:0}
+  18%{opacity:.8}
+  50%{transform:rotate(0deg);opacity:.95}
+  82%{opacity:.8}
+  100%{transform:rotate(40deg);opacity:0}}
+.light-flash{position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 42%,
+  rgba(255,240,190,.34),rgba(255,240,190,0) 62%);
+  animation:light-flash 2.7s ease-in-out both}
+@keyframes light-flash{0%,100%{opacity:0}30%,65%{opacity:1}}
+.shout-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shout-quick button{min-height:42px;padding:6px 13px;font-weight:800}
+@media (max-width:560px){
+  .crown-drop{font-size:34px}
+  .fold-card{width:22px;height:32px;margin:-16px 0 0 -11px}
+  .shout-quick button{min-height:40px;padding:5px 11px}
+}
+body.perf-mode .lightshow-layer{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  .combo-pop,.crown-drop,.light-beam,.light-flash{
+    animation-duration:.01s}
+}
 </style>
 </head>
 <body>
@@ -5147,6 +5242,8 @@ body.perf-mode .table.table-shake{animation:none}
       <button type="button" class="dress-btn" data-dress-open="btnstyle" aria-haspopup="dialog" aria-label="換按鈕造型"><span class="dress-name">按鈕 ▾</span><span class="dress-preview" id="dressPreviewBtnstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurBtnstyle"></span></button>
       <button type="button" class="dress-btn" data-dress-open="cardface" aria-haspopup="dialog" aria-label="換牌面造型"><span class="dress-name">牌面 ▾</span><span class="dress-preview" id="dressPreviewCardface" aria-hidden="true"></span><span class="dress-cur" id="dressCurCardface"></span></button>
       <button type="button" class="dress-btn" data-dress-open="seatstyle" aria-haspopup="dialog" aria-label="換座位造型"><span class="dress-name">座位 ▾</span><span class="dress-preview" id="dressPreviewSeatstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurSeatstyle"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="foldstyle" aria-haspopup="dialog" aria-label="換棄牌造型"><span class="dress-name">棄牌 ▾</span><span class="dress-preview" id="dressPreviewFoldstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurFoldstyle"></span></button>
+      <button type="button" class="dress-btn" data-dress-open="platestyle" aria-haspopup="dialog" aria-label="換名牌造型"><span class="dress-name">名牌 ▾</span><span class="dress-preview" id="dressPreviewPlatestyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurPlatestyle"></span></button>
       <button type="button" class="dress-btn" data-dress-open="chipstyle" aria-haspopup="dialog" aria-label="換籌碼造型"><span class="dress-name">籌碼 ▾</span><span class="dress-preview" id="dressPreviewChipstyle" aria-hidden="true"></span><span class="dress-cur" id="dressCurChipstyle"></span></button>
     </div>
     <div class="cat-collection" id="catCollection" aria-live="polite">🐱 貓貓集點：歪爆集貓，集滿 5 隻解鎖貓咪頭像框。</div>
@@ -5304,14 +5401,14 @@ body.perf-mode .table.table-shake{animation:none}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.16.1</h2>
+<h2>最新更新 v2026.12.18.1</h2>
 <ul>
-<li>🃏 牌面造型：撲克牌正面可換霓虹、復古、貓掌花色、黑金（大廳「換裝」→「牌面」，只影響你的畫面）。</li>
-<li>💥 All-in 蓄力：點一下照舊直接 All-in；按住蓄力、蓄滿放開，全桌震動＋大字 ALL IN。</li>
-<li>🪑 座位造型：賽車椅、沙發、雲朵、寶座（大廳「換裝」→「座位」，全桌看得到）。</li>
-<li>🌸 天氣特效：兩局之間按一下，全桌下櫻花／金幣雨／雪花 5 秒（有冷卻，效能模式不顯示粒子）。</li>
-<li>📣 大字喊話：上方「喊話」打一句話，變大字橫幅飛過牌桌（限 24 字、15 秒冷卻）。</li>
-<li>🎂 禮物擴充：送花送酒之外，新增丟蛋糕、送獎盃、送香檳塔，命中各有特效。</li>
+<li>🃏 棄牌摔牌造型：棄牌時甩出去／燒掉／碎成紙片，全桌看得到（大廳「換裝」→「棄牌」）。</li>
+<li>🏷️ 名牌造型：自己座位名牌可換霓虹／木紋／黑金／貓掌，全桌看得到（大廳「換裝」→「名牌」）。</li>
+<li>🔥 表情連擊：短時間連丟同一個表情給同一人，越丟越大，連擊 ×5 直接爆開（防洗版上限照舊）。</li>
+<li>👑 贏家皇冠掉落：贏下大底池（2 倍起始籌碼以上），皇冠從天上掉到贏家頭上。</li>
+<li>📣 喊話快捷一排：「喊話」裡新增含住／處理／那不可能等一排按鈕，點一下直接大字飛過牌桌（15 秒冷卻）。</li>
+<li>💡 牌桌燈光秀：兩局之間按一下，全桌燈光掃一圈像開場秀（有冷卻，效能模式不顯示）。</li>
 </ul>
     </div>
   </section>
@@ -5352,6 +5449,14 @@ body.perf-mode .table.table-shake{animation:none}
     <div class="shout-panel hidden" id="shoutPanel" role="dialog" aria-label="大字喊話">
       <b>📣 大字喊話</b> <span class="muted small">一句話變大字飛過牌桌，全桌看得到；限 24 字，15 秒冷卻。</span>
       <div class="sp-row"><input id="shoutInput" maxlength="24" placeholder="例如：這把我全下啦！" autocomplete="off" aria-label="喊話內容"><button id="shoutSendBtn" class="primary">喊出去</button><button id="shoutCloseBtn">關閉</button></div>
+      <div class="shout-quick" role="group" aria-label="喊話快捷">
+        <button type="button" data-shout-quick="含住！">含住</button>
+        <button type="button" data-shout-quick="處理！">處理</button>
+        <button type="button" data-shout-quick="那不可能！">那不可能</button>
+        <button type="button" data-shout-quick="要抽！">要抽</button>
+        <button type="button" data-shout-quick="想騙喔！">想騙喔</button>
+        <button type="button" data-shout-quick="棄了！">棄了</button>
+      </div>
     </div>
     <div class="yt-slot" id="ytSlotStrip"></div>
 
@@ -5441,7 +5546,7 @@ body.perf-mode .table.table-shake{animation:none}
             <div class="throw-title">丟表情</div>
             <div class="throw-emojis" id="throwEmojis" aria-label="選擇要丟的表情"></div>
             <div class="throw-targets hidden" id="throwTargets"></div>
-            <div class="throw-hint" id="throwHint">選表情，再點一位玩家。</div>
+            <div class="throw-hint" id="throwHint">選表情，再點一位玩家。連丟同一個給同一人會連擊變大，×5 爆開！</div>
           </div>
           <div class="celebrate-bar hidden" id="celebrateBar"></div>
           <div class="fun-box hidden" id="tauntBar"></div>
@@ -5960,6 +6065,25 @@ body.perf-mode .table.table-shake{animation:none}
 <button type="button" data-seatstyle-pick="royal" aria-pressed="false"><span class="ss-preview" data-seatstyle="royal" aria-hidden="true">⚜️</span><span class="pick-label">寶座</span></button>
     </div>
       </section>
+      <section class="dress-section hidden" data-dress-section="foldstyle">
+    <div class="pick-head"><span class="theme-label">棄牌造型</span><span class="pick-note">你棄牌時的摔牌動作，全桌都看得到，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="棄牌造型（全桌看得到）">
+<button type="button" data-foldstyle-pick="classic" aria-pressed="false"><span class="fp-preview" data-foldstyle="classic" aria-hidden="true">🃏</span><span class="pick-label">經典</span></button>
+<button type="button" data-foldstyle-pick="throw" aria-pressed="false"><span class="fp-preview" data-foldstyle="throw" aria-hidden="true">💨🃏</span><span class="pick-label">甩出去</span></button>
+<button type="button" data-foldstyle-pick="burn" aria-pressed="false"><span class="fp-preview" data-foldstyle="burn" aria-hidden="true">🔥🃏</span><span class="pick-label">燒掉</span></button>
+<button type="button" data-foldstyle-pick="shred" aria-pressed="false"><span class="fp-preview" data-foldstyle="shred" aria-hidden="true">✂️🃏</span><span class="pick-label">碎紙片</span></button>
+    </div>
+      </section>
+      <section class="dress-section hidden" data-dress-section="platestyle">
+    <div class="pick-head"><span class="theme-label">名牌造型</span><span class="pick-note">你座位上的名字牌，全桌都看得到，記在本機</span></div>
+    <div class="theme-row" role="group" aria-label="名牌造型（全桌看得到）">
+<button type="button" data-platestyle-pick="classic" aria-pressed="false"><span class="np-preview" data-platestyle="classic" aria-hidden="true">阿明</span><span class="pick-label">經典</span></button>
+<button type="button" data-platestyle-pick="neon" aria-pressed="false"><span class="np-preview" data-platestyle="neon" aria-hidden="true">阿明</span><span class="pick-label">霓虹</span></button>
+<button type="button" data-platestyle-pick="wood" aria-pressed="false"><span class="np-preview" data-platestyle="wood" aria-hidden="true">阿明</span><span class="pick-label">木紋</span></button>
+<button type="button" data-platestyle-pick="blackgold" aria-pressed="false"><span class="np-preview" data-platestyle="blackgold" aria-hidden="true">阿明</span><span class="pick-label">黑金</span></button>
+<button type="button" data-platestyle-pick="paw" aria-pressed="false"><span class="np-preview" data-platestyle="paw" aria-hidden="true">🐾阿明</span><span class="pick-label">貓掌</span></button>
+    </div>
+      </section>
       <section class="dress-section hidden" data-dress-section="chipstyle">
     <div class="pick-head"><span class="theme-label">籌碼造型</span><span class="pick-note">只影響你看到的籌碼，記在本機</span></div>
     <div class="theme-row" role="group" aria-label="籌碼造型（只影響你的畫面）">
@@ -6029,7 +6153,7 @@ body.perf-mode .table.table-shake{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.16.1</div>
+<div class="version-tag" aria-hidden="true">v2026.12.18.1</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6045,7 +6169,7 @@ body.perf-mode .table.table-shake{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.16.1";
+var APP_VERSION="v2026.12.18.1";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -6644,6 +6768,50 @@ function applySeatStyle(v){
   try{localStorage.setItem("poker_seat_style",mySeatStyle)}catch(e){}
   syncDressBar();
 }
+/* Fold style + nameplate style (v2026.12.18.1): whole table sees
+   both, synced like avatar/frame/seat style. */
+var FOLD_STYLE_CHOICES=["classic","throw","burn","shred"];
+var FOLD_STYLE_ZH={throw:"甩出去",burn:"燒掉",shred:"碎紙片"};
+function validFoldStyleKey(v){
+  return (v&&v!=="classic"&&FOLD_STYLE_CHOICES.indexOf(v)>=0)?v:null;
+}
+var myFoldStyle="classic";
+try{
+  var savedFoldStyle=localStorage.getItem("poker_fold_style");
+  if(FOLD_STYLE_CHOICES.indexOf(savedFoldStyle)>=0)
+    myFoldStyle=savedFoldStyle;
+}catch(e){}
+function applyFoldStyle(v){
+  myFoldStyle=FOLD_STYLE_CHOICES.indexOf(v)>=0?v:"classic";
+  document.querySelectorAll("[data-foldstyle-pick]").forEach(function(b){
+    var on=b.dataset.foldstylePick===myFoldStyle;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  try{localStorage.setItem("poker_fold_style",myFoldStyle)}catch(e){}
+  syncDressBar();
+}
+var PLATE_STYLE_CHOICES=["classic","neon","wood","blackgold","paw"];
+var PLATE_STYLE_ZH={neon:"霓虹",wood:"木紋",blackgold:"黑金",paw:"貓掌"};
+function validPlateStyleKey(v){
+  return (v&&v!=="classic"&&PLATE_STYLE_CHOICES.indexOf(v)>=0)?v:null;
+}
+var myPlateStyle="classic";
+try{
+  var savedPlateStyle=localStorage.getItem("poker_plate_style");
+  if(PLATE_STYLE_CHOICES.indexOf(savedPlateStyle)>=0)
+    myPlateStyle=savedPlateStyle;
+}catch(e){}
+function applyPlateStyle(v){
+  myPlateStyle=PLATE_STYLE_CHOICES.indexOf(v)>=0?v:"classic";
+  document.querySelectorAll("[data-platestyle-pick]").forEach(function(b){
+    var on=b.dataset.platestylePick===myPlateStyle;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  try{localStorage.setItem("poker_plate_style",myPlateStyle)}catch(e){}
+  syncDressBar();
+}
 
 /* Dress-up menu (v70): lobby buttons open #dressModal showing one
    picker section at a time; picking closes it. Previews on the
@@ -6651,7 +6819,8 @@ function applySeatStyle(v){
 var DRESS_TITLES={avatar:"選頭像",title:"選稱號",frame:"選頭像框",
   theme:"選牌桌造型",cardback:"選牌背",btnstyle:"選按鈕造型",
   chipstyle:"選籌碼造型",cardface:"選牌面造型",
-  seatstyle:"選座位造型"};
+  seatstyle:"選座位造型",foldstyle:"選棄牌造型",
+  platestyle:"選名牌造型"};
 var dressReturnFocus=null;
 function dressSetPreview(id,html,curId,curText){
   var p=$(id);if(p)p.innerHTML=html||"";
@@ -6698,6 +6867,12 @@ function syncDressBar(){
   dressSetPreview("dressPreviewSeatstyle",
     dressClonePreview("data-seatstyle-pick",".ss-preview"),
     "dressCurSeatstyle",dressPickLabel("data-seatstyle-pick"));
+  dressSetPreview("dressPreviewFoldstyle",
+    dressClonePreview("data-foldstyle-pick",".fp-preview"),
+    "dressCurFoldstyle",dressPickLabel("data-foldstyle-pick"));
+  dressSetPreview("dressPreviewPlatestyle",
+    dressClonePreview("data-platestyle-pick",".np-preview"),
+    "dressCurPlatestyle",dressPickLabel("data-platestyle-pick"));
 }
 function openDress(key){
   if(!DRESS_TITLES[key])return;
@@ -6830,7 +7005,7 @@ function reconnectDelayMs(attempt){
 }
 var BACKUP_MAGIC="poker-backup-v1";
 var BACKUP_KEYS=["poker_client_id","poker_name","poker_avatar",
-  "poker_theme","poker_card_back","poker_btn_style","poker_chip_style","poker_card_face","poker_seat_style","poker_notes_v1","poker_titles_v1",
+  "poker_theme","poker_card_back","poker_btn_style","poker_chip_style","poker_card_face","poker_seat_style","poker_fold_style","poker_plate_style","poker_notes_v1","poker_titles_v1",
   "poker_trophies_v1","poker_frame_v1","poker_ach_wall_v1",
   "poker_friend_board_v1","poker_fav_hands_v1","poker_muted_v1",
   "poker_myheat_v1","poker_quick_phrases","poker_settings_v1",
@@ -7773,6 +7948,10 @@ function sanitizeBackupValue(key,value){
       return CARD_FACE_CHOICES.indexOf(value)>=0?value:null;
     case "poker_seat_style":
       return SEAT_STYLE_CHOICES.indexOf(value)>=0?value:null;
+    case "poker_fold_style":
+      return FOLD_STYLE_CHOICES.indexOf(value)>=0?value:null;
+    case "poker_plate_style":
+      return PLATE_STYLE_CHOICES.indexOf(value)>=0?value:null;
     case "poker_frame_v1":return validFrameKey(value);
     case "poker_music":case "poker_heartbeat":
       return (value==="on"||value==="off")?value:null;
@@ -10112,16 +10291,253 @@ function renderWeatherBox(){
   var between=(view.phase==="lobby"||view.phase==="ended")&&
     !roomEnded&&!!role;
   if(!between){box.classList.add("hidden");box.dataset.sig="";return}
-  var sig="weather";
+  var sig="weather-light";
   if(box.dataset.sig===sig){box.classList.remove("hidden");return}
   box.dataset.sig=sig;
-  box.innerHTML='<div class="fun-title">天氣特效（局間）</div>'+
+  box.innerHTML='<div class="fun-title">局間特效</div>'+
     '<div class="fun-btns">'+
     '<button type="button" data-weather-kind="sakura">🌸 櫻花</button>'+
     '<button type="button" data-weather-kind="coin">🪙 金幣雨</button>'+
     '<button type="button" data-weather-kind="snow">❄️ 雪花</button>'+
+    '<button type="button" data-lightshow="1">💡 燈光秀</button>'+
     '</div>';
   box.classList.remove("hidden");
+}
+
+/* ---------- v2026.12.18.1: fold fx / light show / winner crown --
+   Same host-relay pattern as weather: host validates, broadcasts,
+   every screen animates locally. Crown is client-side from the
+   public result (big pot = 2x starting chips, like achievements).
+   Pure fun, no chips move. */
+function playFoldFxSound(style){
+  funSynth(function(t0,tone,noise){
+    if(style==="throw"){
+      noise(t0,0.42,"bandpass",500,2600,0.16,1.4);
+      noise(t0+0.3,0.16,"lowpass",900,240,0.1);
+    }else if(style==="burn"){
+      noise(t0,0.9,"lowpass",1600,300,0.15);
+      for(var i=0;i<7;i++)
+        noise(t0+0.08+i*0.11,0.045,"highpass",2600,4200,0.07);
+      tone(t0,0.5,"sine",180,70,0.08);
+    }else if(style==="shred"){
+      noise(t0,0.2,"highpass",1800,3400,0.17);
+      noise(t0+0.14,0.22,"highpass",1500,3000,0.15);
+      noise(t0+0.3,0.3,"bandpass",900,500,0.08,1.2);
+    }
+  });
+}
+function hostFoldFx(player){
+  if(!player||player.isBot)return;
+  var style=validFoldStyleKey(player.foldStyle);
+  if(!style)return;
+  var msg={fromId:player.id,fromName:player.name,
+    seat:player.seat,style:style,ts:Date.now()};
+  funBroadcast("foldfx",msg);
+  animateFoldFx(msg);
+}
+function animateFoldFx(msg){
+  if(!msg||!validFoldStyleKey(msg.style))return;
+  if(isMutedPlayerId(msg.fromId))return;
+  var layer=$("throws"),table=$("table");
+  if(!layer||!table)return;
+  var pt=seatPoint(typeof msg.seat==="number"?msg.seat:null);
+  var fx=document.createElement("div");
+  fx.className="fold-fx";fx.setAttribute("aria-hidden","true");
+  fx.style.left=pt[0]+"%";fx.style.top=pt[1]+"%";
+  layer.appendChild(fx);
+  var reduced=!!(window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+  var perf=typeof personalPrefs!=="undefined"&&personalPrefs.perfMode;
+  var cards=[];
+  for(var i=0;i<2;i++){
+    var c=document.createElement("div");
+    c.className="fold-card";
+    c.style.transform="translateX("+((i?9:-9))+"px) rotate("+
+      (i?9:-9)+"deg)";
+    fx.appendChild(c);cards.push(c);
+  }
+  playFoldFxSound(msg.style);
+  function done(ms){
+    setTimeout(function(){
+      if(fx.parentNode)fx.parentNode.removeChild(fx)},ms);
+  }
+  if(reduced||!cards[0].animate){done(700);return}
+  if(msg.style==="throw"){
+    var rect=table.getBoundingClientRect();
+    var dx=(50-pt[0])/100*rect.width;
+    var dy=(44-pt[1])/100*rect.height;
+    cards.forEach(function(c,ci){
+      c.animate([
+        {transform:"translateX("+((ci?9:-9))+"px) rotate("+
+          (ci?9:-9)+"deg) scale(1)",opacity:1},
+        {transform:"translate("+(dx+(ci?16:-16))+"px,"+dy+
+          "px) rotate("+((ci?1:-1)*540)+"deg) scale(.65)",opacity:0}
+      ],{duration:760,easing:"cubic-bezier(.25,.7,.35,1)",
+        fill:"forwards",delay:ci*70});
+    });
+    done(1100);
+  }else if(msg.style==="burn"){
+    cards.forEach(function(c,ci){
+      c.animate([
+        {transform:"translateX("+((ci?9:-9))+"px) rotate("+
+          (ci?9:-9)+"deg) scale(1)",opacity:1,
+          filter:"brightness(1)"},
+        {transform:"translateX("+((ci?5:-5))+"px) translateY(-16px) "+
+          "rotate("+((ci?16:-16))+"deg) scale(.55)",opacity:0,
+          filter:"brightness(2.1) sepia(1)"}
+      ],{duration:1150,easing:"ease-in",fill:"forwards",
+        delay:ci*90});
+    });
+    var flames=perf?3:6;
+    for(var f=0;f<flames;f++){
+      var fl=document.createElement("span");
+      fl.className="fold-flame";fl.textContent="🔥";
+      fl.style.left=((f%3)-1)*14+"px";fl.style.top="2px";
+      fx.appendChild(fl);
+      if(fl.animate)fl.animate([
+        {transform:"translate(-50%,-50%) scale(.6)",opacity:0},
+        {transform:"translate(-50%,-130%) scale(1.15)",opacity:1,
+          offset:.35},
+        {transform:"translate(-50%,-230%) scale(.7)",opacity:0}
+      ],{duration:950,easing:"ease-out",fill:"forwards",
+        delay:f*110});
+    }
+    done(1500);
+  }else{ /* shred */
+    cards.forEach(function(c,ci){
+      c.animate([
+        {transform:"translateX("+((ci?9:-9))+"px) rotate("+
+          (ci?9:-9)+"deg)",opacity:1},
+        {transform:"translateX("+((ci?13:-13))+"px) rotate("+
+          (ci?20:-20)+"deg) scale(.9)",opacity:0}
+      ],{duration:260,easing:"ease-in",fill:"forwards"});
+    });
+    var pieces=perf?7:13;
+    for(var q=0;q<pieces;q++){
+      var pc=document.createElement("span");
+      pc.className="fold-piece";
+      pc.style.left=(Math.random()*36-18)+"px";
+      pc.style.top=(Math.random()*16-8)+"px";
+      fx.appendChild(pc);
+      var px=Math.round((Math.random()-0.5)*90);
+      var py=Math.round(46+Math.random()*46);
+      var pr=Math.round((Math.random()-0.5)*560);
+      if(pc.animate)pc.animate([
+        {transform:"translate(0,0) rotate(0deg)",opacity:1},
+        {transform:"translate("+px+"px,"+py+"px) rotate("+pr+
+          "deg)",opacity:0}
+      ],{duration:900+Math.random()*350,easing:"ease-in",
+        fill:"forwards",delay:120+Math.random()*120});
+    }
+    done(1500);
+  }
+}
+function hostLightShow(sender){
+  if(!sender||sender.isBot)return"無法放燈光秀";
+  if(H.phase!=="lobby"&&H.phase!=="ended")
+    return"燈光秀只能在兩局之間放";
+  var now=Date.now();
+  if(sender._lightAt&&now-sender._lightAt<20000)
+    return"燈光秀冷卻中，休息一下再放";
+  if(H._lightAt&&now-H._lightAt<8000)
+    return"剛掃過一輪燈，等幾秒再放";
+  sender._lightAt=now;H._lightAt=now;
+  var msg={fromId:sender.id,fromName:sender.name,ts:now};
+  funBroadcast("lightshow",msg);
+  hLog("💡 "+sender.name+" 放了牌桌燈光秀（純趣味）");
+  animateLightShow(msg);
+  return null;
+}
+function sendLightShow(){
+  if(roomEnded||!role)return;
+  if(role==="host"){
+    var err=hostLightShow(
+      hPlayer(myPlayerId)||hSpectator(myPlayerId));
+    if(err)showBanner(err,true);else showBanner("");
+  }else if(hostConn&&hostConn.open){
+    hostConn.send({t:"lightshow"});
+  }else showBanner("尚未連線到房主。",true);
+}
+function animateLightShow(msg){
+  if(!msg)return;
+  if(isMutedPlayerId(msg.fromId))return;
+  if(typeof personalPrefs!=="undefined"&&personalPrefs.perfMode){
+    showBanner("💡 "+String(msg.fromName||"玩家")
+      .replace(/^電腦・/,"")+" 放了燈光秀（效能模式不顯示）",
+      false,true);
+    return;
+  }
+  var old=document.querySelector(".lightshow-layer");
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var layer=document.createElement("div");
+  layer.className="lightshow-layer";
+  layer.setAttribute("aria-hidden","true");
+  var flash=document.createElement("div");
+  flash.className="light-flash";layer.appendChild(flash);
+  var hues=[46,190,320,130,265];
+  hues.forEach(function(h,i){
+    var beam=document.createElement("div");
+    beam.className="light-beam";
+    beam.style.left=(6+i*20)+"%";
+    beam.style.background="linear-gradient(180deg,hsla("+h+
+      ",100%,72%,.85),hsla("+h+",100%,60%,.28) 55%,hsla("+h+
+      ",100%,55%,0) 88%)";
+    beam.style.animationDelay=(i*0.16)+"s";
+    if(i%2)beam.style.animationDirection="reverse";
+    layer.appendChild(beam);
+  });
+  document.body.appendChild(layer);
+  funSynth(function(t0,tone,noise){
+    noise(t0,1.5,"bandpass",600,3200,0.07,1.6);
+    [523,659,784,1047,1319].forEach(function(f,i){
+      tone(t0+i*0.17,0.34,"triangle",f,f,0.09);
+    });
+    tone(t0+0.95,0.7,"triangle",1568,1568,0.08);
+  });
+  setTimeout(function(){
+    if(layer.parentNode)layer.parentNode.removeChild(layer)},3600);
+}
+var crownSeenPlayingHandId=null,crownShownHandId=null;
+function maybeCrownDrop(){
+  if(!view)return;
+  if(view.phase!=="ended"){
+    if(view.phase!=="lobby")crownSeenPlayingHandId=view.handId;
+    return;
+  }
+  /* only for a hand we watched play out (not joining mid-result);
+     retry while the winner list is still settling */
+  if(crownSeenPlayingHandId!==view.handId)return;
+  if(crownShownHandId===view.handId)return;
+  var startChips=(view.settings&&view.settings.startChips)||1500;
+  var winners=(view.winners||[]).filter(isTrueWinner);
+  var total=winners.reduce(function(a,w){
+    return a+trueWinAmount(w)},0);
+  if(!winners.length)return;
+  crownShownHandId=view.handId;
+  if(total<2*startChips)return;
+  var layer=$("throws");if(!layer)return;
+  winners.forEach(function(w,wi){
+    var p=null;
+    view.players.forEach(function(x){if(x.id===w.id)p=x});
+    if(!p)return;
+    var pt=seatPoint(p.seat);
+    setTimeout(function(){
+      var el=document.createElement("div");
+      el.className="crown-drop";el.textContent="👑";
+      el.setAttribute("aria-hidden","true");
+      el.style.left=pt[0]+"%";el.style.top=pt[1]+"%";
+      layer.appendChild(el);
+      funSynth(function(t0,tone,noise){
+        noise(t0,0.5,"bandpass",2400,700,0.05,2);
+        [523,659,784,1047].forEach(function(f,i){
+          tone(t0+0.32+i*0.13,0.4,"triangle",f,f,0.1);
+        });
+        tone(t0+0.9,0.16,"sine",156,62,0.16);
+      });
+      setTimeout(function(){
+        if(el.parentNode)el.parentNode.removeChild(el)},4300);
+    },550+wi*350);
+  });
 }
 
 /* ---------- v69: taunt / pray / fireworks ----------
@@ -12119,6 +12535,7 @@ riverSqueezeMs:H.riverSqueezeMs||3000,
     players:H.players.map(function(p){return{
       id:p.id,name:p.name,appVersion:p.isBot?null:(p.id===myPlayerId?APP_VERSION:cleanAppVersion(p.appVersion)),avatar:validAvatar(p.avatar),title:validTitleKey(p.title),
       frame:validFrameKey(p.frame),seatStyle:validSeatStyleKey(p.seatStyle),
+      foldStyle:validFoldStyleKey(p.foldStyle),plateStyle:validPlateStyleKey(p.plateStyle),
       trophies:sanitizeTrophyCount(p.trophies),
       chips:p.chips,rebuys:p.rebuys,seat:p.seat,
       connected:p.connected,isBot:!!p.isBot,difficulty:p.isBot?(p.difficulty||"normal"):null,
@@ -12172,7 +12589,7 @@ function uniqueName(name){
         H.spectators.some(function(x){return x.name===n})){n=base+" "+k;k++}
   return n;
 }
-function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,preferredSeat,frame,trophies,seatStyle){
+function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,preferredSeat,frame,trophies,seatStyle,foldStyle,plateStyle){
   if(H.tournament&&(H.tournament.started||H.tournament.finished))return null;
   var seat=seatIsFree(preferredSeat,id)?preferredSeat:freeSeat();
   if(seat<0)return null;
@@ -12181,6 +12598,8 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,pref
     title:isBot?null:validTitleKey(title),
     frame:isBot?null:validFrameKey(frame),
     seatStyle:isBot?null:validSeatStyleKey(seatStyle),
+    foldStyle:isBot?null:validFoldStyleKey(foldStyle),
+    plateStyle:isBot?null:validPlateStyleKey(plateStyle),
     trophies:isBot?0:sanitizeTrophyCount(trophies),
     chips:H.settings.startChips,rebuys:0,seat:seat,
     connected:true,isBot:!!isBot,difficulty:isBot?(BOT_LEVELS[difficulty]?difficulty:"normal"):null,
@@ -12197,10 +12616,11 @@ function hostAddPlayer(id,name,conn,isBot,difficulty,authToken,avatar,title,pref
     (p.isBot?"，電腦難度："+BOT_LEVELS[p.difficulty]:"")+"）");
   return p;
 }
-function hostAddSpectator(id,name,conn,authToken,avatar,title,frame,trophies,seatStyle){
+function hostAddSpectator(id,name,conn,authToken,avatar,title,frame,trophies,seatStyle,foldStyle,plateStyle){
   var sp={id:id,name:uniqueName(cleanPlayerName(name,"旁觀者")),
     avatar:validAvatar(avatar),title:validTitleKey(title),
     frame:validFrameKey(frame),seatStyle:validSeatStyleKey(seatStyle),
+    foldStyle:validFoldStyleKey(foldStyle),plateStyle:validPlateStyleKey(plateStyle),
     trophies:sanitizeTrophyCount(trophies),
     connected:true,conn:conn||null,appVersion:null,
     authToken:authToken||null,isSpectator:true,eliminatedPlace:null,
@@ -12400,7 +12820,7 @@ p._vpipCounted=false;p._pfrCounted=false;
 });
 returningSpecs.forEach(function(sp){
 H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
-var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,null,sp.frame,sp.trophies,sp.seatStyle);
+var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,null,sp.frame,sp.trophies,sp.seatStyle,sp.foldStyle,sp.plateStyle);
 if(!p){H.spectators.push(sp);return}
 p.appVersion=sp.appVersion||null;
 p.defending=!!sp.defending;
@@ -14183,6 +14603,7 @@ function hostApplyAction(player,action,amount,opts){
     return null;
   }
   if(action==="fold"){
+    if(!(opts&&opts.auto))hostFoldFx(player);
     hostColdFold(player,!!(opts&&opts.auto));
     H.announceSeq++;H.announceKind="fold";
     player.folded=true;player.acted=true;player.lastAction="棄牌";
@@ -14564,7 +14985,7 @@ function hostSitDown(sp,seat){
   if(seat!=null&&!seatIsFree(seat,sp.id))
     return"該座位已被占用或有人預約，請選其他空位";
   H.spectators=H.spectators.filter(function(x){return x.id!==sp.id});
-  var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,seat,sp.frame,sp.trophies,sp.seatStyle);
+  var p=hostAddPlayer(sp.id,sp.name,sp.conn,false,null,sp.authToken,sp.avatar,sp.title,seat,sp.frame,sp.trophies,sp.seatStyle,sp.foldStyle,sp.plateStyle);
   if(!p){H.spectators.push(sp);return"沒有空位了，先繼續旁觀"}
   p.appVersion=sp.appVersion||null;
 p.defending=!!sp.defending;
@@ -14944,7 +15365,7 @@ var HOST_SAVE_TTL_MS=12*60*60*1000;
 var GUEST_LAST_KEY="poker_guest_last_room";
 function serializeHostSave(state,code,hostPlayerId,now){
   var clone=JSON.parse(JSON.stringify(state,function(k,v){
-    if(k==="conn"||k==="_chatTimes"||k==="_throwTimes"||k==="_reactTimes"||k==="_rtt"||k==="_lastPongAt"||k==="_cheerTimes"||k==="_giftAt"||k==="_weatherAt"||k==="_shoutAt"||k==="_allinFxAt")return undefined;
+    if(k==="conn"||k==="_chatTimes"||k==="_throwTimes"||k==="_reactTimes"||k==="_rtt"||k==="_lastPongAt"||k==="_cheerTimes"||k==="_giftAt"||k==="_weatherAt"||k==="_shoutAt"||k==="_allinFxAt"||k==="_lightAt"||k==="_throwCombo")return undefined;
     return v;
   }));
   if(clone.rps)clone.rps=null; /* RPS never survives a host refresh */
@@ -15007,6 +15428,8 @@ function deserializeHostSave(raw,now){
     pl.title=validTitleKey(pl.title);
     pl.frame=validFrameKey(pl.frame);
     pl.seatStyle=validSeatStyleKey(pl.seatStyle);
+    pl.foldStyle=validFoldStyleKey(pl.foldStyle);
+    pl.plateStyle=validPlateStyleKey(pl.plateStyle);
     pl.trophies=sanitizeTrophyCount(pl.trophies);
     pl.appVersion=cleanAppVersion(pl.appVersion);
     pl.hole=cleanCards(pl.hole||[],2);
@@ -15218,6 +15641,8 @@ Number(sp.stats&&sp.stats.rpsPoints)||0))};
     sp.title=validTitleKey(sp.title);
     sp.frame=validFrameKey(sp.frame);
     sp.seatStyle=validSeatStyleKey(sp.seatStyle);
+    sp.foldStyle=validFoldStyleKey(sp.foldStyle);
+    sp.plateStyle=validPlateStyleKey(sp.plateStyle);
     sp.trophies=sanitizeTrophyCount(sp.trophies);
     sp.appVersion=cleanAppVersion(sp.appVersion);
     sp.conn=null;sp.connected=false;sp.isSpectator=true;
@@ -15663,7 +16088,7 @@ function startHostPeer(opts){
       creatingRoom=false;$("soloBtn").disabled=false;
       clearHostSave(); /* the new clean room replaces any old save */
       H=newHostState(opts.settings);myPlayerId=myClientId;
-      hostAddPlayer(myPlayerId,opts.name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count,mySeatStyle);
+      hostAddPlayer(myPlayerId,opts.name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count,mySeatStyle,myFoldStyle,myPlateStyle);
       var meHostDef=hPlayer(myPlayerId);if(meHostDef)meHostDef.defending=myDefendingClaim();
       setConn(true,"你是房主，房間已開啟");
       enterGame();broadcast();
@@ -15757,6 +16182,8 @@ function hostOnGuestData(conn,msg){
       if(validTitleKey(msg.title))existing.title=validTitleKey(msg.title);
       existing.frame=validFrameKey(msg.frame);
       existing.seatStyle=validSeatStyleKey(msg.seatStyle);
+      existing.foldStyle=validFoldStyleKey(msg.foldStyle);
+      existing.plateStyle=validPlateStyleKey(msg.plateStyle);
       existing.trophies=Math.max(sanitizeTrophyCount(existing.trophies),
         sanitizeTrophyCount(msg.trophies));
       if(msg.defending)existing.defending=true;
@@ -15793,6 +16220,8 @@ function hostOnGuestData(conn,msg){
       if(validTitleKey(msg.title))existingSpec.title=validTitleKey(msg.title);
       existingSpec.frame=validFrameKey(msg.frame);
       existingSpec.seatStyle=validSeatStyleKey(msg.seatStyle);
+      existingSpec.foldStyle=validFoldStyleKey(msg.foldStyle);
+      existingSpec.plateStyle=validPlateStyleKey(msg.plateStyle);
       existingSpec.trophies=Math.max(sanitizeTrophyCount(existingSpec.trophies),
         sanitizeTrophyCount(msg.trophies));
       if(msg.defending)existingSpec.defending=true;
@@ -15811,7 +16240,7 @@ function hostOnGuestData(conn,msg){
     var full=H.players.length>=H.settings.maxPlayers;
     var tourneyStarted2=!!(H.tournament&&(H.tournament.started||H.tournament.finished));
     if(wantSpectate||full||tourneyStarted2){
-      var sp=hostAddSpectator(joinDeviceId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title,msg.frame,msg.trophies,msg.seatStyle);
+      var sp=hostAddSpectator(joinDeviceId,cleanPlayerName(msg.name,"旁觀者"),conn,joinToken,msg.avatar,msg.title,msg.frame,msg.trophies,msg.seatStyle,msg.foldStyle,msg.plateStyle);
       sp.appVersion=joinVersion;
       sp.defending=!!msg.defending;
       conn._playerId=sp.id;
@@ -15825,7 +16254,7 @@ function hostOnGuestData(conn,msg){
       broadcast();return;
     }
     var p=hostAddPlayer(joinDeviceId,cleanPlayerName(msg.name,"玩家"),conn,false,null,joinToken,msg.avatar,msg.title,
-      Number.isInteger(msg.seat)?msg.seat:null,msg.frame,msg.trophies,msg.seatStyle);
+      Number.isInteger(msg.seat)?msg.seat:null,msg.frame,msg.trophies,msg.seatStyle,msg.foldStyle,msg.plateStyle);
     if(p){p.appVersion=joinVersion;p.defending=!!msg.defending}
     conn._playerId=p.id;
     conn.send({t:"welcome",hostVersion:APP_VERSION,playerId:p.id,spectator:false,name:p.name,
@@ -15990,6 +16419,11 @@ if(msg.t==="allinfx"){
 if(player)hostAllInFx(player);
 return;
 }
+if(msg.t==="lightshow"){
+var errLs=hostLightShow(sender);
+if(errLs)conn.send({t:"error",message:errLs});
+return;
+}
   if(msg.t==="sitDown"){
     if(!spectator){conn.send({t:"error",message:"你已經入座了"});return}
     var errSd=hostSitDown(spectator,
@@ -16102,6 +16536,7 @@ function stopGuestReconnect(){
 function sendJoinMessage(conn,sess){
   conn.send({t:"join",clientId:myClientId,deviceId:myClientId,token:sess.token,
     name:sess.name,avatar:myAvatar,title:myTitle,frame:myFrame,seatStyle:mySeatStyle,
+    foldStyle:myFoldStyle,plateStyle:myPlateStyle,
     trophies:myTrophies.count,defending:myDefendingClaim(),mode:sess.mode,reconnect:sess.everConnected,
     version:APP_VERSION,versionAck:!!sess.versionAck});
 }
@@ -16322,6 +16757,8 @@ else if(msg.t==="gift"){animateGift(msg.msg)}
 else if(msg.t==="weather"){animateWeather(msg.msg)}
 else if(msg.t==="shout"){animateShout(msg.msg)}
 else if(msg.t==="allinfx"){animateAllInFx(msg.msg)}
+else if(msg.t==="foldfx"){animateFoldFx(msg.msg)}
+else if(msg.t==="lightshow"){animateLightShow(msg.msg)}
 else if(msg.t==="myHandResult"){applyMyHandResult(msg.msg)}
   else if(msg.t==="chatError"){showChatHint(msg.message)}
   else if(msg.t==="error"){
@@ -16523,9 +16960,18 @@ function hostThrow(sender,emoji,targetId){
   if(sender._throwTimes.length>=4)return"丟太快了，休息一下再丟";
   sender._throwTimes.push(now);
   bumpTrash(sender,"trashThrow");
+  /* combo: same emoji at the same target within 6s grows the
+     throw; x5 bursts. Rate limit above is the anti-spam cap. */
+  var comboState=sender._throwCombo;
+  var combo=(comboState&&comboState.emoji===emoji&&
+    comboState.targetId===target.id&&now-comboState.at<6000)
+    ?Math.min(5,comboState.count+1):1;
+  sender._throwCombo={emoji:emoji,targetId:target.id,
+    count:combo,at:now};
   var msg={fromId:sender.id,fromName:sender.name,
     fromSeat:(typeof sender.seat==="number")?sender.seat:null,
-    emoji:emoji,targetId:target.id,targetSeat:target.seat,ts:now};
+    emoji:emoji,targetId:target.id,targetSeat:target.seat,
+    combo:combo,ts:now};
   H.players.concat(H.spectators).forEach(function(x){
     if(x.conn&&x.connected){try{x.conn.send({t:"throw",msg:msg})}catch(e){}}
   });
@@ -16859,6 +17305,8 @@ function animateThrow(msg){
   if(isMutedPlayerId(msg.fromId))return; /* muted on this screen */
   var layer=$("throws"),table=$("table");
   if(!layer||!table)return;
+  var combo=Math.max(1,Math.min(5,Math.floor(msg.combo)||1));
+  var comboScale=1+(combo-1)*0.3;
   var from=seatPoint(msg.fromSeat),to=seatPoint(msg.targetSeat);
   var rect=table.getBoundingClientRect();
   var dx=(to[0]-from[0])/100*rect.width;
@@ -16875,7 +17323,42 @@ function animateThrow(msg){
   function cleanup(){if(el.parentNode)el.parentNode.removeChild(el)}
   function impact(){
     playThrowHitSound(msg.emoji,msg.targetId===myPlayerId);
+    if(combo>=2)funSynth(function(t0,tone){
+      tone(t0,0.16,"square",520+combo*130,780+combo*160,0.05);
+    });
     shakeTargetSeat(msg.targetId,msg.emoji,reduced);
+    if(combo>=3){
+      var pop=document.createElement("div");
+      pop.className="combo-pop";
+      pop.textContent=(combo>=5?"💥 連擊 ×5 爆開！":"連擊 ×"+combo);
+      pop.style.left=to[0]+"%";pop.style.top=to[1]+"%";
+      layer.appendChild(pop);
+      setTimeout(function(){
+        if(pop.parentNode)pop.parentNode.removeChild(pop)},1000);
+    }
+    if(combo>=5&&!reduced){
+      for(var bi=0;bi<10;bi++){
+        var bit=document.createElement("span");
+        bit.className="combo-burst-bit";bit.textContent=msg.emoji;
+        bit.style.left=to[0]+"%";bit.style.top=to[1]+"%";
+        layer.appendChild(bit);
+        var ang=bi/10*Math.PI*2;
+        var dist=64+Math.random()*44;
+        if(bit.animate)bit.animate([
+          {transform:"translate(-50%,-50%) scale(.7)",opacity:1},
+          {transform:"translate(calc(-50% + "+
+            Math.round(Math.cos(ang)*dist)+"px),calc(-50% + "+
+            Math.round(Math.sin(ang)*dist-26)+"px)) scale(1.15) "+
+            "rotate("+Math.round((Math.random()-0.5)*260)+"deg)",
+            opacity:0}
+        ],{duration:820,easing:"cubic-bezier(.2,.8,.35,1)",
+          fill:"forwards"});
+        (function(b){setTimeout(function(){
+          if(b.parentNode)b.parentNode.removeChild(b)},900)})(bit);
+      }
+      if(msg.targetId===myPlayerId&&navigator.vibrate)
+        navigator.vibrate([80,40,120]);
+    }
     var fx=document.createElement("div");
     fx.className="hit-fx";
     fx.style.left=to[0]+"%";fx.style.top=to[1]+"%";
@@ -16893,9 +17376,9 @@ function animateThrow(msg){
   }
   var arc=Math.max(60,Math.min(170,Math.abs(dx)*0.35+70));
   var flight=el.animate([
-    {transform:"translate(-50%,-50%) scale(.55) rotate(0deg)",opacity:1},
-    {transform:"translate(calc(-50% + "+(dx/2)+"px),calc(-50% + "+(dy/2-arc)+"px)) scale(1.35) rotate(200deg)",opacity:1,offset:.55},
-    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.05) rotate(360deg)",opacity:1}
+    {transform:"translate(-50%,-50%) scale("+(0.55*comboScale)+") rotate(0deg)",opacity:1},
+    {transform:"translate(calc(-50% + "+(dx/2)+"px),calc(-50% + "+(dy/2-arc)+"px)) scale("+(1.35*comboScale)+") rotate(200deg)",opacity:1,offset:.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale("+(1.05*comboScale)+") rotate(360deg)",opacity:1}
   ],{duration:780,easing:"cubic-bezier(.3,.7,.4,1)",fill:"forwards"});
   flight.onfinish=impact;
 }
@@ -22990,7 +23473,7 @@ seatsHtml+='<div class="seat slot-'+seatDirSlot(slot)+(equityIds[p.id]?" runout"
         '" title="連線'+(p.connQ==="good"?"順暢":p.connQ==="warn"?"稍卡":"斷線中")+
         (p.connRtt!=null?"（延遲約 "+p.connRtt+"ms）":"")+'"></span>':"")+
       avatarHtml(p)+
-      '<div class="name">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
+      '<div class="name'+(validPlateStyleKey(p.plateStyle)?" plate-"+p.plateStyle:"")+'">'+esc(p.isBot?p.name.replace(/^電腦・/,""):p.name)+(isMe?"（你）":"")+'</div>'+
       (pNote
         ?'<span class="note-ico" role="img" aria-label="你有這位玩家的私人筆記" title="私人筆記：'+
           esc((pNote.tags.join("、")+
@@ -23141,12 +23624,18 @@ adjustCenterClearance();
   if(effInfo&&effInfo.chips>0)myExtraParts.push("有效 "+fmt(effInfo.chips)+
     "（"+(Math.round(effInfo.bbCount*10)/10)+"BB）");
   var myExtra=myExtraParts.length?"\n"+myExtraParts.join("　·　"):"";
-  $("myInfo").textContent=me?
-    (tourney
-      ?(me.name+"（你）　·　籌碼 "+fmt(me.chips)+
-        (me.eliminated?"　·　已淘汰第 "+(me.place||"?")+" 名"
-          :"　·　Level "+(tourney.level||1)+"　·　剩餘 "+(tourney.aliveCount||0)+" 人")+myExtra)
-      :(me.name+"（你）　·　籌碼 "+fmt(me.chips)+"　·　Rebuy "+me.rebuys+" 次"+myExtra))
+  var myNameHtml=me?(validPlateStyleKey(me.plateStyle)
+    ?'<span class="my-plate plate-'+me.plateStyle+'">'+
+      esc(me.name)+"（你）</span>"
+    :esc(me.name)+"（你）"):"";
+  $("myInfo").innerHTML=me?
+    (myNameHtml+"　·　籌碼 "+fmt(me.chips)+
+      (tourney
+        ?(me.eliminated?"　·　已淘汰第 "+(me.place||"?")+" 名"
+          :"　·　Level "+(tourney.level||1)+"　·　剩餘 "+
+            (tourney.aliveCount||0)+" 人")
+        :"　·　Rebuy "+me.rebuys+" 次")+
+      esc(myExtra).replace(/\n/g,"<br>"))
     :(amSpectator
       ?(tourney?"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情；錦標賽開賽後不能中途入座"
         :"旁觀中：看得到公開牌面與聊天，也能聊天和丟表情")
@@ -23750,6 +24239,7 @@ renderCheerBox();
 renderRpsBox();
 renderGiftBox();
 renderWeatherBox();
+maybeCrownDrop();
 renderTauntBar();
 renderPrayBox();
 updateTableFx(equityData,squeezing,heldPot);
@@ -24440,7 +24930,7 @@ function startSolo(){
   if(typed){try{localStorage.setItem("poker_name",typed)}catch(e){}}
   soloMode=true;roomEnded=false;roomCode="單機";amSpectator=false;
   role="host";H=newHostState(settings);myPlayerId=myClientId;
-  hostAddPlayer(myPlayerId,name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count,mySeatStyle);
+  hostAddPlayer(myPlayerId,name,null,false,null,null,myAvatar,myTitle,null,myFrame,myTrophies.count,mySeatStyle,myFoldStyle,myPlateStyle);
   var meSoloDef=hPlayer(myPlayerId);if(meSoloDef)meSoloDef.defending=myDefendingClaim();
   var level=$("setBotLevel").value;
   for(var i=0;i<5;i++)
@@ -25140,6 +25630,12 @@ $("shoutBtn").addEventListener("click",function(){
   setShoutPanelOpen(!shoutPanelOpen);
 });
 $("shoutSendBtn").addEventListener("click",sendShoutFromUi);
+document.querySelectorAll("[data-shout-quick]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    sendShout(btn.dataset.shoutQuick);
+    setShoutPanelOpen(false);
+  });
+});
 $("shoutCloseBtn").addEventListener("click",function(){
   setShoutPanelOpen(false)});
 $("shoutInput").addEventListener("keydown",function(e){
@@ -25194,7 +25690,7 @@ function refreshThrowTargets(){
     return '<button data-throw-target="'+esc(pl.id)+'">'+throwPick+" 丟 "+
       esc(pl.name)+(pl.id===myPlayerId?"（你）":"")+"</button>";
   }).join("");
-  $("throwHint").textContent="已選 "+throwPick+"，點一位玩家丟過去（也可以直接點牌桌上的座位）。";
+  $("throwHint").textContent="已選 "+throwPick+"，點一位玩家丟過去（也可以直接點牌桌上的座位）；連丟同一人會連擊變大，×5 爆開。";
 }
 function closeThrowBar(){
   throwPick=null;
@@ -25208,7 +25704,7 @@ $("throwBtn").addEventListener("click",function(){
   bar.classList.toggle("hidden",!opening);
   $("throwBtn").setAttribute("aria-expanded",String(opening));
   if(opening){buildThrowEmojis();refreshThrowTargets();
-    if(!throwPick)$("throwHint").textContent="先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）。";}
+    if(!throwPick)$("throwHint").textContent="先選一個表情，再點一位玩家（也可以直接點牌桌上的座位）；連丟同一人會連擊變大，×5 爆開。";}
   else{throwPick=null;render()}
 });
 $("throwEmojis").addEventListener("click",function(e){
@@ -25218,7 +25714,16 @@ $("throwEmojis").addEventListener("click",function(e){
 });
 function doThrow(targetId){
   if(!throwPick||!targetId)return;
-  if(sendThrow(throwPick,targetId))closeThrowBar();
+  /* keep the bar open with the same emoji picked so tapping the
+     same player again builds the throw combo; tap 丟表情 to close */
+  if(sendThrow(throwPick,targetId)){
+    $("throwBar").classList.remove("hidden");
+    $("throwBtn").setAttribute("aria-expanded","true");
+    buildThrowEmojis();refreshThrowTargets();
+    $("throwHint").textContent="已丟 "+throwPick+
+      "！連點同一位玩家可連擊變大，×5 爆開；按「丟表情」關閉。";
+    render();
+  }
 }
 $("throwTargets").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-throw-target]");if(!btn)return;
@@ -25453,6 +25958,8 @@ return;
 }
 var weatherBtn=e.target.closest("button[data-weather-kind]");
 if(weatherBtn){sendWeather(weatherBtn.dataset.weatherKind);return}
+var lightBtn=e.target.closest("button[data-lightshow]");
+if(lightBtn){sendLightShow();return}
 });
 $("mixVoiceVol").addEventListener("input",function(){
   announceVol=Math.max(0,Math.min(1,Number(this.value)/100));
@@ -25881,6 +26388,8 @@ applyBtnStyle(myBtnStyle);
 applyChipStyle(myChipStyle);
 applyCardFace(myCardFace);
 applySeatStyle(mySeatStyle);
+applyFoldStyle(myFoldStyle);
+applyPlateStyle(myPlateStyle);
 applyPersonalPrefs();
 document.querySelectorAll("[data-cardback-pick]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -25903,6 +26412,20 @@ document.querySelectorAll("[data-seatstyle-pick]").forEach(function(btn){
     applySeatStyle(btn.dataset.seatstylePick);closeDress();
     showBanner("座位造型已換成「"+
       (SEAT_STYLE_ZH[mySeatStyle]||"經典")+
+      "」，下次進房全桌都看得到。",false,true)});
+});
+document.querySelectorAll("[data-foldstyle-pick]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    applyFoldStyle(btn.dataset.foldstylePick);closeDress();
+    showBanner("棄牌造型已換成「"+
+      (FOLD_STYLE_ZH[myFoldStyle]||"經典")+
+      "」，下次進房棄牌時全桌都看得到。",false,true)});
+});
+document.querySelectorAll("[data-platestyle-pick]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    applyPlateStyle(btn.dataset.platestylePick);closeDress();
+    showBanner("名牌造型已換成「"+
+      (PLATE_STYLE_ZH[myPlateStyle]||"經典")+
       "」，下次進房全桌都看得到。",false,true)});
 });
 
