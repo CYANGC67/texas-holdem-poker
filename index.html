@@ -5712,6 +5712,60 @@ body:has(#yahtzee:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 .yz-score td.preview .yz-pv small,.yz-score td.pick .yz-pv small{
   color:#ffe9a8}
 
+/* ===== v2026.12.21.5: preview colour by value + rules modal =====
+   Preview score > 0 = bright yellow, preview 0 = dark. Filled
+   cells stay white-on-dark; the star still marks the single
+   highest preview. Selectors carry `tbody tr` because the zebra
+   rule `.yz-score tbody tr:nth-child(even) td` out-specifies a
+   plain `td.pick`, which left even-row previews transparent. */
+.yz-score tbody tr td.preview,.yz-score tbody tr td.pick{
+  background:linear-gradient(180deg,#f6d67c,#e3b959);
+  color:#3a2a05;box-shadow:inset 0 0 0 1px rgba(122,91,30,.55)}
+.yz-score tbody tr td.pick:hover{
+  background:linear-gradient(180deg,#ffe08a,#eec25e)}
+.yz-score tbody tr td.pick:active{
+  background:linear-gradient(180deg,#eec25e,#d9a93f)}
+.yz-score tbody tr td.preview .yz-pv small,
+.yz-score tbody tr td.pick .yz-pv small{color:#7a5b1e}
+.yz-score tbody tr td.pick .yz-best-star,
+.yz-score tbody tr td.preview .yz-best-star{color:#8a5a00}
+.yz-score tbody tr td.preview.zero,.yz-score tbody tr td.pick.zero{
+  background:rgba(0,0,0,.30);color:#71857a;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.yz-score tbody tr td.pick.zero:hover{background:rgba(255,255,255,.07)}
+.yz-score tbody tr td.pick.zero:active{background:rgba(255,255,255,.12)}
+.yz-score tbody tr td.pick.zero .yz-best-star,
+.yz-score tbody tr td.preview.zero .yz-best-star{color:#f0cd72}
+.yz-score tbody tr td.pick.best,.yz-score tbody tr td.preview.best{
+  box-shadow:inset 0 0 0 2px #8a5a00}
+.yz-score tbody tr td.pick.zero.best,
+.yz-score tbody tr td.preview.zero.best{
+  box-shadow:inset 0 0 0 2px rgba(240,205,114,.75)}
+
+/* Yahtzee rules: button in the lobby dice zone + on the yahtzee
+   screen, opening one shared closable modal. */
+.yz-rules-btn{border-radius:999px;display:inline-flex;align-items:center;
+  gap:6px;min-height:40px}
+.lobby-zone-head .yz-rules-btn{margin-left:auto;align-self:center}
+#yzRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.yz-rules-head{display:flex;align-items:center;gap:10px}
+.yz-rules-head h2{flex:1;min-width:0;margin:0}
+#yzRulesCloseBtn{flex:0 0 auto;min-width:68px;min-height:44px}
+.yz-rules-body{overflow-y:auto;-webkit-overflow-scrolling:touch;
+  margin-top:6px;padding:2px 2px 4px;min-height:0;
+  color:var(--muted);line-height:1.75;font-size:.95rem}
+.yz-rules-body h3{margin:16px 0 4px}
+.yz-rules-body h3:first-child{margin-top:4px}
+.yz-rules-body p{margin:4px 0}
+.yz-rules-body b{color:var(--gold)}
+.yz-rule-row{display:grid;grid-template-columns:64px 1fr auto;gap:4px 10px;
+  align-items:baseline;padding:6px 0;
+  border-top:1px solid rgba(255,255,255,.08)}
+.yz-rule-row .yz-rule-name{font-weight:900;color:#f4f7f2}
+.yz-rule-row .yz-rule-pts{font-weight:900;color:var(--gold);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+
 /* Dice-skin previews must never follow the selected skin: every
    option pins its own --die-* variables. Classic had no rule of its
    own, so its preview inherited the selected skin from #yahtzee
@@ -5823,7 +5877,7 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
     <div class="lobby-zone lobby-zone-dice" id="lobbyDiceZone">
-      <div class="lobby-zone-head"><h2>🎲 快艇骰子</h2><span>13 回合・比總分・快艇獎勵 +100</span></div>
+      <div class="lobby-zone-head"><h2>🎲 快艇骰子</h2><span>13 回合・比總分・快艇獎勵 +100</span><button type="button" id="yzRulesBtnLobby" class="ghost yz-rules-btn" aria-haspopup="dialog" title="快艇骰子規則">📖 規則</button></div>
       <p class="yz-entry-desc">5 顆骰子每回合擲 3 次、保留想要的點數，填滿 13 格計分表。單機跟電腦，或開房間邀朋友連線。</p>
       <div class="yz-lobby-rank" id="lobbyYzRank"></div>
       <button id="yahtzeeBtn" class="mode-btn yahtzee-entry"><b>🎲 進入快艇骰子</b><span>單機跟電腦・朋友連線最多 6 人</span></button>
@@ -6001,12 +6055,10 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.4</h2>
+<h2>最新更新 v2026.12.21.5</h2>
 <ul>
-<li>🎲 修好計分表預覽格間隔亮燈：找到根因（偶數列的斑馬紋背景蓋掉了金色預覽格，所以一格亮、一格暗交錯），現在所有可填格都是同一種金框樣式，★ 標目前最高分的一格，白字是已填好的分數，一眼分得清。</li>
-<li>🏅 牌位模式新增牌位展示畫面：進入牌位模式先看到自己的大徽章、階級與小段、積分、到下一階的進度條、銅牌到菁英八階一覽（目前位置高亮）與累計戰績（場次、冠軍、勝率、最高分），按「開始對局」再選單機或朋友連線。</li>
-<li>🎨 修好骰子造型預覽 bug：之前選了某個造型，經典白的預覽會跟著變成那個造型的樣子；現在每個預覽固定顯示自己的外觀，點選只改變目前選擇與實際骰子，重新整理後也正確。</li>
-<li>🎉 升階展示：結算升階時會跳出新牌位的大徽章慶祝，降階與維持牌位照舊顯示增減分與進度。</li>
+<li>🎲 快艇計分表預覽格改色：有分數的格子是黃色亮底、0 分的格子是暗色，★ 照舊標目前最高分的一格，白字是已填好的分數，一眼就知道哪幾格有分。</li>
+<li>📖 快艇骰子新增規則說明：大廳快艇區與快艇畫面都有「📖 規則」按鈕，點開看基本流程、上半區滿 63 分 +35、下半區各格分數、快艇獎勵 +100 與 Joker 規則、牌位模式積分與電腦強度說明，看完按關閉（或點旁邊空白）就回到遊戲。</li>
 </ul>
     </div>
   </section>
@@ -6016,6 +6068,7 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
     <div class="yz-head">
       <button id="yzBackBtn" class="ghost">← 回大廳</button>
       <h2>🎲 快艇骰子</h2>
+      <button type="button" id="yzRulesBtn" class="ghost yz-rules-btn" aria-haspopup="dialog" title="快艇骰子規則">📖 規則</button>
       <span class="pill"><span id="yzConnDot" class="dot"></span><span id="yzConnText">尚未開始</span></span>
       <span class="pill hidden" id="yzRoomPill">房間碼 <b id="yzRoomCode">—</b></span>
       <span class="yz-ver" id="yzVer"></span>
@@ -6129,7 +6182,7 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
         <div class="yz-card">
           <h3>計分表</h3>
           <div id="yzScoreWrap"></div>
-          <p class="note" style="margin-top:8px">輪到你且擲過骰子時，金框數字是這一格可填的分數，點一下就填入；★ 是目前最高分的一格。白字是已填好的分數。上半區滿 63 分 +35；快艇獎勵每次 +100。</p>
+          <p class="note" style="margin-top:8px">輪到你且擲過骰子時，黃色格是這一格可填的分數、暗色格是 0 分，點一下就填入；★ 是目前最高分的一格。白字是已填好的分數。上半區滿 63 分 +35；快艇獎勵每次 +100。</p>
         </div>
       </div>
 
@@ -6715,6 +6768,32 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="yzRulesModal" role="dialog" aria-modal="true" aria-labelledby="yzRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="yzRulesTitle">🎲 快艇骰子規則</h2><button type="button" id="yzRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>每人 5 顆骰子輪流擲，每回合最多擲 <b>3 次</b>：擲完可點骰子保留、重擲其餘，也可以提早停。擲完選一個未用的計分格填分，每格整場只能用一次，共 <b>13 格、13 回合</b>，總分最高贏。</p>
+        <p>計分表預覽：<b>黃色格</b>是這一格可填的分數，<b>暗色格</b>是 0 分，★ 是目前最高分的一格；白字是已填好的分數。</p>
+        <h3>上半區（點數區）</h3>
+        <p>一點～六點：只算該點數的總和。例如三顆 4，填「四點」得 12 分。</p>
+        <p>上半區總分達到 <b>63 分</b>以上，額外獎勵 <b>+35 分</b>（平均每格 3 顆同點就達標）。</p>
+        <h3>下半區（牌型區）</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">三條</span><span>至少 3 顆同點</span><span class="yz-rule-pts">5 顆總和</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">四條</span><span>至少 4 顆同點</span><span class="yz-rule-pts">5 顆總和</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">葫蘆</span><span>3 顆同點＋2 顆同點</span><span class="yz-rule-pts">25 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">小順</span><span>4 顆連號（如 2-3-4-5）</span><span class="yz-rule-pts">30 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">大順</span><span>5 顆連號（1-2-3-4-5 或 2-3-4-5-6）</span><span class="yz-rule-pts">40 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">快艇</span><span>5 顆全同點</span><span class="yz-rule-pts">50 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">機會</span><span>任何組合</span><span class="yz-rule-pts">5 顆總和</span></div>
+        <h3>快艇獎勵與 Joker</h3>
+        <p>快艇格已填 50 分後，再擲出快艇每次額外 <b>+100 分</b>，並依 Joker 規則填格：對應點數的上半區還空著就必須填那格；否則可填下半區，葫蘆／小順／大順得滿分。快艇格填 0 分則沒有獎勵。</p>
+        <h3>🏅 牌位模式</h3>
+        <p>銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 III／II／I 小段，積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多；贏高牌位對手加更多，輸給低牌位扣更多。</p>
+        <p>牌位模式不能選電腦難度，電腦強度由牌位決定——牌位越高，電腦的保留骰子、選格期望值、上半區 +35 規劃與快艇獎勵策略越接近最佳解；低牌位電腦會犯合理錯誤。骰子機率完全公平，運氣不灌水。朋友連線牌位房同樣結算積分，房內電腦強度由房主牌位決定。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -6887,7 +6966,7 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.4</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.5</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6903,7 +6982,7 @@ body.perf-mode .yz-promote .yz-emblem{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.4";
+var APP_VERSION="v2026.12.21.5";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -28968,19 +29047,20 @@ function yzRenderScore(view,current,myTurn,animating){
           return;
         }
         var isBest=def.k===bestCat;
+        var zeroCls=(pv.score+(pv.bonus||0))>0?"":" zero";
         var label=(isBest
             ?'<span class="yz-best-star" aria-hidden="true">★</span>':"")+
           (pv.bonus
             ?'<span class="yz-pv"><b>'+pv.score+"</b><small>+100</small></span>"
             :String(pv.score));
         if(myTurn){
-          yzScoreCellUpdate(td,"pick"+(isBest?" best":""),label,{
+          yzScoreCellUpdate(td,"pick"+zeroCls+(isBest?" best":""),label,{
             "data-yz-cat":def.k,"data-yz-score":String(pv.score),
             "data-yz-bonus":String(pv.bonus),role:"button",tabindex:"0",
             "aria-label":"填入"+def.label+" "+pv.score+" 分"+
               (isBest?"（目前最高分）":"")});
         }else{
-          yzScoreCellUpdate(td,"preview "+cls+(isBest?" best":""),
+          yzScoreCellUpdate(td,"preview "+cls+zeroCls+(isBest?" best":""),
             label,null);
         }
         return;
@@ -29801,6 +29881,22 @@ function yzInit(){
       if(!$("yzName").value)$("yzName").focus();
     },250);
   });
+  function yzSetRulesOpen(open){
+    var m=$("yzRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("yzRulesCloseBtn").focus();
+  }
+  ["yzRulesBtnLobby","yzRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){yzSetRulesOpen(true)});
+  });
+  $("yzRulesCloseBtn").addEventListener("click",function(){
+    yzSetRulesOpen(false)});
+  $("yzRulesModal").addEventListener("click",function(e){
+    if(e.target===$("yzRulesModal"))yzSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("yzRulesModal").classList.contains("hidden"))
+      yzSetRulesOpen(false)});
   $("yzBackBtn").addEventListener("click",function(){
     var inActiveGame=YZ.view&&YZ.view.phase==="playing";
     if(inActiveGame&&Date.now()>YZ.backArmUntil){
