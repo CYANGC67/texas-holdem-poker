@@ -5219,7 +5219,7 @@ body.perf-mode .lightshow-layer{display:none!important}
     animation-duration:.01s}
 }
 
-/* ===== v2026.12.21.1: Yahtzee （快艇骰子） ===== */
+/* ===== v2026.12.21.2: Yahtzee （快艇骰子） ===== */
 .yahtzee-entry{margin-top:12px;background:linear-gradient(180deg,#27507e,#173a5e);
   border-color:#4a76a8;color:#eef4fb}
 .yahtzee-entry:hover:not(:disabled){border-color:var(--gold)}
@@ -5374,6 +5374,217 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
 @media (prefers-reduced-motion:reduce){
   .yz-die.rolling{animation-duration:.01s}
 }
+
+/* ===== v2026.12.21.2: lobby zones / stable score table / 3D dice /
+   dice skins / polish ===== */
+/* Lobby: poker and dice live in separate, clearly labelled zones. */
+.lobby-zone{border:1px solid var(--line);border-radius:16px;padding:16px;
+  margin-top:16px}
+.lobby-zone-poker{background:linear-gradient(165deg,rgba(38,84,58,.34),
+  rgba(17,29,22,.22) 55%);border-color:#35604a}
+.lobby-zone-dice{background:linear-gradient(165deg,rgba(39,80,126,.40),
+  rgba(15,26,40,.28) 55%);border-color:#3d6390}
+.lobby-zone-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin-bottom:4px}
+.lobby-zone-head h2{font-size:1.32rem;margin:0;letter-spacing:.03em}
+.lobby-zone-head span{color:var(--muted);font-size:.88rem;font-weight:700}
+.lobby-zone-dice .yz-entry-desc{color:#c9d9ec;line-height:1.65;margin:6px 0 12px;
+  font-size:.94rem}
+.lobby-zone-dice .yahtzee-entry{margin-top:0;min-height:72px}
+.yz-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.yz-feat{border:1px solid rgba(120,165,215,.45);background:rgba(20,42,68,.55);
+  color:#d7e6f7;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-dice{display:none}
+.lobby-zone-poker .pick-head{margin-top:6px}
+@media (max-width:560px){
+  .lobby-zone{padding:13px 12px;margin-top:13px}
+  .lobby-zone-head h2{font-size:1.18rem}
+}
+
+/* Yahtzee polish + fixed geometry (score table must never shake) */
+#yahtzee{--die-size:64px;--die-bg:linear-gradient(145deg,#fffdf4,#e9e2cf);
+  --die-border:#b8ad8f;--die-pip:#22252b;--die-pip1:#c62f2f;
+  --die-pip-glow:transparent}
+.yz-card{background:linear-gradient(170deg,rgba(255,255,255,.035),
+  rgba(255,255,255,0) 42%),var(--panel);border-radius:18px}
+.yz-mode{transition:border-color .15s}
+.yz-mode:hover{border-color:#3d6390}
+.yz-chip{height:38px;box-sizing:border-box}
+.yz-turn{min-height:3.1em}
+.yz-turn .yz-turn-line{display:block;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.yz-last{min-height:3.2em}
+.yz-roll{box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.yz-score{border-collapse:separate;border-spacing:0}
+.yz-score th,.yz-score td{height:40px;max-height:40px;overflow:hidden;
+  white-space:nowrap;vertical-align:middle;line-height:1.15;padding:2px 3px;
+  box-sizing:border-box}
+.yz-score thead th{height:36px}
+.yz-score tr.section td{height:30px}
+.yz-score tr.grand td{height:46px}
+.yz-score tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.yz-score td.me,.yz-score th.me{background:rgba(227,185,89,.08)}
+.yz-score td.preview{background:rgba(227,185,89,.10)}
+.yz-score td.pick{background:linear-gradient(180deg,#f2d078,#d9a93f);
+  box-shadow:inset 0 0 0 1px rgba(122,82,8,.55);border-radius:0}
+.yz-score td.pick:hover{filter:brightness(1.07)}
+.yz-score td.pick:active{filter:brightness(.96)}
+.yz-pv{display:inline-flex;flex-direction:column;align-items:center;
+  line-height:1.08;vertical-align:middle}
+.yz-pv small{font-size:.62rem;font-weight:900;color:#7a5b1e}
+.yz-score td.preview .yz-pv small{color:#cbb26a}
+.yz-pv .yz-bonus-badge{margin-left:0}
+.yz-result-list li:first-child{background:rgba(227,185,89,.10);
+  border-radius:12px;padding-left:10px;padding-right:10px}
+
+/* Dice tray + true 3D cubes */
+.yz-dice{perspective:760px;align-items:flex-start;
+  min-height:calc(var(--die-size) + 40px);padding:20px 6px 14px;
+  background:radial-gradient(ellipse 88% 92% at 50% 38%,
+    rgba(96,150,205,.30),rgba(24,48,78,.55) 58%,rgba(12,26,44,.78));
+  border:1px solid #2c4a6b;border-radius:16px;
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.55),
+    inset 0 -4px 14px rgba(120,180,240,.12)}
+.yz-die{width:var(--die-size);height:var(--die-size);background:none;
+  border:none;box-shadow:none;display:block;overflow:visible;
+  -webkit-tap-highlight-color:transparent}
+.yz-die::after{content:"";position:absolute;left:8%;right:8%;bottom:-9px;
+  height:10px;border-radius:50%;background:rgba(0,0,0,.5);
+  filter:blur(3px);z-index:-1}
+.yz-die.held{transform:translateY(-9px)}
+.yz-die.held::after{left:14%;right:14%;bottom:-17px;opacity:.65}
+.yz-die.pickable:hover{transform:translateY(-3px)}
+.yz-die.pickable.held:hover{transform:translateY(-11px)}
+.yz-cube{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.yz-face{position:absolute;inset:0;border-radius:15px;
+  background:var(--die-bg);border:2px solid var(--die-border);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.55),
+    inset 0 -8px 14px rgba(0,0,0,.16);
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;
+  padding:13%;box-sizing:border-box;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden}
+.yz-face-front{transform:translateZ(calc(var(--die-size)/2))}
+.yz-face-back{transform:rotateY(180deg) translateZ(calc(var(--die-size)/2))}
+.yz-face-right{transform:rotateY(90deg) translateZ(calc(var(--die-size)/2))}
+.yz-face-left{transform:rotateY(-90deg) translateZ(calc(var(--die-size)/2))}
+.yz-face-top{transform:rotateX(90deg) translateZ(calc(var(--die-size)/2))}
+.yz-face-bottom{transform:rotateX(-90deg) translateZ(calc(var(--die-size)/2))}
+.yz-die.held .yz-face{border-color:var(--gold);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.55),
+    inset 0 -8px 14px rgba(0,0,0,.16),0 0 0 2px rgba(227,185,89,.65),
+    0 0 16px rgba(227,185,89,.45)}
+.yz-die .pip{width:calc(var(--die-size)*.20);height:calc(var(--die-size)*.20);
+  background:radial-gradient(circle at 36% 32%,rgba(255,255,255,.35),
+    rgba(255,255,255,0) 46%),var(--die-pip);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.55),0 0 7px var(--die-pip-glow)}
+.yz-die .pip.red{background:radial-gradient(circle at 36% 32%,
+  rgba(255,255,255,.4),rgba(255,255,255,0) 46%),var(--die-pip1)}
+.yz-die.empty{background:linear-gradient(145deg,#24352c,#182620);
+  border:2px dashed var(--line);border-radius:15px;display:flex}
+.yz-die.rolling{animation:yz-bounce var(--dur,.7s)
+  cubic-bezier(.28,.72,.36,1) var(--delay,0s) both}
+.yz-die.rolling .yz-cube{animation:yz-tumble var(--dur,.7s)
+  cubic-bezier(.22,.68,.32,1) var(--delay,0s) both}
+.yz-die.rolling::after{animation:yz-shadow var(--dur,.7s)
+  cubic-bezier(.28,.72,.36,1) var(--delay,0s) both}
+@keyframes yz-tumble{
+  0%{transform:rotateX(calc(var(--rx) - var(--spinX)))
+    rotateY(calc(var(--ry) - var(--spinY))) rotateZ(-16deg)}
+  52%{transform:rotateX(calc(var(--rx) - var(--spinX)*.36))
+    rotateY(calc(var(--ry) - var(--spinY)*.40)) rotateZ(10deg)}
+  76%{transform:rotateX(calc(var(--rx) + 24deg))
+    rotateY(calc(var(--ry) - 17deg)) rotateZ(-5deg)}
+  89%{transform:rotateX(calc(var(--rx) - 9deg))
+    rotateY(calc(var(--ry) + 6deg)) rotateZ(2deg)}
+  100%{transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(0deg)}}
+@keyframes yz-bounce{
+  0%{transform:translateY(-30px) scale(1.05)}
+  36%{transform:translateY(2px) scale(.985)}
+  54%{transform:translateY(-14px) scale(1.02)}
+  71%{transform:translateY(1px) scale(.99)}
+  85%{transform:translateY(-5px)}
+  100%{transform:translateY(0) scale(1)}}
+@keyframes yz-shadow{
+  0%{opacity:.35;left:18%;right:18%}
+  36%{opacity:.85;left:6%;right:6%}
+  54%{opacity:.5;left:14%;right:14%}
+  71%{opacity:.8;left:7%;right:7%}
+  100%{opacity:.75;left:8%;right:8%}}
+@media (max-width:560px){#yahtzee{--die-size:57px}}
+@media (max-width:380px){#yahtzee{--die-size:52px}}
+body.perf-mode .yz-die.rolling,body.perf-mode .yz-die.rolling .yz-cube,
+body.perf-mode .yz-die.rolling::after{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .yz-die.rolling,.yz-die.rolling .yz-cube,.yz-die.rolling::after{
+    animation:none}}
+
+/* Dice skins (own view, saved on this device) */
+#yahtzee[data-yz-skin="blackgold"],.yz-skin-opt[data-yz-skin-opt="blackgold"]{
+  --die-bg:linear-gradient(145deg,#3a3325,#14110a 62%,#26200f);
+  --die-border:#a97e24;--die-pip:#e9c766;--die-pip1:#ffd968;
+  --die-pip-glow:rgba(233,199,102,.55)}
+#yahtzee[data-yz-skin="neon"],.yz-skin-opt[data-yz-skin-opt="neon"]{
+  --die-bg:linear-gradient(145deg,#1b2440,#0a0f22 65%);
+  --die-border:#22d3ee;--die-pip:#67e8f9;--die-pip1:#f472b6;
+  --die-pip-glow:rgba(103,232,249,.9)}
+#yahtzee[data-yz-skin="sakura"],.yz-skin-opt[data-yz-skin-opt="sakura"]{
+  --die-bg:linear-gradient(145deg,#fff0f4,#f7c3d4 65%,#efa9c0);
+  --die-border:#d97b9c;--die-pip:#8c2f4d;--die-pip1:#c62f5f;
+  --die-pip-glow:transparent}
+#yahtzee[data-yz-skin="ocean"],.yz-skin-opt[data-yz-skin-opt="ocean"]{
+  --die-bg:linear-gradient(160deg,#3f9fd8,#1663a8 58%,#0d4476);
+  --die-border:#7cc4ee;--die-pip:#f2fbff;--die-pip1:#ffe08a;
+  --die-pip-glow:rgba(160,220,255,.5)}
+#yahtzee[data-yz-skin="wood"],.yz-skin-opt[data-yz-skin-opt="wood"]{
+  --die-bg:repeating-linear-gradient(93deg,#b07a42 0 7px,#9a6834 7px 13px,
+    #c08a4e 13px 21px);
+  --die-border:#6f4a20;--die-pip:#3d2712;--die-pip1:#5c1f14;
+  --die-pip-glow:transparent}
+#yahtzee[data-yz-skin="crystal"],.yz-skin-opt[data-yz-skin-opt="crystal"]{
+  --die-bg:linear-gradient(145deg,rgba(225,246,255,.88),
+    rgba(150,205,240,.55) 55%,rgba(210,240,255,.8));
+  --die-border:#a8d8f0;--die-pip:#155e8a;--die-pip1:#c62f6e;
+  --die-pip-glow:rgba(150,215,255,.7)}
+#yahtzee[data-yz-skin="catpaw"],.yz-skin-opt[data-yz-skin-opt="catpaw"]{
+  --die-bg:linear-gradient(145deg,#fffaf0,#f3e3c8);
+  --die-border:#d9b77c;--die-pip:#6b4a2a;--die-pip1:#e58bb1;
+  --die-pip-glow:transparent}
+#yahtzee[data-yz-skin="catpaw"] .yz-face::after{content:"🐾";
+  position:absolute;right:1px;bottom:-2px;font-size:12px;opacity:.5;
+  pointer-events:none}
+.yz-skin-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-bottom:12px}
+.yz-skin-bar .yz-skin-label{font-weight:900}
+.yz-skin-bar button{min-height:44px;padding:7px 15px;font-weight:900;
+  border-color:#3d6390;background:linear-gradient(180deg,#27507e,#173a5e);
+  color:#eef4fb}
+.yz-skin-note{color:var(--muted);font-size:.84rem;font-weight:700}
+.yz-skin-panel{border:1px solid #3d6390;border-radius:16px;padding:13px;
+  margin-bottom:14px;background:linear-gradient(170deg,
+  rgba(39,80,126,.30),rgba(15,26,40,.35))}
+.yz-skin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.yz-skin-opt{display:flex;flex-direction:column;align-items:center;gap:7px;
+  min-height:92px;padding:11px 4px 9px;border-radius:14px;font-weight:900;
+  font-size:.9rem;background:rgba(10,20,32,.45)}
+.yz-skin-opt.selected{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.55);color:#ffe9a8}
+.yz-mini-die{width:44px;height:44px;border-radius:11px;background:var(--die-bg);
+  border:2px solid var(--die-border);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.5),
+    inset 0 -6px 10px rgba(0,0,0,.18),0 5px 10px rgba(0,0,0,.4);
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;
+  padding:15%;box-sizing:border-box}
+.yz-mini-die .pip{width:8px;height:8px;border-radius:50%;
+  background:var(--die-pip);box-shadow:0 0 6px var(--die-pip-glow)}
+@media (max-width:380px){
+  .yz-skin-grid{gap:7px}
+  .yz-skin-opt{font-size:.8rem;min-height:86px}
+  .yz-mini-die{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
@@ -5383,11 +5594,19 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
 
   <!-- Lobby -->
   <section id="lobby" class="lobby">
-    <h1>德州撲克<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span></h1>
-    <p class="sub" id="lobbySub">單機跟 5 位電腦玩，或建立房間邀朋友連線；也可以點下方 🎲 快艇骰子。不用註冊。</p>
+    <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
+    <p class="sub" id="lobbySub">兩個遊戲分開選：🎲 快艇骰子在上面，🃏 德州撲克在下面。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+    <div class="lobby-zone lobby-zone-dice" id="lobbyDiceZone">
+      <div class="lobby-zone-head"><h2>🎲 快艇骰子</h2><span>13 回合・比總分・快艇獎勵 +100</span></div>
+      <p class="yz-entry-desc">5 顆骰子每回合擲 3 次、保留想要的點數，填滿 13 格計分表。單機跟電腦，或開房間邀朋友連線。</p>
+      <button id="yahtzeeBtn" class="mode-btn yahtzee-entry"><b>🎲 進入快艇骰子</b><span>單機跟電腦・朋友連線最多 6 人</span></button>
+      <div class="yz-feat-row"><span class="yz-feat">🤖 電腦 1–5 位</span><span class="yz-feat">👥 朋友連線</span><span class="yz-feat">🎨 8 款骰子造型</span><span class="yz-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
+      <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
     <div class="pick-head"><span class="theme-label">換裝</span><span class="pick-note">點按鈕打開選單，選好自動關閉</span></div>
     <div class="dress-bar" role="group" aria-label="換裝">
       <button type="button" class="dress-btn" data-dress-open="avatar" aria-haspopup="dialog" aria-label="換頭像"><span class="dress-name">頭像 ▾</span><span class="dress-preview" id="dressPreviewAvatar" aria-hidden="true"></span><span class="dress-cur" id="dressCurAvatar"></span></button>
@@ -5428,7 +5647,6 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
         <button id="createBtn" class="mode-btn online"><b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span></button>
       </div>
     </div>
-    <button id="yahtzeeBtn" class="mode-btn yahtzee-entry"><b>🎲 快艇骰子</b><span>單機跟電腦或邀朋友連線（最多 6 人）・13 回合比總分</span></button>
     <details class="board-details" id="lobbyBoards">
       <summary>朋友排行榜・收藏牌局</summary>
       <div id="lobbyFriendBoard"></div>
@@ -5557,13 +5775,15 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
       </div>
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
+    </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.1</h2>
+<h2>最新更新 v2026.12.21.2</h2>
 <ul>
-<li>🎲 新增快艇骰子：大廳按「🎲 快艇骰子」進入獨立畫面，可回大廳。單機可選電腦人數（1–5）與難度；朋友連線最多 6 人，建立房間複製邀請連結，朋友點入輸入名字就能加入、不用註冊，房主也可以加電腦陪打。</li>
-<li>🎲 標準規則：5 顆骰子每回合最多擲 3 次、可保留任意骰子重擲，13 格計分共 13 回合；上半區滿 63 分 +35；快艇 50 分，之後再擲出快艇每次獎勵 +100 並依 Joker 規則填格（計分表會顯示獎勵次數）。</li>
-<li>🎲 擲骰動畫與音效、回合提示、即時計分表、可填格預覽分數、聊天丟表情、結算排名、複製結果貼 LINE 與再來一場。</li>
-<li>🃏 德州撲克全部功能保留不動。</li>
+<li>🎲 計分表不再搖來搖去：欄寬與列高全部固定，預覽分數、獎勵標籤出現或消失都不會推擠版面，擲骰與填分時整表穩穩的。</li>
+<li>🎲 骰子改成真 3D 立方體：翻滾、彈跳、逐顆停下，配落地聲，保留的骰子不動。</li>
+<li>🎨 新增 8 款骰子造型（經典白、黑金、霓虹、櫻花粉、海洋藍、木紋、透明水晶、貓掌）：在快艇畫面上方「骰子造型」選，自己看的，存在這台裝置。</li>
+<li>🔊 點計分格得分有音效：高分、快艇、快艇獎勵 +100、上半區 +35 都有更隆重的聲音，填 0 分也有聲音（跟隨聲音設定開關與音量）。</li>
+<li>🏠 大廳分區：🎲 快艇骰子一區、🃏 德州撲克一區，不再混在一起；快艇畫面質感也一併打磨。</li>
 </ul>
     </div>
   </section>
@@ -5576,6 +5796,15 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
       <span class="pill"><span id="yzConnDot" class="dot"></span><span id="yzConnText">尚未開始</span></span>
       <span class="pill hidden" id="yzRoomPill">房間碼 <b id="yzRoomCode">—</b></span>
       <span class="yz-ver" id="yzVer"></span>
+    </div>
+
+    <div class="yz-skin-bar">
+      <span class="yz-skin-label">🎨 骰子造型</span>
+      <button type="button" id="yzSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="yzSkinCur">經典白</span> ▾</button>
+      <span class="yz-skin-note">自己看的，存在這台裝置</span>
+    </div>
+    <div id="yzSkinPanel" class="yz-skin-panel hidden" role="dialog" aria-label="選擇骰子造型">
+      <div class="yz-skin-grid" id="yzSkinGrid"></div>
     </div>
 
     <div id="yzSetup" class="yz-card">
@@ -6418,7 +6647,7 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.1</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.2</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6434,7 +6663,7 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.1";
+var APP_VERSION="v2026.12.21.2";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -25221,11 +25450,11 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="單機跟 5 位電腦玩，或建立房間邀朋友連線。不用註冊。";
+  $("lobbySub").textContent="兩個遊戲分開選：🎲 快艇骰子在上面，🃏 德州撲克在下面。輸入名字就能玩，不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
-  lobby.insertBefore($("joinBlock"),$("lobbyNote"));
+  $("lobbyPokerZone").appendChild($("joinBlock"));
   var solo=$("soloBtn");
   solo.classList.add("primary");solo.classList.remove("online");
   setGameMode(selectedGameMode);
@@ -27385,9 +27614,9 @@ syncDockOffset();
       :"朋友邀請你加入房間 "+code+"：輸入名字後按「加入房間」即可入座，也可以先「👀 旁觀」看牌局和聊天。不想加入，也可以直接單機跟電腦玩。";
     $("joinBtn").textContent=inviteGameMode==="tournament"?"加入錦標賽房間":"加入房間";
     $("codeLabel").textContent="房間碼（已自動帶入）";
-    lobby.insertBefore($("joinBlock"),$("modeGrid"));
+    $("modeGrid").parentNode.insertBefore($("joinBlock"),$("modeGrid"));
     $("joinDivider").textContent="或自己玩";
-    lobby.insertBefore($("joinDivider"),$("modeGrid"));
+    $("modeGrid").parentNode.insertBefore($("joinDivider"),$("modeGrid"));
     var solo=$("soloBtn");
     solo.classList.remove("primary");solo.classList.add("online");
     solo.innerHTML=inviteGameMode==="tournament"
@@ -27413,14 +27642,17 @@ syncDockOffset();
 })();
 </script>
 <script>
-/* ================= v2026.12.21.1: Yahtzee （快艇骰子） =================
+/* ================= v2026.12.21.2: Yahtzee （快艇骰子） =================
    Independent module inside the poker page: own screen, own PeerJS
    room namespace (dz-yahtzee-<code>), host-authoritative like poker.
    Solo mode runs the same engine locally with bots. Poker state and
    logic are untouched; shared globals used read-only: $, esc, fmt,
    APP_VERSION, myClientId, myAvatar, cleanPlayerName, validAvatar,
    ensurePeer, PEER_OPTS, randomCode, showBanner, fallbackCopy,
-   sfxOn, sfxVol. */
+   sfxOn, sfxVol.
+   v2026.12.21.2: fixed-geometry score table (no shake), true 3D
+   tumbling dice, 8 own-view dice skins, tiered scoring sounds,
+   lobby split into dice / poker zones. */
 (function(){
 "use strict";
 
@@ -27626,14 +27858,16 @@ var YZ={
   role:null, /* solo | host | guest */
   peer:null,conn:null,code:null,myId:null,view:null,
   leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
-  lastSeq:-1,animTicks:0,animTimer:null,throwPick:null,pending:false,
+  lastSeq:-1,animating:false,animSeq:-1,animTimer:null,throwPick:null,
+  pending:false,localScoreSoundAt:0,diceAnimBuiltSeq:-1,
   lastChatKey:"",resultShownFor:-1,backArmUntil:0,
   creating:false,joining:false,starterIdx:0
 };
 function yzNewState(){
   return{phase:"lobby",players:[],turnIdx:0,dice:null,
     held:[false,false,false,false,false],rollsLeft:3,rolled:false,
-    lastAction:"",seq:0,event:"",bigEvent:false,chat:[],gameNo:0};
+    lastAction:"",seq:0,event:"",bigEvent:false,chat:[],gameNo:0,
+    lastScore:null};
 }
 function yzPlayerById(id){
   if(!Y)return null;
@@ -27661,6 +27895,7 @@ function yzPublicState(){
     bigEvent:Y.bigEvent,turnId:yzCurrent()?yzCurrent().id:null,
     dice:Y.dice?Y.dice.slice():null,held:Y.held.slice(),
     rollsLeft:Y.rollsLeft,rolled:Y.rolled,lastAction:Y.lastAction,
+    lastScore:Y.lastScore,
     players:Y.players.map(function(p){
       return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
         botLevel:p.botLevel,connected:p.connected,left:p.left,
@@ -27691,7 +27926,7 @@ function yzStartGame(){
   var idx=YZ.starterIdx;
   while(Y.players[idx].left)idx=(idx+1)%Y.players.length;
   Y.turnIdx=idx;YZ.starterIdx=idx+1;
-  yzResetTurn();
+  yzResetTurn();Y.lastScore=null;
   Y.lastAction="遊戲開始！"+yzCurrent().name+" 先擲。";
   Y.seq++;Y.event="start";Y.bigEvent=false;
   yzSysChat("🎲 第 "+Y.gameNo+" 場開始，"+yzCurrent().name+" 先擲！");
@@ -27747,14 +27982,19 @@ function yzDoScore(p,cat){
   if(!Y||Y.phase!=="playing"||yzCurrent()!==p||!Y.rolled||!Y.dice)return false;
   var pv=yzPreview(p.scores,Y.dice,cat);
   if(!pv.allowed)return false;
+  var upperBefore=yzTotals(p).upper;
   p.scores[cat]=pv.score;
+  var upperBonusGot=upperBefore<63&&yzTotals(p).upper>=63;
+  Y.lastScore={cat:cat,score:pv.score,bonus:pv.bonus,byId:p.id,
+    upperBonus:upperBonusGot};
   if(pv.bonus>0)p.bonusCount++;
   var def=yzCat(cat);
   Y.lastAction=p.name+" 把 "+Y.dice.join("・")+" 填入「"+def.label+"」得 <b>"+
     pv.score+" 分</b>"+(pv.bonus?"，快艇獎勵 <b>+100</b>！":"")+
     "（目前 "+yzTotals(p).total+" 分）";
   Y.seq++;Y.event="score";
-  Y.bigEvent=(cat==="yahtzee"&&pv.score===50)||pv.bonus>0||pv.score>=40;
+  Y.bigEvent=(cat==="yahtzee"&&pv.score===50)||pv.bonus>0||
+    pv.score>=40||upperBonusGot;
   if(Y.bigEvent&&p.isBot&&Math.random()<0.5)
     yzSysChat(p.avatar+" "+p.name+"：「"+yzBotTaunt()+"」");
   yzAdvanceTurn();
@@ -27794,7 +28034,7 @@ function yzScheduleBot(){
   if(!Y||Y.phase!=="playing")return;
   var p=yzCurrent();
   if(!p||!p.isBot||p.left)return;
-  YZ.botTimer=setTimeout(yzBotStep,950);
+  YZ.botTimer=setTimeout(yzBotStep,Y.event==="roll"?1320:950);
 }
 function yzBotStep(){
   if(!Y||Y.phase!=="playing")return;
@@ -27843,50 +28083,165 @@ function yzTone(freq,delay,dur,type,peak){
   o.connect(g);g.connect(ctx.destination);
   o.start(t);o.stop(t+dur+0.05);
 }
+function yzClatter(ctx,vol,at,gain,freq){
+  var len=0.045,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate);
+  var data=buf.getChannelData(0);
+  for(var j=0;j<data.length;j++)
+    data[j]=(Math.random()*2-1)*(1-j/data.length);
+  var src=ctx.createBufferSource();src.buffer=buf;
+  var filter=ctx.createBiquadFilter();filter.type="bandpass";
+  filter.frequency.value=freq;filter.Q.value=1.1;
+  var g=ctx.createGain();g.gain.value=gain*vol;
+  src.connect(filter);filter.connect(g);g.connect(ctx.destination);
+  src.start(ctx.currentTime+at);
+}
 function yzSoundRoll(){
   var ctx=yzCtx();if(!ctx)return;
   var vol=(typeof sfxVol==="number"?sfxVol:0.8);
-  for(var i=0;i<6;i++){
-    var t=ctx.currentTime+i*0.07+Math.random()*0.03;
-    var len=0.045,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate);
-    var data=buf.getChannelData(0);
-    for(var j=0;j<data.length;j++)
-      data[j]=(Math.random()*2-1)*(1-j/data.length);
-    var src=ctx.createBufferSource();src.buffer=buf;
-    var filter=ctx.createBiquadFilter();filter.type="bandpass";
-    filter.frequency.value=1400+Math.random()*900;filter.Q.value=1.1;
-    var g=ctx.createGain();g.gain.value=0.22*vol;
-    src.connect(filter);filter.connect(g);g.connect(ctx.destination);
-    src.start(t);
-  }
+  /* tumbling clatter that thins out, then one landing tap per die,
+     timed to the staggered 3D bounce (560/685/810/935/1060 ms) */
+  for(var i=0;i<10;i++)
+    yzClatter(ctx,vol,i*0.075+Math.random()*0.03,
+      0.20-i*0.014,1400+Math.random()*1000);
+  [0.56,0.685,0.81,0.935,1.06].forEach(function(at){
+    yzClatter(ctx,vol,at,0.26,900+Math.random()*350);
+    yzTone(150,at,0.07,"sine",0.10);
+  });
 }
-function yzSoundScore(big){
-  yzTone(660,0,0.14,"triangle",0.16);
-  yzTone(880,0.1,0.2,"triangle",0.16);
-  if(big){
-    yzTone(1046,0.2,0.22,"triangle",0.18);
-    yzTone(1318,0.32,0.34,"triangle",0.18);
-    yzTone(1568,0.46,0.4,"sine",0.14);
+/* Tiered scoring sound: zero thuds, normal scores ding (higher
+   score, higher pitch), 25+ arpeggiates, 40+/yahtzee fanfares,
+   the +100 yahtzee bonus and the upper +35 get the full treatment.
+   All through yzTone/yzCtx, so the poker mixer switch + volume apply. */
+function yzSoundScoreTier(score,bonus,cat,upperBonus){
+  if(bonus>0){
+    [523,659,784,1046,1318].forEach(function(f,i){
+      yzTone(f,i*0.09,0.30,"triangle",0.19)});
+    yzTone(1568,0.48,0.5,"sine",0.16);
+    yzTone(2093,0.60,0.55,"sine",0.11);
+    return;
   }
+  if((cat==="yahtzee"&&score===50)||score>=40){
+    [659,784,1046,1318].forEach(function(f,i){
+      yzTone(f,i*0.10,0.32,"triangle",0.19)});
+    yzTone(1568,0.44,0.45,"sine",0.14);
+    return;
+  }
+  if(upperBonus){
+    [587,880,1174].forEach(function(f,i){
+      yzTone(f,i*0.10,0.28,"triangle",0.18)});
+    yzTone(880,0.34,0.4,"sine",0.12);
+    return;
+  }
+  if(score>=25){
+    yzTone(660,0,0.15,"triangle",0.17);
+    yzTone(880,0.09,0.18,"triangle",0.17);
+    yzTone(1108,0.18,0.26,"triangle",0.17);
+    return;
+  }
+  if(score>0){
+    var base=520+score*9;
+    yzTone(base,0,0.14,"triangle",0.16);
+    yzTone(base*1.335,0.09,0.20,"triangle",0.16);
+    return;
+  }
+  yzTone(220,0,0.16,"square",0.07);
+  yzTone(164,0.11,0.22,"square",0.07);
+}
+function yzSoundScore(big){yzSoundScoreTier(big?40:15,0,"",false)}
+function yzSoundHold(held){
+  yzTone(held?740:520,0,0.08,"triangle",0.11);
+  yzTone(held?988:392,0.06,0.10,"triangle",0.10);
 }
 function yzSoundPop(){yzTone(320,0,0.09,"square",0.07);yzTone(180,0.05,0.12,"square",0.06)}
 
 /* ---------- rendering ---------- */
 var YZ_PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-function yzDieHtml(face,held,pickable,rolling,idx){
-  if(face==null)
-    return '<button type="button" class="yz-die empty" disabled aria-label="尚未擲骰">?</button>';
+/* True 3D cube: opposite faces sum to 7 (1/6, 2/5, 3/4). The cube
+   rests at rotateX(rx) rotateY(ry) showing the rolled face; the
+   tumble keyframes spin whole turns and settle exactly there. */
+var YZ_CUBE_FACES=[[1,"front"],[6,"back"],[3,"right"],[4,"left"],
+  [2,"top"],[5,"bottom"]];
+var YZ_FACE_ROT={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
+function yzFaceHtml(face,side){
   var pips="";
   for(var i=0;i<9;i++){
     if(YZ_PIPS[face].indexOf(i)>=0)
       pips+='<span class="pip'+(face===1?" red":"")+'"></span>';
     else pips+="<span></span>";
   }
+  return '<span class="yz-face yz-face-'+side+'" aria-hidden="true">'+
+    pips+"</span>";
+}
+function yzDieHtml(face,held,pickable,rolling,idx,seq){
+  if(face==null)
+    return '<button type="button" class="yz-die empty" disabled aria-label="尚未擲骰">?</button>';
+  var rot=YZ_FACE_ROT[face]||[0,0];
+  var seed=(seq||0)*7+idx*13;
+  var spinX=(2+(seed%2))*360*(idx%2?-1:1);
+  var spinY=(2+((seed>>1)%2))*360*(idx%3===0?-1:1);
+  var dur=560+idx*70,delay=idx*55;
+  var style="--rx:"+rot[0]+"deg;--ry:"+rot[1]+"deg;--spinX:"+spinX+
+    "deg;--spinY:"+spinY+"deg;--dur:"+dur+"ms;--delay:"+delay+"ms";
+  var faces=YZ_CUBE_FACES.map(function(f){return yzFaceHtml(f[0],f[1])}).join("");
   return '<button type="button" class="yz-die'+(held?" held":"")+
     (pickable?" pickable":"")+(rolling?" rolling":"")+'" data-yz-die="'+idx+
-    '" '+(pickable?"":"disabled")+' aria-label="骰子 '+face+' 點'+
-    (held?"，已保留":"")+'">'+pips+
+    '" style="'+style+'" '+(pickable?"":"disabled")+
+    ' aria-label="骰子 '+face+' 點'+(held?"，已保留":"")+'">'+
+    '<span class="yz-cube">'+faces+"</span>"+
     (held?'<span class="yz-held-tag">保留</span>':"")+"</button>";
+}
+/* Dice skins: own view only, saved on this device. */
+var YZ_SKINS=[
+  {k:"classic",label:"經典白"},{k:"blackgold",label:"黑金"},
+  {k:"neon",label:"霓虹"},{k:"sakura",label:"櫻花粉"},
+  {k:"ocean",label:"海洋藍"},{k:"wood",label:"木紋"},
+  {k:"crystal",label:"透明水晶"},{k:"catpaw",label:"貓掌"}
+];
+var YZ_SKIN_KEY="yz_dice_skin";
+function yzValidSkin(k){
+  for(var i=0;i<YZ_SKINS.length;i++)if(YZ_SKINS[i].k===k)return k;
+  return "classic";
+}
+function yzCurrentSkin(){
+  return yzValidSkin($("yahtzee").getAttribute("data-yz-skin"));
+}
+function yzMiniDieHtml(){
+  var pips="";
+  for(var i=0;i<9;i++)
+    pips+=YZ_PIPS[5].indexOf(i)>=0?'<span class="pip"></span>':"<span></span>";
+  return '<span class="yz-mini-die" aria-hidden="true">'+pips+"</span>";
+}
+function yzApplySkin(k,save){
+  k=yzValidSkin(k);
+  $("yahtzee").setAttribute("data-yz-skin",k);
+  var label="經典白";
+  YZ_SKINS.forEach(function(sk){if(sk.k===k)label=sk.label});
+  $("yzSkinCur").textContent=label;
+  $("yzSkinGrid").innerHTML=YZ_SKINS.map(function(sk){
+    return '<button type="button" class="yz-skin-opt'+
+      (sk.k===k?" selected":"")+'" data-yz-skin-opt="'+sk.k+
+      '" aria-pressed="'+(sk.k===k)+'">'+yzMiniDieHtml()+
+      "<span>"+sk.label+"</span></button>";
+  }).join("");
+  if(save){try{localStorage.setItem(YZ_SKIN_KEY,k)}catch(e){}}
+}
+function yzInitSkin(){
+  var saved="classic";
+  try{saved=localStorage.getItem(YZ_SKIN_KEY)||"classic"}catch(e){}
+  yzApplySkin(saved,false);
+  $("yzSkinBtn").addEventListener("click",function(){
+    var panel=$("yzSkinPanel");
+    var open=panel.classList.toggle("hidden")===false;
+    $("yzSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  $("yzSkinGrid").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-yz-skin-opt]");
+    if(!btn)return;
+    yzApplySkin(btn.getAttribute("data-yz-skin-opt"),true);
+    yzTone(880,0,0.10,"triangle",0.10);
+    $("yzSkinPanel").classList.add("hidden");
+    $("yzSkinBtn").setAttribute("aria-expanded","false");
+  });
 }
 function yzMyViewPlayer(){
   if(!YZ.view)return null;
@@ -27897,6 +28252,12 @@ function yzMyViewPlayer(){
 function yzSetConn(on,text){
   $("yzConnDot").className="dot "+(on?"on":"off");
   $("yzConnText").textContent=text;
+}
+/* Only touch the DOM when the HTML actually changed: re-setting
+   innerHTML on every state tick is what made the score table and
+   chips flicker/shake. */
+function yzSetHtml(el,html){
+  if(el._yzHtml!==html){el._yzHtml=html;el.innerHTML=html}
 }
 function yzRender(){
   var view=YZ.view;
@@ -27911,7 +28272,7 @@ function yzRender(){
   var current=null;
   view.players.forEach(function(p){if(p.id===view.turnId)current=p});
   var myTurn=!!(me&&current&&me.id===current.id&&view.phase==="playing");
-  var animating=YZ.animTicks>0;
+  var animating=YZ.animating;
 
   /* invite panel: host waiting room */
   var showInvite=YZ.role==="host"&&view.phase!=="playing";
@@ -27919,7 +28280,7 @@ function yzRender(){
   if(showInvite)$("yzInviteLink").textContent=yzInviteUrl();
 
   /* player chips */
-  $("yzPlayers").innerHTML=view.players.map(function(p){
+  yzSetHtml($("yzPlayers"),view.players.map(function(p){
     var t=yzTotals(p);
     var tags=[];
     if(p.id===YZ.myId)tags.push("你");
@@ -27939,48 +28300,56 @@ function yzRender(){
       (canKick?'<button type="button" class="yz-kick" data-yz-kick="'+esc(p.id)+
         '" title="移除這位玩家" aria-label="移除 '+esc(p.name)+'">✕</button>':"")+
       "</span>";
-  }).join("");
+  }).join(""));
 
   /* turn banner + dice + roll button */
-  var banner="";
+  /* exactly two lines, always: the banner never changes height */
+  var bannerTop="",bannerSub="";
   if(view.phase==="lobby"){
-    banner=YZ.role==="host"
-      ?"等待朋友加入（"+view.players.filter(function(p){return !p.left}).length+
-        " / "+YZ_MAX_PLAYERS+" 人），人到齊按「開始遊戲」"
-      :"等待房主開始遊戲…（目前 "+
-        view.players.filter(function(p){return !p.left}).length+" 人）";
+    bannerTop=YZ.role==="host"?"等待朋友加入":"等待房主開始遊戲…";
+    bannerSub="目前 "+view.players.filter(function(p){return !p.left}).length+
+      " / "+YZ_MAX_PLAYERS+" 人"+(YZ.role==="host"?"，人到齊按「開始遊戲」":"");
   }else if(view.phase==="finished"){
     var ranked=yzRankings(view.players);
     if(ranked.length){
       var topTotal2=yzTotals(ranked[0]).total;
       var winners2=ranked.filter(function(p){return yzTotals(p).total===topTotal2});
-      banner="🏆 "+(winners2.length>1?"並列冠軍 ":"冠軍 ")+
-        winners2.map(function(p){return esc(p.name)}).join("、")+"・"+topTotal2+" 分";
-    }else banner="遊戲結束";
+      bannerTop="🏆 "+(winners2.length>1?"並列冠軍 ":"冠軍 ")+
+        winners2.map(function(p){return esc(p.name)}).join("、");
+      bannerSub=topTotal2+" 分・看下方結算排名";
+    }else{bannerTop="遊戲結束";bannerSub="看下方結算排名"}
   }else if(current){
-    banner="第 "+yzRoundOf(view)+" / 13 回合・輪到 "+esc(current.avatar||"")+" "+
-      esc(current.name)+(myTurn?' <span class="yz-you">（你）</span>':"")+
-      (!current.connected&&!current.isBot?"（離線中，房主可移除）":"")+
-      (view.rolled
-        ?"・剩 "+view.rollsLeft+" 次擲骰"+
-          (myTurn?(view.rollsLeft>0?"，點骰子保留、點金色格填分":"，請點金色格填分"):"")
-        :(myTurn?"・按「擲骰子」開始":"・等待擲骰"));
-    if(view.rolled&&view.dice&&yzIsYahtzee(view.dice)&&
+    bannerTop="第 "+yzRoundOf(view)+" / 13 回合・輪到 "+esc(current.avatar||"")+
+      " "+esc(current.name)+(myTurn?' <span class="yz-you">（你）</span>':"");
+    if(!current.connected&&!current.isBot)
+      bannerSub="離線中，房主可移除";
+    else if(view.rolled&&view.dice&&yzIsYahtzee(view.dice)&&
        current.scores.yahtzee===50)
-      banner+='<br><span class="yz-you">🎲 快艇獎勵 +100！依 Joker 規則填格</span>';
+      bannerSub='<span class="yz-you">🎲 快艇獎勵 +100！依 Joker 規則填格</span>';
+    else if(view.rolled)
+      bannerSub="剩 "+view.rollsLeft+" 次擲骰"+
+        (myTurn?(view.rollsLeft>0?"・點骰子保留、點金色格填分":"・請點金色格填分"):"");
+    else
+      bannerSub=myTurn?"按「擲骰子」開始":"等待擲骰";
   }
-  $("yzTurnBanner").innerHTML=banner;
+  yzSetHtml($("yzTurnBanner"),
+    '<span class="yz-turn-line">'+bannerTop+"</span>"+
+    '<span class="yz-turn-line">'+bannerSub+"</span>");
 
   var pickable=myTurn&&view.rolled&&view.rollsLeft>0&&!animating;
-  var diceHtml="";
-  for(var i=0;i<5;i++){
-    var face=view.dice?view.dice[i]:null;
-    var held=!!(view.held&&view.held[i]);
-    if(animating&&view.dice&&!held)
-      face=1+Math.floor(Math.random()*6);
-    diceHtml+=yzDieHtml(face,held,pickable,animating&&!!view.dice&&!held,i);
+  /* While the 3D tumble runs, leave the dice DOM untouched so the
+     animation is never restarted by an unrelated state update. */
+  if(!(animating&&YZ.diceAnimBuiltSeq===view.seq)){
+    if(animating)YZ.diceAnimBuiltSeq=view.seq;
+    var diceHtml="";
+    for(var i=0;i<5;i++){
+      var face=view.dice?view.dice[i]:null;
+      var held=!!(view.held&&view.held[i]);
+      diceHtml+=yzDieHtml(face,held,pickable,
+        animating&&!!view.dice&&!held,i,view.seq);
+    }
+    yzSetHtml($("yzDice"),diceHtml);
   }
-  $("yzDice").innerHTML=diceHtml;
 
   var rollBtn=$("yzRollBtn");
   var canRoll=myTurn&&view.rollsLeft>0&&!animating&&!YZ.pending;
@@ -27989,7 +28358,7 @@ function yzRender(){
     :!myTurn?"等待 "+(current?current.name:"")+"…"
     :view.rollsLeft>0?"🎲 擲骰子（剩 "+view.rollsLeft+" 次）"
     :"已擲完，請選計分格";
-  $("yzLastAction").innerHTML=view.lastAction||"";
+  yzSetHtml($("yzLastAction"),view.lastAction||"");
 
   /* host tools */
   var isHostLike=YZ.role==="host"||YZ.role==="solo";
@@ -28015,8 +28384,9 @@ function yzRenderScore(view,current,myTurn,animating){
   var head='<tr><th class="cat">計分格</th>'+players.map(function(p){
     return '<th class="'+(p.id===YZ.myId?"me":"")+
       (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
-      '" title="'+esc(p.name)+'">'+esc(p.avatar||"")+" "+
-      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</th>";
+      '" title="'+esc(p.name)+'">'+esc(p.avatar||"")+
+      esc((p.name.indexOf("電腦・")===0?p.name.slice(3):p.name).charAt(0))+
+      "</th>";
   }).join("")+"</tr>";
   function cellFor(p,cat){
     var val=p.scores[cat];
@@ -28028,9 +28398,12 @@ function yzRenderScore(view,current,myTurn,animating){
       var pv=yzPreview(p.scores,view.dice,cat);
       if(!pv.allowed)
         return '<td class="blocked '+cls+'" title="Joker 規則：這一格不能填">—</td>';
-      var label=pv.score+(pv.bonus?'<small> +100</small>':"");
+      var label=pv.bonus
+        ?'<span class="yz-pv"><b>'+pv.score+"</b><small>+100 獎勵</small></span>"
+        :String(pv.score);
       if(myTurn)
-        return '<td class="pick" data-yz-cat="'+cat+'" role="button" tabindex="0" '+
+        return '<td class="pick" data-yz-cat="'+cat+'" data-yz-score="'+
+          pv.score+'" data-yz-bonus="'+pv.bonus+'" role="button" tabindex="0" '+
           'aria-label="填入'+esc(yzCat(cat).label)+" "+pv.score+' 分">'+label+"</td>";
       return '<td class="preview '+cls+'">'+label+"</td>";
     }
@@ -28042,32 +28415,45 @@ function yzRenderScore(view,current,myTurn,animating){
       (def.hint?"<small>"+def.hint+"</small>":"")+"</td>"+
       players.map(function(p){return cellFor(p,cat)}).join("")+"</tr>";
   }
-  var html='<table class="yz-score"><thead>'+head+"</thead><tbody>";
+  var catW=players.length<=2?34:players.length<=4?30:27;
+  var colW=(100-catW)/Math.max(1,players.length);
+  var cols='<colgroup><col style="width:'+catW+'%">'+
+    players.map(function(){return '<col style="width:'+colW+'%">'}).join("")+
+    "</colgroup>";
+  var html='<table class="yz-score">'+cols+"<thead>"+head+"</thead><tbody>";
   html+='<tr class="section"><td colspan="'+(players.length+1)+'">上半區（滿 63 分 +35）</td></tr>';
   YZ_UPPER.forEach(function(k){html+=rowFor(k)});
   html+='<tr class="subtotal"><td class="cat">上半區小計</td>'+
     players.map(function(p){
       var t=yzTotals(p);
-      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+t.upper+"/63"+
-        (t.upperBonus?'<span class="yz-bonus-badge">+35</span>':"")+"</td>";
+      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+
+        (t.upperBonus
+          ?'<span class="yz-pv"><b>'+t.upper+'/63</b>'+
+            '<span class="yz-bonus-badge">+35</span></span>'
+          :t.upper+"/63")+"</td>";
     }).join("")+"</tr>";
   html+='<tr class="section"><td colspan="'+(players.length+1)+'">下半區</td></tr>';
   YZ_LOWER.forEach(function(k){html+=rowFor(k)});
   html+='<tr class="subtotal"><td class="cat">快艇獎勵</td>'+
     players.map(function(p){
-      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+
-        (p.bonusCount?"×"+p.bonusCount+"（+"+(p.bonusCount*100)+"）":"—")+"</td>";
+      return '<td class="'+(p.id===YZ.myId?"me":"")+'"'+
+        (p.bonusCount?' title="快艇獎勵 +'+(p.bonusCount*100)+' 分"':"")+">"+
+        (p.bonusCount?"×"+p.bonusCount:"—")+"</td>";
     }).join("")+"</tr>";
   html+='<tr class="grand"><td class="cat">總分</td>'+
     players.map(function(p){
       return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+yzTotals(p).total+"</td>";
     }).join("")+"</tr>";
   html+="</tbody></table>";
-  $("yzScoreWrap").innerHTML=html;
+  yzSetHtml($("yzScoreWrap"),html);
 }
 function yzRenderResult(view){
   var box=$("yzResult");
-  if(view.phase!=="finished"){box.classList.add("hidden");box.innerHTML="";return}
+  if(view.phase!=="finished"){
+    box.classList.add("hidden");
+    if(box._yzHtml){box._yzHtml="";box.innerHTML=""}
+    return;
+  }
   var ranked=yzRankings(view.players);
   var medals=["🥇","🥈","🥉"];
   var html="<h3>🏆 結算排名</h3><ol class=\"yz-result-list\">";
@@ -28091,6 +28477,8 @@ function yzRenderResult(view){
     html+='<span class="muted small" style="align-self:center">等房主按「再來一場」</span>';
   html+='<button id="yzCopyResultBtn">複製結果貼 LINE</button>'+
     '<button id="yzResultBackBtn">回大廳</button></div>';
+  if(box._yzHtml===html){box.classList.remove("hidden");return}
+  box._yzHtml=html;
   box.innerHTML=html;
   box.classList.remove("hidden");
   var again=$("yzAgainBtn2");
@@ -28140,16 +28528,25 @@ function yzOnNewState(){
     YZ.lastSeq=view.seq;
     if(!first){
       if(view.event==="roll"){
-        YZ.animTicks=6;
+        var reduceMotion=window.matchMedia&&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var perf=document.body.classList.contains("perf-mode");
         yzSoundRoll();
-        clearInterval(YZ.animTimer);
-        YZ.animTimer=setInterval(function(){
-          YZ.animTicks--;
-          if(YZ.animTicks<=0)clearInterval(YZ.animTimer);
-          yzRender();
-        },90);
+        if(!reduceMotion&&!perf){
+          YZ.animating=true;YZ.animSeq=view.seq;
+          clearTimeout(YZ.animTimer);
+          YZ.animTimer=setTimeout(function(){
+            YZ.animating=false;yzRender();
+          },1140);
+        }
       }else if(view.event==="score"){
-        yzSoundScore(view.bigEvent);
+        var ls=view.lastScore;
+        var alreadyPlayed=ls&&ls.byId===YZ.myId&&
+          Date.now()-YZ.localScoreSoundAt<1500;
+        if(!alreadyPlayed){
+          if(ls)yzSoundScoreTier(ls.score,ls.bonus,ls.cat,ls.upperBonus);
+          else yzSoundScore(view.bigEvent);
+        }
       }else if(view.event==="start"){
         yzTone(523,0,0.15,"triangle",0.15);
         yzTone(784,0.12,0.22,"triangle",0.15);
@@ -28319,11 +28716,12 @@ function yzEnterScreen(){
 }
 function yzResetSession(){
   clearTimeout(YZ.botTimer);clearTimeout(YZ.reconnectTimer);
-  clearInterval(YZ.animTimer);
+  clearTimeout(YZ.animTimer);
   if(YZ.conn){try{YZ.conn.close()}catch(e){}}
   if(YZ.peer){try{YZ.peer.destroy()}catch(e){}}
   Y=null;YZ.role=null;YZ.peer=null;YZ.conn=null;YZ.code=null;
-  YZ.view=null;YZ.lastSeq=-1;YZ.lastChatKey="";YZ.resultShownFor=-1;YZ.animTicks=0;YZ.pending=false;
+  YZ.view=null;YZ.lastSeq=-1;YZ.lastChatKey="";YZ.resultShownFor=-1;
+  YZ.animating=false;YZ.animSeq=-1;YZ.pending=false;
   YZ.throwPick=null;YZ.reconnectTries=0;YZ.creating=false;YZ.joining=false;
   $("yzCreateBtn").disabled=false;$("yzJoinBtn").disabled=false;
   $("yzSoloBtn").disabled=false;
@@ -28632,6 +29030,7 @@ function yzSendChat(){
 }
 function yzInit(){
   $("yzVer").textContent=APP_VERSION;
+  yzInitSkin();
   var entry=$("yahtzeeBtn");
   if(entry)entry.addEventListener("click",function(){
     yzEnterScreen();
@@ -28670,21 +29069,32 @@ function yzInit(){
   $("yzDice").addEventListener("click",function(e){
     var btn=e.target.closest("[data-yz-die]");
     if(!btn||btn.disabled)return;
-    yzAct("hold",{i:Number(btn.getAttribute("data-yz-die"))});
+    var idx=Number(btn.getAttribute("data-yz-die"));
+    var wasHeld=!!(YZ.view&&YZ.view.held&&YZ.view.held[idx]);
+    yzSoundHold(!wasHeld);
+    yzAct("hold",{i:idx});
   });
-  $("yzScoreWrap").addEventListener("click",function(e){
-    var cell=e.target.closest("[data-yz-cat]");
-    if(!cell)return;
+  function yzScoreTap(cell){
+    /* play the scoring sound the moment the cell is tapped; the
+       state echo is deduped in yzOnNewState */
+    YZ.localScoreSoundAt=Date.now();
+    yzSoundScoreTier(Number(cell.getAttribute("data-yz-score"))||0,
+      Number(cell.getAttribute("data-yz-bonus"))||0,
+      cell.getAttribute("data-yz-cat"),false);
     YZ.pending=true;
     yzAct("score",{cat:cell.getAttribute("data-yz-cat")});
     setTimeout(function(){YZ.pending=false;yzRender()},700);
+  }
+  $("yzScoreWrap").addEventListener("click",function(e){
+    var cell=e.target.closest("[data-yz-cat]");
+    if(cell)yzScoreTap(cell);
   });
   $("yzScoreWrap").addEventListener("keydown",function(e){
     if(e.key!=="Enter"&&e.key!==" ")return;
     var cell=e.target.closest("[data-yz-cat]");
     if(!cell)return;
     e.preventDefault();
-    yzAct("score",{cat:cell.getAttribute("data-yz-cat")});
+    yzScoreTap(cell);
   });
   $("yzStartBtn").addEventListener("click",yzHostStart);
   $("yzAgainBtn").addEventListener("click",yzHostAgain);
