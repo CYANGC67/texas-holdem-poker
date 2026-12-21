@@ -6395,7 +6395,7 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   #sevens .bt-card.pickable{transition:none}
 }
 
-/* ===== v2026.12.21.12: 橋牌 (Bridge + small bid) — fifth game,
+/* ===== v2026.12.21.13: 橋牌 (Bridge + small bid) — fifth game,
    own lobby zone + button, own screen, own PeerJS namespace
    (dz-bridge-<code>). Card faces reuse the Big Two 8 skins
    (shared bt_card_skin storage); --bt-* variables re-declared
@@ -6597,7 +6597,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     <div class="lobby-zone lobby-zone-bridge" id="lobbyBridgeZone">
       <div class="lobby-zone-head"><h2>♠ 橋牌</h2><span>4 人兩隊・喊牌搶莊・含 small</span><button type="button" id="brRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="橋牌規則">📖 規則</button></div>
-      <p class="br-entry-desc">4 人分兩隊（對家一隊），每人 13 張。先喊牌搶莊：喊「墩數＋王牌花色」或 Pass，花色大小 ♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;<b>small</b>；喊 <b>small</b> 代表這局牌大小反轉——<b>2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌。莊家對家攤明手，跟牌要跟領出花色，打滿 13 墩結算。</p>
+      <p class="br-entry-desc">4 人分兩隊（對家一隊），每人 13 張。先喊牌搶莊：喊「墩數＋王牌花色」或 Pass，喊價位階 <b>small</b>&lt;♣&lt;♦&lt;♥&lt;♠&lt;無王（small 最小）；喊 <b>small</b> 代表這局牌大小反轉——<b>2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌。莊家對家攤明手，跟牌要跟領出花色，打滿 13 墩結算。</p>
       <button id="bridgeBtn" class="mode-btn bridge-entry"><b>♠ 進入橋牌</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="br-feat-row"><span class="br-feat">🗣️ 喊牌搶莊</span><span class="br-feat">🔻 small：2 最大 A 最小</span><span class="br-feat">🤖 電腦難度可選</span><span class="br-feat">🎨 8 款牌面造型</span><span class="br-feat">🏆 結算貼 LINE</span></div>
     </div>
@@ -6773,9 +6773,9 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.12</h2>
+<h2>最新更新 v2026.12.21.13</h2>
 <ul>
-<li>♠ 新增第五個遊戲「<b>橋牌</b>」，大廳自己獨立入口（快艇／大老二／排七／橋牌／德州分區）：4 人分兩隊（對家一隊）、每人 13 張，先<b>喊牌</b>搶莊——喊「墩數（1–7）＋王牌花色」或 Pass，花色大小 ♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;<b>small</b>，連續三家 Pass 定莊。特別新增喊 <b>small</b>：這局<b>牌大小反轉，2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌，喊價位階在無王之上，桌面合約列會一直標示提醒。莊家左手首攻、對家攤明手由莊家操作，跟牌要跟領出花色，打滿 13 墩結算（達成喊數×30＋超墩×30、喊 4 以上成局 +300、滿貫 +500／+1000，失敗對方每少一墩 +100），多輪累計隊分、結算複製 LINE。單機跟 3 位電腦（對家隊友、難度可選，電腦會估牌喊莊、也會判斷 small 強弱）、朋友連線 4 人邀請連結免註冊（手牌只傳本人、明手公開）、聊天丟表情；牌面造型沿用 8 款，規則說明大廳與遊戲內都有。德州撲克、快艇骰子、性奴大老二與排七照舊。</li>
+<li>♠ <b>橋牌喊價位階更正</b>：<b>small 是最小的喊價</b>，位階改為 <b>small &lt; ♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王</b>。同墩數時 small 最低，例如 1 small 之後任何 1 花色都能蓋、1 無王之後要喊 2 small；喊牌合法性、電腦喊牌與規則說明同步。small 局牌大小反轉、<b>2 最大 A 最小</b>不變。其他遊戲照舊。</li>
 </ul>
     </div>
   </section>
@@ -7196,8 +7196,8 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       <details class="sv-rules">
         <summary>橋牌規則（簡版，完整版按上方「📖 規則」）</summary>
         <p><b>分隊發牌</b>：4 人、對家一隊，一副 52 張、每人 13 張。</p>
-        <p><b>喊牌</b>：由發牌者左手開始輪流喊「墩數（1–7，超過 6 墩的部分）＋王牌花色」或 Pass。花色大小 <b>♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王 &lt; small</b>，每次喊價必須比目前最高喊價大（墩數大、或同墩數花色大）。連續三家 Pass 結束喊牌，最高喊者是<b>莊家</b>；四家都 Pass 就重新發牌。</p>
-        <p><b>🔻 small</b>：喊 small 代表這局<b>牌大小反轉：2 最大、A 最小</b>（2&gt;3&gt;4&gt;…&gt;Q&gt;K&gt;A），而且<b>沒有王牌</b>。small 排在無王之上，例如 2 small 比 2 無王大、但比 3♣ 小。手上小牌一堆時，small 就是你的王牌局！</p>
+        <p><b>喊牌</b>：由發牌者左手開始輪流喊「墩數（1–7，超過 6 墩的部分）＋王牌花色」或 Pass。喊價位階 <b>small &lt; ♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王</b>（small 最小），每次喊價必須比目前最高喊價大（墩數大、或同墩數位階大）。例如 1 small 之後任何 1 花色都能蓋，1 無王之後要喊 2 small。連續三家 Pass 結束喊牌，最高喊者是<b>莊家</b>；四家都 Pass 就重新發牌。</p>
+        <p><b>🔻 small</b>：喊 small 代表這局<b>牌大小反轉：2 最大、A 最小</b>（2&gt;3&gt;4&gt;…&gt;Q&gt;K&gt;A），而且<b>沒有王牌</b>。small 是同墩數裡最小的喊價，例如 1♣ 比 1 small 大，1 無王之後要喊 2 small。手上小牌一堆時，small 就是你的王牌局！</p>
         <p><b>打牌</b>：莊家左手首攻，首攻後莊家對家攤<b>明手</b>（由莊家操作）。跟牌必須跟領出花色，沒有該花色才能出王牌或墊牌；王牌最大（無王／small 局以領出花色最大者贏），贏墩者領下一墩，共 13 墩。</p>
         <p><b>計分</b>：莊家隊要贏到 6＋喊數墩。達成得喊數×30＋超墩×30，喊 4 以上再加成局獎金 300，喊 6／7 達成再加滿貫獎金 500／1000；沒達成，對方每少一墩得 100。多輪累計隊分。</p>
       </details>
@@ -7914,11 +7914,11 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
         <p>固定 <b>4 人</b>，<b>對家同一隊</b>（座位 1、3 一隊，2、4 一隊），一副 52 張、每人 <b>13 張</b>，連續打多輪、累計隊分。每輪分兩階段：先<b>喊牌</b>搶莊，再<b>打牌</b>搶墩。</p>
         <h3>喊牌</h3>
         <p>由發牌者的左手開始，依序輪流喊「<b>墩數＋王牌花色</b>」或 <b>Pass</b>。墩數喊 <b>1–7</b>，代表「我們隊要贏到 6＋喊數墩」（喊 3＝要贏 9 墩）。</p>
-        <p>花色（王牌）大小：<b>♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王 &lt; small</b>。每次喊價必須比目前最高喊價大：墩數比較大，或同墩數花色比較大。例如 2♥ 比 2♦ 大、2 small 比 2 無王大、但 3♣ 比 2 small 大。</p>
+        <p>喊價位階：<b>small &lt; ♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王</b>（small 最小）。每次喊價必須比目前最高喊價大：墩數比較大，或同墩數位階比較大。例如 1 small 之後任何 1 花色都能蓋、2♥ 比 2♦ 大、1 無王之後要喊 2 small。</p>
         <p>有人喊牌後<b>連續三家 Pass</b>，喊牌結束，最高喊者是<b>莊家</b>，合約就是他喊的墩數與花色。四家都 Pass 就重新發牌再喊。</p>
         <h3>🔻 small（本遊戲特有喊法）</h3>
         <p>喊 <b>small</b> 代表這局<b>所有牌大小反轉：2 最大、A 最小</b>，順序是 <b>2 &gt; 3 &gt; 4 &gt; 5 &gt; … &gt; Q &gt; K &gt; A</b>，而且<b>沒有王牌</b>（跟無王一樣，以領出花色的「最大」牌贏墩，只是最大變成 2）。</p>
-        <p>small 在喊價位階排在<b>無王之上</b>：同墩數時 small 最大。平常爛到不行的 2、3、4 在 small 局全變成大牌，A、K 反而最小。手上小牌一堆、大牌全在對手那邊時，喊 small 反將一軍！桌面合約列會一直標示「2 最大・A 最小」提醒大家。</p>
+        <p>small 在喊價位階排在<b>最前面</b>：同墩數時 small 最小，任何同墩數花色或無王都能蓋過它；要蓋 1 無王就得喊 2 small。平常爛到不行的 2、3、4 在 small 局全變成大牌，A、K 反而最小。手上小牌一堆、大牌全在對手那邊時，喊 small 反將一軍！桌面合約列會一直標示「2 最大・A 最小」提醒大家。</p>
         <h3>打牌</h3>
         <p>莊家的左手<b>首攻</b>領出第一張，首攻後莊家的對家攤開手牌當<b>明手</b>，明手的牌由莊家操作（單機你當明手時可以自己出）。</p>
         <p>每墩四家各出一張：<b>跟牌必須跟領出花色</b>，手上沒有該花色才能出王牌（王牌局）或墊其他花色。贏墩判定：有王牌時最大的王牌贏；無王／small 局以領出花色最大的牌贏（small 局 2 最大）。贏墩者領出下一墩，共 <b>13 墩</b>。</p>
@@ -8106,7 +8106,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.12</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.13</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -8122,7 +8122,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.12";
+var APP_VERSION="v2026.12.21.13";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -34488,14 +34488,15 @@ if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",svInit);
 else svInit();
 })();
-/* ================= v2026.12.21.12: 橋牌 (Bridge + small) =====
+/* ================= v2026.12.21.13: 橋牌 (Bridge + small) =====
    Fifth game, independent module like Sevens: own lobby zone +
    entry button, own screen, own PeerJS namespace
    (dz-bridge-<code>), host-authoritative. Fixed 4 players,
    partners opposite (seat%2 = team), 13 cards each.
    Simplified Taiwan-style bidding bridge: auction of
    level 1-7 (tricks over 6) + strain, strains rank
-   clubs < diamonds < hearts < spades < no-trump < SMALL.
+   SMALL < clubs < diamonds < hearts < spades < no-trump
+   (small is the lowest bid at any level).
    SMALL (user's house bid): the whole hand plays with card
    ranks reversed — 2 is highest, A lowest
    (2>3>4>...>K>A) — and there is no trump suit.
@@ -34519,14 +34520,18 @@ else svInit();
 /* BR-PURE-START (no DOM below until BR-PURE-END; unit-tested) */
 /* Card id 0..51 = suit*13 + (rank-1). suit 0..3 = spades,
    hearts, diamonds, clubs. rank 1..13 = A..K.
-   Strain 0..5 = clubs, diamonds, hearts, spades, NT, SMALL.
-   Bid value = (level-1)*6 + strain; higher wins. */
+   Strain ids 0..5 = clubs, diamonds, hearts, spades, NT,
+   SMALL (ids kept stable for the wire), but bid rank is
+   SMALL(0) < clubs(1) < diamonds(2) < hearts(3) <
+   spades(4) < NT(5). Bid value = (level-1)*6 + rank. */
 var BR_SUITS=["♠","♥","♦","♣"];
 var BR_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
 var BR_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 var BR_STRAIN_SUIT=[3,2,1,0,-1,-1]; /* strain -> trump suit/-1 */
 var BR_STRAIN_LABEL=["♣ 梅花","♦ 方塊","♥ 紅心","♠ 黑桃","無王","small"];
 var BR_STRAIN_SHORT=["♣","♦","♥","♠","無王","small"];
+var BR_STRAIN_RANK=[1,2,3,4,5,0]; /* strain id -> bid rank */
+var BR_STRAIN_ORDER=[5,0,1,2,3,4]; /* small,♣,♦,♥,♠,無王 */
 function brSuit(c){return Math.floor(c/13)}
 function brRank(c){return c%13+1}
 function brCardText(c){return BR_SUITS[brSuit(c)]+BR_RANKS[brRank(c)-1]}
@@ -34547,7 +34552,28 @@ function brSortCards(cards,small){
     return brStrength(b,small)-brStrength(a,small);
   });
 }
-function brBidValue(level,strain){return (level-1)*6+strain}
+function brStrainRank(strain){return BR_STRAIN_RANK[strain]}
+function brBidValue(level,strain){
+  return (level-1)*6+brStrainRank(strain);
+}
+/* Lowest legal strain at a level over cur (or null). */
+function brFirstLegalStrain(level,cur){
+  for(var i=0;i<BR_STRAIN_ORDER.length;i++){
+    var st=BR_STRAIN_ORDER[i];
+    if(!cur||brBidValue(level,st)>
+       brBidValue(cur.level,cur.strain))return st;
+  }
+  return null;
+}
+/* Minimum legal bid over cur, or null when 7NT is current. */
+function brMinLegalBid(cur){
+  if(!cur)return{level:1,strain:5};
+  for(var lv=cur.level;lv<=7;lv++){
+    var st=brFirstLegalStrain(lv,cur);
+    if(st!=null)return{level:lv,strain:st};
+  }
+  return null;
+}
 function brBidText(level,strain){
   return level+" "+BR_STRAIN_SHORT[strain];
 }
@@ -34652,7 +34678,8 @@ function brBotBid(hand,ctx){
      (cur.seat%2)!==(ctx.mySeat%2)&&myPts<14)
     desired=Math.min(desired,cur.level);
   if(level==="hard"&&cur&&(cur.seat%2)!==(ctx.mySeat%2)&&
-     desired>0&&desired===cur.level&&strain>cur.strain)
+     desired>0&&desired===cur.level&&
+     brStrainRank(strain)>brStrainRank(cur.strain))
     desired=cur.level; /* compete at same level, higher strain */
   if(desired<=0)return{type:"pass"};
   var targetLevel=cur?Math.min(desired,cur.level+1):desired;
@@ -34919,7 +34946,7 @@ function brStartRound(){
   S.lastAction="第 "+S.roundNo+" 輪開始！"+
     S.players[S.dealerIdx].name+" 發牌，"+
     S.players[S.turnIdx].name+" 先喊牌（或 Pass）。"+
-    "花色大小 ♣<♦<♥<♠<無王<small，喊 small 這局 2 最大、A 最小！";
+    "喊價位階 small<♣<♦<♥<♠<無王（small 最小），喊 small 這局 2 最大、A 最小！";
   brSysChat("♠ 橋牌第 "+S.roundNo+" 輪開始，"+
     S.players[S.turnIdx].name+" 先喊牌。記得可以喊 small（2 最大、A 最小）！");
   S.seq++;S.event="start";
@@ -35254,7 +35281,7 @@ function brAuctionHtml(view,myBiddingTurn){
   if(view.phase!=="bidding"&&!view.bids.length)return "";
   if(view.phase!=="bidding")return "";
   var html='<div class="br-auction"><div class="br-bid-label">'+
-    "🗣️ 喊牌紀錄（♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;small）</div>"+
+    "🗣️ 喊牌紀錄（small&lt;♣&lt;♦&lt;♥&lt;♠&lt;無王，small 最小）</div>"+
     '<div class="br-auction-grid">';
   view.players.forEach(function(p){
     html+='<span class="br-auction-cell"><small>'+
@@ -35280,17 +35307,12 @@ function brAuctionHtml(view,myBiddingTurn){
   html+="</div>";
   if(myBiddingTurn){
     var cur=view.currentBid;
-    var minLevel=1,minStrain=0;
-    if(cur){
-      if(cur.strain<5){minLevel=cur.level;minStrain=cur.strain+1}
-      else{minLevel=cur.level+1;minStrain=0}
-    }
-    var canBid=minLevel<=7;
-    if(canBid&&(BR.bidLevel==null||BR.bidLevel<minLevel||
-       (BR.bidLevel===minLevel&&BR.bidStrain<minStrain)||
+    var minBid=brMinLegalBid(cur);
+    var canBid=!!minBid;
+    if(canBid&&(BR.bidLevel==null||BR.bidStrain==null||
        (cur&&brBidValue(BR.bidLevel,BR.bidStrain)<=
         brBidValue(cur.level,cur.strain)))){
-      BR.bidLevel=minLevel;BR.bidStrain=minStrain;
+      BR.bidLevel=minBid.level;BR.bidStrain=minBid.strain;
     }
     html+='<div class="br-bid-box">'+
       '<div class="br-bid-label">輪到你喊牌：先選墩數（超過 6 墩的部分）</div>'+
@@ -35298,13 +35320,14 @@ function brAuctionHtml(view,myBiddingTurn){
     for(var lv=1;lv<=7;lv++){
       html+='<button type="button" data-br-level="'+lv+'"'+
         (BR.bidLevel===lv?' class="selected"':"")+
-        (lv<minLevel||!canBid?" disabled":"")+
+        (brFirstLegalStrain(lv,cur)==null?" disabled":"")+
         ' aria-pressed="'+String(BR.bidLevel===lv)+'">'+lv+"</button>";
     }
     html+='</div><div class="br-bid-label">再選王牌花色'+
       "（small＝2 最大、A 最小、無王牌）</div>"+
       '<div class="br-bid-row" role="group" aria-label="選擇花色">';
-    for(var st=0;st<=5;st++){
+    for(var si=0;si<BR_STRAIN_ORDER.length;si++){
+      var st=BR_STRAIN_ORDER[si];
       var invalid=!canBid||(cur&&BR.bidLevel!=null&&
         brBidValue(BR.bidLevel,st)<=brBidValue(cur.level,cur.strain));
       html+='<button type="button" data-br-strain="'+st+'" class="'+
@@ -35325,7 +35348,7 @@ function brAuctionHtml(view,myBiddingTurn){
       (cur?"喊價必須比目前最高喊價 "+
         brBidText(cur.level,cur.strain)+" 大。"
         :"還沒人喊，你可以開喊或 Pass。")+
-      " 喊 4 以上達成有成局獎金 +300；手上小牌多就喊 small 反轉大小！"+
+      " 同墩數 small 最小（small&lt;♣&lt;♦&lt;♥&lt;♠&lt;無王）。喊 4 以上達成有成局獎金 +300；手上小牌多就喊 small 反轉大小！"+
       "</div></div>";
   }
   html+="</div>";
@@ -36307,6 +36330,13 @@ function brInit(){
     var lv=e.target.closest("[data-br-level]");
     if(lv&&!lv.disabled){
       BR.bidLevel=Number(lv.getAttribute("data-br-level"));
+      var curBid=BR.view?BR.view.currentBid:null;
+      if(curBid&&(BR.bidStrain==null||
+         brBidValue(BR.bidLevel,BR.bidStrain)<=
+         brBidValue(curBid.level,curBid.strain))){
+        var legalStrain=brFirstLegalStrain(BR.bidLevel,curBid);
+        if(legalStrain!=null)BR.bidStrain=legalStrain;
+      }
       brTone(660,0,0.06,"triangle",0.07);
       brRender();
       return;
