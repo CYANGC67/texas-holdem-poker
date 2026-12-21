@@ -6395,6 +6395,172 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   #sevens .bt-card.pickable{transition:none}
 }
 
+/* ===== v2026.12.21.12: 橋牌 (Bridge + small bid) — fifth game,
+   own lobby zone + button, own screen, own PeerJS namespace
+   (dz-bridge-<code>). Card faces reuse the Big Two 8 skins
+   (shared bt_card_skin storage); --bt-* variables re-declared
+   on #bridge. Chips/chat/result reuse the sv-* classes. */
+.lobby-zone-bridge{background:linear-gradient(165deg,rgba(29,78,137,.42),
+  rgba(10,24,44,.34) 55%);border-color:#3f7fbf}
+.lobby-zone-bridge .br-entry-desc{color:#d6e7f7;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.bridge-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#2a6db0,#173f68);
+  border-color:#6aa8dd;color:#eaf4ff}
+.bridge-entry:hover:not(:disabled){border-color:var(--gold)}
+.br-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.br-feat{border:1px solid rgba(140,190,240,.45);background:rgba(14,36,62,.55);
+  color:#dcecfb;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-bridge{display:none}
+body:has(#bridge:not(.hidden)) .version-tag{display:none}
+body:has(#bridge:not(.hidden)) #chatPanel{display:none}
+body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#bridge{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#bridge[data-br-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#bridge[data-br-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#bridge[data-br-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#bridge[data-br-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#bridge[data-br-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#bridge[data-br-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#bridge[data-br-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#bridge[data-br-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+#brRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.br-skin-panel{border-color:#3f7fbf;
+  background:linear-gradient(170deg,rgba(29,78,137,.30),rgba(10,24,44,.35))}
+.br-skin-bar button{border-color:#3f7fbf;
+  background:linear-gradient(180deg,#2a6db0,#173f68);color:#eaf4ff}
+.br-team-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.78rem;font-weight:900;white-space:nowrap;
+  border:1px solid #3f7fbf;background:rgba(29,78,137,.30);color:#bcd9f5}
+.br-team-badge.opp{border-color:#a94a4a;background:rgba(120,34,34,.30);
+  color:#ffc4c4}
+.br-contract{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+  border:1px solid #3f7fbf;border-radius:14px;padding:10px 12px;
+  margin:10px 0 4px;background:rgba(14,36,62,.55);
+  font-weight:900;line-height:1.5}
+.br-contract .br-contract-main{font-size:1.08rem;color:#eaf4ff}
+.br-contract .br-contract-sub{color:#a9c8e8;font-size:.88rem;font-weight:800}
+.br-contract.small{border-color:#d9a83c;background:rgba(80,56,8,.5)}
+.br-small-tag{display:inline-block;border-radius:999px;padding:2px 10px;
+  background:linear-gradient(180deg,#d9a83c,#a8741c);color:#2a1e04;
+  font-weight:900;font-size:.86rem;white-space:nowrap}
+/* auction */
+.br-auction{margin-top:10px}
+.br-auction-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  margin-top:8px}
+.br-auction-cell{border:1px solid rgba(120,170,225,.28);border-radius:9px;
+  background:rgba(10,24,44,.45);padding:6px 4px;text-align:center;
+  font-weight:900;font-size:.95rem;line-height:1.3;min-height:44px;
+  display:flex;flex-direction:column;justify-content:center;min-width:0}
+.br-auction-cell small{display:block;color:#a9c8e8;font-size:.68rem;
+  font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br-auction-cell.pass{color:var(--muted)}
+.br-auction-cell.top{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.35)}
+.br-auction-cell.smallbid{border-color:#d9a83c;color:#ffe9a8}
+.br-bid-box{margin-top:12px;border:1px dashed rgba(106,168,221,.55);
+  border-radius:14px;padding:12px}
+.br-bid-label{font-weight:900;margin:8px 0 6px}
+.br-bid-label:first-child{margin-top:0}
+.br-bid-row{display:flex;flex-wrap:wrap;gap:6px}
+.br-bid-row button{min-height:48px;min-width:52px;padding:8px 13px;
+  font-size:1.05rem;font-weight:900;border-radius:12px}
+.br-bid-row button.selected{border-color:var(--gold);background:#3a2f14;
+  color:#ffe9a8;box-shadow:0 0 0 2px rgba(227,185,89,.4)}
+.br-bid-row button:disabled{opacity:.38}
+.br-bid-row .br-strain-small{border-color:#d9a83c;color:#ffe9a8;
+  background:linear-gradient(180deg,rgba(140,100,20,.55),rgba(80,56,8,.55))}
+.br-bid-row .br-strain-small.selected{background:#5c4410;color:#fff3d0}
+.br-bid-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.br-bid-actions button{min-height:54px;flex:1 1 40%;font-size:1.05rem;
+  border-radius:13px}
+.br-bid-note{color:#a9c8e8;font-weight:800;font-size:.88rem;
+  line-height:1.6;margin-top:8px}
+/* trick table: cross layout relative to my seat */
+.br-table{border:1px solid #2c5a8a;border-radius:16px;padding:12px 10px;
+  margin-top:10px;
+  background:radial-gradient(ellipse 92% 96% at 50% 38%,
+    rgba(50,110,180,.26),rgba(14,36,62,.58) 58%,rgba(7,18,34,.85));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.br-trick{display:grid;grid-template-columns:1fr auto 1fr;
+  grid-template-rows:auto auto auto;gap:4px 8px;align-items:center;
+  justify-items:center;max-width:430px;margin:0 auto}
+.br-seat{display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-width:0}
+.br-seat-name{font-weight:900;font-size:.86rem;color:#dcecfb;
+  max-width:130px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;text-align:center;line-height:1.35}
+.br-seat-name .br-seat-role{color:#ffe9a8;font-size:.76rem}
+.br-seat-slot{width:52px;height:74px;border-radius:9px;
+  border:2px dashed rgba(140,190,240,.35);display:flex;
+  align-items:center;justify-content:center;color:rgba(220,236,251,.5);
+  font-weight:900;font-size:1.1rem}
+.br-seat.turn .br-seat-slot{border-color:var(--gold);
+  box-shadow:0 0 14px rgba(227,185,89,.45)}
+.br-seat.winner .br-seat-name{color:var(--gold)}
+.br-seat.winner .bt-card{outline:3px solid var(--gold);outline-offset:2px;
+  box-shadow:0 8px 18px rgba(0,0,0,.55),0 0 18px rgba(227,185,89,.65)}
+.br-trick-center{font-weight:900;color:#a9c8e8;text-align:center;
+  line-height:1.5;font-size:.92rem;padding:0 2px}
+.br-pos-top{grid-column:2;grid-row:1}
+.br-pos-left{grid-column:1;grid-row:2}
+.br-pos-center{grid-column:2;grid-row:2}
+.br-pos-right{grid-column:3;grid-row:2}
+.br-pos-bottom{grid-column:2;grid-row:3}
+#bridge .bt-card.legal{outline:2px solid var(--gold);outline-offset:2px;
+  box-shadow:0 8px 16px rgba(0,0,0,.5),0 0 14px rgba(227,185,89,.5)}
+#bridge .bt-card.illegal{opacity:.55}
+.br-dummy{margin-top:14px;border:1px solid rgba(106,168,221,.45);
+  border-radius:14px;padding:10px 10px 4px;background:rgba(14,36,62,.4)}
+.br-dummy .sv-hand{padding-top:10px;min-height:84px}
+.br-score-line{display:flex;flex-wrap:wrap;gap:6px 14px;
+  justify-content:center;font-weight:900;margin-top:10px;line-height:1.5}
+.br-score-line .br-us{color:#bcd9f5}
+.br-score-line .br-them{color:#ffc4c4}
+@media (max-width:560px){
+  .br-bid-row button{min-width:46px;padding:8px 10px;font-size:1rem}
+  .br-auction-cell{font-size:.88rem;min-height:42px}
+  .br-seat-name{max-width:104px;font-size:.8rem}
+  .br-seat-slot{width:48px;height:68px}
+}
+@media (max-width:380px){
+  .br-bid-row button{min-width:42px;padding:8px 8px}
+  .br-seat-name{max-width:88px}
+  .br-trick{gap:3px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  #bridge .bt-card.pickable{transition:none}
+}
+
 </style>
 
 </head>
@@ -6406,7 +6572,7 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">四個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">五個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -6428,6 +6594,12 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       <p class="sv-entry-desc">4 人排七（蓋牌規則）。黑桃 7 先出，四種花色各從 7 往兩邊接龍；接不上的牌只能蓋牌，也可以主動蓋牌堵人。蓋牌計分 A=1、J=11、Q=12、K=13，總分越低越好，可連續多輪累計。</p>
       <button id="sevensBtn" class="mode-btn sevens-entry"><b>7️⃣ 進入排七</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="sv-feat-row"><span class="sv-feat">♠ 黑桃 7 先出</span><span class="sv-feat">🂠 蓋牌堵牌</span><span class="sv-feat">🤖 電腦難度可選</span><span class="sv-feat">🎨 8 款牌面造型</span><span class="sv-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-bridge" id="lobbyBridgeZone">
+      <div class="lobby-zone-head"><h2>♠ 橋牌</h2><span>4 人兩隊・喊牌搶莊・含 small</span><button type="button" id="brRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="橋牌規則">📖 規則</button></div>
+      <p class="br-entry-desc">4 人分兩隊（對家一隊），每人 13 張。先喊牌搶莊：喊「墩數＋王牌花色」或 Pass，花色大小 ♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;<b>small</b>；喊 <b>small</b> 代表這局牌大小反轉——<b>2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌。莊家對家攤明手，跟牌要跟領出花色，打滿 13 墩結算。</p>
+      <button id="bridgeBtn" class="mode-btn bridge-entry"><b>♠ 進入橋牌</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
+      <div class="br-feat-row"><span class="br-feat">🗣️ 喊牌搶莊</span><span class="br-feat">🔻 small：2 最大 A 最小</span><span class="br-feat">🤖 電腦難度可選</span><span class="br-feat">🎨 8 款牌面造型</span><span class="br-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -6601,9 +6773,9 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.11</h2>
+<h2>最新更新 v2026.12.21.12</h2>
 <ul>
-<li>7️⃣ 新增第四個遊戲「<b>排七</b>」（蓋牌規則），大廳自己獨立入口（快艇／大老二／排七／德州分區）：4 人、每人 13 張，<b>黑桃 7 先出</b>，四種花色各從 7 往兩邊接龍（6、5…A 與 8、9…K）；接不上的牌必須<b>蓋牌</b>，也可以主動蓋牌堵人（7 不能蓋）。蓋牌計分 <b>A=1、2–10 照點數、J=11、Q=12、K=13，總分越低越好</b>，結算揭曉每人蓋了哪幾張，可連續多輪累計、再來一輪、複製結果貼 LINE。單機跟 3 位電腦（難度可選，困難會算牌堵牌）、朋友連線 4 人邀請連結免註冊（手牌只傳本人、蓋牌結算前不公開）、聊天丟表情；牌面造型沿用大老二 8 款。桌面四列顯示接到哪、可出的牌金框高亮，規則說明大廳與遊戲內都有。德州撲克、快艇骰子與性奴大老二照舊。</li>
+<li>♠ 新增第五個遊戲「<b>橋牌</b>」，大廳自己獨立入口（快艇／大老二／排七／橋牌／德州分區）：4 人分兩隊（對家一隊）、每人 13 張，先<b>喊牌</b>搶莊——喊「墩數（1–7）＋王牌花色」或 Pass，花色大小 ♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;<b>small</b>，連續三家 Pass 定莊。特別新增喊 <b>small</b>：這局<b>牌大小反轉，2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌，喊價位階在無王之上，桌面合約列會一直標示提醒。莊家左手首攻、對家攤明手由莊家操作，跟牌要跟領出花色，打滿 13 墩結算（達成喊數×30＋超墩×30、喊 4 以上成局 +300、滿貫 +500／+1000，失敗對方每少一墩 +100），多輪累計隊分、結算複製 LINE。單機跟 3 位電腦（對家隊友、難度可選，電腦會估牌喊莊、也會判斷 small 強弱）、朋友連線 4 人邀請連結免註冊（手牌只傳本人、明手公開）、聊天丟表情；牌面造型沿用 8 款，規則說明大廳與遊戲內都有。德州撲克、快艇骰子、性奴大老二與排七照舊。</li>
 </ul>
     </div>
   </section>
@@ -6971,6 +7143,115 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       </div>
     </div>
     <div id="svThrowLayer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 橋牌 (Bridge + small bid) -->
+  <section id="bridge" class="hidden" aria-label="橋牌">
+    <div class="sv-head">
+      <button id="brBackBtn" class="ghost">← 回大廳</button>
+      <h2>♠ 橋牌</h2>
+      <button type="button" id="brRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="橋牌規則">📖 規則</button>
+      <span class="pill"><span id="brConnDot" class="dot"></span><span id="brConnText">尚未開始</span></span>
+      <span class="pill hidden" id="brRoomPill">房間碼 <b id="brRoomCode">—</b></span>
+      <span class="sv-ver" id="brVer"></span>
+    </div>
+
+    <div class="sv-skin-bar br-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="brSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="brSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二、排七共用）</span>
+    </div>
+    <div id="brSkinPanel" class="sv-skin-panel br-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="brSkinGrid"></div>
+    </div>
+
+    <div id="brSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="brInviteNote"></div>
+      <label for="brName">你的名字</label>
+      <input id="brName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <p class="note" style="margin-top:0">你 + 3 位電腦（對家是你的隊友）。喊牌搶莊，喊 <b>small</b> 這局 2 最大、A 最小。莊家對家攤明手，打滿 13 墩結算，連續多輪累計隊分。</p>
+          <label for="brBotLevel">電腦難度</label>
+          <select id="brBotLevel">
+            <option value="easy">簡單（喊牌隨性、出牌隨便）</option>
+            <option value="normal" selected>普通（會估牌喊莊、跟牌贏墩）</option>
+            <option value="hard">困難（會搶喊、算牌、判斷 small 強弱）</option>
+          </select>
+          <button id="brSoloBtn" class="primary yz-big">開始單機（4 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="brCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="brCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="brCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="brJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">固定 4 人開局，對家同一隊（座位順序決定隊伍）。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人；明手攤牌後全桌都看得到。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>橋牌規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>分隊發牌</b>：4 人、對家一隊，一副 52 張、每人 13 張。</p>
+        <p><b>喊牌</b>：由發牌者左手開始輪流喊「墩數（1–7，超過 6 墩的部分）＋王牌花色」或 Pass。花色大小 <b>♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王 &lt; small</b>，每次喊價必須比目前最高喊價大（墩數大、或同墩數花色大）。連續三家 Pass 結束喊牌，最高喊者是<b>莊家</b>；四家都 Pass 就重新發牌。</p>
+        <p><b>🔻 small</b>：喊 small 代表這局<b>牌大小反轉：2 最大、A 最小</b>（2&gt;3&gt;4&gt;…&gt;Q&gt;K&gt;A），而且<b>沒有王牌</b>。small 排在無王之上，例如 2 small 比 2 無王大、但比 3♣ 小。手上小牌一堆時，small 就是你的王牌局！</p>
+        <p><b>打牌</b>：莊家左手首攻，首攻後莊家對家攤<b>明手</b>（由莊家操作）。跟牌必須跟領出花色，沒有該花色才能出王牌或墊牌；王牌最大（無王／small 局以領出花色最大者贏），贏墩者領下一墩，共 13 墩。</p>
+        <p><b>計分</b>：莊家隊要贏到 6＋喊數墩。達成得喊數×30＋超墩×30，喊 4 以上再加成局獎金 300，喊 6／7 達成再加滿貫獎金 500／1000；沒達成，對方每少一墩得 100。多輪累計隊分。</p>
+      </details>
+    </div>
+
+    <div id="brGame" class="hidden">
+      <div id="brInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="brInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="brCopyBtn" class="primary">複製邀請連結</button>
+          <button id="brCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。固定 4 人，對家同一隊；湊滿後按「開始遊戲」，也可以先加入電腦補滿。</p>
+      </div>
+
+      <div id="brPlayers" class="sv-players" aria-label="玩家與隊伍"></div>
+
+      <div id="brResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="brTurnBanner" aria-live="polite"></div>
+        <div id="brContract"></div>
+        <div id="brAuction"></div>
+        <div id="brTableWrap"></div>
+        <div id="brDummyWrap"></div>
+        <div class="sv-hand-label"><span id="brHandTitle">你的手牌</span><span class="sv-hand-note" id="brHandNote"></span></div>
+        <div class="sv-hand" id="brHand" aria-label="你的手牌"></div>
+        <div class="sv-last" id="brLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="brHostTools">
+          <span class="sv-host-hint hidden" id="brHostHint"></span>
+          <button id="brStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="brNextBtn" class="primary hidden">再來一輪</button>
+          <select id="brAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="brAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="brThrowBar"></div>
+        <div class="sv-chat-msgs" id="brChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="brChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="brChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="brQuick"></div>
+      </div>
+    </div>
+    <div id="brThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -7625,6 +7906,34 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="brRulesModal" role="dialog" aria-modal="true" aria-labelledby="brRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="brRulesTitle">♠ 橋牌規則（含 small）</h2><button type="button" id="brRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>固定 <b>4 人</b>，<b>對家同一隊</b>（座位 1、3 一隊，2、4 一隊），一副 52 張、每人 <b>13 張</b>，連續打多輪、累計隊分。每輪分兩階段：先<b>喊牌</b>搶莊，再<b>打牌</b>搶墩。</p>
+        <h3>喊牌</h3>
+        <p>由發牌者的左手開始，依序輪流喊「<b>墩數＋王牌花色</b>」或 <b>Pass</b>。墩數喊 <b>1–7</b>，代表「我們隊要贏到 6＋喊數墩」（喊 3＝要贏 9 墩）。</p>
+        <p>花色（王牌）大小：<b>♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王 &lt; small</b>。每次喊價必須比目前最高喊價大：墩數比較大，或同墩數花色比較大。例如 2♥ 比 2♦ 大、2 small 比 2 無王大、但 3♣ 比 2 small 大。</p>
+        <p>有人喊牌後<b>連續三家 Pass</b>，喊牌結束，最高喊者是<b>莊家</b>，合約就是他喊的墩數與花色。四家都 Pass 就重新發牌再喊。</p>
+        <h3>🔻 small（本遊戲特有喊法）</h3>
+        <p>喊 <b>small</b> 代表這局<b>所有牌大小反轉：2 最大、A 最小</b>，順序是 <b>2 &gt; 3 &gt; 4 &gt; 5 &gt; … &gt; Q &gt; K &gt; A</b>，而且<b>沒有王牌</b>（跟無王一樣，以領出花色的「最大」牌贏墩，只是最大變成 2）。</p>
+        <p>small 在喊價位階排在<b>無王之上</b>：同墩數時 small 最大。平常爛到不行的 2、3、4 在 small 局全變成大牌，A、K 反而最小。手上小牌一堆、大牌全在對手那邊時，喊 small 反將一軍！桌面合約列會一直標示「2 最大・A 最小」提醒大家。</p>
+        <h3>打牌</h3>
+        <p>莊家的左手<b>首攻</b>領出第一張，首攻後莊家的對家攤開手牌當<b>明手</b>，明手的牌由莊家操作（單機你當明手時可以自己出）。</p>
+        <p>每墩四家各出一張：<b>跟牌必須跟領出花色</b>，手上沒有該花色才能出王牌（王牌局）或墊其他花色。贏墩判定：有王牌時最大的王牌贏；無王／small 局以領出花色最大的牌贏（small 局 2 最大）。贏墩者領出下一墩，共 <b>13 墩</b>。</p>
+        <h3>計分（簡化版）</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">達成合約</span><span>莊家隊贏到 6＋喊數墩</span><span class="yz-rule-pts">喊數×30 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">超墩</span><span>比合約多贏的每一墩</span><span class="yz-rule-pts">+30 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">成局獎金</span><span>喊 4 以上並達成</span><span class="yz-rule-pts">+300 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">滿貫獎金</span><span>喊 6／喊 7 並達成（額外）</span><span class="yz-rule-pts">+500／+1000 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">合約失敗</span><span>莊家隊少贏的每一墩，對方得分</span><span class="yz-rule-pts">對方 +100 分</span></div>
+        <p>small 與無王計分相同，差別只在喊價位階與牌大小。多輪累計隊分，結算可複製結果貼 LINE，按「再來一輪」繼續累計，發牌者每輪輪替。</p>
+        <h3>其他</h3>
+        <p>手牌只有自己看得到，明手攤牌後全桌都看得到。單機跟 3 位電腦（對家是隊友，難度可選，電腦會估牌喊莊、也會判斷 small 局的手牌強弱）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該輪照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -7797,7 +8106,7 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.11</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.12</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -7813,7 +8122,7 @@ body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.11";
+var APP_VERSION="v2026.12.21.12";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -26600,7 +26909,7 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="三個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
+  $("lobbySub").textContent="五個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
@@ -30407,6 +30716,7 @@ function yzEnterScreen(){
   $("game").classList.add("hidden");
   $("bigtwo").classList.add("hidden");
   $("sevens").classList.add("hidden");
+  $("bridge").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -32078,6 +32388,7 @@ function btEnterScreen(){
   $("game").classList.add("hidden");
   $("yahtzee").classList.add("hidden");
   $("sevens").classList.add("hidden");
+  $("bridge").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -33602,6 +33913,7 @@ function svEnterScreen(){
   $("game").classList.add("hidden");
   $("yahtzee").classList.add("hidden");
   $("bigtwo").classList.add("hidden");
+  $("bridge").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -34176,6 +34488,1926 @@ if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",svInit);
 else svInit();
 })();
+/* ================= v2026.12.21.12: 橋牌 (Bridge + small) =====
+   Fifth game, independent module like Sevens: own lobby zone +
+   entry button, own screen, own PeerJS namespace
+   (dz-bridge-<code>), host-authoritative. Fixed 4 players,
+   partners opposite (seat%2 = team), 13 cards each.
+   Simplified Taiwan-style bidding bridge: auction of
+   level 1-7 (tricks over 6) + strain, strains rank
+   clubs < diamonds < hearts < spades < no-trump < SMALL.
+   SMALL (user's house bid): the whole hand plays with card
+   ranks reversed — 2 is highest, A lowest
+   (2>3>4>...>K>A) — and there is no trump suit.
+   Highest bidder is declarer, partner is dummy (exposed after
+   the opening lead, played by declarer; in solo, a human dummy
+   plays their own cards). Follow suit if able; trump wins,
+   else highest of led suit (reversed order in small).
+   Scoring (simplified, in rules): make = level*30 +
+   overtricks*30, +300 game bonus at level 4+, +500/+1000
+   slam bonus at 6/7; down = defenders +100 per undertrick.
+   Team scores accumulate across rounds; dealer rotates.
+   Privacy: host sends each player a personal view (own hand;
+   dummy hand only once exposed).
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* BR-PURE-START (no DOM below until BR-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1). suit 0..3 = spades,
+   hearts, diamonds, clubs. rank 1..13 = A..K.
+   Strain 0..5 = clubs, diamonds, hearts, spades, NT, SMALL.
+   Bid value = (level-1)*6 + strain; higher wins. */
+var BR_SUITS=["♠","♥","♦","♣"];
+var BR_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var BR_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+var BR_STRAIN_SUIT=[3,2,1,0,-1,-1]; /* strain -> trump suit/-1 */
+var BR_STRAIN_LABEL=["♣ 梅花","♦ 方塊","♥ 紅心","♠ 黑桃","無王","small"];
+var BR_STRAIN_SHORT=["♣","♦","♥","♠","無王","small"];
+function brSuit(c){return Math.floor(c/13)}
+function brRank(c){return c%13+1}
+function brCardText(c){return BR_SUITS[brSuit(c)]+BR_RANKS[brRank(c)-1]}
+function brIsSmall(strain){return strain===5}
+function brTrumpSuit(strain){
+  return strain>=0&&strain<=5?BR_STRAIN_SUIT[strain]:-1;
+}
+/* Card strength within a suit. Normal: A=14,K=13,...,2=2.
+   Small: reversed — 2=13,3=12,...,K=2,A=1. */
+function brStrength(card,small){
+  var r=brRank(card);
+  if(small)return r===1?1:15-r;
+  return r===1?14:r;
+}
+function brSortCards(cards,small){
+  return cards.slice().sort(function(a,b){
+    if(brSuit(a)!==brSuit(b))return brSuit(a)-brSuit(b);
+    return brStrength(b,small)-brStrength(a,small);
+  });
+}
+function brBidValue(level,strain){return (level-1)*6+strain}
+function brBidText(level,strain){
+  return level+" "+BR_STRAIN_SHORT[strain];
+}
+function brLegalCards(hand,trick){
+  if(!trick||!trick.length)return hand.slice();
+  var led=brSuit(trick[0].card);
+  var follow=hand.filter(function(c){return brSuit(c)===led});
+  return follow.length?follow:hand.slice();
+}
+/* trick: [{seat,card}...] in play order. Returns winning seat. */
+function brTrickWinner(trick,strain){
+  var small=brIsSmall(strain),trump=brTrumpSuit(strain);
+  var led=brSuit(trick[0].card);
+  var best=trick[0];
+  function power(t){
+    var s=brSuit(t.card);
+    if(s===trump)return 100+brStrength(t.card,small);
+    if(s===led)return brStrength(t.card,small);
+    return -1;
+  }
+  for(var i=1;i<trick.length;i++)
+    if(power(trick[i])>power(best))best=trick[i];
+  return best.seat;
+}
+/* Hand evaluation for bidding. pts: HCP + length points.
+   smallPts: low-card points (2=4,3=3,4=2,5=1) + length. */
+function brEvalHand(hand){
+  var hcp=0,smallHcp=0,lens=[0,0,0,0],suitHcp=[0,0,0,0];
+  hand.forEach(function(c){
+    var r=brRank(c);lens[brSuit(c)]++;
+    var v=r===1?4:r===13?3:r===12?2:r===11?1:0;
+    hcp+=v;suitHcp[brSuit(c)]+=v;
+    smallHcp+=r===2?4:r===3?3:r===4?2:r===5?1:0;
+  });
+  var lengthPts=0,longest=0,longSuit=0;
+  lens.forEach(function(n,s){
+    lengthPts+=Math.max(0,n-4);
+    if(n>longest){longest=n;longSuit=s}
+  });
+  var balanced=lens.every(function(n){return n>=2&&n<=5});
+  return{hcp:hcp,smallHcp:smallHcp,lens:lens,suitHcp:suitHcp,
+    longest:longest,longSuit:longSuit,balanced:balanced,
+    pts:hcp+lengthPts,smallPts:smallHcp+lengthPts};
+}
+/* Desired contract level for a partnership point total.
+   ~25 combined pts = game (level 4 needs trump fit; keep the
+   simplified scale: 19->1, 22->2, 25->3... wait that makes
+   game 28. Use 18+3*level: level1=21? Average combined pts
+   is ~26-27 (20 HCP total... no, 40 HCP total, 20 per side
+   average). Average side should make ~2-3 level. Scale:
+   level = floor((total-18)/3): 21->1, 24->2, 27->3, 30->4,
+   32->5, 35->6, 38->7. */
+function brDesiredLevel(totalPts){
+  var lv=Math.floor((totalPts-18)/3);
+  return Math.max(0,Math.min(7,lv));
+}
+/* Bot auction decision. ctx: {level, currentBid:{level,strain,
+   seat}|null, mySeat, partnerBidLevel (partner's highest bid
+   level or 0), partnerStrain}. Returns {type:"pass"} or
+   {type:"bid",level,strain}. */
+function brBotBid(hand,ctx){
+  var level=ctx.level||"normal";
+  var cur=ctx.currentBid||null;
+  var ev=brEvalHand(hand);
+  if(level==="easy"){
+    if(Math.random()<0.8)return{type:"pass"};
+    var lv=cur?cur.level:1;
+    if(lv>3)return{type:"pass"};
+    var st=Math.random()<0.08?5:Math.floor(Math.random()*5);
+    if(cur&&brBidValue(lv,st)<=brBidValue(cur.level,cur.strain)){
+      lv++;
+      if(lv>3)return{type:"pass"};
+    }
+    return{type:"bid",level:lv,strain:st};
+  }
+  /* choose strain: small when the hand is full of low cards
+     and weak normally; else longest suit with a fit, else NT */
+  var strain,myPts;
+  var wantSmall=ev.smallPts>=17&&ev.smallPts>=ev.pts+6;
+  if(wantSmall){strain=5;myPts=ev.smallPts-2}
+  else if(ev.longest>=5||
+      (ev.longest>=4&&ev.suitHcp[ev.longSuit]>=4&&ev.pts>=13)){
+    strain=[3,2,1,0][ev.longSuit];myPts=ev.pts;
+  }else{strain=4;myPts=ev.pts}
+  /* partner strength estimate: average 12 pts, or from their
+     bid (bidding level L implies roughly 9+3L pts) */
+  var partnerPts=ctx.partnerBidLevel?13
+    :(cur&&(cur.seat%2)!==(ctx.mySeat%2)?10:12);
+  if(ctx.partnerStrain===5&&strain!==5&&ev.smallPts>=15){
+    /* partner wants small and my low cards support it */
+    strain=5;myPts=ev.smallPts-2;
+  }
+  var desired=brDesiredLevel(myPts+partnerPts);
+  /* slam needs real extra values; re-bidding after already
+     showing your hand needs extras too, so auctions settle */
+  if(myPts<16&&!(ctx.partnerBidLevel>=4))desired=Math.min(desired,4);
+  if(myPts<19&&!(ctx.partnerBidLevel>=5))desired=Math.min(desired,5);
+  if(ctx.myBidLevel&&myPts<15)desired=Math.min(desired,ctx.myBidLevel);
+  /* opening the auction: start at 1 unless very strong */
+  if(!cur&&myPts<16)desired=Math.min(desired,1);
+  if(!ctx.partnerBidLevel&&!ctx.myBidLevel&&cur&&
+     (cur.seat%2)!==(ctx.mySeat%2)&&myPts<14)
+    desired=Math.min(desired,cur.level);
+  if(level==="hard"&&cur&&(cur.seat%2)!==(ctx.mySeat%2)&&
+     desired>0&&desired===cur.level&&strain>cur.strain)
+    desired=cur.level; /* compete at same level, higher strain */
+  if(desired<=0)return{type:"pass"};
+  var targetLevel=cur?Math.min(desired,cur.level+1):desired;
+  if(cur&&brBidValue(targetLevel,strain)<=
+     brBidValue(cur.level,cur.strain)){
+    if(desired>cur.level)targetLevel=cur.level+1;
+    else return{type:"pass"};
+  }
+  if(targetLevel>7)return{type:"pass"};
+  /* don't open junk: need some strength to start the auction */
+  if(!cur&&myPts<11)return{type:"pass"};
+  return{type:"bid",level:targetLevel,strain:strain};
+}
+/* Bot card play. ctx: {level, strain, mySeat, trick:[{seat,
+   card}], dummyHand (exposed partner hand or null),
+   tricksWon:[t0,t1]}. Returns a legal card id. */
+function brBotPlay(hand,ctx){
+  var strain=ctx.strain,small=brIsSmall(strain);
+  var trump=brTrumpSuit(strain);
+  var trick=ctx.trick||[];
+  var legal=brLegalCards(hand,trick);
+  var level=ctx.level||"normal";
+  function weakest(cards){
+    return cards.slice().sort(function(a,b){
+      return brStrength(a,small)-brStrength(b,small)})[0];
+  }
+  function strongest(cards){
+    return cards.slice().sort(function(a,b){
+      return brStrength(b,small)-brStrength(a,small)})[0];
+  }
+  if(level==="easy")
+    return legal[Math.floor(Math.random()*legal.length)];
+  if(!trick.length){
+    /* leading: from longest suit; top card if it's a boss-ish
+       honor (strength>=13 normal / small 2-3), else low */
+    var bySuit=[[],[],[],[]];
+    hand.forEach(function(c){bySuit[brSuit(c)].push(c)});
+    var bestSuit=-1,bestLen=-1;
+    bySuit.forEach(function(cs,s){
+      if(!cs.length)return;
+      var score=cs.length*2+(s===trump?-1.5:0);
+      if(score>bestLen){bestLen=score;bestSuit=s}
+    });
+    var suitCards=bySuit[bestSuit];
+    var top=strongest(suitCards);
+    if(brStrength(top,small)>=(small?12:13))return top;
+    if(level==="hard"){
+      /* lead an ace / small-2 from any suit to cash it */
+      var boss=hand.filter(function(c){
+        return brStrength(c,small)>=(small?13:14)});
+      if(boss.length)return boss[0];
+    }
+    return weakest(suitCards);
+  }
+  var winnerSeat=brTrickWinner(trick,strain);
+  var partnerWinning=(winnerSeat%2)===(ctx.mySeat%2)&&
+    winnerSeat!==ctx.mySeat;
+  var led=brSuit(trick[0].card);
+  var following=legal.some(function(c){return brSuit(c)===led});
+  if(partnerWinning){
+    /* don't overtake partner: shed the weakest legal card */
+    return weakest(legal);
+  }
+  /* cheapest card that currently wins the trick */
+  var winners=legal.filter(function(c){
+    return brTrickWinner(
+      trick.concat([{seat:ctx.mySeat,card:c}]),strain)===ctx.mySeat;
+  });
+  var lastToPlay=trick.length===3;
+  if(winners.length){
+    var cheap=weakest(winners);
+    /* second hand low: if not last and winning costs a real
+       honor while partner still plays after, play low
+       (hard bots only; normal bots take the trick) */
+    if(level==="hard"&&!lastToPlay&&trick.length===1&&
+       brStrength(cheap,small)>=(small?11:12)&&following)
+      return weakest(legal);
+    return cheap;
+  }
+  /* can't win: discard weakest (prefer non-trump) */
+  var nonTrump=legal.filter(function(c){return brSuit(c)!==trump});
+  return weakest(nonTrump.length?nonTrump:legal);
+}
+/* Simplified scoring. Returns {made, points, winnerTeam}. */
+function brScore(level,strain,declarerTeam,tricksWon){
+  var need=6+level,got=tricksWon[declarerTeam];
+  if(got>=need){
+    var pts=level*30+(got-need)*30;
+    if(level>=4)pts+=300;
+    if(level===6)pts+=500;
+    if(level===7)pts+=1000;
+    return{made:true,points:pts,winnerTeam:declarerTeam,
+      need:need,got:got};
+  }
+  return{made:false,points:(need-got)*100,
+    winnerTeam:1-declarerTeam,need:need,got:got};
+}
+/* BR-PURE-END */
+
+var BR_THROW_EMOJIS=["🍅","🥚","💩","🌸","🍺","🎂","🏆","💰"];
+var BR_QUICK=["喊 small！","2 最大！","那不可能！","想騙喔！",
+  "明手攤開！","王牌處理！"];
+var BR_BOT_NAMES=["電腦・橋哥","電腦・小橋","電腦・牌后","電腦・阿莊"];
+var BR_BOT_AVATARS=["🤖","🦊","🐼","🦉"];
+var BR_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var BR_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var BR_SKIN_KEY="bt_card_skin"; /* shared with 大老二/排七 */
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var BR={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  trickTimer:null,lastSeq:-1,lastChatKey:"",resultShownFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  bidLevel:null,bidStrain:null,skin:"classic"
+};
+function brNewState(){
+  return{phase:"lobby",players:[],roundNo:0,dealerIdx:0,turnIdx:0,
+    bids:[],currentBid:null,passStreak:0,declarerIdx:-1,
+    dummyIdx:-1,dummyExposed:false,trick:[],trickWinnerIdx:-1,
+    tricksWon:[0,0],teamScores:[0,0],lastResult:null,
+    lastAction:"",seq:0,event:"",chat:[]};
+}
+function brPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function brActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function brCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+/* Who actually acts for the current seat: dummy's cards are
+   played by declarer, except in solo a human dummy plays
+   their own cards so they are never idle for a whole round. */
+function brControllerIdx(){
+  if(!S)return -1;
+  if(S.phase==="playing"&&S.turnIdx===S.dummyIdx&&
+     S.declarerIdx>=0){
+    var dummy=S.players[S.dummyIdx];
+    var declarer=S.players[S.declarerIdx];
+    if(BR.role==="solo"&&dummy&&!dummy.isBot&&
+       declarer&&declarer.isBot)
+      return S.dummyIdx;
+    return S.declarerIdx;
+  }
+  return S.turnIdx;
+}
+function brUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function brAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:brUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,hand:[],lastAct:"",lastThrowAt:0};
+  S.players.push(p);
+  return p;
+}
+function brIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function brSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function brAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+function brContract(){
+  if(!S||S.declarerIdx<0||!S.currentBid)return null;
+  return{level:S.currentBid.level,strain:S.currentBid.strain,
+    declarerIdx:S.declarerIdx,dummyIdx:S.dummyIdx};
+}
+function brViewFor(playerId){
+  var me=brPlayerById(playerId);
+  var contract=brContract();
+  var dummy=S.dummyIdx>=0?S.players[S.dummyIdx]:null;
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    dealerId:S.players[S.dealerIdx]?S.players[S.dealerIdx].id:null,
+    turnId:brCurrent()?brCurrent().id:null,
+    controllerId:S.players[brControllerIdx()]
+      ?S.players[brControllerIdx()].id:null,
+    bids:S.bids.map(function(b){
+      return{id:S.players[b.seat]?S.players[b.seat].id:null,
+        seat:b.seat,pass:!!b.pass,level:b.level||null,
+        strain:b.strain==null?null:b.strain}}),
+    currentBid:S.currentBid?{level:S.currentBid.level,
+      strain:S.currentBid.strain,
+      id:S.players[S.currentBid.seat]
+        ?S.players[S.currentBid.seat].id:null}:null,
+    contract:contract?{level:contract.level,strain:contract.strain,
+      declarerId:S.players[contract.declarerIdx].id,
+      dummyId:S.players[contract.dummyIdx].id}:null,
+    dummyExposed:S.dummyExposed,
+    dummyHand:(S.dummyExposed&&dummy)?dummy.hand.slice():null,
+    myHand:me?me.hand.slice():[],
+    trick:S.trick.map(function(t){
+      return{id:S.players[t.seat].id,seat:t.seat,card:t.card}}),
+    trickWinnerId:S.trickWinnerIdx>=0&&S.players[S.trickWinnerIdx]
+      ?S.players[S.trickWinnerIdx].id:null,
+    tricksWon:S.tricksWon.slice(),
+    teamScores:S.teamScores.slice(),
+    lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,team:i%2,
+        connected:p.connected,left:p.left,
+        handCount:p.hand.length,lastAct:p.lastAct};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function brShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function brDeal(){
+  var deck=[];
+  for(var c=0;c<52;c++)deck.push(c);
+  brShuffle(deck);
+  S.players.forEach(function(p,i){
+    p.hand=brSortCards(deck.slice(i*13,i*13+13),false);
+    p.lastAct="";
+  });
+  S.bids=[];S.currentBid=null;S.passStreak=0;
+  S.declarerIdx=-1;S.dummyIdx=-1;S.dummyExposed=false;
+  S.trick=[];S.trickWinnerIdx=-1;S.tricksWon=[0,0];
+  S.phase="bidding";
+  S.turnIdx=(S.dealerIdx+1)%4;
+}
+function brStartRound(){
+  if(brActivePlayers().length!==4)return false;
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+  });
+  S.roundNo++;
+  S.dealerIdx=(S.roundNo-1)%4;
+  brDeal();
+  S.lastAction="第 "+S.roundNo+" 輪開始！"+
+    S.players[S.dealerIdx].name+" 發牌，"+
+    S.players[S.turnIdx].name+" 先喊牌（或 Pass）。"+
+    "花色大小 ♣<♦<♥<♠<無王<small，喊 small 這局 2 最大、A 最小！";
+  brSysChat("♠ 橋牌第 "+S.roundNo+" 輪開始，"+
+    S.players[S.turnIdx].name+" 先喊牌。記得可以喊 small（2 最大、A 最小）！");
+  S.seq++;S.event="start";
+  return true;
+}
+function brDoBid(p,level,strain){
+  if(!S||S.phase!=="bidding"||brCurrent()!==p)return false;
+  level=Number(level);strain=Number(strain);
+  if(!(level>=1&&level<=7)||!(strain>=0&&strain<=5))return false;
+  if(S.currentBid&&brBidValue(level,strain)<=
+     brBidValue(S.currentBid.level,S.currentBid.strain))return false;
+  var seat=S.players.indexOf(p);
+  S.bids.push({seat:seat,level:level,strain:strain});
+  S.currentBid={level:level,strain:strain,seat:seat};
+  S.passStreak=0;
+  S.players.forEach(function(x){if(x!==p)x.lastAct=""});
+  p.lastAct="喊 "+brBidText(level,strain)+
+    (strain===5?"（2 最大）":"");
+  S.lastAction=p.name+" 喊 "+brBidText(level,strain)+
+    (strain===5?"——small！這局牌大小反轉，2 最大、A 最小、無王牌。"
+      :"（要贏 "+(6+level)+" 墩）")+
+    " 連續三家 Pass 就定莊。";
+  S.seq++;S.event=strain===5?"smallbid":"bid";
+  S.turnIdx=(seat+1)%4;
+  return true;
+}
+function brDoPass(p){
+  if(!S||S.phase!=="bidding"||brCurrent()!==p)return false;
+  var seat=S.players.indexOf(p);
+  S.bids.push({seat:seat,pass:true});
+  S.passStreak++;
+  S.players.forEach(function(x){if(x!==p)x.lastAct=""});
+  p.lastAct="Pass";
+  S.seq++;S.event="pass";
+  if(!S.currentBid&&S.passStreak>=4){
+    /* all pass: redeal, dealer rotates */
+    S.dealerIdx=(S.dealerIdx+1)%4;
+    brDeal();
+    S.lastAction="四家都 Pass，重新發牌！"+
+      S.players[S.dealerIdx].name+" 發牌，"+
+      S.players[S.turnIdx].name+" 先喊。";
+    brSysChat("四家都 Pass，重新發牌再喊。");
+    S.event="redeal";
+    return true;
+  }
+  if(S.currentBid&&S.passStreak>=3){
+    S.declarerIdx=S.currentBid.seat;
+    S.dummyIdx=(S.declarerIdx+2)%4;
+    S.phase="playing";
+    S.turnIdx=(S.declarerIdx+1)%4;
+    var declarer=S.players[S.declarerIdx];
+    var dummy=S.players[S.dummyIdx];
+    var small=brIsSmall(S.currentBid.strain);
+    S.lastAction="合約成立："+declarer.name+" 莊家，"+
+      brBidText(S.currentBid.level,S.currentBid.strain)+
+      "（要贏 "+(6+S.currentBid.level)+" 墩）"+
+      (small?"——small 局：2 最大、A 最小、無王牌！":"。")+
+      S.players[S.turnIdx].name+" 首攻，首攻後 "+dummy.name+
+      " 攤明手。";
+    brSysChat("🗣️ 合約 "+brBidText(S.currentBid.level,
+      S.currentBid.strain)+"，莊家 "+declarer.name+"，明手 "+
+      dummy.name+(small?"。small 局：2 最大、A 最小！":"。"));
+    S.event="contract";
+    return true;
+  }
+  S.lastAction=p.name+" Pass。"+
+    (S.currentBid?"目前最高喊價 "+
+      brBidText(S.currentBid.level,S.currentBid.strain)+"（"+
+      S.players[S.currentBid.seat].name+"），再 "+
+      (3-S.passStreak)+" 家 Pass 就定莊。":"還沒人喊牌。");
+  S.turnIdx=(seat+1)%4;
+  return true;
+}
+function brDoPlay(p,card){
+  if(!S||S.phase!=="playing"||S.trickWinnerIdx>=0)return false;
+  card=Number(card);
+  var seat=S.turnIdx;
+  var seatPlayer=S.players[seat];
+  var controller=S.players[brControllerIdx()];
+  if(p!==controller)return false;
+  if(seatPlayer.hand.indexOf(card)<0)return false;
+  var legal=brLegalCards(seatPlayer.hand,S.trick);
+  if(legal.indexOf(card)<0)return false;
+  seatPlayer.hand=seatPlayer.hand.filter(function(c){
+    return c!==card});
+  S.trick.push({seat:seat,card:card});
+  if(!S.dummyExposed&&S.trick.length===1&&
+     S.tricksWon[0]+S.tricksWon[1]===0){
+    S.dummyExposed=true;
+    brSysChat("🂡 明手 "+S.players[S.dummyIdx].name+
+      " 攤牌，由莊家 "+S.players[S.declarerIdx].name+" 操作。");
+  }
+  S.players.forEach(function(x){if(x!==seatPlayer)x.lastAct=""});
+  seatPlayer.lastAct="出 "+brCardText(card);
+  var strain=S.currentBid.strain;
+  S.seq++;
+  if(S.trick.length<4){
+    S.event="play";
+    S.lastAction=seatPlayer.name+" 出 "+brCardText(card)+
+      (brIsSmall(strain)?"（small 局：2 最大、A 最小）":"")+
+      "，輪到 "+S.players[(seat+1)%4].name+"。";
+    S.turnIdx=(seat+1)%4;
+    return true;
+  }
+  /* trick complete: show winner, host clears after a pause */
+  var winner=brTrickWinner(S.trick,strain);
+  S.trickWinnerIdx=winner;
+  S.tricksWon[winner%2]++;
+  S.event="trick";
+  S.lastAction=S.players[winner].name+" 贏下這一墩（"+
+    S.trick.map(function(t){return brCardText(t.card)}).join(" ")+
+    "）。目前莊家隊 "+S.tricksWon[S.declarerIdx%2]+" 墩、防家隊 "+
+    S.tricksWon[1-(S.declarerIdx%2)]+" 墩。";
+  return true;
+}
+function brClearTrick(){
+  if(!S||S.phase!=="playing"||S.trickWinnerIdx<0)return;
+  var winner=S.trickWinnerIdx;
+  S.trick=[];S.trickWinnerIdx=-1;
+  var played=S.tricksWon[0]+S.tricksWon[1];
+  if(played>=13){brFinishRound();return}
+  S.turnIdx=winner;
+  S.lastAction=S.players[winner].name+" 領出下一墩（第 "+
+    (played+1)+" 墩）。";
+  S.seq++;S.event="lead";
+}
+function brFinishRound(){
+  S.phase="finished";
+  var level=S.currentBid.level,strain=S.currentBid.strain;
+  var declarerTeam=S.declarerIdx%2;
+  var res=brScore(level,strain,declarerTeam,S.tricksWon);
+  S.teamScores[res.winnerTeam]+=res.points;
+  S.lastResult={level:level,strain:strain,
+    declarerId:S.players[S.declarerIdx].id,
+    dummyId:S.players[S.dummyIdx].id,
+    declarerTeam:declarerTeam,made:res.made,points:res.points,
+    winnerTeam:res.winnerTeam,need:res.need,got:res.got,
+    tricksWon:S.tricksWon.slice(),
+    teamScores:S.teamScores.slice()};
+  var declarer=S.players[S.declarerIdx];
+  S.lastAction=(res.made?"🏆 合約達成！":"💥 合約失敗！")+
+    declarer.name+" 的 "+brBidText(level,strain)+" 需要 "+
+    res.need+" 墩，莊家隊贏了 "+res.got+" 墩，"+
+    (res.made?"莊家隊":"防家隊")+" +"+res.points+" 分。";
+  brSysChat(S.lastAction+" 累計隊分 "+
+    S.teamScores[0]+" : "+S.teamScores[1]+"。");
+  S.seq++;S.event="finish";
+}
+function brAfterHostChange(){
+  BR.view=brViewFor(BR.myId);
+  if(BR.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"br-state",state:brViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  brOnNewState();
+  brScheduleBot();
+}
+function brScheduleBot(){
+  clearTimeout(BR.botTimer);
+  clearTimeout(BR.trickTimer);
+  if(!S)return;
+  if(S.phase==="playing"&&S.trickWinnerIdx>=0){
+    BR.trickTimer=setTimeout(function(){
+      brClearTrick();
+      brAfterHostChange();
+    },1600);
+    return;
+  }
+  if(S.phase!=="bidding"&&S.phase!=="playing")return;
+  var controller=S.players[brControllerIdx()];
+  if(!controller||controller.left||
+     !brIsBotControlled(controller))return;
+  var delay=(!controller.isBot&&!controller.takeover)?2600:1050;
+  BR.botTimer=setTimeout(brBotStep,delay);
+}
+function brBotStep(){
+  if(!S||(S.phase!=="bidding"&&S.phase!=="playing"))return;
+  if(S.phase==="playing"&&S.trickWinnerIdx>=0)return;
+  var seat=S.turnIdx;
+  var controller=S.players[brControllerIdx()];
+  if(!controller||controller.left||
+     !brIsBotControlled(controller))return;
+  var seatPlayer=S.players[seat];
+  var ok=false;
+  if(S.phase==="bidding"){
+    var partnerBidLevel=0,partnerStrain=null,myBidLevel=0;
+    S.bids.forEach(function(b){
+      if(b.pass)return;
+      if(b.seat===seat)myBidLevel=Math.max(myBidLevel,b.level);
+      else if((b.seat%2)===(seat%2)&&b.level>=partnerBidLevel){
+        partnerBidLevel=b.level;partnerStrain=b.strain;
+      }
+    });
+    var decision=brBotBid(seatPlayer.hand,{
+      level:controller.botLevel||"normal",
+      currentBid:S.currentBid,mySeat:seat,
+      partnerBidLevel:partnerBidLevel,
+      partnerStrain:partnerStrain,myBidLevel:myBidLevel});
+    ok=decision.type==="bid"
+      ?brDoBid(controller,decision.level,decision.strain)
+      :brDoPass(controller);
+    if(!ok)ok=brDoPass(controller);
+  }else{
+    var card=brBotPlay(seatPlayer.hand,{
+      level:controller.botLevel||"normal",
+      strain:S.currentBid.strain,mySeat:seat,trick:S.trick,
+      tricksWon:S.tricksWon});
+    ok=brDoPlay(controller,card);
+    if(!ok){
+      var legal=brLegalCards(seatPlayer.hand,S.trick);
+      if(legal.length)ok=brDoPlay(controller,legal[0]);
+    }
+  }
+  if(ok)brAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var brAudio=null;
+function brTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!brAudio)
+      brAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(brAudio.state==="suspended")brAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=brAudio.currentTime+(delay||0);
+    var osc=brAudio.createOscillator(),gain=brAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(brAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function brSoundBid(){brTone(587,0,0.1,"triangle",0.12);
+  brTone(740,0.07,0.11,"triangle",0.1)}
+function brSoundSmall(){[880,659,494,370].forEach(function(f,i){
+  brTone(f,i*0.09,0.14,"triangle",0.12)})}
+function brSoundPlay(){brTone(660,0,0.09,"triangle",0.11);
+  brTone(880,0.06,0.1,"triangle",0.09)}
+function brSoundTrick(){brTone(784,0,0.12,"triangle",0.13);
+  brTone(1046,0.09,0.16,"triangle",0.12)}
+function brSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  brTone(f,i*0.13,0.24,"triangle",0.14)})}
+function brSoundPop(){brTone(320,0,0.09,"square",0.07);
+  brTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+function brSetConn(on,text){
+  $("brConnDot").className="dot "+(on?"on":"off");
+  $("brConnText").textContent=text;
+}
+function brSetHtml(el,html){
+  if(el._brHtml!==html){el._brHtml=html;el.innerHTML=html}
+}
+function brCardHtml(card,opts){
+  opts=opts||{};
+  var red=brSuit(card)===1||brSuit(card)===2;
+  var cls="bt-card"+(red?" red":"")+
+    (opts.pickable?" pickable":" static")+
+    (opts.legal?" legal":"")+(opts.illegal?" illegal":"");
+  var inner='<span class="bt-rank">'+BR_RANKS[brRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+BR_SUITS[brSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    BR_SUITS[brSuit(card)]+"</span>";
+  var label=BR_SUIT_ZH[brSuit(card)]+BR_RANKS[brRank(card)-1];
+  if(opts.pickable)
+    return '<button type="button" class="'+cls+'" data-br-card="'+card+
+      '" data-br-from="'+(opts.from||"hand")+'" aria-label="'+label+
+      (opts.legal?"，可以出":"")+'">'+inner+"</button>";
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function brViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function brMySeat(view){
+  var me=brViewPlayer(view,BR.myId);
+  return me?me.seat:0;
+}
+function brTeamName(view,team){
+  return team===(brMySeat(view)%2)?"我們隊":"對手隊";
+}
+function brStrainHtml(strain){
+  if(strain===5)
+    return '<span class="br-small-tag">🔻 small・2 最大 A 最小</span>';
+  return esc(BR_STRAIN_LABEL[strain]);
+}
+function brContractHtml(view){
+  if(view.phase==="lobby")return "";
+  if(view.phase==="bidding"){
+    if(!view.currentBid)
+      return '<div class="br-contract"><span class="br-contract-main">'+
+        "喊牌中・還沒人喊</span>"+
+        '<span class="br-contract-sub">喊墩數＋花色搶莊，或 Pass；'+
+        "喊 small 這局 2 最大、A 最小</span></div>";
+    var bidder=brViewPlayer(view,view.currentBid.id);
+    var small=view.currentBid.strain===5;
+    return '<div class="br-contract'+(small?" small":"")+'">'+
+      '<span class="br-contract-main">目前最高喊價 '+
+      view.currentBid.level+" "+brStrainHtml(view.currentBid.strain)+
+      "</span>"+
+      '<span class="br-contract-sub">'+esc(bidder?bidder.name:"")+
+      " 喊的・要贏 "+(6+view.currentBid.level)+
+      " 墩・連續三家 Pass 定莊</span></div>";
+  }
+  var c=view.contract;
+  if(!c)return "";
+  var declarer=brViewPlayer(view,c.declarerId);
+  var dummy=brViewPlayer(view,c.dummyId);
+  var smallC=c.strain===5;
+  var declTeam=declarer?declarer.team:0;
+  return '<div class="br-contract'+(smallC?" small":"")+'">'+
+    '<span class="br-contract-main">合約 '+c.level+" "+
+    brStrainHtml(c.strain)+"</span>"+
+    '<span class="br-contract-sub">莊家 '+esc(declarer?declarer.name:"")+
+    "・明手 "+esc(dummy?dummy.name:"")+"・需贏 "+(6+c.level)+
+    " 墩</span>"+
+    '<span class="br-contract-sub">莊家隊已贏 '+
+    view.tricksWon[declTeam]+" 墩・防家隊 "+
+    view.tricksWon[1-declTeam]+" 墩</span>"+
+    (smallC?'<span class="br-contract-sub">⚠️ small 局：'+
+      "2&gt;3&gt;…&gt;K&gt;A，沒有王牌</span>":"")+
+    "</div>";
+}
+function brAuctionHtml(view,myBiddingTurn){
+  if(view.phase!=="bidding"&&!view.bids.length)return "";
+  if(view.phase!=="bidding")return "";
+  var html='<div class="br-auction"><div class="br-bid-label">'+
+    "🗣️ 喊牌紀錄（♣&lt;♦&lt;♥&lt;♠&lt;無王&lt;small）</div>"+
+    '<div class="br-auction-grid">';
+  view.players.forEach(function(p){
+    html+='<span class="br-auction-cell"><small>'+
+      esc(p.id===BR.myId?"你":p.name)+"</small>"+
+      (p.id===view.dealerId?"發牌":"&nbsp;")+"</span>";
+  });
+  if(view.bids.length){
+    var firstSeat=view.bids[0].seat;
+    for(var i=0;i<firstSeat;i++)
+      html+='<span class="br-auction-cell pass">—</span>';
+    var topIdx=-1;
+    view.bids.forEach(function(b,idx){if(!b.pass)topIdx=idx});
+    view.bids.forEach(function(b,idx){
+      var p=view.players[b.seat];
+      html+='<span class="br-auction-cell'+(b.pass?" pass":"")+
+        (idx===topIdx?" top":"")+
+        (!b.pass&&b.strain===5?" smallbid":"")+'">'+
+        (b.pass?"Pass":b.level+" "+BR_STRAIN_SHORT[b.strain])+
+        "<small>"+esc(p?(p.id===BR.myId?"你":p.name):"")+
+        "</small></span>";
+    });
+  }
+  html+="</div>";
+  if(myBiddingTurn){
+    var cur=view.currentBid;
+    var minLevel=1,minStrain=0;
+    if(cur){
+      if(cur.strain<5){minLevel=cur.level;minStrain=cur.strain+1}
+      else{minLevel=cur.level+1;minStrain=0}
+    }
+    var canBid=minLevel<=7;
+    if(canBid&&(BR.bidLevel==null||BR.bidLevel<minLevel||
+       (BR.bidLevel===minLevel&&BR.bidStrain<minStrain)||
+       (cur&&brBidValue(BR.bidLevel,BR.bidStrain)<=
+        brBidValue(cur.level,cur.strain)))){
+      BR.bidLevel=minLevel;BR.bidStrain=minStrain;
+    }
+    html+='<div class="br-bid-box">'+
+      '<div class="br-bid-label">輪到你喊牌：先選墩數（超過 6 墩的部分）</div>'+
+      '<div class="br-bid-row" role="group" aria-label="選擇墩數">';
+    for(var lv=1;lv<=7;lv++){
+      html+='<button type="button" data-br-level="'+lv+'"'+
+        (BR.bidLevel===lv?' class="selected"':"")+
+        (lv<minLevel||!canBid?" disabled":"")+
+        ' aria-pressed="'+String(BR.bidLevel===lv)+'">'+lv+"</button>";
+    }
+    html+='</div><div class="br-bid-label">再選王牌花色'+
+      "（small＝2 最大、A 最小、無王牌）</div>"+
+      '<div class="br-bid-row" role="group" aria-label="選擇花色">';
+    for(var st=0;st<=5;st++){
+      var invalid=!canBid||(cur&&BR.bidLevel!=null&&
+        brBidValue(BR.bidLevel,st)<=brBidValue(cur.level,cur.strain));
+      html+='<button type="button" data-br-strain="'+st+'" class="'+
+        (st===5?"br-strain-small":"")+
+        (BR.bidStrain===st?" selected":"")+'"'+
+        (invalid?" disabled":"")+
+        ' aria-pressed="'+String(BR.bidStrain===st)+'">'+
+        (st===5?"🔻 small":BR_STRAIN_SHORT[st])+"</button>";
+    }
+    html+='</div><div class="br-bid-actions">'+
+      '<button type="button" id="brPassBtn">Pass</button>'+
+      '<button type="button" id="brBidBtn" class="primary"'+
+      (canBid?"":" disabled")+">喊 "+
+      (canBid?BR.bidLevel+" "+BR_STRAIN_SHORT[BR.bidStrain]:"—")+
+      (canBid&&BR.bidStrain===5?"（2 最大、A 最小）":"")+
+      "</button></div>"+
+      '<div class="br-bid-note">'+
+      (cur?"喊價必須比目前最高喊價 "+
+        brBidText(cur.level,cur.strain)+" 大。"
+        :"還沒人喊，你可以開喊或 Pass。")+
+      " 喊 4 以上達成有成局獎金 +300；手上小牌多就喊 small 反轉大小！"+
+      "</div></div>";
+  }
+  html+="</div>";
+  return html;
+}
+function brTableHtml(view){
+  if(view.phase!=="playing"&&view.phase!=="finished")return "";
+  if(!view.contract)return "";
+  var mySeat=brMySeat(view);
+  var posOf=function(seat){
+    var rel=(seat-mySeat+4)%4;
+    return["br-pos-bottom","br-pos-left","br-pos-top",
+      "br-pos-right"][rel];
+  };
+  var trickBySeat={};
+  view.trick.forEach(function(t){trickBySeat[t.seat]=t.card});
+  var c=view.contract;
+  var decl=brViewPlayer(view,c.declarerId);
+  var declTeam=decl?decl.team:0;
+  var html='<div class="br-table"><div class="br-trick">';
+  view.players.forEach(function(p){
+    var role=p.id===c.declarerId?"莊家"
+      :p.id===c.dummyId?"明手":"";
+    var card=trickBySeat[p.seat];
+    html+='<div class="br-seat '+posOf(p.seat)+
+      (view.phase==="playing"&&p.id===view.turnId&&
+       !view.trickWinnerId?" turn":"")+
+      (p.id===view.trickWinnerId?" winner":"")+'">'+
+      '<span class="br-seat-name">'+esc(p.avatar||"")+" "+
+      esc(p.id===BR.myId?"你":p.name)+
+      (role?' <span class="br-seat-role">'+role+"</span>":"")+
+      "</span>"+
+      (card!=null?brCardHtml(card,{})
+        :'<span class="br-seat-slot" aria-hidden="true">'+
+          (view.phase==="playing"&&p.id===view.turnId?"…":"·")+
+          "</span>")+
+      "</div>";
+  });
+  html+='<div class="br-trick-center br-pos-center">'+
+    c.level+" "+BR_STRAIN_SHORT[c.strain]+"<br>莊家隊 "+
+    view.tricksWon[declTeam]+" : "+view.tricksWon[1-declTeam]+
+    " 防家隊</div></div>"+
+    '<div class="br-score-line"><span class="br-us">'+
+    brTeamName(view,brMySeat(view)%2)+" 累計 "+
+    view.teamScores[brMySeat(view)%2]+" 分</span>"+
+    '<span class="br-them">'+
+    brTeamName(view,1-(brMySeat(view)%2))+" 累計 "+
+    view.teamScores[1-(brMySeat(view)%2)]+" 分</span></div></div>";
+  return html;
+}
+function brRender(){
+  var view=BR.view;
+  var inGame=!!view;
+  $("brSetup").classList.toggle("hidden",inGame);
+  $("brGame").classList.toggle("hidden",!inGame);
+  $("brRoomPill").classList.toggle("hidden",
+    !(BR.code&&BR.role!=="solo"));
+  if(BR.code)$("brRoomCode").textContent=BR.code;
+  if(!view)return;
+
+  var me=brViewPlayer(view,BR.myId);
+  var current=brViewPlayer(view,view.turnId);
+  var controller=brViewPlayer(view,view.controllerId);
+  var mySeat=me?me.seat:0;
+  var small=!!(view.contract&&view.contract.strain===5)||
+    !!(view.phase==="bidding"&&view.currentBid&&
+       view.currentBid.strain===5);
+  var myBiddingTurn=view.phase==="bidding"&&me&&current&&
+    me.id===current.id;
+  var iControl=!!(me&&controller&&me.id===controller.id&&
+    view.phase==="playing"&&!view.trickWinnerId);
+  var controllingDummy=iControl&&current&&
+    view.contract&&current.id===view.contract.dummyId&&
+    me.id!==current.id;
+
+  var showInvite=BR.role==="host"&&view.phase==="lobby";
+  $("brInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("brInviteLink").textContent=brInviteUrl();
+
+  /* player chips with team + role */
+  brSetHtml($("brPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===BR.myId)sub.push("你");
+    if(p.seat===(mySeat+2)%4)sub.push("你的隊友");
+    if(p.isBot)sub.push(BR_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.contract){
+      if(p.id===view.contract.declarerId)sub.push("👑 莊家");
+      if(p.id===view.contract.dummyId)sub.push("🂡 明手");
+    }else if(view.phase==="bidding"&&p.id===view.dealerId)
+      sub.push("發牌");
+    if(view.phase==="playing"||view.phase==="bidding")
+      sub.push("手牌 "+p.handCount+" 張");
+    if(p.lastAct)sub.push(p.lastAct);
+    var canKick=(BR.role==="host"||BR.role==="solo")&&
+      p.id!==BR.myId&&!p.left&&view.phase==="lobby";
+    var myTeam=p.team===(mySeat%2);
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&
+       (view.phase==="bidding"||view.phase==="playing")
+        ?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (BR.throwPick&&p.id!==BR.myId?" throwable":"")+
+      '" data-br-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      '<span class="br-team-badge'+(myTeam?"":" opp")+'">'+
+      (myTeam?"我們隊":"對手隊")+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-br-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=BR.role==="host"?"等待朋友加入（固定 4 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 4 人，對家同一隊"+
+      (BR.role==="host"?"，湊滿按「開始遊戲」（可加電腦補滿）":"");
+  }else if(view.phase==="finished"){
+    var r=view.lastResult;
+    bannerTop=r?(r.made?"🏆 合約達成！":"💥 合約失敗！")+
+      brTeamName(view,r.winnerTeam)+" +"+r.points+" 分"
+      :"🏆 本輪結束";
+    bannerSub="看下方結算"+
+      (BR.role==="guest"?"，等房主開下一輪":"，可再來一輪累計隊分");
+  }else if(view.phase==="bidding"&&current){
+    bannerTop="第 "+view.roundNo+" 輪・喊牌：輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myBiddingTurn?' <span class="sv-you">（你）</span>':"");
+    bannerSub=myBiddingTurn
+      ?"選墩數＋花色，或 Pass（small：2 最大）"
+      :(view.currentBid?"目前最高 "+
+        brBidText(view.currentBid.level,view.currentBid.strain)+
+        "，等 "+esc(current.name)+" 喊牌或 Pass"
+        :"等 "+esc(current.name)+" 開喊或 Pass");
+  }else if(view.phase==="playing"&&current){
+    var isDummyTurn=view.contract&&
+      current.id===view.contract.dummyId;
+    bannerTop="第 "+view.roundNo+" 輪・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (isDummyTurn?"（明手）":"")+
+      (iControl?' <span class="sv-you">（你出牌）</span>':"");
+    if(view.trickWinnerId){
+      var w=brViewPlayer(view,view.trickWinnerId);
+      bannerSub="🏆 "+esc(w?w.name:"")+" 贏下這一墩，準備領下一墩";
+    }else if(controllingDummy)
+      bannerSub="你是莊家，點明手的金框牌出牌（跟領出花色）";
+    else if(iControl)
+      bannerSub=small?"small 局：2 最大、A 最小！點金框牌出牌"
+        :"點金框牌出牌（跟領出花色，沒該花色才能出王牌或墊牌）";
+    else if(me&&view.contract&&me.id===view.contract.dummyId)
+      bannerSub="你是明手，莊家操作你的牌，你先看戲聊天";
+    else
+      bannerSub="等 "+esc(controller?controller.name:current.name)+
+        " 出牌";
+  }
+  brSetHtml($("brTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  brSetHtml($("brContract"),brContractHtml(view));
+  brSetHtml($("brAuction"),brAuctionHtml(view,myBiddingTurn));
+  var bidBtn=$("brBidBtn"),passBtn=$("brPassBtn");
+  if(bidBtn)bidBtn.addEventListener("click",function(){
+    if(BR.bidLevel==null||BR.bidStrain==null)return;
+    var lv=BR.bidLevel,st=BR.bidStrain;
+    BR.bidLevel=null;BR.bidStrain=null;
+    brAct("bid",{level:lv,strain:st});
+  });
+  if(passBtn)passBtn.addEventListener("click",function(){
+    BR.bidLevel=null;BR.bidStrain=null;
+    brAct("pass",{});
+  });
+  brSetHtml($("brTableWrap"),brTableHtml(view));
+
+  /* dummy hand (not duplicated when I am the dummy) */
+  var dummyWrap=$("brDummyWrap");
+  var iAmDummy=!!(me&&view.contract&&
+    me.id===view.contract.dummyId);
+  if(view.contract&&view.phase!=="lobby"&&!iAmDummy){
+    var dummy=brViewPlayer(view,view.contract.dummyId);
+    if(view.dummyExposed&&view.dummyHand){
+      var dummyLegal=controllingDummy
+        ?brLegalCards(view.dummyHand,view.trick):[];
+      brSetHtml(dummyWrap,
+        '<div class="br-dummy"><div class="sv-hand-label">'+
+        "<span>🂡 明手 "+esc(dummy?dummy.name:"")+"（"+
+        view.dummyHand.length+" 張）</span>"+
+        '<span class="sv-hand-note">'+
+        (controllingDummy?"輪到明手，點金框牌出牌"
+          :"莊家操作明手的牌")+"</span></div>"+
+        '<div class="sv-hand">'+
+        brSortCards(view.dummyHand,small).map(function(c){
+          var legal=dummyLegal.indexOf(c)>=0;
+          return brCardHtml(c,{pickable:controllingDummy,
+            from:"dummy",legal:controllingDummy&&legal,
+            illegal:controllingDummy&&!legal});
+        }).join("")+"</div></div>");
+    }else{
+      brSetHtml(dummyWrap,
+        '<div class="br-dummy"><div class="sv-hand-label">'+
+        "<span>🂡 明手 "+esc(dummy?dummy.name:"")+"</span>"+
+        '<span class="sv-hand-note">首攻後攤牌</span></div></div>');
+    }
+  }else{
+    brSetHtml(dummyWrap,"");
+  }
+
+  /* my hand */
+  var myHand=view.myHand||[];
+  var myLegal=(iControl&&!controllingDummy)
+    ?brLegalCards(myHand,view.trick):[];
+  $("brHandTitle").textContent="你的手牌（"+myHand.length+" 張）"+
+    (iAmDummy?"・你是明手":"");
+  $("brHandNote").textContent=
+    view.phase==="bidding"?"先喊牌，定莊後再出牌"
+    :controllingDummy?"先出明手的牌"
+    :iControl?(small?"small：2 最大、A 最小，點金框牌出"
+      :"點金框牌出牌")
+    :view.phase==="playing"?"等輪到你":"";
+  if(myHand.length){
+    brSetHtml($("brHand"),
+      brSortCards(myHand,small).map(function(c){
+        var legal=myLegal.indexOf(c)>=0;
+        return brCardHtml(c,{
+          pickable:iControl&&!controllingDummy,from:"hand",
+          legal:iControl&&!controllingDummy&&legal,
+          illegal:iControl&&!controllingDummy&&!legal});
+      }).join(""));
+  }else{
+    brSetHtml($("brHand"),
+      '<div class="sv-hand-empty">'+
+      (view.phase==="lobby"?"還沒發牌，湊滿 4 人開局。":
+       "手牌都出完了。")+"</div>");
+  }
+
+  brSetHtml($("brLastAction"),esc(view.lastAction||""));
+
+  /* host tools */
+  var isHostLike=BR.role==="host"||BR.role==="solo";
+  $("brHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("brStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("brStartBtn").disabled=count!==4;
+    $("brStartBtn").textContent=count===4
+      ?"開始遊戲（4 人）":"開始遊戲（還差 "+(4-count)+" 人）";
+    $("brNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<4;
+    $("brAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("brAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("brHostHint");
+    var hintText=view.phase==="lobby"&&count<4
+      ?"固定 4 人：等朋友加入，或加入電腦補滿":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  brRenderResult(view);
+  brRenderChat(view);
+}
+function brRenderResult(view){
+  var box=$("brResult");
+  if(view.phase!=="finished"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._brHtml){box._brHtml="";box.innerHTML=""}
+    return;
+  }
+  var r=view.lastResult;
+  var declarer=brViewPlayer(view,r.declarerId);
+  var dummy=brViewPlayer(view,r.dummyId);
+  var myTeam=brMySeat(view)%2;
+  var html="<h3>"+(r.made?"🏆 合約達成":"💥 合約失敗")+
+    "・第 "+view.roundNo+" 輪結算</h3>"+
+    '<ol class="sv-result-list">'+
+    "<li><div class=\"sv-result-top\">"+
+    '<span class="sv-rank-no">'+(r.made?"👑":"🛡️")+"</span>"+
+    '<span class="sv-rname">合約 '+r.level+" "+
+    BR_STRAIN_SHORT[r.strain]+
+    '<span class="sv-rdetail">莊家 '+
+    esc(declarer?declarer.name:"")+"・明手 "+
+    esc(dummy?dummy.name:"")+"・需要 "+r.need+" 墩，莊家隊贏 "+
+    r.got+" 墩，防家隊贏 "+r.tricksWon[1-r.declarerTeam]+
+    " 墩</span></span>"+
+    '<span class="sv-result-score">'+
+    brTeamName(view,r.winnerTeam)+" +"+r.points+"</span></div></li>"+
+    "<li><div class=\"sv-result-top\">"+
+    '<span class="sv-rank-no">📊</span>'+
+    '<span class="sv-rname">累計隊分'+
+    '<span class="sv-rdetail">'+brTeamName(view,myTeam)+" "+
+    r.teamScores[myTeam]+" 分・"+brTeamName(view,1-myTeam)+" "+
+    r.teamScores[1-myTeam]+" 分</span></span>"+
+    '<span class="sv-result-score">'+r.teamScores[myTeam]+" : "+
+    r.teamScores[1-myTeam]+"</span></div></li></ol>"+
+    '<div class="sv-result-btns">';
+  if(BR.role==="host"||BR.role==="solo")
+    html+='<button id="brNextBtn2" class="primary">再來一輪（累計隊分）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一輪</span>";
+  html+='<button id="brCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="brResultBackBtn">回大廳</button></div>';
+  if(box._brHtml===html){box.classList.remove("hidden");return}
+  box._brHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("brNextBtn2");
+  if(next)next.addEventListener("click",brHostNext);
+  $("brCopyResultBtn").addEventListener("click",function(){
+    brCopyText(brResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("brResultBackBtn").addEventListener("click",function(){
+    brLeave(true)});
+  if(BR.resultShownFor!==view.roundNo){
+    BR.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function brResultText(view){
+  var r=view.lastResult;
+  var declarer=brViewPlayer(view,r.declarerId);
+  var dummy=brViewPlayer(view,r.dummyId);
+  var lines=["♠ 橋牌第 "+view.roundNo+" 輪結算",
+    (r.made?"🏆 合約達成":"💥 合約失敗")+"："+
+    (declarer?declarer.name:"")+" 莊家喊 "+r.level+" "+
+    BR_STRAIN_SHORT[r.strain]+
+    (r.strain===5?"（small：2 最大、A 最小）":"")+
+    "，需 "+r.need+" 墩，莊家隊贏 "+r.got+" 墩",
+    brTeamName(view,r.winnerTeam)+" +"+r.points+" 分",
+    "累計隊分："+brTeamName(view,0)+" "+r.teamScores[0]+
+    " : "+r.teamScores[1]+" "+brTeamName(view,1)];
+  return lines.join("\n");
+}
+function brRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===BR.lastChatKey)return;
+  BR.lastChatKey=key;
+  var box=$("brChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function brOnNewState(){
+  var view=BR.view;
+  if(view&&view.seq!==BR.lastSeq){
+    var first=BR.lastSeq<0;
+    BR.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="bid"||view.event==="contract")brSoundBid();
+      else if(view.event==="smallbid")brSoundSmall();
+      else if(view.event==="play"||view.event==="start")brSoundPlay();
+      else if(view.event==="trick")brSoundTrick();
+      else if(view.event==="finish")brSoundFinish();
+    }
+  }
+  brRender();
+}
+
+/* ---------- player actions ---------- */
+function brAct(act,payload){
+  payload=payload||{};
+  if(BR.role==="guest"){
+    if(BR.conn&&BR.conn.open){
+      var msg={t:"br-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{BR.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=brPlayerById(BR.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="bid")ok=brDoBid(me,payload.level,payload.strain);
+  else if(act==="pass")ok=brDoPass(me);
+  else if(act==="play")ok=brDoPlay(me,payload.card);
+  else if(act==="chat"){
+    ok=brAddChat(me,payload.text);
+    if(ok&&BR.role==="solo")brMaybeBotReply();
+  }
+  else if(act==="throw"){brDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)brAfterHostChange();
+  else if(act==="bid"||act==="pass"||act==="play")brRender();
+}
+function brMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    brAddChat(bot,BR_QUICK[Math.floor(Math.random()*BR_QUICK.length)]);
+    brAfterHostChange();
+  },900+Math.random()*900);
+}
+function brBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function brDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(BR_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=brPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"br-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(BR.role==="host")brBroadcast(msg);
+  brAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function brAnimateThrow(fromId,toId,emoji){
+  var layer=$("brThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-br-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-br-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    brSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function brHostStart(){
+  if(!S||(BR.role!=="host"&&BR.role!=="solo"))return;
+  if(S.phase==="lobby"&&brStartRound())brAfterHostChange();
+}
+function brHostNext(){
+  if(!S||(BR.role!=="host"&&BR.role!=="solo"))return;
+  if(S.phase==="finished"&&brStartRound())brAfterHostChange();
+}
+function brHostAddBot(){
+  if(!S||(BR.role!=="host"&&BR.role!=="solo"))return;
+  if(S.phase!=="lobby"||brActivePlayers().length>=4)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("brAddBotLevel").value||"normal";
+  brAddPlayer("brbot-"+Date.now()+"-"+used,
+    BR_BOT_NAMES[used%BR_BOT_NAMES.length],
+    BR_BOT_AVATARS[used%BR_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  brAfterHostChange();
+}
+function brHostKick(id){
+  if(!S||(BR.role!=="host"&&BR.role!=="solo"))return;
+  var p=brPlayerById(id);
+  if(!p||p.id===BR.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"br-error",
+    message:"你已被房主移出橋牌房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  brSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  brAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function brInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=bridge&br="+
+    encodeURIComponent(BR.code||"")+"#br="+encodeURIComponent(BR.code||"");
+}
+function brMyName(){
+  var name=($("brName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("brName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function brEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.add("hidden");
+  $("bridge").classList.remove("hidden");
+  $("brVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("brName").value)
+    $("brName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(BR_SKIN_KEY)||"classic"}catch(e){}
+  brApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  brRender();
+}
+function brResetSession(){
+  clearTimeout(BR.botTimer);clearTimeout(BR.reconnectTimer);
+  clearTimeout(BR.trickTimer);
+  if(BR.conn){try{BR.conn.close()}catch(e){}}
+  if(BR.peer){try{BR.peer.destroy()}catch(e){}}
+  S=null;BR.role=null;BR.peer=null;BR.conn=null;BR.code=null;
+  BR.view=null;BR.lastSeq=-1;BR.lastChatKey="";BR.resultShownFor=-1;
+  BR.bidLevel=null;BR.bidStrain=null;BR.throwPick=null;
+  BR.reconnectTries=0;BR.creating=false;BR.joining=false;
+  $("brCreateBtn").disabled=false;$("brJoinBtn").disabled=false;
+  $("brSoloBtn").disabled=false;
+  brSetConn(false,"尚未開始");
+}
+function brLeave(toLobby){
+  BR.leaving=true;
+  if(BR.role==="guest"&&BR.conn&&BR.conn.open){
+    try{BR.conn.send({t:"br-act",act:"leave"})}catch(e){}
+  }
+  if(BR.role==="host")brBroadcast({t:"br-error",
+    message:"房主已離開，橋牌房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("br_session")}catch(e){}
+  brResetSession();
+  BR.leaving=false;
+  if(toLobby){
+    $("bridge").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  brRender();
+}
+function brStartSolo(){
+  var name=brMyName();
+  brResetSession();
+  BR.role="solo";BR.myId=myClientId;BR.code=null;
+  S=brNewState();
+  brAddPlayer(BR.myId,name,myAvatar,false,null,null);
+  var level=$("brBotLevel").value||"normal";
+  for(var i=0;i<3;i++)
+    brAddPlayer("brbot-solo-"+i,BR_BOT_NAMES[i%BR_BOT_NAMES.length],
+      BR_BOT_AVATARS[i%BR_BOT_AVATARS.length],true,level,null);
+  brSetConn(true,"單機模式・對家是你的隊友");
+  brStartRound();
+  brAfterHostChange();
+}
+function brCreateRoom(attempt){
+  if(BR.creating)return;
+  attempt=attempt||0;
+  var name=brMyName();
+  BR.creating=true;
+  $("brCreateBtn").disabled=true;$("brSoloBtn").disabled=true;
+  brSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-bridge-"+code.toLowerCase(),PEER_OPTS);
+    BR.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||BR.peer!==thisPeer)return;
+      BR.creating=false;
+      $("brCreateBtn").disabled=false;$("brSoloBtn").disabled=false;
+      brSetConn(false,"建立房間逾時");
+      showBanner("建立橋牌房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(BR.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      BR.creating=false;
+      $("brCreateBtn").disabled=false;$("brSoloBtn").disabled=false;
+      BR.role="host";BR.code=code;BR.myId=myClientId;
+      S=brNewState();
+      brAddPlayer(BR.myId,name,myAvatar,false,null,null);
+      brSetConn(true,"你是房主，房間已開啟");
+      showBanner("橋牌房間已建立！複製邀請連結傳給朋友"+
+        "（固定 4 人，對家同一隊），湊滿後按「開始遊戲」。"+
+        "也可以加入電腦補滿。");
+      brAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){brHostOnData(conn,msg)});
+      conn.on("close",function(){brHostOnClose(conn)});
+      conn.on("error",function(){brHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(BR.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        BR.creating=false;
+        if(attempt<5)brCreateRoom(attempt+1);
+        else{
+          $("brCreateBtn").disabled=false;$("brSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);BR.creating=false;
+        $("brCreateBtn").disabled=false;$("brSoloBtn").disabled=false;
+        brSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      brSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(BR.peer!==thisPeer||BR.role!=="host"||BR.leaving)return;
+      brSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    BR.creating=false;
+    $("brCreateBtn").disabled=false;$("brSoloBtn").disabled=false;
+    brSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function brHostOnClose(conn){
+  if(!S)return;
+  var p=conn._brId?brPlayerById(conn._brId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    brSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    brAfterHostChange();
+  }
+}
+function brHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="br-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"br-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=brPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"br-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._brId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      brSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"br-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      brAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場橋牌已經開始了（固定 4 人）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(brActivePlayers().length>=4){
+      reject("房間已滿（固定 4 人）。");
+      return;
+    }
+    var p=brAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._brId=p.id;
+    brSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"br-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    brAfterHostChange();
+    return;
+  }
+  if(msg.t!=="br-act")return;
+  var player=conn._brId?brPlayerById(conn._brId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="bid")
+    ok=brDoBid(player,Number(msg.level),Number(msg.strain));
+  else if(msg.act==="pass")ok=brDoPass(player);
+  else if(msg.act==="play")ok=brDoPlay(player,Number(msg.card));
+  else if(msg.act==="chat")ok=brAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    brDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      brSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      brSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    brAfterHostChange();
+    return;
+  }
+  if(ok)brAfterHostChange();
+}
+function brParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/br=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function brJoinRoom(code,isReconnect){
+  if(BR.joining&&!isReconnect)return;
+  code=brParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=brMyName();
+  if(!isReconnect){
+    brResetSession();
+    BR.reconnectTries=0;
+  }
+  BR.joining=true;BR.leaving=false;
+  BR.role="guest";BR.code=code;BR.myId=myClientId;
+  $("brJoinBtn").disabled=true;$("brSoloBtn").disabled=true;
+  brSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(BR.role!=="guest"||BR.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    BR.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||BR.peer!==thisPeer)return;
+      brGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(BR.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-bridge-"+code.toLowerCase(),
+        {reliable:true});
+      BR.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"br-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="br-welcome"){
+          welcomed=true;clearTimeout(timer);
+          BR.joining=false;BR.reconnectTries=0;
+          BR.myId=msg.playerId||myClientId;
+          $("brJoinBtn").disabled=false;$("brSoloBtn").disabled=false;
+          brSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("br_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="br-state"){
+          BR.view=msg.state;
+          brOnNewState();
+        }else if(msg.t==="br-throw"){
+          brAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="br-error"){
+          clearTimeout(timer);
+          brGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(BR.leaving||BR.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)brGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(BR.peer!==thisPeer||BR.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        brGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        brGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    brGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function brGuestReconnect(){
+  if(BR.leaving||BR.role!=="guest")return;
+  BR.reconnectTries++;
+  if(BR.reconnectTries>6){
+    brGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  brSetConn(false,"連線中斷，自動重連中（第 "+BR.reconnectTries+" 次）…");
+  var code=BR.code;
+  if(BR.peer){try{BR.peer.destroy()}catch(e){}BR.peer=null}
+  BR.conn=null;BR.joining=false;
+  BR.reconnectTimer=setTimeout(function(){
+    if(!BR.leaving&&BR.role==="guest")brJoinRoom(code,true);
+  },1200*BR.reconnectTries);
+}
+function brGuestFailed(message){
+  var code=BR.code;
+  brResetSession();
+  if(code)$("brCodeInput").value=code;
+  brSetConn(false,"尚未開始");
+  showBanner(message,true);
+  brRender();
+}
+function brCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with Big Two/Sevens) ---------- */
+function brValidSkin(k){
+  return BR_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function brApplySkin(k,save){
+  BR.skin=brValidSkin(k);
+  $("bridge").setAttribute("data-br-skin",BR.skin);
+  var def=BR_SKINS.filter(function(s){return s.k===BR.skin})[0];
+  $("brSkinCur").textContent=def?def.label:BR.skin;
+  var grid=$("brSkinGrid");
+  if(grid)grid.querySelectorAll("[data-br-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-br-skin-opt")===BR.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(BR_SKIN_KEY,BR.skin)}catch(e){}}
+}
+function brInitSkin(){
+  var grid=$("brSkinGrid");
+  grid.innerHTML=BR_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-br-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">A<small>♠</small></span>'+
+      '<span class="bt-mini-card red">2<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(BR_SKIN_KEY)||"classic"}catch(e){}
+  brApplySkin(saved,false);
+  $("brSkinBtn").addEventListener("click",function(){
+    var panel=$("brSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("brSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-br-skin-opt]");
+    if(!btn)return;
+    brApplySkin(btn.getAttribute("data-br-skin-opt"),true);
+    brTone(880,0,0.08,"triangle",0.08);
+    $("brSkinPanel").classList.add("hidden");
+    $("brSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function brSendChat(){
+  var input=$("brChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  brAct("chat",{text:text});
+}
+function brInit(){
+  $("brVer").textContent=APP_VERSION;
+  brInitSkin();
+  var entry=$("bridgeBtn");
+  if(entry)entry.addEventListener("click",function(){
+    brEnterScreen();
+    setTimeout(function(){
+      if(!$("brName").value)$("brName").focus();
+    },250);
+  });
+  function brSetRulesOpen(open){
+    var m=$("brRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("brRulesCloseBtn").focus();
+  }
+  ["brRulesBtnLobby","brRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){brSetRulesOpen(true)});
+  });
+  $("brRulesCloseBtn").addEventListener("click",function(){
+    brSetRulesOpen(false)});
+  $("brRulesModal").addEventListener("click",function(e){
+    if(e.target===$("brRulesModal"))brSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("brRulesModal").classList.contains("hidden"))
+      brSetRulesOpen(false)});
+  $("brBackBtn").addEventListener("click",function(){
+    var inActiveGame=BR.view&&(BR.view.phase==="bidding"||
+      BR.view.phase==="playing");
+    if(inActiveGame&&Date.now()>BR.backArmUntil){
+      BR.backArmUntil=Date.now()+3500;
+      $("brBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("brBackBtn").textContent="← 回大廳"},3600);
+      showBanner(BR.role==="host"
+        ?"你是房主，離開會結束整個橋牌房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("brBackBtn").textContent="← 回大廳";
+    brLeave(true);
+  });
+  $("brSoloBtn").addEventListener("click",brStartSolo);
+  $("brCreateBtn").addEventListener("click",function(){
+    brCreateRoom(0)});
+  $("brJoinBtn").addEventListener("click",function(){
+    brJoinRoom($("brCodeInput").value,false);
+  });
+  $("brCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")brJoinRoom($("brCodeInput").value,false);
+  });
+  $("brStartBtn").addEventListener("click",brHostStart);
+  $("brNextBtn").addEventListener("click",brHostNext);
+  $("brAddBotBtn").addEventListener("click",brHostAddBot);
+  $("brPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-br-kick]");
+    if(kick){brHostKick(kick.getAttribute("data-br-kick"));return}
+    var chip=e.target.closest("[data-br-chip]");
+    if(chip&&BR.throwPick){
+      var toId=chip.getAttribute("data-br-chip");
+      if(toId!==BR.myId)
+        brAct("throw",{toId:toId,emoji:BR.throwPick});
+    }
+  });
+  $("brAuction").addEventListener("click",function(e){
+    var lv=e.target.closest("[data-br-level]");
+    if(lv&&!lv.disabled){
+      BR.bidLevel=Number(lv.getAttribute("data-br-level"));
+      brTone(660,0,0.06,"triangle",0.07);
+      brRender();
+      return;
+    }
+    var st=e.target.closest("[data-br-strain]");
+    if(st&&!st.disabled){
+      BR.bidStrain=Number(st.getAttribute("data-br-strain"));
+      brTone(BR.bidStrain===5?494:740,0,0.07,"triangle",0.08);
+      brRender();
+    }
+  });
+  function brHandClick(e){
+    var btn=e.target.closest("[data-br-card]");
+    if(!btn)return;
+    brAct("play",{card:Number(btn.getAttribute("data-br-card"))});
+  }
+  $("brHand").addEventListener("click",brHandClick);
+  $("brDummyWrap").addEventListener("click",brHandClick);
+  $("brCopyBtn").addEventListener("click",function(){
+    brCopyText(brInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("brCopyTextBtn").addEventListener("click",function(){
+    brCopyText("♠ 橋牌開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+brInviteUrl()+
+      "\n・固定 4 人，對家同一隊，喊牌搶莊、明手攤牌"+
+      "\n・可以喊 small：這局 2 最大、A 最小、無王牌！"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("brChatSend").addEventListener("click",brSendChat);
+  $("brChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")brSendChat();
+  });
+  var throwBar=$("brThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    BR_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-br-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-br-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-br-throw");
+    BR.throwPick=BR.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-br-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-br-throw")===BR.throwPick);
+    });
+    brRender();
+  });
+  var quick=$("brQuick");
+  quick.innerHTML=BR_QUICK.map(function(text){
+    return '<button type="button" data-br-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-br-quick]");
+    if(btn)brAct("chat",{text:btn.getAttribute("data-br-quick")});
+  });
+
+  /* invite landing: ?game=bridge&br=CODE (poker ?room=,
+     yahtzee ?yz=, bigtwo ?bt=, sevens ?sv=) */
+  var params=new URLSearchParams(location.search);
+  var brCode=params.get("br");
+  if(!brCode){
+    var hm=(location.hash||"").match(/br=([^&#]+)/i);
+    if(hm)brCode=decodeURIComponent(hm[1]);
+  }
+  if(brCode){
+    var code=brParseCode(brCode);
+    brEnterScreen();
+    $("brCodeInput").value=code;
+    var note=$("brInviteNote");
+    note.textContent="♠ 朋友邀請你加入橋牌房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（固定 4 人，"+
+      "對家同一隊）。也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("br_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("brName").value=savedSession.name;
+      showBanner("偵測到你在橋牌房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(BR.role==null&&!$("bridge").classList.contains("hidden"))
+          brJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("brName").value)$("brName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",brInit);
+else brInit();
+})();
+
 </script>
 </body>
 </html>
