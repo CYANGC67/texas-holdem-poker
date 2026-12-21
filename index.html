@@ -5219,7 +5219,7 @@ body.perf-mode .lightshow-layer{display:none!important}
     animation-duration:.01s}
 }
 
-/* ===== v2026.12.21.2: Yahtzee （快艇骰子） ===== */
+/* ===== v2026.12.21.3: Yahtzee （快艇骰子） ===== */
 .yahtzee-entry{margin-top:12px;background:linear-gradient(180deg,#27507e,#173a5e);
   border-color:#4a76a8;color:#eef4fb}
 .yahtzee-entry:hover:not(:disabled){border-color:var(--gold)}
@@ -5375,7 +5375,7 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
   .yz-die.rolling{animation-duration:.01s}
 }
 
-/* ===== v2026.12.21.2: lobby zones / stable score table / 3D dice /
+/* ===== v2026.12.21.3: lobby zones / stable score table / 3D dice /
    dice skins / polish ===== */
 /* Lobby: poker and dice live in separate, clearly labelled zones. */
 .lobby-zone{border:1px solid var(--line);border-radius:16px;padding:16px;
@@ -5585,6 +5585,106 @@ body.perf-mode .yz-die.rolling::after{animation:none}
   .yz-skin-opt{font-size:.8rem;min-height:86px}
   .yz-mini-die{width:40px;height:40px}
 }
+
+/* ===== v2026.12.21.3: score table truly static + ranked mode =====
+   Root-cause fix for the score text bobbing up/down on phones:
+   row heights were min-heights in px while cell content (two-line
+   category hints, +100 preview labels, +35 badge, emoji headers)
+   is sized in rem, so on large-font phones some rows grew/shrank
+   as previews moved between columns; blocks above the table
+   (last-action text wrapping 2<->3 lines, host tools, banner)
+   also changed height and pushed the whole table. Now every cell
+   is a fixed-height px box with overflow hidden, score fonts are
+   px, everything above the table has a fixed height, the banner
+   overlays instead of pushing, and JS updates cells in place. */
+html:has(#yahtzee:not(.hidden)){scrollbar-gutter:stable}
+body:has(#yahtzee:not(.hidden)){overflow-anchor:none}
+body:has(#yahtzee:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#yahtzee,.yz-card{overflow-anchor:none}
+.yz-turn{height:52px;min-height:52px;overflow:hidden;font-size:16px;
+  line-height:26px}
+.yz-turn .yz-turn-line{height:26px;line-height:26px}
+.yz-dice{height:calc(var(--die-size) + 40px);min-height:0;
+  box-sizing:border-box}
+.yz-actions{height:56px;margin-top:22px}
+.yz-roll{height:56px;min-height:56px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.yz-last{height:50px;min-height:50px;overflow:hidden;line-height:25px;
+  font-size:15px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical}
+.yz-host-tools{min-height:46px;margin-top:12px}
+.yz-host-hint{color:var(--muted);font-weight:800;font-size:.88rem;
+  text-align:center}
+.yz-players{min-height:38px}
+.yz-chip{overflow:hidden;white-space:nowrap}
+.yz-score,.yz-score *{animation:none!important;transition:none!important;
+  transform:none!important}
+.yz-score{font-size:15px}
+.yz-score th,.yz-score td{height:auto;max-height:none;padding:0 3px;
+  font-size:15px;line-height:1.15;vertical-align:middle}
+.yz-score th{font-size:13px}
+.yz-score td.cat,.yz-score th.cat{font-size:14px;padding-left:6px}
+.yz-score td.cat small{font-size:11px;line-height:1.15}
+.yz-score tr.section td{font-size:13px;height:auto}
+.yz-score tr.grand td{font-size:17px;height:auto}
+.yz-cell{height:40px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;white-space:nowrap;line-height:1.15}
+.yz-cell.yz-catcell{flex-direction:column;align-items:flex-start;
+  justify-content:center}
+.yz-cell.cat .yz-cat-label{font-weight:800}
+.yz-score thead .yz-cell{height:36px}
+.yz-score tr.section .yz-cell{height:30px;justify-content:flex-start}
+.yz-score tr.grand .yz-cell{height:46px}
+.yz-pv{flex-direction:row;gap:4px;line-height:1.15}
+.yz-pv small{font-size:10px}
+.yz-bonus-badge{font-size:11px;padding:1px 6px;line-height:1.3}
+@media (max-width:560px){
+  .yz-score th,.yz-score td{font-size:14px;padding:0 2px}
+  .yz-score th{font-size:12px}
+  .yz-score td.cat,.yz-score th.cat{font-size:13px}
+  .yz-score td.cat small{font-size:10px}
+  .yz-score tr.section td{font-size:12px}
+  .yz-score tr.grand td{font-size:16px}
+}
+
+/* Ranked mode （牌位模式） */
+.yz-lobby-rank{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:0 0 12px;font-weight:900;color:#ffe9a8}
+.yz-lobby-rank .yz-rank-pts{color:#c9d9ec;font-weight:800;font-size:.88rem}
+.yz-mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin:14px 0 0}
+.yz-mode-toggle button{min-height:52px;font-size:1.02rem;font-weight:900;
+  border-radius:12px}
+.yz-mode-toggle button.selected{border-color:var(--gold);
+  background:linear-gradient(180deg,#3a2f14,#2b2110);color:#ffe9a8;
+  box-shadow:0 0 0 2px rgba(227,185,89,.45)}
+.yz-rank-card{border:1px solid #7a5b1e;border-radius:14px;padding:13px 14px;
+  margin-top:12px;background:linear-gradient(165deg,rgba(227,185,89,.14),
+  rgba(43,33,16,.35))}
+.yz-rank-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.yz-rank-name{font-size:1.35rem;font-weight:900;letter-spacing:.02em}
+.yz-rank-pts{color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}
+.yz-rank-next{color:var(--muted);font-weight:800;font-size:.88rem;
+  margin-left:auto;text-align:right}
+.yz-rank-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.10);
+  overflow:hidden;margin-top:10px}
+.yz-rank-fill{height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#c99a35,#f0cd72)}
+.yz-rank-note{color:var(--muted);line-height:1.65;font-size:.88rem;
+  margin-top:9px;font-weight:700}
+.yz-rank-result{border:1px solid #7a5b1e;border-radius:14px;
+  padding:13px 14px;margin:0 0 12px;
+  background:linear-gradient(165deg,rgba(227,185,89,.16),rgba(43,33,16,.4))}
+.yz-rank-delta{font-size:1.5rem;font-weight:900}
+.yz-rank-delta.up{color:#7fe3a8}
+.yz-rank-delta.down{color:#ff9d8a}
+.yz-rank-move{font-weight:900;color:#ffe9a8;margin-top:2px}
+.yz-tier-bronze{color:#e0a06a}.yz-tier-silver{color:#d5dde6}
+.yz-tier-gold{color:#f0cd72}.yz-tier-platinum{color:#8fe3d4}
+.yz-tier-diamond{color:#8fd0ff}.yz-tier-master{color:#c9a6ff}
+.yz-tier-grandmaster{color:#ffb27a}.yz-tier-elite{color:#ffe27a}
 </style>
 </head>
 <body>
@@ -5602,6 +5702,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
     <div class="lobby-zone lobby-zone-dice" id="lobbyDiceZone">
       <div class="lobby-zone-head"><h2>🎲 快艇骰子</h2><span>13 回合・比總分・快艇獎勵 +100</span></div>
       <p class="yz-entry-desc">5 顆骰子每回合擲 3 次、保留想要的點數，填滿 13 格計分表。單機跟電腦，或開房間邀朋友連線。</p>
+      <div class="yz-lobby-rank" id="lobbyYzRank"></div>
       <button id="yahtzeeBtn" class="mode-btn yahtzee-entry"><b>🎲 進入快艇骰子</b><span>單機跟電腦・朋友連線最多 6 人</span></button>
       <div class="yz-feat-row"><span class="yz-feat">🤖 電腦 1–5 位</span><span class="yz-feat">👥 朋友連線</span><span class="yz-feat">🎨 8 款骰子造型</span><span class="yz-feat">🏆 結算貼 LINE</span></div>
     </div>
@@ -5777,13 +5878,12 @@ body.perf-mode .yz-die.rolling::after{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.2</h2>
+<h2>最新更新 v2026.12.21.3</h2>
 <ul>
-<li>🎲 計分表不再搖來搖去：欄寬與列高全部固定，預覽分數、獎勵標籤出現或消失都不會推擠版面，擲骰與填分時整表穩穩的。</li>
-<li>🎲 骰子改成真 3D 立方體：翻滾、彈跳、逐顆停下，配落地聲，保留的骰子不動。</li>
-<li>🎨 新增 8 款骰子造型（經典白、黑金、霓虹、櫻花粉、海洋藍、木紋、透明水晶、貓掌）：在快艇畫面上方「骰子造型」選，自己看的，存在這台裝置。</li>
-<li>🔊 點計分格得分有音效：高分、快艇、快艇獎勵 +100、上半區 +35 都有更隆重的聲音，填 0 分也有聲音（跟隨聲音設定開關與音量）。</li>
-<li>🏠 大廳分區：🎲 快艇骰子一區、🃏 德州撲克一區，不再混在一起；快艇畫面質感也一併打磨。</li>
+<li>🎲 修好計分表文字上下晃動：找到根因（列高被兩行內容撐開、計分表上方文字換行推擠整表），改成每格固定高度、計分表原地更新不重建，擲骰動畫、預覽分數、回合切換時文字完全靜止。</li>
+<li>🏅 快艇骰子新增牌位模式：銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階分 III／II／I 小段，積分與進度存本機，大廳與快艇畫面都看得到目前牌位。</li>
+<li>📈 牌位結算看名次與分差：贏的總分越高加越多、輸的分差越大扣越多，並依對手人數與牌位差調整；結算畫面顯示本場增減與升降階。</li>
+<li>🤖 牌位模式不能選電腦難度：電腦強度由牌位決定，牌位越高思考越接近最佳策略（保留、選格期望值、上半區與快艇獎勵規劃），低牌位會犯合理錯誤；骰子機率完全公平，不灌運氣。朋友連線牌位房也結算積分，房內電腦由房主牌位決定強度；一般模式照舊可選難度。</li>
 </ul>
     </div>
   </section>
@@ -5811,6 +5911,11 @@ body.perf-mode .yz-die.rolling::after{animation:none}
       <div class="yz-invite-note hidden" id="yzInviteNote"></div>
       <label for="yzName">你的名字</label>
       <input id="yzName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-toggle" role="group" aria-label="快艇骰子模式">
+        <button type="button" id="yzModeNormal">🎲 一般模式</button>
+        <button type="button" id="yzModeRanked">🏅 牌位模式</button>
+      </div>
+      <div id="yzRankCard" class="yz-rank-card hidden"></div>
       <div class="yz-mode-grid">
         <div class="yz-mode">
           <h3>🤖 單機跟電腦</h3>
@@ -5822,12 +5927,15 @@ body.perf-mode .yz-die.rolling::after{animation:none}
             <option value="4">4 位電腦（共 5 人）</option>
             <option value="5">5 位電腦（共 6 人）</option>
           </select>
+          <div id="yzBotLevelWrap">
           <label for="yzBotLevel">電腦難度</label>
           <select id="yzBotLevel">
             <option value="easy">簡單（隨性保留、常提早填格）</option>
             <option value="normal" selected>普通（會算保留與選格）</option>
             <option value="hard">困難（精算期望值，不好贏）</option>
           </select>
+          </div>
+          <p class="note hidden" id="yzRankedSoloNote" style="margin-top:10px">牌位模式不能選電腦難度：電腦強度由你的牌位決定，牌位越高電腦思考越接近最佳策略（骰子機率完全公平，不灌水）。</p>
           <button id="yzSoloBtn" class="primary yz-big">開始單機</button>
         </div>
         <div class="yz-mode">
@@ -5839,7 +5947,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
             <input id="yzCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
             <button id="yzJoinBtn" class="primary">加入房間</button>
           </div>
-          <p class="note">最多 6 人。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以在房間裡加入電腦陪打。</p>
+          <p class="note">最多 6 人。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以在房間裡加入電腦陪打。<span id="yzRankedRoomNote" class="hidden">牌位模式房間：結算依名次與分差增減每個人的牌位分，加入的電腦強度由房主牌位決定、不能手選難度。</span></p>
         </div>
       </div>
       <details class="yz-rules">
@@ -5848,6 +5956,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
         <p><b>上半區</b>一點～六點：只算該點數的總和（例如三顆 4 填「四點」得 12 分）。上半區總分達到 <b>63 分</b>以上，額外獎勵 <b>+35 分</b>。</p>
         <p><b>下半區</b>：三條／四條得 5 顆總和、葫蘆 25 分、小順 30 分、大順 40 分、<b>快艇（5 顆全同點）50 分</b>、機會得 5 顆總和。</p>
         <p><b>快艇獎勵</b>：快艇格已填 50 分後，再擲出快艇每次額外 <b>+100 分</b>，並依 Joker 規則填格（對應點數的上半區還空著就必須填那格；否則可填下半區，葫蘆／小順／大順得滿分）。快艇格填 0 分則沒有獎勵。</p>
+        <p><b>🏅 牌位模式</b>：銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 III／II／I 小段，積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多，贏高牌位對手加更多、輸給低牌位扣更多。牌位模式不能選電腦難度，電腦強度由牌位決定——牌位越高，電腦的保留骰子、選格期望值、上半區 +35 規劃與快艇獎勵策略越接近最佳解，低牌位電腦會犯合理錯誤；骰子機率完全公平，運氣不灌水。朋友連線牌位房同樣結算積分，房內電腦強度由房主牌位決定。</p>
       </details>
     </div>
 
@@ -5875,6 +5984,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
           </div>
           <div class="yz-last" id="yzLastAction" aria-live="polite"></div>
           <div class="yz-host-tools hidden" id="yzHostTools">
+            <span class="yz-host-hint hidden" id="yzHostHint"></span>
             <button id="yzStartBtn" class="primary hidden">開始遊戲</button>
             <button id="yzAgainBtn" class="primary hidden">再來一場</button>
             <select id="yzAddBotLevel" aria-label="加入電腦的難度">
@@ -6647,7 +6757,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.2</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.3</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6663,7 +6773,7 @@ body.perf-mode .yz-die.rolling::after{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.2";
+var APP_VERSION="v2026.12.21.3";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -27642,7 +27752,7 @@ syncDockOffset();
 })();
 </script>
 <script>
-/* ================= v2026.12.21.2: Yahtzee （快艇骰子） =================
+/* ================= v2026.12.21.3: Yahtzee （快艇骰子） =================
    Independent module inside the poker page: own screen, own PeerJS
    room namespace (dz-yahtzee-<code>), host-authoritative like poker.
    Solo mode runs the same engine locally with bots. Poker state and
@@ -27650,9 +27760,12 @@ syncDockOffset();
    APP_VERSION, myClientId, myAvatar, cleanPlayerName, validAvatar,
    ensurePeer, PEER_OPTS, randomCode, showBanner, fallbackCopy,
    sfxOn, sfxVol.
-   v2026.12.21.2: fixed-geometry score table (no shake), true 3D
-   tumbling dice, 8 own-view dice skins, tiered scoring sounds,
-   lobby split into dice / poker zones. */
+   v2026.12.21.3: score table truly static (fixed-px cells updated
+   in place, fixed-height blocks above it, banner overlays) and
+   ranked mode: 8 tiers with divisions, margin/count/rank-gap
+   settlement, bot thinking strength derived from rank (dice stay
+   perfectly fair). Earlier: 3D tumbling dice, 8 dice skins,
+   tiered scoring sounds, lobby split into dice / poker zones. */
 (function(){
 "use strict";
 
@@ -27677,6 +27790,72 @@ var YZ_QUICK=["含住！","處理！","那不可能！","要抽！","想騙喔�
 var YZ_BOT_NAMES=["電腦・阿骰","電腦・小艇","電腦・骰后","電腦・快手","電腦・老千"];
 var YZ_BOT_AVATARS=["🤖","🦊","🐼","🦉","🐙"];
 var YZ_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+
+/* ---------- ranked mode （牌位模式） ----------
+   Eight tiers, each split into III/II/I divisions by progress.
+   Points live on this device. Settlement is pairwise against every
+   opponent: margin drives the size (win bigger = gain more, lose
+   bigger = lose more), opponent count normalises the total, and
+   the rank gap scales it (beating stronger players pays more,
+   losing to weaker players costs more). */
+var YZ_RANKS=[
+  {k:"bronze",name:"銅牌",icon:"🥉",min:0},
+  {k:"silver",name:"銀牌",icon:"🥈",min:300},
+  {k:"gold",name:"金牌",icon:"🥇",min:700},
+  {k:"platinum",name:"白金",icon:"💠",min:1200},
+  {k:"diamond",name:"鑽石",icon:"💎",min:1800},
+  {k:"master",name:"大師",icon:"🔮",min:2600},
+  {k:"grandmaster",name:"宗師",icon:"👑",min:3600},
+  {k:"elite",name:"菁英",icon:"🏆",min:5000}
+];
+var YZ_RANK_KEY="yz_rank_v1";
+function yzRankLoad(){
+  try{
+    var r=JSON.parse(localStorage.getItem(YZ_RANK_KEY)||"null");
+    if(r&&typeof r.pts==="number")
+      return{pts:Math.max(0,Math.floor(r.pts)),
+        games:Math.max(0,Math.floor(r.games||0)),
+        wins:Math.max(0,Math.floor(r.wins||0)),
+        lastKey:r.lastKey||"",lastRecord:r.lastRecord||null};
+  }catch(e){}
+  return{pts:0,games:0,wins:0,lastKey:"",lastRecord:null};
+}
+function yzRankSave(r){
+  try{localStorage.setItem(YZ_RANK_KEY,JSON.stringify(r))}catch(e){}
+}
+function yzTierIdx(pts){
+  var idx=0;
+  for(var i=0;i<YZ_RANKS.length;i++)if(pts>=YZ_RANKS[i].min)idx=i;
+  return idx;
+}
+/* {idx,tier,division,label,next,nextMin,progress(0..1 within tier)} */
+function yzRankInfo(pts){
+  pts=Math.max(0,Math.floor(pts||0));
+  var idx=yzTierIdx(pts),tier=YZ_RANKS[idx];
+  var next=idx+1<YZ_RANKS.length?YZ_RANKS[idx+1]:null;
+  var progress=next?(pts-tier.min)/(next.min-tier.min):1;
+  var division="";
+  if(next)division=progress<1/3?" III":progress<2/3?" II":" I";
+  return{idx:idx,tier:tier,division:division,
+    label:tier.icon+" "+tier.name+division,
+    next:next,progress:Math.max(0,Math.min(1,progress))};
+}
+function yzRankDelta(myPts,myTotal,opponents){
+  if(!opponents.length)return 0;
+  var sum=0;
+  opponents.forEach(function(o){
+    var margin=myTotal-o.total,base;
+    if(margin>0)base=16+Math.min(40,margin*0.40);
+    else if(margin<0)base=-(12+Math.min(32,-margin*0.35));
+    else base=2;
+    var oppPts=(typeof o.rankPts==="number")?o.rankPts:myPts;
+    var diff=myPts-oppPts;
+    var factor=base>0?1-diff/1400:1+diff/1400;
+    factor=Math.max(0.55,Math.min(1.65,factor));
+    sum+=base*factor;
+  });
+  return Math.round(sum/(1+0.38*(opponents.length-1)));
+}
 
 function yzCat(k){for(var i=0;i<YZ_CATS.length;i++)if(YZ_CATS[i].k===k)return YZ_CATS[i];return null}
 function yzIsUpper(k){return YZ_UPPER.indexOf(k)>=0}
@@ -27743,69 +27922,171 @@ function yzEmptyScores(){
   var s={};YZ_CATS.forEach(function(c){s[c.k]=null});return s;
 }
 
-/* ---------- bot brain ---------- */
+/* ---------- bot brain ----------
+   Strength is thinking quality only; dice are always fair.
+   A skill parameter set controls: Monte-Carlo samples used to
+   evaluate every hold subset, decision noise, outright mistake
+   rate, early-scoring bias, how accurately extra rolls are valued,
+   and `quality` = how much of the strategic placement value
+   (upper-bonus race, not wasting scarce boxes, keeping the chance
+   safety net, yahtzee-bonus option value) the bot understands.
+   Ranked bots use YZ_SKILL[tierIdx]; normal mode maps the chosen
+   difficulty onto the same machinery. */
+var YZ_SKILL=[
+  /* 銅牌 */ {samples:0,  noise:8,   mistake:0.30, early:0.18, threshold:0,   quality:0.15, rollValue:0},
+  /* 銀牌 */ {samples:8,  noise:6,   mistake:0.22, early:0.10, threshold:5.0, quality:0.30, rollValue:2.0},
+  /* 金牌 */ {samples:30, noise:4,   mistake:0.15, early:0.05, threshold:3.6, quality:0.45, rollValue:2.8},
+  /* 白金 */ {samples:70, noise:2.5, mistake:0.09, early:0.02, threshold:2.4, quality:0.62, rollValue:3.4},
+  /* 鑽石 */ {samples:140,noise:1.5, mistake:0.05, early:0.01, threshold:1.5, quality:0.78, rollValue:3.9},
+  /* 大師 */ {samples:240,noise:0.8, mistake:0.025,early:0,    threshold:0.9, quality:0.90, rollValue:4.3},
+  /* 宗師 */ {samples:320,noise:0.4, mistake:0.01, early:0,    threshold:0.45,quality:0.97, rollValue:4.6},
+  /* 菁英 */ {samples:480,noise:0,   mistake:0,    early:0,    threshold:0,   quality:1,    rollValue:4.8}
+];
+var YZ_LEVEL_PARAMS={
+  easy:  {samples:0,  noise:3,   mistake:0.25, early:0.10, threshold:0,   quality:0.5, rollValue:0},
+  normal:{samples:26, noise:4.5, mistake:0,    early:0,    threshold:2.2, quality:1,   rollValue:4.5},
+  hard:  {samples:170,noise:0,   mistake:0,    early:0,    threshold:0,   quality:1,   rollValue:4.5}
+};
+function yzBotParams(p){
+  if(p&&typeof p.botSkill==="number")
+    return YZ_SKILL[Math.max(0,Math.min(YZ_SKILL.length-1,p.botSkill))];
+  return YZ_LEVEL_PARAMS[(p&&p.botLevel)||"normal"]||YZ_LEVEL_PARAMS.normal;
+}
 /* Placement value: raw score adjusted for the upper bonus race and
-   for not wasting scarce boxes (yahtzee/large) on a zero. */
-function yzCatValue(scores,cat,preview,filledCount){
+   for not wasting scarce boxes (yahtzee/large) on a zero. The
+   strategic adjustments are scaled by `quality`: a low-rank bot
+   mostly sees the raw score and makes reasonable mistakes (zeroes
+   the yahtzee box, ignores the +35 race, burns chance early),
+   while a high-rank bot values all of it. */
+function yzCatValue(scores,cat,preview,filledCount,quality){
+  var q=(typeof quality==="number")?quality:1;
   var score=preview.score,v=score+preview.bonus;
   var def=yzCat(cat);
   if(def&&def.face){
     var upperSum=0;
     YZ_UPPER.forEach(function(k){if(scores[k]!=null)upperSum+=scores[k]});
     /* each upper point still needed for 63 carries part of the +35 */
-    v+=Math.min(score,Math.max(0,63-upperSum))*0.42;
-    if(score===0)v-=2+def.face*1.2;
+    v+=Math.min(score,Math.max(0,63-upperSum))*0.42*q;
+    if(score===0)v-=(2+def.face*1.2)*q;
     return v;
   }
   if(score===0){
     var zeroPenalty={three:5,four:8,full:9,small:11,large:15,yahtzee:14,chance:0};
-    return v-(zeroPenalty[cat]||6);
+    return v-(zeroPenalty[cat]||6)*q;
   }
-  if(cat==="yahtzee")v+=8;           /* future +100 chances */
-  if(cat==="chance"&&filledCount<7)v-=3; /* keep the safety net */
-  if(cat==="three"||cat==="four")v-=1;
+  if(cat==="yahtzee")v+=8*q;           /* future +100 chances */
+  if(cat==="chance"&&filledCount<7)v-=3*q; /* keep the safety net */
+  if(cat==="three"||cat==="four")v-=1*q;
   return v;
 }
-function yzBestPlacementValue(p,dice){
-  var filled=yzTotals(p).filled,best=-1e9;
-  YZ_CATS.forEach(function(c){
-    var pv=yzPreview(p.scores,dice,c.k);
-    if(!pv.allowed)return;
-    var v=yzCatValue(p.scores,c.k,pv,filled);
+/* Fast placement evaluation for the Monte-Carlo loop: identical
+   results to yzPreview+yzCatValue, but counts/sum/upper-sum are
+   computed once per trial instead of per category, so even the
+   top tier's 600 samples per hold subset stay smooth on phones. */
+var YZ_ZERO_PENALTY={three:5,four:8,full:9,small:11,large:15,yahtzee:14,chance:0};
+function yzBestPlacementValue(p,dice,quality,filled){
+  var scores=p.scores,q=quality;
+  var c=[0,0,0,0,0,0,0],sum=0,i;
+  for(i=0;i<5;i++){c[dice[i]]++;sum+=dice[i]}
+  var maxN=0,hasPair=false,hasTrip=false;
+  for(i=1;i<=6;i++){
+    if(c[i]>maxN)maxN=c[i];
+    if(c[i]===2)hasPair=true;
+    if(c[i]===3)hasTrip=true;
+  }
+  var isYz=maxN===5;
+  var upperSum=0,upperOpen=0;
+  for(i=0;i<6;i++){
+    var uv=scores[YZ_UPPER[i]];
+    if(uv!=null)upperSum+=uv;else upperOpen++;
+  }
+  var need=Math.max(0,63-upperSum);
+  var joker=isYz&&scores.yahtzee===50;
+  var jokerUpperKey=joker?YZ_UPPER[dice[0]-1]:null;
+  var lowerOpen=false;
+  if(joker)for(i=0;i<YZ_LOWER.length;i++)
+    if(scores[YZ_LOWER[i]]==null){lowerOpen=true;break}
+  var best=-1e9;
+  for(i=0;i<YZ_CATS.length;i++){
+    var def=YZ_CATS[i],cat=def.k;
+    if(scores[cat]!=null)continue;
+    var score,bonus=0;
+    if(joker){
+      bonus=100;
+      if(scores[jokerUpperKey]==null){
+        if(cat!==jokerUpperKey)continue;
+        score=dice[0]*5;
+      }else if(lowerOpen){
+        if(def.face)continue;
+        score=cat==="full"?25:cat==="small"?30:cat==="large"?40:sum;
+      }else{
+        if(!def.face)continue;
+        score=0;
+      }
+    }else if(def.face){
+      score=c[def.face]*def.face;
+    }else if(cat==="three"){
+      score=maxN>=3?sum:0;
+    }else if(cat==="four"){
+      score=maxN>=4?sum:0;
+    }else if(cat==="full"){
+      score=(hasTrip&&hasPair)?25:0;
+    }else if(cat==="small"){
+      score=((c[1]&&c[2]&&c[3]&&c[4])||(c[2]&&c[3]&&c[4]&&c[5])||
+        (c[3]&&c[4]&&c[5]&&c[6]))?30:0;
+    }else if(cat==="large"){
+      score=((c[1]&&c[2]&&c[3]&&c[4]&&c[5])||
+        (c[2]&&c[3]&&c[4]&&c[5]&&c[6]))?40:0;
+    }else if(cat==="yahtzee"){
+      score=isYz?50:0;
+    }else{ /* chance */
+      score=sum;
+    }
+    var v=score+bonus;
+    if(def.face){
+      v+=Math.min(score,need)*0.42*q;
+      if(score===0)v-=(2+def.face*1.2)*q;
+    }else if(score===0){
+      v-=(YZ_ZERO_PENALTY[cat]||6)*q;
+    }else{
+      if(cat==="yahtzee")v+=8*q;
+      if(cat==="chance"&&filled<7)v-=3*q;
+      if(cat==="three"||cat==="four")v-=1*q;
+    }
     if(v>best)best=v;
-  });
+  }
   return best;
 }
-function yzBotChooseCat(p,level){
+function yzBotChooseCat(p,params){
   var filled=yzTotals(p).filled,options=[];
   YZ_CATS.forEach(function(c){
     var pv=yzPreview(p.scores,Y.dice,c.k);
     if(!pv.allowed)return;
-    var v=yzCatValue(p.scores,c.k,pv,filled);
-    if(level==="normal")v+=(Math.random()-0.5)*9;
-    if(level==="easy")v+=(Math.random()-0.5)*6;
+    var v=yzCatValue(p.scores,c.k,pv,filled,params.quality);
+    if(params.noise)v+=(Math.random()-0.5)*2*params.noise;
     options.push({cat:c.k,v:v,score:pv.score});
   });
   options.sort(function(a,b){return b.v-a.v});
-  if(level==="easy"&&options.length>1&&Math.random()<0.15)
+  if(params.mistake&&options.length>1&&Math.random()<params.mistake*0.5)
     return options[Math.floor(Math.random()*Math.min(3,options.length))].cat;
   return options[0].cat;
 }
 /* Returns {holds:[bool x5]} to reroll, or {cat} to score now. */
 function yzBotDecide(p){
-  var level=p.botLevel||"normal";
-  if(Y.rollsLeft<=0)return{cat:yzBotChooseCat(p,level)};
+  var params=yzBotParams(p);
+  if(Y.rollsLeft<=0)return{cat:yzBotChooseCat(p,params)};
   var dice=Y.dice;
-  if(yzIsYahtzee(dice))return{cat:yzBotChooseCat(p,level)};
-  if(level==="easy"){
-    if(Math.random()<0.1)return{cat:yzBotChooseCat(p,level)};
+  if(yzIsYahtzee(dice))return{cat:yzBotChooseCat(p,params)};
+  if(params.samples<=0){
+    /* heuristic play: keep the biggest group / a straight draw,
+       with reasonable low-rank mistakes */
+    if(Math.random()<params.early)return{cat:yzBotChooseCat(p,params)};
     var c=yzCounts(dice),bestFace=6,bestN=0;
     for(var f=1;f<=6;f++)if(c[f]>bestN||(c[f]===bestN&&f>bestFace)){bestN=c[f];bestFace=f}
     var holds;
     if(bestN>=3){
       holds=dice.map(function(d){return d===bestFace});
     }else{
-      /* keep a four-card straight draw when there is one */
       var runs=[[1,2,3,4],[2,3,4,5],[3,4,5,6]],run=null;
       runs.forEach(function(r){
         if(r.every(function(f2){return c[f2]>0}))run=r;
@@ -27823,32 +28104,49 @@ function yzBotDecide(p){
       }
     }
     if(holds.every(function(h){return h}))holds=[false,false,false,false,false];
-    if(Math.random()<0.25){var i=Math.floor(Math.random()*5);holds[i]=!holds[i]}
+    if(Math.random()<params.mistake){
+      var i=Math.floor(Math.random()*5);holds[i]=!holds[i];
+    }
     return{holds:holds};
   }
-  var samples=level==="hard"?170:26;
-  var scoreNow=yzBestPlacementValue(p,dice);
+  /* Expected-value play: every hold subset is evaluated by Monte
+     Carlo over fair dice; more samples + better placement value =
+     closer to the optimal decision. Extra rolls beyond this one
+     are worth params.rollValue each (low ranks undervalue them). */
+  var filled=yzTotals(p).filled;
+  var scoreNow=yzBestPlacementValue(p,dice,params.quality,filled);
   var bestSubset=null,bestExpected=-1e9;
+  /* masks keeping the same multiset of dice share one evaluation */
+  var cache={};
   for(var mask=0;mask<32;mask++){
     var kept=[],reroll=0;
     for(var i2=0;i2<5;i2++){
       if(mask&(1<<i2))kept.push(dice[i2]);else reroll++;
     }
     if(reroll===0)continue;
-    var total=0;
-    for(var s=0;s<samples;s++){
-      var trial=kept.slice();
-      for(var r=0;r<reroll;r++)trial.push(1+Math.floor(Math.random()*6));
-      total+=yzBestPlacementValue(p,trial);
+    var key=kept.slice().sort().join(",");
+    var expected=cache[key];
+    if(expected==null){
+      var total=0;
+      for(var s=0;s<params.samples;s++){
+        var trial=kept.slice();
+        for(var r=0;r<reroll;r++)trial.push(1+Math.floor(Math.random()*6));
+        total+=yzBestPlacementValue(p,trial,params.quality,filled);
+      }
+      expected=total/params.samples+(Y.rollsLeft-1)*params.rollValue;
+      cache[key]=expected;
     }
-    var expected=total/samples+(Y.rollsLeft-1)*4.5;
     if(expected>bestExpected){bestExpected=expected;bestSubset=mask}
   }
-  var threshold=level==="hard"?0:2.2;
-  if(bestSubset==null||scoreNow>=bestExpected-threshold)
-    return{cat:yzBotChooseCat(p,level)};
+  if(bestSubset==null||scoreNow>=bestExpected-params.threshold)
+    return{cat:yzBotChooseCat(p,params)};
   var holds2=[];
   for(var i3=0;i3<5;i3++)holds2.push(!!(bestSubset&(1<<i3)));
+  if(params.mistake&&Math.random()<params.mistake){
+    var j=Math.floor(Math.random()*5);holds2[j]=!holds2[j];
+    if(holds2.every(function(h){return h}))
+      return{cat:yzBotChooseCat(p,params)};
+  }
   return{holds:holds2};
 }
 
@@ -27861,10 +28159,12 @@ var YZ={
   lastSeq:-1,animating:false,animSeq:-1,animTimer:null,throwPick:null,
   pending:false,localScoreSoundAt:0,diceAnimBuiltSeq:-1,
   lastChatKey:"",resultShownFor:-1,backArmUntil:0,
-  creating:false,joining:false,starterIdx:0
+  creating:false,joining:false,starterIdx:0,
+  mode:"normal",rankResult:null,scoreSig:"",scoreCells:null
 };
-function yzNewState(){
-  return{phase:"lobby",players:[],turnIdx:0,dice:null,
+function yzNewState(mode){
+  return{phase:"lobby",mode:mode==="ranked"?"ranked":"normal",
+    players:[],turnIdx:0,dice:null,
     held:[false,false,false,false,false],rollsLeft:3,rolled:false,
     lastAction:"",seq:0,event:"",bigEvent:false,chat:[],gameNo:0,
     lastScore:null};
@@ -27882,23 +28182,28 @@ function yzUniqueName(name){
     base=name+"（"+(n++)+"）";
   return base;
 }
-function yzAddPlayer(id,name,avatar,isBot,botLevel,conn){
+function yzAddPlayer(id,name,avatar,isBot,botLevel,conn,opts){
+  opts=opts||{};
   var p={id:id,name:yzUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
     avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
-    botLevel:botLevel||null,connected:true,left:false,conn:conn||null,
+    botLevel:botLevel||null,
+    botSkill:(typeof opts.botSkill==="number")?opts.botSkill:null,
+    rankPts:(typeof opts.rankPts==="number")?Math.max(0,Math.floor(opts.rankPts)):null,
+    connected:true,left:false,conn:conn||null,
     scores:yzEmptyScores(),bonusCount:0,lastThrowAt:0};
   Y.players.push(p);
   return p;
 }
 function yzPublicState(){
-  return{phase:Y.phase,gameNo:Y.gameNo,seq:Y.seq,event:Y.event,
+  return{phase:Y.phase,mode:Y.mode||"normal",gameNo:Y.gameNo,seq:Y.seq,event:Y.event,
     bigEvent:Y.bigEvent,turnId:yzCurrent()?yzCurrent().id:null,
     dice:Y.dice?Y.dice.slice():null,held:Y.held.slice(),
     rollsLeft:Y.rollsLeft,rolled:Y.rolled,lastAction:Y.lastAction,
     lastScore:Y.lastScore,
     players:Y.players.map(function(p){
       return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
-        botLevel:p.botLevel,connected:p.connected,left:p.left,
+        botLevel:p.botLevel,botSkill:p.botSkill,rankPts:p.rankPts,
+        connected:p.connected,left:p.left,
         scores:Object.assign({},p.scores),bonusCount:p.bonusCount};
     }),
     chat:Y.chat.slice(-40)};
@@ -28284,7 +28589,9 @@ function yzRender(){
     var t=yzTotals(p);
     var tags=[];
     if(p.id===YZ.myId)tags.push("你");
-    if(p.isBot)tags.push(YZ_LEVEL_ZH[p.botLevel]||"電腦");
+    if(view.mode==="ranked"&&typeof p.rankPts==="number")
+      tags.push(yzRankInfo(p.rankPts).label+(p.isBot?"電腦":""));
+    else if(p.isBot)tags.push(YZ_LEVEL_ZH[p.botLevel]||"電腦");
     if(p.left)tags.push("已離開");
     else if(!p.connected&&!p.isBot)tags.push("離線中");
     var canKick=(YZ.role==="host"||YZ.role==="solo")&&p.id!==YZ.myId&&!p.left;
@@ -28372,80 +28679,213 @@ function yzRender(){
     $("yzAgainBtn").classList.toggle("hidden",view.phase!=="finished");
     var canAddBot=view.phase!=="playing"&&activeCount<YZ_MAX_PLAYERS;
     $("yzAddBotBtn").classList.toggle("hidden",!canAddBot);
-    $("yzAddBotLevel").classList.toggle("hidden",!canAddBot);
+    /* ranked rooms: bot strength comes from the host rank, the
+       difficulty picker is not offered */
+    $("yzAddBotLevel").classList.toggle("hidden",
+      !canAddBot||view.mode==="ranked");
+    var hint=$("yzHostHint");
+    var hintText=view.mode==="ranked"
+      ?"🏅 牌位模式・電腦強度依牌位（骰子公平）":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText||view.phase!=="playing");
   }
 
   yzRenderScore(view,current,myTurn,animating);
   yzRenderResult(view);
   yzRenderChat(view);
 }
+/* Score table: the DOM skeleton (rows, category labels) is built
+   once per player line-up and then only individual cells are
+   updated in place. Rebuilding the table innerHTML on every state
+   change re-rasterised all the text and, together with rows whose
+   height depended on cell content, made the text bob up and down.
+   Category label cells are never touched after the build. */
+function yzScoreCellUpdate(td,cls,html,attrs){
+  var key=cls+"|"+html+"|"+(attrs?JSON.stringify(attrs):"");
+  if(td._yzKey===key)return;
+  td._yzKey=key;
+  td.className=cls;
+  var span=td.firstChild;
+  if(span&&span._yzHtml!==html){span._yzHtml=html;span.innerHTML=html}
+  ["data-yz-cat","data-yz-score","data-yz-bonus","role","tabindex",
+   "aria-label","title"].forEach(function(a){
+    if(attrs&&attrs[a]!=null)td.setAttribute(a,attrs[a]);
+    else td.removeAttribute(a);
+  });
+}
 function yzRenderScore(view,current,myTurn,animating){
   var players=view.players;
-  var head='<tr><th class="cat">計分格</th>'+players.map(function(p){
-    return '<th class="'+(p.id===YZ.myId?"me":"")+
-      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
-      '" title="'+esc(p.name)+'">'+esc(p.avatar||"")+
-      esc((p.name.indexOf("電腦・")===0?p.name.slice(3):p.name).charAt(0))+
-      "</th>";
-  }).join("")+"</tr>";
-  function cellFor(p,cat){
-    var val=p.scores[cat];
-    var cls=p.id===YZ.myId?"me":"";
-    if(val!=null)
-      return '<td class="filled '+(val===0?"zero ":"")+cls+'">'+val+"</td>";
-    if(view.phase==="playing"&&current&&p.id===current.id&&
-       view.rolled&&view.dice&&!animating){
-      var pv=yzPreview(p.scores,view.dice,cat);
-      if(!pv.allowed)
-        return '<td class="blocked '+cls+'" title="Joker 規則：這一格不能填">—</td>';
-      var label=pv.bonus
-        ?'<span class="yz-pv"><b>'+pv.score+"</b><small>+100 獎勵</small></span>"
-        :String(pv.score);
-      if(myTurn)
-        return '<td class="pick" data-yz-cat="'+cat+'" data-yz-score="'+
-          pv.score+'" data-yz-bonus="'+pv.bonus+'" role="button" tabindex="0" '+
-          'aria-label="填入'+esc(yzCat(cat).label)+" "+pv.score+' 分">'+label+"</td>";
-      return '<td class="preview '+cls+'">'+label+"</td>";
+  var wrap=$("yzScoreWrap");
+  var sig=players.map(function(p){return p.id}).join(",");
+  if(sig!==YZ.scoreSig||!YZ.scoreCells){
+    YZ.scoreSig=sig;
+    var catW=players.length<=2?34:players.length<=4?30:27;
+    var colW=(100-catW)/Math.max(1,players.length);
+    var cols='<colgroup><col style="width:'+catW+'%">'+
+      players.map(function(){return '<col style="width:'+colW+'%">'}).join("")+
+      "</colgroup>";
+    function catCell(def){
+      return '<td class="cat"><span class="yz-cell yz-catcell">'+
+        '<span class="yz-cat-label">'+def.label+"</span>"+
+        (def.hint?"<small>"+def.hint+"</small>":"")+"</span></td>";
     }
-    return '<td class="open '+cls+'">·</td>';
+    function blankCells(){
+      return players.map(function(){
+        return '<td><span class="yz-cell"></span></td>'}).join("");
+    }
+    var html='<table class="yz-score">'+cols+"<thead><tr>"+
+      '<th class="cat"><span class="yz-cell yz-catcell">'+
+      '<span class="yz-cat-label">計分格</span></span></th>'+
+      players.map(function(){
+        return '<th><span class="yz-cell"></span></th>'}).join("")+
+      "</tr></thead><tbody>";
+    html+='<tr class="section"><td colspan="'+(players.length+1)+'">'+
+      '<span class="yz-cell">上半區（滿 63 分 +35）</span></td></tr>';
+    YZ_UPPER.forEach(function(k){
+      html+="<tr>"+catCell(yzCat(k))+blankCells()+"</tr>"});
+    html+='<tr class="subtotal"><td class="cat"><span class="yz-cell yz-catcell">'+
+      '<span class="yz-cat-label">上半區小計</span></span></td>'+
+      blankCells()+"</tr>";
+    html+='<tr class="section"><td colspan="'+(players.length+1)+'">'+
+      '<span class="yz-cell">下半區</span></td></tr>';
+    YZ_LOWER.forEach(function(k){
+      html+="<tr>"+catCell(yzCat(k))+blankCells()+"</tr>"});
+    html+='<tr class="subtotal"><td class="cat"><span class="yz-cell yz-catcell">'+
+      '<span class="yz-cat-label">快艇獎勵</span></span></td>'+
+      blankCells()+"</tr>";
+    html+='<tr class="grand"><td class="cat"><span class="yz-cell yz-catcell">'+
+      '<span class="yz-cat-label">總分</span></span></td>'+
+      blankCells()+"</tr>";
+    html+="</tbody></table>";
+    wrap.innerHTML=html;
+    /* cache cell references: rows are section,6 upper,subtotal,
+       section,7 lower,subtotal,grand = 18 body rows */
+    var headCells=wrap.querySelectorAll("thead th");
+    var bodyRows=wrap.querySelectorAll("tbody tr");
+    var cells={head:[],cats:{},upperSub:[],bonus:[],grand:[]};
+    players.forEach(function(p,i){cells.head.push(headCells[i+1])});
+    YZ_UPPER.forEach(function(k,r){
+      cells.cats[k]=players.map(function(p,i){
+        return bodyRows[1+r].children[i+1]});
+    });
+    players.forEach(function(p,i){
+      cells.upperSub.push(bodyRows[7].children[i+1])});
+    YZ_LOWER.forEach(function(k,r){
+      cells.cats[k]=players.map(function(p,i){
+        return bodyRows[9+r].children[i+1]});
+    });
+    players.forEach(function(p,i){
+      cells.bonus.push(bodyRows[16].children[i+1]);
+      cells.grand.push(bodyRows[17].children[i+1]);
+    });
+    YZ.scoreCells=cells;
   }
-  function rowFor(cat){
-    var def=yzCat(cat);
-    return '<tr><td class="cat">'+def.label+
-      (def.hint?"<small>"+def.hint+"</small>":"")+"</td>"+
-      players.map(function(p){return cellFor(p,cat)}).join("")+"</tr>";
-  }
-  var catW=players.length<=2?34:players.length<=4?30:27;
-  var colW=(100-catW)/Math.max(1,players.length);
-  var cols='<colgroup><col style="width:'+catW+'%">'+
-    players.map(function(){return '<col style="width:'+colW+'%">'}).join("")+
-    "</colgroup>";
-  var html='<table class="yz-score">'+cols+"<thead>"+head+"</thead><tbody>";
-  html+='<tr class="section"><td colspan="'+(players.length+1)+'">上半區（滿 63 分 +35）</td></tr>';
-  YZ_UPPER.forEach(function(k){html+=rowFor(k)});
-  html+='<tr class="subtotal"><td class="cat">上半區小計</td>'+
-    players.map(function(p){
-      var t=yzTotals(p);
-      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+
-        (t.upperBonus
-          ?'<span class="yz-pv"><b>'+t.upper+'/63</b>'+
-            '<span class="yz-bonus-badge">+35</span></span>'
-          :t.upper+"/63")+"</td>";
-    }).join("")+"</tr>";
-  html+='<tr class="section"><td colspan="'+(players.length+1)+'">下半區</td></tr>';
-  YZ_LOWER.forEach(function(k){html+=rowFor(k)});
-  html+='<tr class="subtotal"><td class="cat">快艇獎勵</td>'+
-    players.map(function(p){
-      return '<td class="'+(p.id===YZ.myId?"me":"")+'"'+
-        (p.bonusCount?' title="快艇獎勵 +'+(p.bonusCount*100)+' 分"':"")+">"+
-        (p.bonusCount?"×"+p.bonusCount:"—")+"</td>";
-    }).join("")+"</tr>";
-  html+='<tr class="grand"><td class="cat">總分</td>'+
-    players.map(function(p){
-      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+yzTotals(p).total+"</td>";
-    }).join("")+"</tr>";
-  html+="</tbody></table>";
-  yzSetHtml($("yzScoreWrap"),html);
+  var cells=YZ.scoreCells;
+  players.forEach(function(p,i){
+    var isTurn=!!(current&&p.id===current.id&&view.phase==="playing");
+    yzScoreCellUpdate(cells.head[i],
+      (p.id===YZ.myId?"me":"")+(isTurn?" turn":""),
+      esc(p.avatar||"")+
+        esc((p.name.indexOf("電腦・")===0?p.name.slice(3):p.name).charAt(0)),
+      {title:p.name});
+    var t=yzTotals(p);
+    var meCls=p.id===YZ.myId?"me":"";
+    yzScoreCellUpdate(cells.upperSub[i],meCls,
+      t.upperBonus
+        ?'<span class="yz-pv"><b>'+t.upper+'/63</b>'+
+          '<span class="yz-bonus-badge">+35</span></span>'
+        :t.upper+"/63",null);
+    yzScoreCellUpdate(cells.bonus[i],meCls,
+      p.bonusCount?"×"+p.bonusCount:"—",
+      p.bonusCount?{title:"快艇獎勵 +"+(p.bonusCount*100)+" 分"}:null);
+    yzScoreCellUpdate(cells.grand[i],meCls,String(t.total),null);
+  });
+  YZ_CATS.forEach(function(def){
+    players.forEach(function(p,i){
+      var td=cells.cats[def.k][i];
+      var val=p.scores[def.k];
+      var cls=p.id===YZ.myId?"me":"";
+      if(val!=null){
+        yzScoreCellUpdate(td,"filled "+(val===0?"zero ":"")+cls,
+          String(val),null);
+        return;
+      }
+      if(view.phase==="playing"&&current&&p.id===current.id&&
+         view.rolled&&view.dice&&!animating){
+        var pv=yzPreview(p.scores,view.dice,def.k);
+        if(!pv.allowed){
+          yzScoreCellUpdate(td,"blocked "+cls,"—",
+            {title:"Joker 規則：這一格不能填"});
+          return;
+        }
+        var label=pv.bonus
+          ?'<span class="yz-pv"><b>'+pv.score+"</b><small>+100</small></span>"
+          :String(pv.score);
+        if(myTurn){
+          yzScoreCellUpdate(td,"pick",label,{
+            "data-yz-cat":def.k,"data-yz-score":String(pv.score),
+            "data-yz-bonus":String(pv.bonus),role:"button",tabindex:"0",
+            "aria-label":"填入"+def.label+" "+pv.score+" 分"});
+        }else{
+          yzScoreCellUpdate(td,"preview "+cls,label,null);
+        }
+        return;
+      }
+      yzScoreCellUpdate(td,"open "+cls,"·",null);
+    });
+  });
+}
+/* Ranked settlement: applied exactly once per finished game
+   (guard key stored with the points, so reconnecting to a finished
+   room or re-rendering never double-counts). */
+function yzApplyRankResult(view){
+  if(view.mode!=="ranked")return null;
+  var ranked=yzRankings(view.players);
+  var me=null;
+  ranked.forEach(function(p){if(p.id===YZ.myId)me=p});
+  if(!me||yzTotals(me).filled<13)return null;
+  var opponents=ranked.filter(function(p){return p.id!==YZ.myId})
+    .map(function(p){return{total:yzTotals(p).total,rankPts:p.rankPts}});
+  if(!opponents.length)return null;
+  var myTotal=yzTotals(me).total;
+  var key=[YZ.role||"",YZ.code||"solo",view.gameNo,myTotal,
+    opponents.map(function(o){return o.total}).join("-")].join("|");
+  var store=yzRankLoad();
+  if(store.lastKey===key&&store.lastRecord)return store.lastRecord;
+  var before=store.pts;
+  var delta=yzRankDelta(before,myTotal,opponents);
+  var after=Math.max(0,before+delta);
+  var topTotal=yzTotals(ranked[0]).total;
+  store.pts=after;
+  store.games++;
+  if(myTotal===topTotal)store.wins++;
+  var record={delta:after-before,before:before,after:after,
+    fromLabel:yzRankInfo(before).label,toLabel:yzRankInfo(after).label,
+    fromIdx:yzTierIdx(before),toIdx:yzTierIdx(after),total:myTotal};
+  store.lastKey=key;store.lastRecord=record;
+  yzRankSave(store);
+  return record;
+}
+function yzRankResultHtml(record){
+  if(!record)return"";
+  var info=yzRankInfo(record.after);
+  var move=record.toIdx>record.fromIdx
+    ?"🎉 升階！"+record.fromLabel+" → "+record.toLabel
+    :record.toIdx<record.fromIdx
+    ?"降階："+record.fromLabel+" → "+record.toLabel
+    :"目前牌位 "+record.toLabel;
+  var nextText=info.next
+    ?"距離 "+info.next.icon+" "+info.next.name+" 還差 "+
+      (info.next.min-record.after)+" 分"
+    :"已達最高牌位";
+  return '<div class="yz-rank-result">'+
+    '<div class="yz-rank-delta '+(record.delta>=0?"up":"down")+'">'+
+    (record.delta>=0?"+":"")+record.delta+' 牌位分</div>'+
+    '<div class="yz-rank-move">'+move+"</div>"+
+    '<div class="yz-rank-bar"><div class="yz-rank-fill" style="width:'+
+    Math.round(info.progress*100)+'%"></div></div>'+
+    '<div class="yz-rank-note">積分 '+record.before+" → "+record.after+
+    "・"+nextText+"</div></div>";
 }
 function yzRenderResult(view){
   var box=$("yzResult");
@@ -28456,7 +28896,10 @@ function yzRenderResult(view){
   }
   var ranked=yzRankings(view.players);
   var medals=["🥇","🥈","🥉"];
-  var html="<h3>🏆 結算排名</h3><ol class=\"yz-result-list\">";
+  var rankRecord=yzApplyRankResult(view);
+  YZ.rankResult=rankRecord;
+  var html="<h3>🏆 結算排名</h3>"+yzRankResultHtml(rankRecord)+
+    "<ol class=\"yz-result-list\">";
   var rankNo=0,prevTotal=null;
   ranked.forEach(function(p,i){
     var t=yzTotals(p);
@@ -28464,7 +28907,10 @@ function yzRenderResult(view){
     html+="<li><span class=\"yz-rank\">"+(medals[rankNo-1]||"第 "+rankNo+" 名")+"</span>"+
       '<span class="yz-rname">'+esc(p.avatar||"")+" "+esc(p.name)+
       (p.left?"（已離開）":"")+
-      '<span class="yz-rdetail">上半區 '+t.upper+
+      '<span class="yz-rdetail">'+
+      (view.mode==="ranked"&&typeof p.rankPts==="number"
+        ?yzRankInfo(p.rankPts).label+"・":"")+
+      '上半區 '+t.upper+
       (t.upperBonus?"（+35 獎勵）":"")+"・下半區 "+t.lower+
       "・快艇獎勵 ×"+(p.bonusCount||0)+
       (p.scores.yahtzee===50?"・擲出快艇 🎲":"")+"</span></span>"+
@@ -28504,6 +28950,11 @@ function yzResultText(view){
       "（上半 "+t.upper+(t.upperBonus?"+35":"")+"・下半 "+t.lower+
       "・快艇獎勵 ×"+(p.bonusCount||0)+"）");
   });
+  if(view.mode==="ranked"&&YZ.rankResult){
+    var r=YZ.rankResult;
+    lines.push("🏅 牌位模式："+(r.delta>=0?"+":"")+r.delta+
+      " 牌位分（"+r.before+" → "+r.after+"，"+r.toLabel+"）");
+  }
   return lines.join("\n");
 }
 function yzRenderChat(view){
@@ -28636,6 +29087,59 @@ function yzAnimateThrow(fromId,toId,emoji){
   };
 }
 
+/* ---------- mode + rank display ---------- */
+function yzRenderLobbyRank(){
+  var el=$("lobbyYzRank");
+  if(!el)return;
+  var store=yzRankLoad(),info=yzRankInfo(store.pts);
+  el.innerHTML="<span>🏅 目前牌位</span>"+
+    '<span class="yz-tier-'+info.tier.k+'">'+info.label+"</span>"+
+    '<span class="yz-rank-pts">'+store.pts+" 分"+
+    (info.next?"・距 "+info.next.name+" 還差 "+(info.next.min-store.pts)+" 分"
+      :"・最高牌位")+"</span>";
+}
+function yzRenderRankCard(){
+  var card=$("yzRankCard");
+  if(!card)return;
+  var store=yzRankLoad(),info=yzRankInfo(store.pts);
+  card.innerHTML='<div class="yz-rank-top">'+
+    '<span class="yz-rank-name yz-tier-'+info.tier.k+'">'+info.label+"</span>"+
+    '<span class="yz-rank-pts">'+store.pts+" 分</span>"+
+    '<span class="yz-rank-next">'+
+    (info.next?"距離 "+info.next.icon+" "+info.next.name+" 還差 "+
+      (info.next.min-store.pts)+" 分":"已達最高牌位")+"<br>"+
+    "牌位戰績 "+store.games+" 場・冠軍 "+store.wins+" 次</span></div>"+
+    '<div class="yz-rank-bar"><div class="yz-rank-fill" style="width:'+
+    Math.round(info.progress*100)+'%"></div></div>'+
+    '<div class="yz-rank-note">銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，'+
+    "每階分 III／II／I。結算依名次、分差、對手人數與牌位差增減積分；"+
+    "電腦強度由牌位決定（思考變強，骰子機率公平不灌水），不能手選難度。</div>";
+}
+function yzSetMode(mode,save){
+  YZ.mode=mode==="ranked"?"ranked":"normal";
+  var ranked=YZ.mode==="ranked";
+  $("yzModeNormal").classList.toggle("selected",!ranked);
+  $("yzModeRanked").classList.toggle("selected",ranked);
+  $("yzModeNormal").setAttribute("aria-pressed",String(!ranked));
+  $("yzModeRanked").setAttribute("aria-pressed",String(ranked));
+  $("yzRankCard").classList.toggle("hidden",!ranked);
+  $("yzBotLevelWrap").classList.toggle("hidden",ranked);
+  $("yzRankedSoloNote").classList.toggle("hidden",!ranked);
+  $("yzRankedRoomNote").classList.toggle("hidden",!ranked);
+  if(ranked)yzRenderRankCard();
+  if(save){try{localStorage.setItem("yz_mode",YZ.mode)}catch(e){}}
+}
+function yzInitMode(){
+  var saved="normal";
+  try{saved=localStorage.getItem("yz_mode")||"normal"}catch(e){}
+  yzSetMode(saved,false);
+  $("yzModeNormal").addEventListener("click",function(){
+    yzSetMode("normal",true);yzTone(660,0,0.08,"triangle",0.08)});
+  $("yzModeRanked").addEventListener("click",function(){
+    yzSetMode("ranked",true);yzTone(880,0,0.08,"triangle",0.08)});
+  yzRenderLobbyRank();
+}
+
 /* ---------- host controls ---------- */
 function yzHostStart(){
   if(!Y||(YZ.role!=="host"&&YZ.role!=="solo"))return;
@@ -28651,9 +29155,16 @@ function yzHostAddBot(){
   if(yzActivePlayers().length>=YZ_MAX_PLAYERS)return;
   var used=Y.players.filter(function(p){return p.isBot}).length;
   var level=$("yzAddBotLevel").value||"normal";
+  var opts=null;
+  if(Y.mode==="ranked"){
+    /* bot strength is set by the host's rank, never hand-picked */
+    var hostPts=yzRankLoad().pts;
+    opts={botSkill:yzTierIdx(hostPts),rankPts:hostPts};
+    level=null;
+  }
   yzAddPlayer("yzbot-"+Date.now()+"-"+used,
     YZ_BOT_NAMES[used%YZ_BOT_NAMES.length],
-    YZ_BOT_AVATARS[used%YZ_BOT_AVATARS.length],true,level,null);
+    YZ_BOT_AVATARS[used%YZ_BOT_AVATARS.length],true,level,null,opts);
   Y.seq++;Y.event="join";Y.bigEvent=false;
   yzAfterHostChange();
 }
@@ -28711,6 +29222,7 @@ function yzEnterScreen(){
   try{saved=localStorage.getItem("poker_name")||""}catch(e){}
   if(!$("yzName").value)
     $("yzName").value=($("nameInput").value||"").trim()||saved;
+  yzRenderRankCard();yzRenderLobbyRank();
   window.scrollTo(0,0);
   yzRender();
 }
@@ -28721,6 +29233,7 @@ function yzResetSession(){
   if(YZ.peer){try{YZ.peer.destroy()}catch(e){}}
   Y=null;YZ.role=null;YZ.peer=null;YZ.conn=null;YZ.code=null;
   YZ.view=null;YZ.lastSeq=-1;YZ.lastChatKey="";YZ.resultShownFor=-1;
+  YZ.scoreSig="";YZ.scoreCells=null;YZ.rankResult=null;
   YZ.animating=false;YZ.animSeq=-1;YZ.pending=false;
   YZ.throwPick=null;YZ.reconnectTries=0;YZ.creating=false;YZ.joining=false;
   $("yzCreateBtn").disabled=false;$("yzJoinBtn").disabled=false;
@@ -28740,6 +29253,7 @@ function yzLeave(toLobby){
   if(toLobby){
     $("yahtzee").classList.add("hidden");
     $("lobby").classList.remove("hidden");
+    yzRenderLobbyRank();
     window.scrollTo(0,0);
   }
   yzRender();
@@ -28748,14 +29262,30 @@ function yzStartSolo(){
   var name=yzMyName();
   yzResetSession();
   YZ.role="solo";YZ.myId=myClientId;YZ.code=null;
-  Y=yzNewState();
-  yzAddPlayer(YZ.myId,name,myAvatar,false,null,null);
+  var ranked=YZ.mode==="ranked";
+  Y=yzNewState(YZ.mode);
+  var myPts=ranked?yzRankLoad().pts:null;
+  yzAddPlayer(YZ.myId,name,myAvatar,false,null,null,
+    ranked?{rankPts:myPts}:null);
   var count=Math.max(1,Math.min(5,Number($("yzBotCount").value)||3));
   var level=$("yzBotLevel").value||"normal";
-  for(var i=0;i<count;i++)
-    yzAddPlayer("yzbot-solo-"+i,YZ_BOT_NAMES[i%YZ_BOT_NAMES.length],
-      YZ_BOT_AVATARS[i%YZ_BOT_AVATARS.length],true,level,null);
-  yzSetConn(true,"單機模式・跟 "+count+" 位"+YZ_LEVEL_ZH[level]+"電腦玩");
+  /* ranked bots sit around your rank: some weaker, some stronger,
+     each thinking at its own tier's strength */
+  var offsets=[-160,-70,10,90,180];
+  for(var i=0;i<count;i++){
+    if(ranked){
+      var botPts=Math.max(0,myPts+offsets[i%offsets.length]);
+      yzAddPlayer("yzbot-solo-"+i,YZ_BOT_NAMES[i%YZ_BOT_NAMES.length],
+        YZ_BOT_AVATARS[i%YZ_BOT_AVATARS.length],true,null,null,
+        {botSkill:yzTierIdx(botPts),rankPts:botPts});
+    }else{
+      yzAddPlayer("yzbot-solo-"+i,YZ_BOT_NAMES[i%YZ_BOT_NAMES.length],
+        YZ_BOT_AVATARS[i%YZ_BOT_AVATARS.length],true,level,null);
+    }
+  }
+  yzSetConn(true,ranked
+    ?"🏅 牌位模式・"+yzRankInfo(myPts).label+"・電腦依牌位強度"
+    :"單機模式・跟 "+count+" 位"+YZ_LEVEL_ZH[level]+"電腦玩");
   yzStartGame();
   yzAfterHostChange();
 }
@@ -28785,9 +29315,11 @@ function yzCreateRoom(attempt){
       YZ.creating=false;
       $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
       YZ.role="host";YZ.code=code;YZ.myId=myClientId;
-      Y=yzNewState();
-      yzAddPlayer(YZ.myId,name,myAvatar,false,null,null);
-      yzSetConn(true,"你是房主，房間已開啟");
+      Y=yzNewState(YZ.mode);
+      yzAddPlayer(YZ.myId,name,myAvatar,false,null,null,
+        Y.mode==="ranked"?{rankPts:yzRankLoad().pts}:null);
+      yzSetConn(true,Y.mode==="ranked"
+        ?"🏅 牌位房間已開啟，你是房主":"你是房主，房間已開啟");
       showBanner("快艇骰子房間已建立！複製邀請連結傳給朋友（最多 6 人），人到齊後按「開始遊戲」。也可以先加入電腦陪打。");
       yzAfterHostChange();
     });
@@ -28858,6 +29390,8 @@ function yzHostOnData(conn,msg){
         try{existing.conn.close()}catch(e){}
       }
       existing.conn=conn;existing.connected=true;existing.left=false;
+      if(typeof msg.rankPts==="number")
+        existing.rankPts=Math.max(0,Math.min(99999,Math.floor(msg.rankPts)));
       conn._yzId=existing.id;
       if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
       yzSysChat(existing.name+" 回到座位了。");
@@ -28875,7 +29409,9 @@ function yzHostOnData(conn,msg){
       reject("房間已滿（最多 "+YZ_MAX_PLAYERS+" 人）。");
       return;
     }
-    var p=yzAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    var p=yzAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn,
+      {rankPts:(typeof msg.rankPts==="number")
+        ?Math.max(0,Math.min(99999,Math.floor(msg.rankPts))):null});
     conn._yzId=p.id;
     yzSysChat(p.name+" 加入房間。");
     Y.seq++;Y.event="join";Y.bigEvent=false;
@@ -28941,7 +29477,8 @@ function yzJoinRoom(code,isReconnect){
       YZ.conn=conn;
       conn.on("open",function(){
         try{conn.send({t:"yz-join",deviceId:myClientId,name:name,
-          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+          avatar:myAvatar,version:APP_VERSION,
+          rankPts:yzRankLoad().pts})}catch(e){}
       });
       conn.on("data",function(msg){
         if(!msg)return;
@@ -29031,6 +29568,7 @@ function yzSendChat(){
 function yzInit(){
   $("yzVer").textContent=APP_VERSION;
   yzInitSkin();
+  yzInitMode();
   var entry=$("yahtzeeBtn");
   if(entry)entry.addEventListener("click",function(){
     yzEnterScreen();
