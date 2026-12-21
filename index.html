@@ -6152,6 +6152,249 @@ body:has(#bigtwo:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 }
 body.perf-mode .bt-card.pickable{transition:none}
 body.perf-mode .bt-tribute .bt-card{animation:none}
+/* ===== v2026.12.21.11: 排七 (Sevens, cover-card rules) — fourth
+   game, own lobby zone + button, own screen, own PeerJS
+   namespace (dz-sevens-<code>). Card faces reuse the Big Two
+   8 skins (shared bt_card_skin storage); the --bt-* variables
+   are re-declared on #sevens so .bt-card renders identically. */
+.lobby-zone-sevens{background:linear-gradient(165deg,rgba(146,96,20,.40),
+  rgba(40,28,8,.32) 55%);border-color:#a97e24}
+.lobby-zone-sevens .sv-entry-desc{color:#f3e2c8;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.sevens-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#a8741c,#6e4c0e);
+  border-color:#d9a83c;color:#fdf6e0}
+.sevens-entry:hover:not(:disabled){border-color:var(--gold)}
+.sv-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sv-feat{border:1px solid rgba(230,190,110,.45);background:rgba(66,46,10,.55);
+  color:#f7ead0;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-sevens{display:none}
+body:has(#sevens:not(.hidden)) .version-tag{display:none}
+body:has(#sevens:not(.hidden)) #chatPanel{display:none}
+body:has(#sevens:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#sevens{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#sevens[data-sv-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#sevens[data-sv-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#sevens[data-sv-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#sevens[data-sv-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#sevens[data-sv-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#sevens[data-sv-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#sevens[data-sv-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#sevens[data-sv-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+.sv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sv-head h2{font-size:1.5rem;letter-spacing:.03em;margin-right:auto}
+.sv-ver{color:var(--muted);font-size:.78rem;font-weight:700}
+.sv-rules-btn{border-radius:999px;display:inline-flex;align-items:center;
+  gap:6px;min-height:40px}
+.lobby-zone-head .sv-rules-btn{margin-left:auto;align-self:center}
+#svRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sv-skin-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-bottom:12px}
+.sv-skin-bar .sv-skin-label{font-weight:900}
+.sv-skin-bar button{min-height:44px;padding:7px 15px;font-weight:900;
+  border-color:#a97e24;background:linear-gradient(180deg,#a8741c,#6e4c0e);
+  color:#fdf6e0}
+.sv-skin-note{color:var(--muted);font-size:.84rem;font-weight:700}
+.sv-skin-panel{border:1px solid #a97e24;border-radius:16px;padding:13px;
+  margin-bottom:14px;background:linear-gradient(170deg,
+  rgba(146,96,20,.30),rgba(40,28,8,.35))}
+
+/* players */
+.sv-players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sv-chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:rgba(22,33,28,.9);border-radius:14px;padding:8px 10px;
+  font-weight:800;font-size:.92rem;min-width:0;min-height:52px}
+.sv-chip.turn{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.35),0 0 16px rgba(227,185,89,.25)}
+.sv-chip.off{opacity:.5}
+.sv-chip.throwable{cursor:pointer}
+.sv-chip-main{flex:1;min-width:0}
+.sv-chip-name{display:block;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+.sv-chip-sub{display:block;color:var(--muted);font-size:.76rem;font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-covered-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.78rem;font-weight:900;white-space:nowrap;border:1px solid #a97e24;
+  background:rgba(146,96,20,.25);color:#ffe9a8}
+.sv-kick{min-height:30px;min-width:30px;padding:2px 7px;border-radius:999px;
+  font-size:.8rem;flex:0 0 auto}
+
+/* board: four suit rows, A..K slots */
+.sv-turn{font-weight:900;font-size:1.02rem;line-height:1.55;min-height:3.1em}
+.sv-turn .sv-you{color:var(--gold)}
+.sv-turn .sv-turn-line{display:block;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+.sv-board{border:1px solid #6e5216;border-radius:16px;padding:12px 10px;
+  margin-top:8px;
+  background:radial-gradient(ellipse 92% 96% at 50% 38%,
+    rgba(190,140,50,.24),rgba(66,46,10,.55) 58%,rgba(34,24,6,.82));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.sv-row{display:flex;align-items:center;gap:6px;margin:7px 0}
+.sv-row-label{flex:0 0 52px;font-weight:900;font-size:.92rem;line-height:1.25;
+  text-align:center;color:#f3e2c8}
+.sv-row-label small{display:block;color:#d8c49a;font-size:.68rem;font-weight:800}
+.sv-row-label.red{color:#ffb3b3}
+.sv-slots{flex:1;display:grid;grid-template-columns:repeat(13,1fr);gap:3px;
+  min-width:0}
+.sv-slot{height:38px;border-radius:6px;border:1px solid rgba(216,196,154,.22);
+  background:rgba(20,14,4,.45);color:rgba(243,226,200,.42);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;font-size:12px;line-height:1.1;min-width:0}
+.sv-slot small{font-size:10px}
+.sv-slot.placed{background:var(--bt-card-bg);border-color:var(--bt-card-border);
+  color:var(--bt-black);box-shadow:0 3px 7px rgba(0,0,0,.4)}
+.sv-slot.placed.red{color:var(--bt-red)}
+.sv-slot.next{border:2px dashed var(--gold);color:#ffe9a8;
+  background:rgba(227,185,89,.14)}
+.sv-slot.seven{outline:1px solid rgba(227,185,89,.5);outline-offset:-3px}
+.sv-board-note{color:#d8c49a;font-weight:700;font-size:.84rem;line-height:1.6;
+  text-align:center;margin-top:8px}
+
+/* hand + covered */
+.sv-hand-label{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;
+  margin:16px 0 4px;font-weight:900}
+.sv-hand-label .sv-hand-note{color:var(--muted);font-size:.84rem;font-weight:700}
+.sv-hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  padding:16px 2px 6px;min-height:96px}
+.sv-hand-empty{color:var(--muted);font-weight:800;align-self:center;
+  line-height:1.6;text-align:center}
+#sevens .bt-card.playable{outline:2px solid var(--gold);outline-offset:2px;
+  box-shadow:0 8px 16px rgba(0,0,0,.5),0 0 14px rgba(227,185,89,.5)}
+#sevens .bt-card.dim{opacity:.72}
+.sv-sel-info{text-align:center;color:var(--muted);font-weight:800;
+  line-height:1.55;min-height:1.55em;margin-top:4px}
+.sv-sel-info b{color:#ffe9a8}
+.sv-sel-info .sv-bad{color:#ff9d8a}
+.sv-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;
+  margin-top:10px}
+.sv-actions button{min-height:52px;padding:9px 20px;font-size:1.02rem;
+  border-radius:13px}
+.sv-play-btn{min-width:132px}
+.sv-cover-btn{border-color:#a97e24;background:linear-gradient(180deg,#5c4a22,#3a2d10);
+  color:#ffe9a8}
+.sv-last{margin-top:12px;text-align:center;color:var(--muted);font-weight:700;
+  line-height:1.6;min-height:1.6em}
+.sv-last b{color:var(--gold)}
+.sv-my-covered{margin-top:12px;border:1px dashed rgba(169,126,36,.6);
+  border-radius:14px;padding:10px 12px}
+.sv-my-covered h4{margin:0 0 6px;font-size:.95rem}
+.sv-my-covered p{margin:0;color:var(--muted);font-weight:700;line-height:1.6;
+  font-size:.88rem}
+.sv-covered-cards{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sv-card-back{width:34px;height:48px;border-radius:6px;flex:0 0 auto;
+  border:2px solid #d9a83c;
+  background:repeating-linear-gradient(45deg,#7a5410 0 6px,#5c3f0a 6px 12px);
+  display:flex;align-items:center;justify-content:center;color:#ffe9a8;
+  font-weight:900;font-size:15px;box-shadow:0 4px 9px rgba(0,0,0,.45)}
+.sv-host-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  justify-content:center;margin-top:14px}
+.sv-host-tools select{min-height:44px;border-radius:10px;
+  border:1px solid var(--line);background:#0f1a15;color:var(--text);
+  padding:8px 10px;font:inherit}
+.sv-host-hint{color:var(--muted);font-weight:800;font-size:.88rem;
+  text-align:center;width:100%}
+
+/* result */
+.sv-result-list{list-style:none;margin:0 0 12px;padding:0}
+.sv-result-list li{padding:10px 6px;
+  border-bottom:1px solid rgba(44,64,54,.65);font-weight:800}
+.sv-result-list li:last-child{border-bottom:none}
+.sv-result-list li:first-child{background:rgba(227,185,89,.10);
+  border-radius:12px;padding-left:10px;padding-right:10px}
+.sv-result-top{display:flex;gap:10px;align-items:center}
+.sv-result-list .sv-rank-no{font-size:1.2rem;min-width:44px;text-align:center}
+.sv-result-list .sv-rname{flex:1;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.sv-result-list .sv-rdetail{display:block;color:var(--muted);font-size:.8rem;
+  font-weight:700;white-space:normal;line-height:1.5}
+.sv-result-score{flex:0 0 auto;color:#ffe9a8;font-variant-numeric:tabular-nums}
+.sv-result-covered{display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+  margin:8px 0 2px 54px}
+.sv-result-covered .bt-card{width:36px;height:51px;border-radius:6px}
+.sv-result-covered .bt-card .bt-rank{font-size:13px}
+.sv-result-covered .bt-card .bt-suit{font-size:11px}
+.sv-result-covered .bt-card .bt-pip{font-size:13px}
+.sv-result-none{color:var(--muted);font-weight:800;font-size:.88rem}
+.sv-result-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sv-result-btns button{min-height:48px}
+
+/* chat / throw (mirrors bigtwo) */
+.sv-throw-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  margin-bottom:10px}
+.sv-throw-bar button{min-height:42px;min-width:46px;font-size:1.15rem;
+  padding:5px 9px}
+.sv-throw-bar button.selected{border-color:var(--gold);background:#3a2f14}
+.sv-throw-hint{color:var(--muted);font-size:.85rem;font-weight:700}
+.sv-chat-msgs{max-height:220px;overflow-y:auto;display:flex;
+  flex-direction:column;gap:5px;margin-bottom:10px;padding-right:2px}
+.sv-chat-msg{line-height:1.5;word-break:break-word}
+.sv-chat-msg b{color:var(--gold)}
+.sv-chat-msg.sys{color:var(--muted);font-size:.88rem;font-weight:700}
+.sv-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sv-quick button{min-height:38px;padding:5px 11px;font-size:.9rem}
+#svThrowLayer{position:fixed;inset:0;pointer-events:none;z-index:80;
+  overflow:hidden}
+.sv-fly{position:absolute;font-size:34px;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.sv-rules{margin-top:14px;color:var(--muted);line-height:1.75;font-size:.92rem}
+.sv-rules summary{cursor:pointer;font-weight:900;color:var(--text)}
+.sv-rules b{color:var(--gold)}
+
+@media (max-width:560px){
+  .sv-head h2{font-size:1.28rem}
+  .sv-players{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  .sv-chip{font-size:.86rem;padding:7px 8px;gap:5px}
+  .sv-covered-badge{padding:2px 7px;font-size:.72rem}
+  .sv-row{gap:4px}
+  .sv-row-label{flex-basis:40px;font-size:.82rem}
+  .sv-row-label small{font-size:.6rem}
+  .sv-slots{gap:2px}
+  .sv-slot{height:34px;font-size:10px;border-radius:5px}
+  .sv-slot small{font-size:8px}
+  .sv-hand{gap:5px}
+  .sv-actions button{flex:1 1 30%;padding:9px 8px}
+  .sv-play-btn{min-width:0}
+  .sv-result-covered{margin-left:0}
+}
+@media (max-width:380px){
+  .sv-row-label{flex-basis:34px;font-size:.76rem}
+  .sv-slot{height:31px;font-size:9px}
+  .sv-hand{gap:4px}
+  .sv-chip-name{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #sevens .bt-card.pickable{transition:none}
+}
+
 </style>
 
 </head>
@@ -6163,7 +6406,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">三個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">四個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -6179,6 +6422,12 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
       <p class="bt-entry-desc">4 人大老二。第一輪名次決定身分：第一名國王、第二名貴族、第三名平民、第四名性奴。之後每輪發牌後自動進貢——性奴最大的 2 張自動給國王、平民最大的 1 張自動給貴族，不看牌、不回贈；進貢完照常打，該輪名次決定下一輪身分。牌型只有單張、對子、順子、葫蘆、鐵支、同花順，沒有同花、也沒有三條。</p>
       <button id="bigtwoBtn" class="mode-btn bigtwo-entry"><b>👑 進入性奴大老二</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="bt-feat-row"><span class="bt-feat">👑 國王／貴族／平民／性奴</span><span class="bt-feat">🎴 自動進貢最大牌</span><span class="bt-feat">🤖 電腦難度可選</span><span class="bt-feat">🎨 8 款牌面造型</span><span class="bt-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-sevens" id="lobbySevensZone">
+      <div class="lobby-zone-head"><h2>7️⃣ 排七</h2><span>4 人・蓋牌計分・低分贏</span><button type="button" id="svRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="排七規則">📖 規則</button></div>
+      <p class="sv-entry-desc">4 人排七（蓋牌規則）。黑桃 7 先出，四種花色各從 7 往兩邊接龍；接不上的牌只能蓋牌，也可以主動蓋牌堵人。蓋牌計分 A=1、J=11、Q=12、K=13，總分越低越好，可連續多輪累計。</p>
+      <button id="sevensBtn" class="mode-btn sevens-entry"><b>7️⃣ 進入排七</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
+      <div class="sv-feat-row"><span class="sv-feat">♠ 黑桃 7 先出</span><span class="sv-feat">🂠 蓋牌堵牌</span><span class="sv-feat">🤖 電腦難度可選</span><span class="sv-feat">🎨 8 款牌面造型</span><span class="sv-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -6352,9 +6601,9 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.10</h2>
+<h2>最新更新 v2026.12.21.11</h2>
 <ul>
-<li>🏅 快艇骰子牌位小段修正：八階每階正式分 <b>III→II→I 三小段</b>，共 24 小段（銅牌III 0 分→銅牌II 100 分→銅牌I 200 分→銀牌III 300 分……菁英I 6000 分起），不再銅牌直接跳銀牌。牌位展示畫面的階梯列出每一小段門檻並標出你在哪一段；大廳、牌位卡與結算的進度條改算<b>距下一小段</b>，結算升段／降段也會顯示並慶祝（跨大階才是升階／降階）。既有牌位分不變，自動換算到對應小段；電腦強度也隨小段逐步變強，骰子機率照舊公平。德州撲克與性奴大老二照舊。</li>
+<li>7️⃣ 新增第四個遊戲「<b>排七</b>」（蓋牌規則），大廳自己獨立入口（快艇／大老二／排七／德州分區）：4 人、每人 13 張，<b>黑桃 7 先出</b>，四種花色各從 7 往兩邊接龍（6、5…A 與 8、9…K）；接不上的牌必須<b>蓋牌</b>，也可以主動蓋牌堵人（7 不能蓋）。蓋牌計分 <b>A=1、2–10 照點數、J=11、Q=12、K=13，總分越低越好</b>，結算揭曉每人蓋了哪幾張，可連續多輪累計、再來一輪、複製結果貼 LINE。單機跟 3 位電腦（難度可選，困難會算牌堵牌）、朋友連線 4 人邀請連結免註冊（手牌只傳本人、蓋牌結算前不公開）、聊天丟表情；牌面造型沿用大老二 8 款。桌面四列顯示接到哪、可出的牌金框高亮，規則說明大廳與遊戲內都有。德州撲克、快艇骰子與性奴大老二照舊。</li>
 </ul>
     </div>
   </section>
@@ -6610,6 +6859,118 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
       </div>
     </div>
     <div id="btThrowLayer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 排七 (Sevens, cover-card rules) -->
+  <section id="sevens" class="hidden" aria-label="排七">
+    <div class="sv-head">
+      <button id="svBackBtn" class="ghost">← 回大廳</button>
+      <h2>7️⃣ 排七</h2>
+      <button type="button" id="svRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="排七規則">📖 規則</button>
+      <span class="pill"><span id="svConnDot" class="dot"></span><span id="svConnText">尚未開始</span></span>
+      <span class="pill hidden" id="svRoomPill">房間碼 <b id="svRoomCode">—</b></span>
+      <span class="sv-ver" id="svVer"></span>
+    </div>
+
+    <div class="sv-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="svSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="svSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二共用）</span>
+    </div>
+    <div id="svSkinPanel" class="sv-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="svSkinGrid"></div>
+    </div>
+
+    <div id="svSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="svInviteNote"></div>
+      <label for="svName">你的名字</label>
+      <input id="svName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <p class="note" style="margin-top:0">你 + 3 位電腦，剛好 4 人。黑桃 7 先出，接不上就蓋牌，蓋牌總分越低越好，連續多輪累計。</p>
+          <label for="svBotLevel">電腦難度</label>
+          <select id="svBotLevel">
+            <option value="easy">簡單（隨性接龍、亂蓋牌）</option>
+            <option value="normal" selected>普通（會接龍、蓋小牌）</option>
+            <option value="hard">困難（會算牌堵牌、主動蓋牌卡人）</option>
+          </select>
+          <button id="svSoloBtn" class="primary yz-big">開始單機（4 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="svCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="svCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="svCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="svJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人；蓋了什麼牌結算前不公開，只顯示蓋牌張數。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>排七規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>開局</b>：4 人、一副 52 張、每人 13 張。持有<b>黑桃 7</b> 的人先出，第一手出黑桃 7。</p>
+        <p><b>接龍</b>：四種花色各從 7 往兩邊接：往下 6、5、4、3、2、A，往上 8、9、10、J、Q、K。其他花色的 7 隨時可以出、開新的一列。輪到你只能出一張能接上的牌。</p>
+        <p><b>蓋牌</b>：沒有能接的牌，就必須蓋一張牌（背面朝下放自己面前）；有能接的牌也可以策略性主動蓋牌堵人。被蓋掉的牌不會再回到桌面，它外側的牌就接不上了、之後只能被蓋。<b>7 不能蓋</b>，必須打出開列。</p>
+        <p><b>計分</b>：全部牌出完／蓋完結算，揭曉每人蓋了哪幾張。蓋牌計分 <b>A=1、2–10 照點數、J=11、Q=12、K=13</b>，蓋牌總分<b>越低越好</b>，可連續多輪累計總分。</p>
+      </details>
+    </div>
+
+    <div id="svGame" class="hidden">
+      <div id="svInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="svInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="svCopyBtn" class="primary">複製邀請連結</button>
+          <button id="svCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。固定 4 人，湊滿後按「開始遊戲」，也可以先加入電腦補滿。</p>
+      </div>
+
+      <div id="svPlayers" class="sv-players" aria-label="玩家與蓋牌張數"></div>
+
+      <div id="svResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="svTurnBanner" aria-live="polite"></div>
+        <div class="sv-board" id="svBoard" aria-label="四種花色接龍桌面"></div>
+        <div class="sv-hand-label"><span id="svHandTitle">你的手牌</span><span class="sv-hand-note" id="svHandNote"></span></div>
+        <div class="sv-hand" id="svHand" aria-label="你的手牌"></div>
+        <div class="sv-sel-info" id="svSelInfo" aria-live="polite"></div>
+        <div class="sv-actions">
+          <button id="svHintBtn">💡 提示</button>
+          <button id="svCoverBtn" class="sv-cover-btn">🂠 蓋牌</button>
+          <button id="svPlayBtn" class="primary sv-play-btn">出牌接龍</button>
+        </div>
+        <div class="sv-last" id="svLastAction" aria-live="polite"></div>
+        <div id="svMyCovered"></div>
+        <div class="sv-host-tools hidden" id="svHostTools">
+          <span class="sv-host-hint hidden" id="svHostHint"></span>
+          <button id="svStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="svNextBtn" class="primary hidden">再來一輪</button>
+          <select id="svAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="svAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="svThrowBar"></div>
+        <div class="sv-chat-msgs" id="svChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="svChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="svChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="svQuick"></div>
+      </div>
+    </div>
+    <div id="svThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -7239,6 +7600,31 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="svRulesModal" role="dialog" aria-modal="true" aria-labelledby="svRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="svRulesTitle">7️⃣ 排七規則（蓋牌規則）</h2><button type="button" id="svRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>固定 <b>4 人</b>，一副 52 張牌，每人發 <b>13 張</b>，連續打多輪、累計總分。</p>
+        <p>持有<b>黑桃 7（♠7）</b>的人先出，第一手必須出黑桃 7。之後依序輪流，每回合做一件事：<b>出牌接龍</b>或<b>蓋一張牌</b>。</p>
+        <h3>接龍</h3>
+        <p>四種花色各一列，都從 <b>7</b> 往兩邊接：往下 6、5、4、3、2、A，往上 8、9、10、J、Q、K。例如黑桃列目前接到 5–9，下一步只能接黑桃 4 或黑桃 10。</p>
+        <p>其他花色的 <b>7 隨時可以出</b>，出下去就開新的一列。桌面四列會顯示目前接到哪，金色虛線格是下一張能接的位置；你手上能出的牌會金框高亮。</p>
+        <h3>蓋牌（這個玩法的主軸）</h3>
+        <p>輪到你<b>沒有能接的牌</b>，就必須蓋一張牌：背面朝下放在自己面前，結算前別人只看得到你蓋了幾張、看不到是什麼。</p>
+        <p>有能接的牌也可以<b>主動蓋牌</b>：被蓋掉的牌永遠不會回到桌面，它外側的牌就再也接不上了、之後只能被蓋。例如蓋掉黑桃 10，黑桃 J、Q、K 就全被堵住，拿著的人只能一張張蓋掉、吃下高分。這是排七堵人的核心打法。</p>
+        <p><b>7 不能蓋</b>，必須打出開列（不然整列花色全被堵死）。第一手的黑桃 7 也不能蓋。</p>
+        <h3>計分與名次</h3>
+        <p>全部牌出完／蓋完（每人 13 回合）結算，揭曉每人蓋了哪幾張。</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">A</span><span>蓋到 A</span><span class="yz-rule-pts">1 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">2–10</span><span>照牌面點數</span><span class="yz-rule-pts">2–10 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">J／Q／K</span><span>蓋到人頭牌最痛</span><span class="yz-rule-pts">11／12／13 分</span></div>
+        <p>蓋牌總分<b>越低越好</b>（一張都沒蓋＝0 分最完美），依總分排本輪名次；多輪累計總分也越低越好。結算可複製結果貼 LINE，按「再來一輪」繼續累計。</p>
+        <h3>其他</h3>
+        <p>手牌只有自己看得到；蓋牌內容結算前不公開，自己蓋的牌自己看得到。單機跟 3 位電腦（難度可選，困難電腦會算牌、主動蓋牌堵人）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該輪照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -7411,7 +7797,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.10</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.11</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -7427,7 +7813,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.10";
+var APP_VERSION="v2026.12.21.11";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -30019,6 +30405,8 @@ function yzMyName(){
 function yzEnterScreen(){
   $("lobby").classList.add("hidden");
   $("game").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -31689,7 +32077,10 @@ function btEnterScreen(){
   $("lobby").classList.add("hidden");
   $("game").classList.add("hidden");
   $("yahtzee").classList.add("hidden");
+  $("sevens").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
+  try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
+  catch(e){}
   $("btVer").textContent=APP_VERSION;
   var saved="";
   try{saved=localStorage.getItem("poker_name")||""}catch(e){}
@@ -32285,6 +32676,1505 @@ function btInit(){
 if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",btInit);
 else btInit();
+})();
+</script>
+<script>
+/* ================= v2026.12.21.11: 排七 (Sevens) =================
+   Fourth game, independent module like Big Two: own lobby zone +
+   entry button, own screen, own PeerJS namespace
+   (dz-sevens-<code>), host-authoritative. Fixed 4 players, 13
+   cards each. Spade 7 leads; each suit builds out from its 7
+   (6..A and 8..K). On your turn you play one connectable card,
+   or cover one card face down — forced when nothing connects,
+   voluntary as a blocking play (cards beyond a covered card can
+   never connect and must be covered too). 7s can never be
+   covered. Round ends when all hands are empty; covered cards
+   score A=1, 2-10 face value, J=11, Q=12, K=13, lowest total
+   wins, totals accumulate across rounds.
+   Privacy: the host sends every player a personal view with
+   their own hand and own covered cards only; other players'
+   covered cards stay hidden until the round finishes.
+   Shared globals used read-only: $, esc, APP_VERSION, myClientId,
+   myAvatar, cleanPlayerName, validAvatar, ensurePeer, PEER_OPTS,
+   randomCode, showBanner, fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* SV-PURE-START (no DOM below until SV-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1). suit 0..3 = spades,
+   hearts, diamonds, clubs. rank 1..13 = A..K. Spade 7 is id 6.
+   Board: array of 4, each null (suit not opened) or {lo,hi}
+   = lowest/highest rank placed in that suit. */
+var SV_SUITS=["♠","♥","♦","♣"];
+var SV_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var SV_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function svSuit(c){return Math.floor(c/13)}
+function svRank(c){return c%13+1}
+function svCardText(c){return SV_SUITS[svSuit(c)]+SV_RANKS[svRank(c)-1]}
+function svCardScore(c){return svRank(c)}
+function svSortCards(cards){
+  return cards.slice().sort(function(a,b){return a-b});
+}
+function svEmptyBoard(){return [null,null,null,null]}
+function svIsPlayable(card,board,mustSpade7){
+  if(mustSpade7)return card===6;
+  var s=svSuit(card),r=svRank(card),row=board[s];
+  if(r===7)return !row;
+  if(!row)return false;
+  return r===row.lo-1||r===row.hi+1;
+}
+function svPlayableCards(hand,board,mustSpade7){
+  return hand.filter(function(c){
+    return svIsPlayable(c,board,mustSpade7)});
+}
+function svCanCover(card,mustSpade7){
+  return !mustSpade7&&svRank(card)!==7;
+}
+function svCoverableCards(hand,mustSpade7){
+  return hand.filter(function(c){return svCanCover(c,mustSpade7)});
+}
+/* Ranks in the same suit that covering `card` permanently
+   blocks: everything beyond it away from the 7. */
+function svBlockedRanks(card){
+  var r=svRank(card),out=[],i;
+  if(r<7)for(i=1;i<r;i++)out.push(i);
+  else if(r>7)for(i=r+1;i<=13;i++)out.push(i);
+  return out;
+}
+/* Bot / hint decision. Returns {type:"play"|"cover",card}.
+   ctx: {level, mustSpade7, ownCovered:[cardIds]}
+   Hard bots count cards: covering a card traps every unseen
+   card beyond it (they must be covered by whoever holds them),
+   but also traps the bot's own cards out there. Playing opens
+   the next slot; opening a chain the bot cannot continue feeds
+   the table. Lower cost = preferred. */
+function svBotChooseMove(hand,board,ctx){
+  ctx=ctx||{};
+  var level=ctx.level||"normal";
+  var must=!!ctx.mustSpade7;
+  var playable=svPlayableCards(hand,board,must);
+  var coverable=svCoverableCards(hand,must);
+  if(must||!coverable.length)
+    return playable.length?{type:"play",card:playable[0]}:null;
+  if(level==="easy"){
+    if(playable.length&&Math.random()<0.85)
+      return{type:"play",
+        card:playable[Math.floor(Math.random()*playable.length)]};
+    return{type:"cover",
+      card:coverable[Math.floor(Math.random()*coverable.length)]};
+  }
+  var ownCovered=ctx.ownCovered||[];
+  function onBoard(s,r){
+    var row=board[s];
+    return !!row&&r>=row.lo&&r<=row.hi;
+  }
+  function playCost(card){
+    var s=svSuit(card),r=svRank(card),cost=-3;
+    var exposed=[];
+    if(r===7)exposed=[6,8];
+    else if(board[s]&&r===board[s].lo-1)exposed=[r-1];
+    else if(board[s]&&r===board[s].hi+1)exposed=[r+1];
+    exposed.forEach(function(er){
+      if(er<1||er>13)return;
+      var ecard=s*13+(er-1);
+      if(hand.indexOf(ecard)>=0)cost-=2; /* I can continue it */
+      else if(ownCovered.indexOf(ecard)>=0)cost+=2.5;
+      else{
+        /* opens a slot for someone else; longer unseen chain
+           beyond it feeds the table more */
+        cost+=0.3;
+        var step=er<7?-1:1,rr=er+step,n=0;
+        while(rr>=1&&rr<=13&&n<3&&
+              hand.indexOf(s*13+(rr-1))<0&&
+              ownCovered.indexOf(s*13+(rr-1))<0){
+          cost+=0.2;rr+=step;n++;
+        }
+      }
+    });
+    if(r===7)cost-=2; /* open new suits early */
+    return cost;
+  }
+  function coverCost(card){
+    var s=svSuit(card);
+    var cost=svCardScore(card)*(level==="hard"?1.35:1.5);
+    var selfBlock=0,oppBlock=0;
+    svBlockedRanks(card).forEach(function(br){
+      var bcard=s*13+(br-1);
+      if(onBoard(s,br))return;
+      if(hand.indexOf(bcard)>=0)selfBlock+=br;
+      else if(ownCovered.indexOf(bcard)>=0)return;
+      else oppBlock+=br;
+    });
+    cost+=selfBlock*1.0;
+    cost-=oppBlock*(level==="hard"?0.28:0.1);
+    return cost;
+  }
+  var options=[];
+  playable.forEach(function(c){
+    options.push({type:"play",card:c,cost:playCost(c)})});
+  coverable.forEach(function(c){
+    options.push({type:"cover",card:c,cost:coverCost(c)})});
+  options.sort(function(a,b){return a.cost-b.cost});
+  if(level==="normal"){
+    /* normal bots connect whenever they can; when forced to
+       cover they pick the cheapest cover (small score, little
+       self-blocking) */
+    var plays=options.filter(function(o){return o.type==="play"});
+    var covers=options.filter(function(o){return o.type==="cover"});
+    if(plays.length)return{type:"play",card:plays[0].card};
+    return{type:"cover",card:covers[0].card};
+  }
+  /* hard bots cover voluntarily only for a clearly profitable
+     block (e.g. covering a 9/10 that traps J/Q/K they do not
+     hold); otherwise connecting keeps their own score low */
+  var hardPlays=options.filter(function(o){return o.type==="play"});
+  if(hardPlays.length&&options[0].type==="cover"&&
+     options[0].cost>-2)
+    return{type:"play",card:hardPlays[0].card};
+  var noise=0.35,pick=options[0];
+  options.forEach(function(o){
+    if(o.cost+(Math.random()-0.5)*2*noise<
+       pick.cost+(Math.random()-0.5)*2*noise)pick=o;
+  });
+  return{type:pick.type,card:pick.card};
+}
+function svCoveredScore(cards){
+  return cards.reduce(function(sum,c){return sum+svCardScore(c)},0);
+}
+/* SV-PURE-END */
+
+var SV_THROW_EMOJIS=["🍅","🥚","💩","🌸","🍺","🎂","🏆","💰"];
+var SV_QUICK=["蓋好蓋滿！","堵你！","7 快出來！","那不可能！",
+  "想騙喔！","低分才是贏！"];
+var SV_BOT_NAMES=["電腦・小七","電腦・老七","電腦・七哥","電腦・牌后"];
+var SV_BOT_AVATARS=["🤖","🦊","🐼","🦉"];
+var SV_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var SV_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var SV_SKIN_KEY="bt_card_skin"; /* shared with 性奴大老二 */
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var SV={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  lastSeq:-1,lastChatKey:"",resultShownFor:-1,backArmUntil:0,
+  creating:false,joining:false,throwPick:null,
+  sel:null,skin:"classic"
+};
+function svNewState(){
+  return{phase:"lobby",players:[],roundNo:0,turnIdx:0,
+    board:svEmptyBoard(),mustSpade7:false,
+    lastAction:"",seq:0,event:"",chat:[]};
+}
+function svPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function svActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function svCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+function svUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function svAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:svUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,hand:[],covered:[],roundScore:null,rank:null,
+    totalScore:0,wins:0,lastAct:"",lastThrowAt:0};
+  S.players.push(p);
+  return p;
+}
+function svIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function svSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function svAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+/* Personal view: own hand + own covered cards only. Other
+   players' covered cards are revealed only once the round is
+   finished. */
+function svViewFor(playerId){
+  var me=svPlayerById(playerId);
+  var finished=S.phase==="finished";
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    turnId:svCurrent()?svCurrent().id:null,
+    mustSpade7:S.mustSpade7,lastAction:S.lastAction,
+    board:S.board.map(function(row){
+      return row?{lo:row.lo,hi:row.hi}:null}),
+    myHand:me?svSortCards(me.hand):[],
+    myCovered:me?me.covered.slice():[],
+    players:S.players.map(function(p){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,
+        connected:p.connected,left:p.left,handCount:p.hand.length,
+        coveredCount:p.covered.length,
+        covered:finished?p.covered.slice():null,
+        roundScore:p.roundScore,rank:p.rank,
+        totalScore:p.totalScore,wins:p.wins,lastAct:p.lastAct};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function svShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function svStartRound(){
+  if(svActivePlayers().length!==4)return false;
+  /* a seat whose owner left between rounds becomes a bot seat so
+     the fixed 4-player game keeps going */
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+    p.hand=[];p.covered=[];p.roundScore=null;p.rank=null;p.lastAct="";
+  });
+  S.roundNo++;
+  var deck=[];
+  for(var c=0;c<52;c++)deck.push(c);
+  svShuffle(deck);
+  S.players.forEach(function(p,i){
+    p.hand=svSortCards(deck.slice(i*13,i*13+13));
+  });
+  S.board=svEmptyBoard();
+  S.mustSpade7=true;
+  S.phase="playing";
+  var holder=null;
+  S.players.forEach(function(p){
+    if(p.hand.indexOf(6)>=0)holder=p;
+  });
+  S.turnIdx=holder?S.players.indexOf(holder):0;
+  S.lastAction="第 "+S.roundNo+" 輪開始！"+(holder?holder.name:"")+
+    " 持有黑桃 7，先出 ♠7。接不上的牌要蓋牌，蓋牌總分越低越好。";
+  svSysChat("7️⃣ 排七第 "+S.roundNo+" 輪開始，"+
+    (holder?holder.name:"")+" 先出黑桃 7！");
+  S.seq++;S.event="start";
+  return true;
+}
+function svFinishRound(){
+  S.phase="finished";
+  S.players.forEach(function(p){
+    p.roundScore=svCoveredScore(p.covered);
+    p.totalScore+=p.roundScore;
+  });
+  var scores=S.players.map(function(p){return p.roundScore});
+  S.players.forEach(function(p){
+    p.rank=1+scores.filter(function(x){return x<p.roundScore}).length;
+    if(p.rank===1)p.wins++;
+  });
+  var ranked=S.players.slice().sort(function(a,b){
+    return a.roundScore-b.roundScore});
+  S.lastAction="🏆 第 "+S.roundNo+" 輪結束："+ranked[0].name+
+    " 蓋牌 "+ranked[0].roundScore+" 分最低，第一名！";
+  svSysChat("🏆 第 "+S.roundNo+" 輪結算（蓋牌分，越低越好）："+
+    ranked.map(function(p){
+      return p.name+" "+p.roundScore+" 分（累計 "+p.totalScore+"）";
+    }).join("、")+"。");
+  S.event="finish";
+}
+function svAdvance(p){
+  if(S.players.every(function(x){return x.hand.length===0})){
+    svFinishRound();
+    return;
+  }
+  S.turnIdx=(S.players.indexOf(p)+1)%S.players.length;
+}
+function svDoPlay(p,card){
+  if(!S||S.phase!=="playing"||svCurrent()!==p)return false;
+  card=Number(card);
+  if(p.hand.indexOf(card)<0)return false;
+  if(!svIsPlayable(card,S.board,S.mustSpade7))return false;
+  p.hand=p.hand.filter(function(c){return c!==card});
+  var s=svSuit(card),r=svRank(card);
+  if(!S.board[s])S.board[s]={lo:7,hi:7};
+  else if(r<S.board[s].lo)S.board[s].lo=r;
+  else if(r>S.board[s].hi)S.board[s].hi=r;
+  S.mustSpade7=false;
+  S.players.forEach(function(x){if(x!==p)x.lastAct=""});
+  p.lastAct="出 "+svCardText(card);
+  S.lastAction=p.name+" 出 "+svCardText(card)+" 接龍（"+
+    SV_SUIT_ZH[s]+"列 "+SV_RANKS[S.board[s].lo-1]+"–"+
+    SV_RANKS[S.board[s].hi-1]+"，剩 "+p.hand.length+" 張）。";
+  S.seq++;S.event="play";
+  svAdvance(p);
+  return true;
+}
+function svDoCover(p,card){
+  if(!S||S.phase!=="playing"||svCurrent()!==p)return false;
+  card=Number(card);
+  if(p.hand.indexOf(card)<0)return false;
+  if(!svCanCover(card,S.mustSpade7))return false;
+  var forced=svPlayableCards(p.hand,S.board,S.mustSpade7).length===0;
+  p.hand=p.hand.filter(function(c){return c!==card});
+  p.covered.push(card);
+  S.players.forEach(function(x){if(x!==p)x.lastAct=""});
+  p.lastAct="蓋牌（共 "+p.covered.length+" 張）";
+  S.lastAction=p.name+(forced?" 沒牌可接，蓋了一張牌":" 主動蓋了一張牌")+
+    "（已蓋 "+p.covered.length+" 張，剩 "+p.hand.length+" 張）。";
+  S.seq++;S.event="cover";
+  svAdvance(p);
+  return true;
+}
+function svAfterHostChange(){
+  SV.view=svViewFor(SV.myId);
+  if(SV.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"sv-state",state:svViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  svOnNewState();
+  svScheduleBot();
+}
+function svScheduleBot(){
+  clearTimeout(SV.botTimer);
+  if(!S||S.phase!=="playing")return;
+  var actor=svCurrent();
+  if(!actor||actor.left||!svIsBotControlled(actor))return;
+  var delay=(!actor.isBot&&!actor.takeover)?2600:950;
+  SV.botTimer=setTimeout(svBotStep,delay);
+}
+function svBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var p=svCurrent();
+  if(!p||p.left||!svIsBotControlled(p))return;
+  var move=svBotChooseMove(p.hand,S.board,
+    {level:p.botLevel||"normal",mustSpade7:S.mustSpade7,
+     ownCovered:p.covered});
+  var ok=false;
+  if(move)ok=move.type==="play"?svDoPlay(p,move.card)
+    :svDoCover(p,move.card);
+  if(!ok){
+    var playable=svPlayableCards(p.hand,S.board,S.mustSpade7);
+    if(playable.length)ok=svDoPlay(p,playable[0]);
+    else{
+      var coverable=svCoverableCards(p.hand,S.mustSpade7);
+      if(coverable.length)ok=svDoCover(p,coverable[0]);
+    }
+  }
+  if(ok)svAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var svAudio=null;
+function svTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!svAudio)
+      svAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(svAudio.state==="suspended")svAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=svAudio.currentTime+(delay||0);
+    var osc=svAudio.createOscillator(),gain=svAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(svAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function svSoundPlay(){svTone(660,0,0.09,"triangle",0.12);
+  svTone(880,0.06,0.1,"triangle",0.1)}
+function svSoundCover(){svTone(240,0,0.14,"sine",0.12);
+  svTone(170,0.07,0.16,"sine",0.1)}
+function svSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  svTone(f,i*0.13,0.24,"triangle",0.14)})}
+function svSoundPop(){svTone(320,0,0.09,"square",0.07);
+  svTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+function svSetConn(on,text){
+  $("svConnDot").className="dot "+(on?"on":"off");
+  $("svConnText").textContent=text;
+}
+function svSetHtml(el,html){
+  if(el._svHtml!==html){el._svHtml=html;el.innerHTML=html}
+}
+function svCardHtml(card,opts){
+  opts=opts||{};
+  var red=svSuit(card)===1||svSuit(card)===2;
+  var cls="bt-card"+(red?" red":"")+
+    (opts.pickable?" pickable":" static")+
+    (opts.selected?" selected":"")+
+    (opts.playable?" playable":"")+(opts.dim?" dim":"");
+  var inner='<span class="bt-rank">'+SV_RANKS[svRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+SV_SUITS[svSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    SV_SUITS[svSuit(card)]+"</span>";
+  var label=SV_SUIT_ZH[svSuit(card)]+SV_RANKS[svRank(card)-1];
+  if(opts.pickable)
+    return '<button type="button" class="'+cls+'" data-sv-card="'+card+
+      '" aria-pressed="'+String(!!opts.selected)+'" aria-label="'+
+      label+(opts.playable?"，可以接龍":"")+'">'+inner+"</button>";
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function svViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function svBoardHtml(view){
+  return view.board.map(function(row,s){
+    var red=s===1||s===2;
+    var range=row?SV_RANKS[row.lo-1]+"–"+SV_RANKS[row.hi-1]:"未開列";
+    var slots="";
+    for(var r=1;r<=13;r++){
+      var placed=row&&r>=row.lo&&r<=row.hi;
+      var next=view.phase==="playing"&&
+        svIsPlayable(s*13+(r-1),view.board,view.mustSpade7);
+      slots+='<span class="sv-slot'+(placed?" placed":"")+
+        (placed&&red?" red":"")+(next?" next":"")+
+        (r===7?" seven":"")+'">'+SV_RANKS[r-1]+
+        "<small>"+SV_SUITS[s]+"</small></span>";
+    }
+    return '<div class="sv-row"><span class="sv-row-label'+
+      (red?" red":"")+'">'+SV_SUITS[s]+" "+SV_SUIT_ZH[s]+
+      "<small>"+range+"</small></span>"+
+      '<span class="sv-slots">'+slots+"</span></div>";
+  }).join("")+
+  '<div class="sv-board-note">金色虛線格＝下一張能接的位置；'+
+  "每列從 7 往兩邊接（A ← 7 → K）。</div>";
+}
+function svRender(){
+  var view=SV.view;
+  var inGame=!!view;
+  $("svSetup").classList.toggle("hidden",inGame);
+  $("svGame").classList.toggle("hidden",!inGame);
+  $("svRoomPill").classList.toggle("hidden",
+    !(SV.code&&SV.role!=="solo"));
+  if(SV.code)$("svRoomCode").textContent=SV.code;
+  if(!view)return;
+
+  var me=svViewPlayer(view,SV.myId);
+  var current=svViewPlayer(view,view.turnId);
+  var myTurn=!!(me&&current&&me.id===current.id&&
+    view.phase==="playing");
+  var myHand=view.myHand||[];
+  var playable=myTurn
+    ?svPlayableCards(myHand,view.board,view.mustSpade7):[];
+  if(SV.sel!=null&&myHand.indexOf(SV.sel)<0)SV.sel=null;
+
+  var showInvite=SV.role==="host"&&view.phase==="lobby";
+  $("svInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("svInviteLink").textContent=svInviteUrl();
+
+  /* player chips with covered count + cumulative score */
+  svSetHtml($("svPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===SV.myId)sub.push("你");
+    if(p.isBot)sub.push(SV_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.phase!=="lobby"){
+      sub.push("手牌 "+p.handCount+" 張");
+      if(p.lastAct)sub.push(p.lastAct);
+    }
+    if(view.roundNo>1||view.phase==="finished"||p.totalScore)
+      sub.push("累計 "+p.totalScore+" 分");
+    if(p.wins)sub.push("🏆×"+p.wins);
+    var canKick=(SV.role==="host"||SV.role==="solo")&&
+      p.id!==SV.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"
+        ?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (SV.throwPick&&p.id!==SV.myId?" throwable":"")+
+      '" data-sv-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+"</span></span>"+
+      '<span class="sv-covered-badge">🂠 蓋 '+p.coveredCount+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-sv-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=SV.role==="host"?"等待朋友加入（固定 4 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 4 人"+
+      (SV.role==="host"?"，湊滿 4 人按「開始遊戲」（可加電腦補滿）":"");
+  }else if(view.phase==="finished"){
+    var ranked=view.players.slice().sort(function(a,b){
+      return (a.roundScore||0)-(b.roundScore||0)});
+    bannerTop="🏆 第 "+view.roundNo+" 輪結束，"+
+      (ranked[0]?esc(ranked[0].name):"")+" 蓋牌分最低";
+    bannerSub="看下方結算揭曉蓋牌"+
+      (SV.role==="guest"?"，等房主開下一輪":"，可再來一輪累計");
+  }else if(current){
+    bannerTop="第 "+view.roundNo+" 輪・輪到 "+esc(current.avatar||"")+
+      " "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"");
+    if(view.mustSpade7)
+      bannerSub=myTurn?"你持有黑桃 7，第一手出 ♠7"
+        :"等 "+esc(current.name)+" 出黑桃 7 開局";
+    else if(myTurn)
+      bannerSub=playable.length
+        ?"金框牌可以接龍；也可以主動蓋牌堵人"
+        :"沒有能接的牌，必須蓋一張（選一張按「蓋牌」）";
+    else
+      bannerSub="接龍或蓋牌中，蓋了什麼結算才揭曉";
+  }
+  svSetHtml($("svTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  svSetHtml($("svBoard"),svBoardHtml(view));
+
+  /* my hand */
+  $("svHandTitle").textContent="你的手牌（"+myHand.length+" 張）";
+  $("svHandNote").textContent=view.phase==="playing"
+    ?(myTurn?"點一張牌，再按「出牌接龍」或「蓋牌」":"等輪到你")
+    :"";
+  if(myHand.length){
+    svSetHtml($("svHand"),myHand.map(function(c){
+      var canPlay=playable.indexOf(c)>=0;
+      return svCardHtml(c,{pickable:view.phase==="playing",
+        selected:SV.sel===c,playable:myTurn&&canPlay,
+        dim:myTurn&&!canPlay});
+    }).join(""));
+  }else{
+    svSetHtml($("svHand"),
+      '<div class="sv-hand-empty">'+
+      (view.phase==="lobby"?"還沒發牌，湊滿 4 人開局。":
+       "手牌都出完／蓋完了。")+"</div>");
+  }
+
+  /* selection info + action buttons */
+  var selText="",canPlaySel=false,canCoverSel=false;
+  if(view.phase==="playing"&&myTurn){
+    if(SV.sel==null){
+      selText=playable.length
+        ?"選一張金框牌接龍，或選一張牌主動蓋牌堵人"
+        :"沒有能接的牌，選一張蓋掉（蓋牌分越小越好）";
+    }else{
+      canPlaySel=playable.indexOf(SV.sel)>=0;
+      canCoverSel=svCanCover(SV.sel,view.mustSpade7);
+      if(view.mustSpade7&&SV.sel!==6)
+        selText='<span class="sv-bad">第一手必須出黑桃 7</span>';
+      else if(canPlaySel)
+        selText="已選 <b>"+svCardText(SV.sel)+"</b>，可以接龍"+
+          (canCoverSel?"；也可以蓋掉它堵人（蓋牌 "+
+            svCardScore(SV.sel)+" 分）":"");
+      else if(svRank(SV.sel)===7)
+        selText='<span class="sv-bad">7 不能蓋，必須打出開列</span>';
+      else
+        selText="已選 <b>"+svCardText(SV.sel)+"</b>，接不上，只能蓋牌（"+
+          svCardScore(SV.sel)+" 分）"+
+          (playable.length?"；你有能接的牌，蓋牌是主動堵人":"");
+    }
+  }else if(view.phase==="playing"&&SV.sel!=null){
+    selText="已選 "+svCardText(SV.sel)+"，等輪到你";
+  }
+  svSetHtml($("svSelInfo"),selText);
+  $("svPlayBtn").disabled=!canPlaySel;
+  $("svPlayBtn").textContent=myTurn?"出牌接龍"
+    :view.phase==="playing"?"等待 "+(current?current.name:"")+"…"
+    :"出牌接龍";
+  $("svCoverBtn").disabled=!canCoverSel;
+  $("svHintBtn").disabled=!myTurn;
+
+  svSetHtml($("svLastAction"),esc(view.lastAction||""));
+
+  /* my covered cards (only I see them before the reveal) */
+  var myCovered=view.myCovered||[];
+  if(view.phase!=="lobby"){
+    var backs=myCovered.map(function(){
+      return '<span class="sv-card-back" aria-hidden="true">7</span>';
+    }).join("");
+    svSetHtml($("svMyCovered"),
+      '<div class="sv-my-covered"><h4>🂠 你蓋的牌（'+
+      myCovered.length+" 張・"+
+      svCoveredScore(myCovered)+" 分）</h4>"+
+      "<p>只有你看得到："+
+      (myCovered.length
+        ?esc(svSortCards(myCovered).map(svCardText).join(" "))
+        :"還沒蓋牌，繼續保持 0 分！")+
+      "。結算時才會揭曉給全桌。</p>"+
+      (backs?'<div class="sv-covered-cards">'+backs+"</div>":"")+
+      "</div>");
+  }else{
+    svSetHtml($("svMyCovered"),"");
+  }
+
+  /* host tools */
+  var isHostLike=SV.role==="host"||SV.role==="solo";
+  $("svHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("svStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("svStartBtn").disabled=count!==4;
+    $("svStartBtn").textContent=count===4
+      ?"開始遊戲（4 人）":"開始遊戲（還差 "+(4-count)+" 人）";
+    $("svNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<4;
+    $("svAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("svAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("svHostHint");
+    var hintText=view.phase==="lobby"&&count<4
+      ?"固定 4 人：等朋友加入，或加入電腦補滿":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  svRenderResult(view);
+  svRenderChat(view);
+}
+function svRenderResult(view){
+  var box=$("svResult");
+  if(view.phase!=="finished"){
+    box.classList.add("hidden");
+    if(box._svHtml){box._svHtml="";box.innerHTML=""}
+    return;
+  }
+  var ranked=view.players.slice().sort(function(a,b){
+    return (a.roundScore||0)-(b.roundScore||0)||
+      (a.totalScore||0)-(b.totalScore||0)});
+  var medals=["🥇","🥈","🥉","4️⃣"];
+  var html="<h3>🏆 第 "+view.roundNo+" 輪結算・蓋牌揭曉（越低越好）</h3>"+
+    '<ol class="sv-result-list">';
+  ranked.forEach(function(p){
+    var covered=p.covered||[];
+    html+='<li><div class="sv-result-top">'+
+      '<span class="sv-rank-no">'+(medals[(p.rank||1)-1]||"")+"</span>"+
+      '<span class="sv-rname">'+esc(p.avatar||"")+" "+esc(p.name)+
+      (p.id===SV.myId?"（你）":"")+
+      '<span class="sv-rdetail">第 '+p.rank+" 名・蓋了 "+
+      covered.length+" 張・累計總分 "+p.totalScore+" 分"+
+      (p.wins?"・🏆×"+p.wins:"")+"</span></span>"+
+      '<span class="sv-result-score">'+p.roundScore+" 分</span></div>"+
+      '<div class="sv-result-covered">'+
+      (covered.length
+        ?svSortCards(covered).map(function(c){
+            return svCardHtml(c,{})}).join("")
+        :'<span class="sv-result-none">一張都沒蓋，0 分完美！</span>')+
+      "</div></li>";
+  });
+  html+='</ol><div class="sv-result-btns">';
+  if(SV.role==="host"||SV.role==="solo")
+    html+='<button id="svNextBtn2" class="primary">再來一輪（累計總分）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一輪</span>";
+  html+='<button id="svCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="svResultBackBtn">回大廳</button></div>';
+  if(box._svHtml===html){box.classList.remove("hidden");return}
+  box._svHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("svNextBtn2");
+  if(next)next.addEventListener("click",svHostNext);
+  $("svCopyResultBtn").addEventListener("click",function(){
+    svCopyText(svResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("svResultBackBtn").addEventListener("click",function(){
+    svLeave(true)});
+  if(SV.resultShownFor!==view.roundNo){
+    SV.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function svResultText(view){
+  var ranked=view.players.slice().sort(function(a,b){
+    return (a.roundScore||0)-(b.roundScore||0)});
+  var medals=["🥇","🥈","🥉","4️⃣"];
+  var lines=["7️⃣ 排七第 "+view.roundNo+" 輪結算（蓋牌分越低越好）"];
+  ranked.forEach(function(p){
+    var covered=p.covered||[];
+    lines.push((medals[(p.rank||1)-1]||"")+" "+p.name+"："+
+      p.roundScore+" 分（蓋 "+
+      (covered.length?svSortCards(covered).map(svCardText).join(" ")
+        :"無")+"）・累計 "+p.totalScore+" 分");
+  });
+  return lines.join("\n");
+}
+function svRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===SV.lastChatKey)return;
+  SV.lastChatKey=key;
+  var box=$("svChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function svOnNewState(){
+  var view=SV.view;
+  if(view&&view.seq!==SV.lastSeq){
+    var first=SV.lastSeq<0;
+    SV.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="play")svSoundPlay();
+      else if(view.event==="cover")svSoundCover();
+      else if(view.event==="finish")svSoundFinish();
+      else if(view.event==="start")svSoundPlay();
+    }
+    if(view.event==="play"||view.event==="cover"||
+       view.event==="start"||view.event==="finish")
+      SV.sel=null;
+  }
+  svRender();
+}
+
+/* ---------- player actions ---------- */
+function svAct(act,payload){
+  payload=payload||{};
+  if(SV.role==="guest"){
+    if(SV.conn&&SV.conn.open){
+      var msg={t:"sv-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{SV.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=svPlayerById(SV.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="play")ok=svDoPlay(me,payload.card);
+  else if(act==="cover")ok=svDoCover(me,payload.card);
+  else if(act==="chat"){
+    ok=svAddChat(me,payload.text);
+    if(ok&&SV.role==="solo")svMaybeBotReply();
+  }
+  else if(act==="throw"){svDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)svAfterHostChange();
+  else if(act==="play"||act==="cover")svRender();
+}
+function svMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  var lines=["蓋好蓋滿！","堵你！","7 快出來！","那不可能！",
+    "想騙喔！","低分才是贏！"];
+  setTimeout(function(){
+    if(!S)return;
+    svAddChat(bot,lines[Math.floor(Math.random()*lines.length)]);
+    svAfterHostChange();
+  },900+Math.random()*900);
+}
+function svBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function svDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(SV_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=svPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"sv-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(SV.role==="host")svBroadcast(msg);
+  svAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function svAnimateThrow(fromId,toId,emoji){
+  var layer=$("svThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-sv-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-sv-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    svSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function svHostStart(){
+  if(!S||(SV.role!=="host"&&SV.role!=="solo"))return;
+  if(S.phase==="lobby"&&svStartRound())svAfterHostChange();
+}
+function svHostNext(){
+  if(!S||(SV.role!=="host"&&SV.role!=="solo"))return;
+  if(S.phase==="finished"&&svStartRound())svAfterHostChange();
+}
+function svHostAddBot(){
+  if(!S||(SV.role!=="host"&&SV.role!=="solo"))return;
+  if(S.phase!=="lobby"||svActivePlayers().length>=4)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("svAddBotLevel").value||"normal";
+  svAddPlayer("svbot-"+Date.now()+"-"+used,
+    SV_BOT_NAMES[used%SV_BOT_NAMES.length],
+    SV_BOT_AVATARS[used%SV_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  svAfterHostChange();
+}
+function svHostKick(id){
+  if(!S||(SV.role!=="host"&&SV.role!=="solo"))return;
+  var p=svPlayerById(id);
+  if(!p||p.id===SV.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"sv-error",
+    message:"你已被房主移出排七房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  svSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  svAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function svInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=sevens&sv="+
+    encodeURIComponent(SV.code||"")+"#sv="+encodeURIComponent(SV.code||"");
+}
+function svMyName(){
+  var name=($("svName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("svName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function svEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.remove("hidden");
+  $("svVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("svName").value)
+    $("svName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(SV_SKIN_KEY)||"classic"}catch(e){}
+  svApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  svRender();
+}
+function svResetSession(){
+  clearTimeout(SV.botTimer);clearTimeout(SV.reconnectTimer);
+  if(SV.conn){try{SV.conn.close()}catch(e){}}
+  if(SV.peer){try{SV.peer.destroy()}catch(e){}}
+  S=null;SV.role=null;SV.peer=null;SV.conn=null;SV.code=null;
+  SV.view=null;SV.lastSeq=-1;SV.lastChatKey="";SV.resultShownFor=-1;
+  SV.sel=null;SV.throwPick=null;
+  SV.reconnectTries=0;SV.creating=false;SV.joining=false;
+  $("svCreateBtn").disabled=false;$("svJoinBtn").disabled=false;
+  $("svSoloBtn").disabled=false;
+  svSetConn(false,"尚未開始");
+}
+function svLeave(toLobby){
+  SV.leaving=true;
+  if(SV.role==="guest"&&SV.conn&&SV.conn.open){
+    try{SV.conn.send({t:"sv-act",act:"leave"})}catch(e){}
+  }
+  if(SV.role==="host")svBroadcast({t:"sv-error",
+    message:"房主已離開，排七房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("sv_session")}catch(e){}
+  svResetSession();
+  SV.leaving=false;
+  if(toLobby){
+    $("sevens").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  svRender();
+}
+function svStartSolo(){
+  var name=svMyName();
+  svResetSession();
+  SV.role="solo";SV.myId=myClientId;SV.code=null;
+  S=svNewState();
+  svAddPlayer(SV.myId,name,myAvatar,false,null,null);
+  var level=$("svBotLevel").value||"normal";
+  for(var i=0;i<3;i++)
+    svAddPlayer("svbot-solo-"+i,SV_BOT_NAMES[i%SV_BOT_NAMES.length],
+      SV_BOT_AVATARS[i%SV_BOT_AVATARS.length],true,level,null);
+  svSetConn(true,"單機模式・跟 3 位"+SV_LEVEL_ZH[level]+"電腦玩");
+  svStartRound();
+  svAfterHostChange();
+}
+function svCreateRoom(attempt){
+  if(SV.creating)return;
+  attempt=attempt||0;
+  var name=svMyName();
+  SV.creating=true;
+  $("svCreateBtn").disabled=true;$("svSoloBtn").disabled=true;
+  svSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-sevens-"+code.toLowerCase(),PEER_OPTS);
+    SV.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||SV.peer!==thisPeer)return;
+      SV.creating=false;
+      $("svCreateBtn").disabled=false;$("svSoloBtn").disabled=false;
+      svSetConn(false,"建立房間逾時");
+      showBanner("建立排七房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(SV.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      SV.creating=false;
+      $("svCreateBtn").disabled=false;$("svSoloBtn").disabled=false;
+      SV.role="host";SV.code=code;SV.myId=myClientId;
+      S=svNewState();
+      svAddPlayer(SV.myId,name,myAvatar,false,null,null);
+      svSetConn(true,"你是房主，房間已開啟");
+      showBanner("排七房間已建立！複製邀請連結傳給朋友"+
+        "（固定 4 人），湊滿後按「開始遊戲」。也可以加入電腦補滿。");
+      svAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){svHostOnData(conn,msg)});
+      conn.on("close",function(){svHostOnClose(conn)});
+      conn.on("error",function(){svHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(SV.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        SV.creating=false;
+        if(attempt<5)svCreateRoom(attempt+1);
+        else{
+          $("svCreateBtn").disabled=false;$("svSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);SV.creating=false;
+        $("svCreateBtn").disabled=false;$("svSoloBtn").disabled=false;
+        svSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      svSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(SV.peer!==thisPeer||SV.role!=="host"||SV.leaving)return;
+      svSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    SV.creating=false;
+    $("svCreateBtn").disabled=false;$("svSoloBtn").disabled=false;
+    svSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function svHostOnClose(conn){
+  if(!S)return;
+  var p=conn._svId?svPlayerById(conn._svId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    svSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    svAfterHostChange();
+  }
+}
+function svHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="sv-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"sv-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=svPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"sv-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._svId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      svSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"sv-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      svAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場排七已經開始了（固定 4 人）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(svActivePlayers().length>=4){
+      reject("房間已滿（固定 4 人）。");
+      return;
+    }
+    var p=svAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._svId=p.id;
+    svSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"sv-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    svAfterHostChange();
+    return;
+  }
+  if(msg.t!=="sv-act")return;
+  var player=conn._svId?svPlayerById(conn._svId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="play")ok=svDoPlay(player,Number(msg.card));
+  else if(msg.act==="cover")ok=svDoCover(player,Number(msg.card));
+  else if(msg.act==="chat")ok=svAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    svDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      svSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      svSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    svAfterHostChange();
+    return;
+  }
+  if(ok)svAfterHostChange();
+}
+function svParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/sv=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function svJoinRoom(code,isReconnect){
+  if(SV.joining&&!isReconnect)return;
+  code=svParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=svMyName();
+  if(!isReconnect){
+    svResetSession();
+    SV.reconnectTries=0;
+  }
+  SV.joining=true;SV.leaving=false;
+  SV.role="guest";SV.code=code;SV.myId=myClientId;
+  $("svJoinBtn").disabled=true;$("svSoloBtn").disabled=true;
+  svSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(SV.role!=="guest"||SV.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    SV.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||SV.peer!==thisPeer)return;
+      svGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(SV.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-sevens-"+code.toLowerCase(),
+        {reliable:true});
+      SV.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"sv-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="sv-welcome"){
+          welcomed=true;clearTimeout(timer);
+          SV.joining=false;SV.reconnectTries=0;
+          SV.myId=msg.playerId||myClientId;
+          $("svJoinBtn").disabled=false;$("svSoloBtn").disabled=false;
+          svSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("sv_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="sv-state"){
+          SV.view=msg.state;
+          svOnNewState();
+        }else if(msg.t==="sv-throw"){
+          svAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="sv-error"){
+          clearTimeout(timer);
+          svGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(SV.leaving||SV.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)svGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(SV.peer!==thisPeer||SV.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        svGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        svGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    svGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function svGuestReconnect(){
+  if(SV.leaving||SV.role!=="guest")return;
+  SV.reconnectTries++;
+  if(SV.reconnectTries>6){
+    svGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  svSetConn(false,"連線中斷，自動重連中（第 "+SV.reconnectTries+" 次）…");
+  var code=SV.code;
+  if(SV.peer){try{SV.peer.destroy()}catch(e){}SV.peer=null}
+  SV.conn=null;SV.joining=false;
+  SV.reconnectTimer=setTimeout(function(){
+    if(!SV.leaving&&SV.role==="guest")svJoinRoom(code,true);
+  },1200*SV.reconnectTries);
+}
+function svGuestFailed(message){
+  var code=SV.code;
+  svResetSession();
+  if(code)$("svCodeInput").value=code;
+  svSetConn(false,"尚未開始");
+  showBanner(message,true);
+  svRender();
+}
+function svCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with Big Two) ---------- */
+function svValidSkin(k){
+  return SV_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function svApplySkin(k,save){
+  SV.skin=svValidSkin(k);
+  $("sevens").setAttribute("data-sv-skin",SV.skin);
+  var def=SV_SKINS.filter(function(s){return s.k===SV.skin})[0];
+  $("svSkinCur").textContent=def?def.label:SV.skin;
+  var grid=$("svSkinGrid");
+  if(grid)grid.querySelectorAll("[data-sv-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-sv-skin-opt")===SV.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(SV_SKIN_KEY,SV.skin)}catch(e){}}
+}
+function svInitSkin(){
+  var grid=$("svSkinGrid");
+  /* each preview pins its own skin variables in CSS (the shared
+     .bt-skin-opt rules), so picking a skin never changes the
+     other previews */
+  grid.innerHTML=SV_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-sv-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">7<small>♠</small></span>'+
+      '<span class="bt-mini-card red">K<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(SV_SKIN_KEY)||"classic"}catch(e){}
+  svApplySkin(saved,false);
+  $("svSkinBtn").addEventListener("click",function(){
+    var panel=$("svSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("svSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-sv-skin-opt]");
+    if(!btn)return;
+    svApplySkin(btn.getAttribute("data-sv-skin-opt"),true);
+    svTone(880,0,0.08,"triangle",0.08);
+    $("svSkinPanel").classList.add("hidden");
+    $("svSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function svSendChat(){
+  var input=$("svChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  svAct("chat",{text:text});
+}
+function svInit(){
+  $("svVer").textContent=APP_VERSION;
+  svInitSkin();
+  var entry=$("sevensBtn");
+  if(entry)entry.addEventListener("click",function(){
+    svEnterScreen();
+    setTimeout(function(){
+      if(!$("svName").value)$("svName").focus();
+    },250);
+  });
+  function svSetRulesOpen(open){
+    var m=$("svRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("svRulesCloseBtn").focus();
+  }
+  ["svRulesBtnLobby","svRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){svSetRulesOpen(true)});
+  });
+  $("svRulesCloseBtn").addEventListener("click",function(){
+    svSetRulesOpen(false)});
+  $("svRulesModal").addEventListener("click",function(e){
+    if(e.target===$("svRulesModal"))svSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("svRulesModal").classList.contains("hidden"))
+      svSetRulesOpen(false)});
+  $("svBackBtn").addEventListener("click",function(){
+    var inActiveGame=SV.view&&SV.view.phase==="playing";
+    if(inActiveGame&&Date.now()>SV.backArmUntil){
+      SV.backArmUntil=Date.now()+3500;
+      $("svBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("svBackBtn").textContent="← 回大廳"},3600);
+      showBanner(SV.role==="host"
+        ?"你是房主，離開會結束整個排七房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("svBackBtn").textContent="← 回大廳";
+    svLeave(true);
+  });
+  $("svSoloBtn").addEventListener("click",svStartSolo);
+  $("svCreateBtn").addEventListener("click",function(){
+    svCreateRoom(0)});
+  $("svJoinBtn").addEventListener("click",function(){
+    svJoinRoom($("svCodeInput").value,false);
+  });
+  $("svCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")svJoinRoom($("svCodeInput").value,false);
+  });
+  $("svStartBtn").addEventListener("click",svHostStart);
+  $("svNextBtn").addEventListener("click",svHostNext);
+  $("svAddBotBtn").addEventListener("click",svHostAddBot);
+  $("svPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-sv-kick]");
+    if(kick){svHostKick(kick.getAttribute("data-sv-kick"));return}
+    var chip=e.target.closest("[data-sv-chip]");
+    if(chip&&SV.throwPick){
+      var toId=chip.getAttribute("data-sv-chip");
+      if(toId!==SV.myId)
+        svAct("throw",{toId:toId,emoji:SV.throwPick});
+    }
+  });
+  $("svHand").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-sv-card]");
+    if(!btn)return;
+    var card=Number(btn.getAttribute("data-sv-card"));
+    SV.sel=SV.sel===card?null:card;
+    svTone(SV.sel==null?440:660,0,0.06,"triangle",0.07);
+    svRender();
+  });
+  $("svPlayBtn").addEventListener("click",function(){
+    if(SV.sel==null)return;
+    var card=SV.sel;
+    SV.sel=null;
+    svAct("play",{card:card});
+  });
+  $("svCoverBtn").addEventListener("click",function(){
+    if(SV.sel==null)return;
+    var card=SV.sel;
+    SV.sel=null;
+    svAct("cover",{card:card});
+  });
+  $("svHintBtn").addEventListener("click",function(){
+    var view=SV.view;
+    if(!view||view.phase!=="playing")return;
+    var move=svBotChooseMove(view.myHand||[],view.board,
+      {level:"hard",mustSpade7:view.mustSpade7,
+       ownCovered:view.myCovered||[]});
+    if(move){
+      SV.sel=move.card;
+      svTone(880,0,0.08,"triangle",0.08);
+      showBanner("💡 提示：建議"+(move.type==="play"
+        ?"出 "+svCardText(move.card)+" 接龍"
+        :"蓋 "+svCardText(move.card)+"（"+svCardScore(move.card)+
+         " 分，堵住它外側的牌）")+"。");
+    }
+    svRender();
+  });
+  $("svCopyBtn").addEventListener("click",function(){
+    svCopyText(svInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("svCopyTextBtn").addEventListener("click",function(){
+    svCopyText("7️⃣ 排七開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+svInviteUrl()+
+      "\n・固定 4 人，黑桃 7 先出，四種花色從 7 往兩邊接龍"+
+      "\n・接不上就蓋牌，也可以主動蓋牌堵人；蓋牌總分越低越好"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("svChatSend").addEventListener("click",svSendChat);
+  $("svChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")svSendChat();
+  });
+  var throwBar=$("svThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    SV_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-sv-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-sv-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-sv-throw");
+    SV.throwPick=SV.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-sv-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-sv-throw")===SV.throwPick);
+    });
+    svRender();
+  });
+  var quick=$("svQuick");
+  quick.innerHTML=SV_QUICK.map(function(text){
+    return '<button type="button" data-sv-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-sv-quick]");
+    if(btn)svAct("chat",{text:btn.getAttribute("data-sv-quick")});
+  });
+
+  /* invite landing: ?game=sevens&sv=CODE (poker uses ?room=,
+     yahtzee ?yz=, bigtwo ?bt=, so invite kinds never collide) */
+  var params=new URLSearchParams(location.search);
+  var svCode=params.get("sv");
+  if(!svCode){
+    var hm=(location.hash||"").match(/sv=([^&#]+)/i);
+    if(hm)svCode=decodeURIComponent(hm[1]);
+  }
+  if(svCode){
+    var code=svParseCode(svCode);
+    svEnterScreen();
+    $("svCodeInput").value=code;
+    var note=$("svInviteNote");
+    note.textContent="7️⃣ 朋友邀請你加入排七房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（固定 4 人）。"+
+      "也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("sv_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("svName").value=savedSession.name;
+      showBanner("偵測到你在排七房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(SV.role==null&&!$("sevens").classList.contains("hidden"))
+          svJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("svName").value)$("svName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",svInit);
+else svInit();
 })();
 </script>
 </body>
