@@ -5218,6 +5218,162 @@ body.perf-mode .lightshow-layer{display:none!important}
   .combo-pop,.crown-drop,.light-beam,.light-flash{
     animation-duration:.01s}
 }
+
+/* ===== v2026.12.21.1: Yahtzee （快艇骰子） ===== */
+.yahtzee-entry{margin-top:12px;background:linear-gradient(180deg,#27507e,#173a5e);
+  border-color:#4a76a8;color:#eef4fb}
+.yahtzee-entry:hover:not(:disabled){border-color:var(--gold)}
+body:has(#yahtzee:not(.hidden)) .version-tag{display:none}
+body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
+#yahtzee{max-width:880px;margin:0 auto}
+.yz-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.yz-head h2{font-size:1.5rem;letter-spacing:.03em;margin-right:auto}
+.yz-ver{color:var(--muted);font-size:.78rem;font-weight:700}
+.yz-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.yz-card h3{margin:0 0 10px;font-size:1.05rem}
+.yz-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.yz-mode{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.yz-mode h3{margin-top:0}
+.yz-mode select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:#0f1a15;color:var(--text);padding:9px 12px;font:inherit}
+.yz-big{width:100%;min-height:54px;font-size:1.08rem;margin-top:12px}
+.yz-invite-note{border:1px solid #7a5b1e;background:#2b2110;color:#f5dd9d;
+  border-radius:12px;padding:11px 13px;line-height:1.6;margin-bottom:12px;font-weight:700}
+.yz-invite-link{word-break:break-all;background:#0f1a15;border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.5}
+.yz-players{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.yz-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:rgba(22,33,28,.9);border-radius:999px;padding:6px 8px 6px 12px;
+  font-weight:800;font-size:.92rem;max-width:100%}
+.yz-chip .yz-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px;min-width:0}
+.yz-chip .yz-tag,.yz-chip .yz-chip-total{white-space:nowrap}
+.yz-chip .yz-chip-total{color:var(--gold);font-variant-numeric:tabular-nums}
+.yz-chip.turn{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,185,89,.35),0 0 16px rgba(227,185,89,.25)}
+.yz-chip.off{opacity:.5}
+.yz-chip .yz-tag{font-size:.72rem;color:var(--muted);font-weight:700}
+.yz-chip .yz-kick{min-height:28px;min-width:28px;padding:2px 7px;border-radius:999px;font-size:.8rem}
+.yz-chip.throwable{cursor:pointer}
+.yz-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.yz-grid>*{min-width:0}
+.yz-grid>.yz-card{margin-bottom:14px}
+.yz-turn{font-weight:900;font-size:1.02rem;line-height:1.55;min-height:1.55em}
+.yz-turn .yz-you{color:var(--gold)}
+.yz-dice{display:flex;gap:10px;justify-content:center;padding:16px 2px 8px;flex-wrap:nowrap}
+.yz-die{position:relative;width:64px;height:64px;flex:0 0 auto;border-radius:14px;
+  background:linear-gradient(145deg,#fffdf4,#e9e2cf);border:2px solid #b8ad8f;
+  box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 #fff;padding:0;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+  align-items:center;justify-items:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+.yz-die .pip{width:13px;height:13px;border-radius:50%;background:#22252b;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.55)}
+.yz-die .pip.red{background:#c62f2f}
+.yz-die.empty{background:linear-gradient(145deg,#24352c,#182620);border-color:var(--line);
+  color:var(--muted);font-size:1.5rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.yz-die.held{border-color:var(--gold);transform:translateY(-8px);
+  box-shadow:0 12px 18px rgba(0,0,0,.5),0 0 0 2px rgba(227,185,89,.5)}
+.yz-die .yz-held-tag{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);
+  font-size:.72rem;font-weight:900;color:var(--gold);white-space:nowrap}
+.yz-die:disabled{opacity:1;cursor:default}
+.yz-die.pickable{cursor:pointer}
+.yz-die.pickable:hover{border-color:var(--gold2)}
+.yz-die.rolling{animation:yz-shake .12s linear infinite}
+@keyframes yz-shake{
+  0%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(-2px,-4px) rotate(-9deg)}
+  50%{transform:translate(2px,-1px) rotate(7deg)}
+  75%{transform:translate(-1px,-5px) rotate(-5deg)}
+  100%{transform:translate(0,0) rotate(0deg)}}
+.yz-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+  margin-top:22px}
+.yz-roll{min-height:56px;padding:10px 30px;font-size:1.18rem;border-radius:14px}
+.yz-last{margin-top:12px;text-align:center;color:var(--muted);font-weight:700;
+  line-height:1.6;min-height:1.6em}
+.yz-last b{color:var(--gold)}
+.yz-host-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  margin-top:12px}
+.yz-host-tools select{min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:#0f1a15;color:var(--text);padding:8px 10px;font:inherit}
+.yz-score{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.yz-score th.cat{width:22%}
+.yz-score th,.yz-score td{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(44,64,54,.65);
+  font-size:.95rem}
+.yz-score th{color:var(--muted);font-size:.82rem;max-width:64px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.yz-score th.me,.yz-score td.me{background:rgba(227,185,89,.07)}
+.yz-score th.turn{color:var(--gold)}
+.yz-score td.cat,.yz-score th.cat{text-align:left;font-weight:800;white-space:nowrap;padding-left:6px}
+.yz-score td.cat small{display:block;color:var(--muted);font-weight:700;font-size:.72rem}
+.yz-score tr.section td{background:rgba(255,255,255,.03);color:var(--muted);
+  font-weight:800;font-size:.82rem;text-align:left;padding-left:6px}
+.yz-score td.filled{font-weight:800}
+.yz-score td.zero{color:#6f7f74;font-weight:700}
+.yz-score td.open{color:#54655a}
+.yz-score td.preview{color:#cbb26a;font-weight:800;background:rgba(227,185,89,.08)}
+.yz-score td.pick{color:#2a1f05;background:linear-gradient(180deg,#f0cd72,#d9a93f);
+  font-weight:900;cursor:pointer;border-radius:6px}
+.yz-score td.pick:hover{filter:brightness(1.08)}
+.yz-score td.blocked{color:#54655a;background:rgba(255,255,255,.02)}
+.yz-score tr.subtotal td{font-weight:800;color:var(--muted)}
+.yz-score tr.grand td{font-weight:900;font-size:1.08rem;color:var(--gold);
+  border-top:2px solid var(--gold2);border-bottom:none}
+.yz-bonus-badge{display:inline-block;background:#245c3a;color:#bff0cd;border-radius:999px;
+  padding:1px 8px;font-size:.75rem;font-weight:900;margin-left:5px}
+.yz-result-list{list-style:none;margin:0 0 12px;padding:0}
+.yz-result-list li{display:flex;gap:10px;align-items:center;padding:10px 6px;
+  border-bottom:1px solid rgba(44,64,54,.65);font-weight:800}
+.yz-result-list li:last-child{border-bottom:none}
+.yz-result-list .yz-rank{font-size:1.25rem;min-width:40px;text-align:center}
+.yz-result-list .yz-rname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yz-result-list .yz-rdetail{display:block;color:var(--muted);font-size:.8rem;font-weight:700;
+  white-space:normal;line-height:1.5}
+.yz-result-list .yz-rtotal{color:var(--gold);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.yz-result-btns{display:flex;flex-wrap:wrap;gap:8px}
+.yz-throw-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.yz-throw-bar button{min-height:42px;min-width:46px;font-size:1.15rem;padding:5px 9px}
+.yz-throw-bar button.selected{border-color:var(--gold);background:#3a2f14}
+.yz-throw-hint{color:var(--muted);font-size:.85rem;font-weight:700}
+.yz-chat-msgs{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;
+  margin-bottom:10px;padding-right:2px}
+.yz-chat-msg{line-height:1.5;word-break:break-word}
+.yz-chat-msg b{color:var(--gold)}
+.yz-chat-msg.sys{color:var(--muted);font-size:.88rem;font-weight:700}
+.yz-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.yz-quick button{min-height:38px;padding:5px 11px;font-size:.9rem}
+#yzThrowLayer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.yz-fly{position:absolute;font-size:34px;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.yz-rules{margin-top:14px;color:var(--muted);line-height:1.75;font-size:.92rem}
+.yz-rules summary{cursor:pointer;font-weight:900;color:var(--text)}
+.yz-rules b{color:var(--gold)}
+@media (max-width:820px){
+  .yz-grid{grid-template-columns:minmax(0,1fr)}
+  .yz-mode-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .yz-head h2{font-size:1.28rem}
+  .yz-card{padding:13px 12px}
+  .yz-dice{gap:7px}
+  .yz-die{width:57px;height:57px;border-radius:12px}
+  .yz-die .pip{width:11px;height:11px}
+  .yz-score th,.yz-score td{padding:5px 2px;font-size:.88rem}
+  .yz-score td.cat{font-size:.86rem}
+  .yz-score td.cat small{font-size:.66rem}
+  .yz-players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .yz-chip{font-size:.86rem;padding:5px 6px 5px 10px;gap:5px;min-width:0;justify-content:space-between}
+  .yz-chip .yz-chip-name{max-width:76px}
+  .yz-roll{width:100%}
+}
+@media (max-width:380px){
+  .yz-die{width:52px;height:52px}
+  .yz-die .pip{width:10px;height:10px}
+  .yz-dice{gap:6px}
+  .yz-score th,.yz-score td{font-size:.82rem}
+  .yz-score td.cat{font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .yz-die.rolling{animation-duration:.01s}
+}
 </style>
 </head>
 <body>
@@ -5228,7 +5384,7 @@ body.perf-mode .lightshow-layer{display:none!important}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>德州撲克<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span></h1>
-    <p class="sub" id="lobbySub">單機跟 5 位電腦玩，或建立房間邀朋友連線。不用註冊。</p>
+    <p class="sub" id="lobbySub">單機跟 5 位電腦玩，或建立房間邀朋友連線；也可以點下方 🎲 快艇骰子。不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -5272,6 +5428,7 @@ body.perf-mode .lightshow-layer{display:none!important}
         <button id="createBtn" class="mode-btn online"><b>建立新房間</b><span>取得邀請連結，找朋友連線（你是房主）</span></button>
       </div>
     </div>
+    <button id="yahtzeeBtn" class="mode-btn yahtzee-entry"><b>🎲 快艇骰子</b><span>單機跟電腦或邀朋友連線（最多 6 人）・13 回合比總分</span></button>
     <details class="board-details" id="lobbyBoards">
       <summary>朋友排行榜・收藏牌局</summary>
       <div id="lobbyFriendBoard"></div>
@@ -5401,16 +5558,124 @@ body.perf-mode .lightshow-layer{display:none!important}
       <p class="note" style="margin-top:8px">房間人滿時加入會自動改為旁觀。</p>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.18.1</h2>
+<h2>最新更新 v2026.12.21.1</h2>
 <ul>
-<li>🃏 棄牌摔牌造型：棄牌時甩出去／燒掉／碎成紙片，全桌看得到（大廳「換裝」→「棄牌」）。</li>
-<li>🏷️ 名牌造型：自己座位名牌可換霓虹／木紋／黑金／貓掌，全桌看得到（大廳「換裝」→「名牌」）。</li>
-<li>🔥 表情連擊：短時間連丟同一個表情給同一人，越丟越大，連擊 ×5 直接爆開（防洗版上限照舊）。</li>
-<li>👑 贏家皇冠掉落：贏下大底池（2 倍起始籌碼以上），皇冠從天上掉到贏家頭上。</li>
-<li>📣 喊話快捷一排：「喊話」裡新增含住／處理／那不可能等一排按鈕，點一下直接大字飛過牌桌（15 秒冷卻）。</li>
-<li>💡 牌桌燈光秀：兩局之間按一下，全桌燈光掃一圈像開場秀（有冷卻，效能模式不顯示）。</li>
+<li>🎲 新增快艇骰子：大廳按「🎲 快艇骰子」進入獨立畫面，可回大廳。單機可選電腦人數（1–5）與難度；朋友連線最多 6 人，建立房間複製邀請連結，朋友點入輸入名字就能加入、不用註冊，房主也可以加電腦陪打。</li>
+<li>🎲 標準規則：5 顆骰子每回合最多擲 3 次、可保留任意骰子重擲，13 格計分共 13 回合；上半區滿 63 分 +35；快艇 50 分，之後再擲出快艇每次獎勵 +100 並依 Joker 規則填格（計分表會顯示獎勵次數）。</li>
+<li>🎲 擲骰動畫與音效、回合提示、即時計分表、可填格預覽分數、聊天丟表情、結算排名、複製結果貼 LINE 與再來一場。</li>
+<li>🃏 德州撲克全部功能保留不動。</li>
 </ul>
     </div>
+  </section>
+
+  <!-- Yahtzee （快艇骰子） -->
+  <section id="yahtzee" class="hidden" aria-label="快艇骰子">
+    <div class="yz-head">
+      <button id="yzBackBtn" class="ghost">← 回大廳</button>
+      <h2>🎲 快艇骰子</h2>
+      <span class="pill"><span id="yzConnDot" class="dot"></span><span id="yzConnText">尚未開始</span></span>
+      <span class="pill hidden" id="yzRoomPill">房間碼 <b id="yzRoomCode">—</b></span>
+      <span class="yz-ver" id="yzVer"></span>
+    </div>
+
+    <div id="yzSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="yzInviteNote"></div>
+      <label for="yzName">你的名字</label>
+      <input id="yzName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <label for="yzBotCount">電腦人數</label>
+          <select id="yzBotCount">
+            <option value="1">1 位電腦（共 2 人）</option>
+            <option value="2">2 位電腦（共 3 人）</option>
+            <option value="3" selected>3 位電腦（共 4 人）</option>
+            <option value="4">4 位電腦（共 5 人）</option>
+            <option value="5">5 位電腦（共 6 人）</option>
+          </select>
+          <label for="yzBotLevel">電腦難度</label>
+          <select id="yzBotLevel">
+            <option value="easy">簡單（隨性保留、常提早填格）</option>
+            <option value="normal" selected>普通（會算保留與選格）</option>
+            <option value="hard">困難（精算期望值，不好贏）</option>
+          </select>
+          <button id="yzSoloBtn" class="primary yz-big">開始單機</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="yzCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="yzCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="yzCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="yzJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">最多 6 人。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以在房間裡加入電腦陪打。</p>
+        </div>
+      </div>
+      <details class="yz-rules">
+        <summary>快艇骰子規則</summary>
+        <p>每人 5 顆骰子輪流擲，每回合最多擲 <b>3 次</b>：擲完可點骰子保留、重擲其餘，也可以提早停。擲完選一個未用的計分格填分，每格整場只能用一次，共 <b>13 格、13 回合</b>，總分最高贏。</p>
+        <p><b>上半區</b>一點～六點：只算該點數的總和（例如三顆 4 填「四點」得 12 分）。上半區總分達到 <b>63 分</b>以上，額外獎勵 <b>+35 分</b>。</p>
+        <p><b>下半區</b>：三條／四條得 5 顆總和、葫蘆 25 分、小順 30 分、大順 40 分、<b>快艇（5 顆全同點）50 分</b>、機會得 5 顆總和。</p>
+        <p><b>快艇獎勵</b>：快艇格已填 50 分後，再擲出快艇每次額外 <b>+100 分</b>，並依 Joker 規則填格（對應點數的上半區還空著就必須填那格；否則可填下半區，葫蘆／小順／大順得滿分）。快艇格填 0 分則沒有獎勵。</p>
+      </details>
+    </div>
+
+    <div id="yzGame" class="hidden">
+      <div id="yzInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="yzInviteLink"></div>
+        <div class="yz-result-btns" style="margin-top:10px">
+          <button id="yzCopyBtn" class="primary">複製邀請連結</button>
+          <button id="yzCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入（最多 6 人）。人到齊後按「開始遊戲」，也可以先加入電腦陪打。</p>
+      </div>
+
+      <div id="yzPlayers" class="yz-players" aria-label="玩家"></div>
+
+      <div id="yzResult" class="yz-card hidden"></div>
+
+      <div class="yz-grid">
+        <div class="yz-card">
+          <div class="yz-turn" id="yzTurnBanner" aria-live="polite"></div>
+          <div class="yz-dice" id="yzDice" aria-label="骰子"></div>
+          <div class="yz-actions">
+            <button id="yzRollBtn" class="primary yz-roll">🎲 擲骰子</button>
+          </div>
+          <div class="yz-last" id="yzLastAction" aria-live="polite"></div>
+          <div class="yz-host-tools hidden" id="yzHostTools">
+            <button id="yzStartBtn" class="primary hidden">開始遊戲</button>
+            <button id="yzAgainBtn" class="primary hidden">再來一場</button>
+            <select id="yzAddBotLevel" aria-label="加入電腦的難度">
+              <option value="easy">簡單電腦</option>
+              <option value="normal" selected>普通電腦</option>
+              <option value="hard">困難電腦</option>
+            </select>
+            <button id="yzAddBotBtn" class="hidden">加入電腦</button>
+          </div>
+        </div>
+
+        <div class="yz-card">
+          <h3>計分表</h3>
+          <div id="yzScoreWrap"></div>
+          <p class="note" style="margin-top:8px">輪到你且擲過骰子時，金色格子是可填分數，點一下就填入。上半區滿 63 分 +35；快艇獎勵每次 +100。</p>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="yz-throw-bar" id="yzThrowBar"></div>
+        <div class="yz-chat-msgs" id="yzChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="yzChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="yzChatSend" class="primary">送出</button>
+        </div>
+        <div class="yz-quick" id="yzQuick"></div>
+      </div>
+    </div>
+    <div id="yzThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -6153,7 +6418,7 @@ body.perf-mode .lightshow-layer{display:none!important}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.18.1</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.1</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -6169,7 +6434,7 @@ body.perf-mode .lightshow-layer{display:none!important}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.18.1";
+var APP_VERSION="v2026.12.21.1";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -27145,6 +27410,1382 @@ syncDockOffset();
   if(!room){loadSavedSettings();setGameMode(selectedGameMode)}
   renderRecoveryBox();
   render();
+})();
+</script>
+<script>
+/* ================= v2026.12.21.1: Yahtzee （快艇骰子） =================
+   Independent module inside the poker page: own screen, own PeerJS
+   room namespace (dz-yahtzee-<code>), host-authoritative like poker.
+   Solo mode runs the same engine locally with bots. Poker state and
+   logic are untouched; shared globals used read-only: $, esc, fmt,
+   APP_VERSION, myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner, fallbackCopy,
+   sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* ---------- rules / scoring (pure) ---------- */
+var YZ_CATS=[
+  {k:"ones",label:"一點",face:1},{k:"twos",label:"二點",face:2},
+  {k:"threes",label:"三點",face:3},{k:"fours",label:"四點",face:4},
+  {k:"fives",label:"五點",face:5},{k:"sixes",label:"六點",face:6},
+  {k:"three",label:"三條",hint:"5 顆總和"},
+  {k:"four",label:"四條",hint:"5 顆總和"},
+  {k:"full",label:"葫蘆",hint:"25 分"},
+  {k:"small",label:"小順",hint:"30 分"},
+  {k:"large",label:"大順",hint:"40 分"},
+  {k:"yahtzee",label:"快艇",hint:"50 分"},
+  {k:"chance",label:"機會",hint:"5 顆總和"}
+];
+var YZ_UPPER=["ones","twos","threes","fours","fives","sixes"];
+var YZ_LOWER=["three","four","full","small","large","yahtzee","chance"];
+var YZ_MAX_PLAYERS=6;
+var YZ_THROW_EMOJIS=["🍅","🥚","💩","🌸","🍺","🎂","🏆","💰"];
+var YZ_QUICK=["含住！","處理！","那不可能！","要抽！","想騙喔！","好骰！"];
+var YZ_BOT_NAMES=["電腦・阿骰","電腦・小艇","電腦・骰后","電腦・快手","電腦・老千"];
+var YZ_BOT_AVATARS=["🤖","🦊","🐼","🦉","🐙"];
+var YZ_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+
+function yzCat(k){for(var i=0;i<YZ_CATS.length;i++)if(YZ_CATS[i].k===k)return YZ_CATS[i];return null}
+function yzIsUpper(k){return YZ_UPPER.indexOf(k)>=0}
+function yzSum(dice){return dice.reduce(function(a,b){return a+b},0)}
+function yzCounts(dice){var c=[0,0,0,0,0,0,0];dice.forEach(function(d){c[d]++});return c}
+function yzIsYahtzee(dice){
+  return dice.length===5&&dice.every(function(d){return d===dice[0]});
+}
+function yzBaseScore(dice,cat){
+  var c=yzCounts(dice),sum=yzSum(dice),i;
+  var def=yzCat(cat);
+  if(def&&def.face)return c[def.face]*def.face;
+  switch(cat){
+    case "three":return c.some(function(n){return n>=3})?sum:0;
+    case "four":return c.some(function(n){return n>=4})?sum:0;
+    case "full":return (c.indexOf(3)>=0&&c.indexOf(2)>=0)?25:0;
+    case "small":{
+      var has=function(f){return c[f]>0};
+      return ((has(1)&&has(2)&&has(3)&&has(4))||
+              (has(2)&&has(3)&&has(4)&&has(5))||
+              (has(3)&&has(4)&&has(5)&&has(6)))?30:0;
+    }
+    case "large":{
+      var s=dice.slice().sort(function(a,b){return a-b}).join("");
+      return (s==="12345"||s==="23456")?40:0;
+    }
+    case "yahtzee":return yzIsYahtzee(dice)?50:0;
+    case "chance":return sum;
+  }
+  return 0;
+}
+/* Preview for placing `dice` into `cat` for a player with `scores`.
+   Implements the standard Yahtzee bonus + forced-joker rules:
+   - bonus (+100) only when the yahtzee box already holds 50;
+   - then the matching upper box, if open, is the only legal box;
+   - otherwise any open lower box scores full value (full/small/large
+     count as made); if no lower box is open, zero an upper box. */
+function yzPreview(scores,dice,cat){
+  if(!scores||scores[cat]!=null)return{allowed:false,score:0,bonus:0,joker:false};
+  if(yzIsYahtzee(dice)&&scores.yahtzee===50){
+    var face=dice[0],upperKey=YZ_UPPER[face-1];
+    if(scores[upperKey]==null)
+      return{allowed:cat===upperKey,score:cat===upperKey?face*5:0,bonus:100,joker:true};
+    var lowerOpen=YZ_LOWER.some(function(k){return scores[k]==null});
+    if(lowerOpen){
+      if(yzIsUpper(cat))return{allowed:false,score:0,bonus:100,joker:true};
+      var s=cat==="full"?25:cat==="small"?30:cat==="large"?40:yzSum(dice);
+      return{allowed:true,score:s,bonus:100,joker:true};
+    }
+    return{allowed:yzIsUpper(cat),score:0,bonus:100,joker:true};
+  }
+  return{allowed:true,score:yzBaseScore(dice,cat),bonus:0,joker:false};
+}
+function yzTotals(p){
+  var upper=0,lower=0,filled=0;
+  YZ_UPPER.forEach(function(k){if(p.scores[k]!=null){upper+=p.scores[k];filled++}});
+  YZ_LOWER.forEach(function(k){if(p.scores[k]!=null){lower+=p.scores[k];filled++}});
+  var upperBonus=upper>=63?35:0;
+  var yzBonus=(p.bonusCount||0)*100;
+  return{upper:upper,upperBonus:upperBonus,lower:lower,yzBonus:yzBonus,
+    total:upper+upperBonus+lower+yzBonus,filled:filled};
+}
+function yzEmptyScores(){
+  var s={};YZ_CATS.forEach(function(c){s[c.k]=null});return s;
+}
+
+/* ---------- bot brain ---------- */
+/* Placement value: raw score adjusted for the upper bonus race and
+   for not wasting scarce boxes (yahtzee/large) on a zero. */
+function yzCatValue(scores,cat,preview,filledCount){
+  var score=preview.score,v=score+preview.bonus;
+  var def=yzCat(cat);
+  if(def&&def.face){
+    var upperSum=0;
+    YZ_UPPER.forEach(function(k){if(scores[k]!=null)upperSum+=scores[k]});
+    /* each upper point still needed for 63 carries part of the +35 */
+    v+=Math.min(score,Math.max(0,63-upperSum))*0.42;
+    if(score===0)v-=2+def.face*1.2;
+    return v;
+  }
+  if(score===0){
+    var zeroPenalty={three:5,four:8,full:9,small:11,large:15,yahtzee:14,chance:0};
+    return v-(zeroPenalty[cat]||6);
+  }
+  if(cat==="yahtzee")v+=8;           /* future +100 chances */
+  if(cat==="chance"&&filledCount<7)v-=3; /* keep the safety net */
+  if(cat==="three"||cat==="four")v-=1;
+  return v;
+}
+function yzBestPlacementValue(p,dice){
+  var filled=yzTotals(p).filled,best=-1e9;
+  YZ_CATS.forEach(function(c){
+    var pv=yzPreview(p.scores,dice,c.k);
+    if(!pv.allowed)return;
+    var v=yzCatValue(p.scores,c.k,pv,filled);
+    if(v>best)best=v;
+  });
+  return best;
+}
+function yzBotChooseCat(p,level){
+  var filled=yzTotals(p).filled,options=[];
+  YZ_CATS.forEach(function(c){
+    var pv=yzPreview(p.scores,Y.dice,c.k);
+    if(!pv.allowed)return;
+    var v=yzCatValue(p.scores,c.k,pv,filled);
+    if(level==="normal")v+=(Math.random()-0.5)*9;
+    if(level==="easy")v+=(Math.random()-0.5)*6;
+    options.push({cat:c.k,v:v,score:pv.score});
+  });
+  options.sort(function(a,b){return b.v-a.v});
+  if(level==="easy"&&options.length>1&&Math.random()<0.15)
+    return options[Math.floor(Math.random()*Math.min(3,options.length))].cat;
+  return options[0].cat;
+}
+/* Returns {holds:[bool x5]} to reroll, or {cat} to score now. */
+function yzBotDecide(p){
+  var level=p.botLevel||"normal";
+  if(Y.rollsLeft<=0)return{cat:yzBotChooseCat(p,level)};
+  var dice=Y.dice;
+  if(yzIsYahtzee(dice))return{cat:yzBotChooseCat(p,level)};
+  if(level==="easy"){
+    if(Math.random()<0.1)return{cat:yzBotChooseCat(p,level)};
+    var c=yzCounts(dice),bestFace=6,bestN=0;
+    for(var f=1;f<=6;f++)if(c[f]>bestN||(c[f]===bestN&&f>bestFace)){bestN=c[f];bestFace=f}
+    var holds;
+    if(bestN>=3){
+      holds=dice.map(function(d){return d===bestFace});
+    }else{
+      /* keep a four-card straight draw when there is one */
+      var runs=[[1,2,3,4],[2,3,4,5],[3,4,5,6]],run=null;
+      runs.forEach(function(r){
+        if(r.every(function(f2){return c[f2]>0}))run=r;
+      });
+      if(run&&bestN<2){
+        var used={};
+        holds=dice.map(function(d){
+          if(run.indexOf(d)>=0&&!used[d]){used[d]=true;return true}
+          return false;
+        });
+      }else if(bestN===2){
+        holds=dice.map(function(d){return d===bestFace||d===6});
+      }else{
+        holds=dice.map(function(d){return d>=5});
+      }
+    }
+    if(holds.every(function(h){return h}))holds=[false,false,false,false,false];
+    if(Math.random()<0.25){var i=Math.floor(Math.random()*5);holds[i]=!holds[i]}
+    return{holds:holds};
+  }
+  var samples=level==="hard"?170:26;
+  var scoreNow=yzBestPlacementValue(p,dice);
+  var bestSubset=null,bestExpected=-1e9;
+  for(var mask=0;mask<32;mask++){
+    var kept=[],reroll=0;
+    for(var i2=0;i2<5;i2++){
+      if(mask&(1<<i2))kept.push(dice[i2]);else reroll++;
+    }
+    if(reroll===0)continue;
+    var total=0;
+    for(var s=0;s<samples;s++){
+      var trial=kept.slice();
+      for(var r=0;r<reroll;r++)trial.push(1+Math.floor(Math.random()*6));
+      total+=yzBestPlacementValue(p,trial);
+    }
+    var expected=total/samples+(Y.rollsLeft-1)*4.5;
+    if(expected>bestExpected){bestExpected=expected;bestSubset=mask}
+  }
+  var threshold=level==="hard"?0:2.2;
+  if(bestSubset==null||scoreNow>=bestExpected-threshold)
+    return{cat:yzBotChooseCat(p,level)};
+  var holds2=[];
+  for(var i3=0;i3<5;i3++)holds2.push(!!(bestSubset&(1<<i3)));
+  return{holds:holds2};
+}
+
+/* ---------- state ---------- */
+var Y=null; /* authoritative state (solo/host only) */
+var YZ={
+  role:null, /* solo | host | guest */
+  peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  lastSeq:-1,animTicks:0,animTimer:null,throwPick:null,pending:false,
+  lastChatKey:"",resultShownFor:-1,backArmUntil:0,
+  creating:false,joining:false,starterIdx:0
+};
+function yzNewState(){
+  return{phase:"lobby",players:[],turnIdx:0,dice:null,
+    held:[false,false,false,false,false],rollsLeft:3,rolled:false,
+    lastAction:"",seq:0,event:"",bigEvent:false,chat:[],gameNo:0};
+}
+function yzPlayerById(id){
+  if(!Y)return null;
+  for(var i=0;i<Y.players.length;i++)if(Y.players[i].id===id)return Y.players[i];
+  return null;
+}
+function yzActivePlayers(){return Y.players.filter(function(p){return !p.left})}
+function yzCurrent(){return Y&&Y.players[Y.turnIdx]?Y.players[Y.turnIdx]:null}
+function yzUniqueName(name){
+  var base=name,n=2;
+  while(Y.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function yzAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:yzUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    botLevel:botLevel||null,connected:true,left:false,conn:conn||null,
+    scores:yzEmptyScores(),bonusCount:0,lastThrowAt:0};
+  Y.players.push(p);
+  return p;
+}
+function yzPublicState(){
+  return{phase:Y.phase,gameNo:Y.gameNo,seq:Y.seq,event:Y.event,
+    bigEvent:Y.bigEvent,turnId:yzCurrent()?yzCurrent().id:null,
+    dice:Y.dice?Y.dice.slice():null,held:Y.held.slice(),
+    rollsLeft:Y.rollsLeft,rolled:Y.rolled,lastAction:Y.lastAction,
+    players:Y.players.map(function(p){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        botLevel:p.botLevel,connected:p.connected,left:p.left,
+        scores:Object.assign({},p.scores),bonusCount:p.bonusCount};
+    }),
+    chat:Y.chat.slice(-40)};
+}
+function yzRoundOf(view){
+  var active=view.players.filter(function(p){return !p.left});
+  if(!active.length)return 1;
+  var minFilled=Math.min.apply(null,active.map(function(p){return yzTotals(p).filled}));
+  return Math.min(13,minFilled+1);
+}
+
+/* ---------- engine (host/solo) ---------- */
+function yzResetTurn(){
+  Y.dice=null;Y.held=[false,false,false,false,false];
+  Y.rollsLeft=3;Y.rolled=false;
+}
+function yzStartGame(){
+  var active=yzActivePlayers();
+  if(active.length<2)return false;
+  Y.players.forEach(function(p){
+    p.scores=yzEmptyScores();p.bonusCount=0;
+  });
+  Y.phase="playing";Y.gameNo++;
+  YZ.starterIdx=YZ.starterIdx%Y.players.length;
+  var idx=YZ.starterIdx;
+  while(Y.players[idx].left)idx=(idx+1)%Y.players.length;
+  Y.turnIdx=idx;YZ.starterIdx=idx+1;
+  yzResetTurn();
+  Y.lastAction="遊戲開始！"+yzCurrent().name+" 先擲。";
+  Y.seq++;Y.event="start";Y.bigEvent=false;
+  yzSysChat("🎲 第 "+Y.gameNo+" 場開始，"+yzCurrent().name+" 先擲！");
+  return true;
+}
+function yzDoRoll(p){
+  if(!Y||Y.phase!=="playing"||yzCurrent()!==p||Y.rollsLeft<=0)return false;
+  if(!Y.dice)Y.dice=[1,1,1,1,1];
+  for(var i=0;i<5;i++)
+    if(!Y.rolled||!Y.held[i])Y.dice[i]=1+Math.floor(Math.random()*6);
+  Y.rolled=true;Y.rollsLeft--;
+  Y.seq++;Y.event="roll";
+  Y.bigEvent=yzIsYahtzee(Y.dice);
+  Y.lastAction=p.name+" 擲出 "+Y.dice.join("・")+
+    (Y.bigEvent?"，<b>快艇！</b>":"")+
+    "（剩 "+Y.rollsLeft+" 次）";
+  return true;
+}
+function yzDoHold(p,i){
+  if(!Y||Y.phase!=="playing"||yzCurrent()!==p||!Y.rolled||Y.rollsLeft<=0)
+    return false;
+  if(i<0||i>4)return false;
+  Y.held[i]=!Y.held[i];
+  Y.seq++;Y.event="hold";Y.bigEvent=false;
+  return true;
+}
+function yzAdvanceTurn(){
+  var active=yzActivePlayers();
+  var allDone=active.length>0&&active.every(function(p){
+    return yzTotals(p).filled>=13});
+  if(allDone||active.length===0){
+    Y.phase="finished";yzResetTurn();
+    var ranked=yzRankings(Y.players);
+    if(ranked.length){
+      var topTotal=yzTotals(ranked[0]).total;
+      var winners=ranked.filter(function(p){return yzTotals(p).total===topTotal});
+      var champText=(winners.length>1?"並列冠軍 ":"冠軍是 ")+
+        winners.map(function(p){return p.name}).join("、")+"，"+topTotal+" 分！";
+      Y.lastAction="🏆 "+champText;
+      yzSysChat("🏆 遊戲結束，"+champText);
+    }
+    return;
+  }
+  var idx=Y.turnIdx;
+  for(var step=0;step<Y.players.length;step++){
+    idx=(idx+1)%Y.players.length;
+    var p=Y.players[idx];
+    if(!p.left&&yzTotals(p).filled<13){Y.turnIdx=idx;break}
+  }
+  yzResetTurn();
+}
+function yzDoScore(p,cat){
+  if(!Y||Y.phase!=="playing"||yzCurrent()!==p||!Y.rolled||!Y.dice)return false;
+  var pv=yzPreview(p.scores,Y.dice,cat);
+  if(!pv.allowed)return false;
+  p.scores[cat]=pv.score;
+  if(pv.bonus>0)p.bonusCount++;
+  var def=yzCat(cat);
+  Y.lastAction=p.name+" 把 "+Y.dice.join("・")+" 填入「"+def.label+"」得 <b>"+
+    pv.score+" 分</b>"+(pv.bonus?"，快艇獎勵 <b>+100</b>！":"")+
+    "（目前 "+yzTotals(p).total+" 分）";
+  Y.seq++;Y.event="score";
+  Y.bigEvent=(cat==="yahtzee"&&pv.score===50)||pv.bonus>0||pv.score>=40;
+  if(Y.bigEvent&&p.isBot&&Math.random()<0.5)
+    yzSysChat(p.avatar+" "+p.name+"：「"+yzBotTaunt()+"」");
+  yzAdvanceTurn();
+  return true;
+}
+function yzBotTaunt(){
+  var lines=["這骰子有聽我的話！","快艇就是要這樣擲！","含住！","處理！",
+    "那不可能？可能啦！","要抽到我了嗎？"];
+  return lines[Math.floor(Math.random()*lines.length)];
+}
+function yzRankings(players){
+  return players.filter(function(p){return !p.left||yzTotals(p).filled>0})
+    .slice().sort(function(a,b){
+      return yzTotals(b).total-yzTotals(a).total});
+}
+function yzSysChat(text){
+  if(!Y)return;
+  Y.chat.push({sys:true,text:text});
+  if(Y.chat.length>60)Y.chat=Y.chat.slice(-60);
+}
+function yzAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  Y.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(Y.chat.length>60)Y.chat=Y.chat.slice(-60);
+  Y.seq++;Y.event="chat";Y.bigEvent=false;
+  return true;
+}
+function yzAfterHostChange(){
+  YZ.view=yzPublicState();
+  if(YZ.role==="host")yzBroadcast({t:"yz-state",state:YZ.view});
+  yzOnNewState();
+  yzScheduleBot();
+}
+function yzScheduleBot(){
+  clearTimeout(YZ.botTimer);
+  if(!Y||Y.phase!=="playing")return;
+  var p=yzCurrent();
+  if(!p||!p.isBot||p.left)return;
+  YZ.botTimer=setTimeout(yzBotStep,950);
+}
+function yzBotStep(){
+  if(!Y||Y.phase!=="playing")return;
+  var p=yzCurrent();
+  if(!p||!p.isBot||p.left)return;
+  if(!Y.rolled){
+    if(yzDoRoll(p))yzAfterHostChange();
+    return;
+  }
+  var decision=yzBotDecide(p);
+  if(decision.holds&&Y.rollsLeft>0){
+    Y.held=decision.holds;
+    var kept=decision.holds.filter(Boolean).length;
+    Y.lastAction=p.name+" 保留 "+kept+" 顆，重擲其餘…";
+    Y.seq++;Y.event="hold";Y.bigEvent=false;
+    yzAfterHostChange();
+    clearTimeout(YZ.botTimer);
+    YZ.botTimer=setTimeout(function(){
+      if(!Y||Y.phase!=="playing"||yzCurrent()!==p)return;
+      if(yzDoRoll(p))yzAfterHostChange();
+    },850);
+    return;
+  }
+  if(yzDoScore(p,decision.cat))yzAfterHostChange();
+}
+
+/* ---------- sound (own tiny synth, respects poker mixer) ---------- */
+var yzAudio=null;
+function yzCtx(){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return null;
+  try{
+    if(!yzAudio)yzAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(yzAudio.state==="suspended")yzAudio.resume();
+    return yzAudio;
+  }catch(e){return null}
+}
+function yzTone(freq,delay,dur,type,peak){
+  var ctx=yzCtx();if(!ctx)return;
+  var vol=(typeof sfxVol==="number"?sfxVol:0.8);
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  var t=ctx.currentTime+delay;
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.001,(peak||0.16)*vol),t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(t);o.stop(t+dur+0.05);
+}
+function yzSoundRoll(){
+  var ctx=yzCtx();if(!ctx)return;
+  var vol=(typeof sfxVol==="number"?sfxVol:0.8);
+  for(var i=0;i<6;i++){
+    var t=ctx.currentTime+i*0.07+Math.random()*0.03;
+    var len=0.045,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate);
+    var data=buf.getChannelData(0);
+    for(var j=0;j<data.length;j++)
+      data[j]=(Math.random()*2-1)*(1-j/data.length);
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var filter=ctx.createBiquadFilter();filter.type="bandpass";
+    filter.frequency.value=1400+Math.random()*900;filter.Q.value=1.1;
+    var g=ctx.createGain();g.gain.value=0.22*vol;
+    src.connect(filter);filter.connect(g);g.connect(ctx.destination);
+    src.start(t);
+  }
+}
+function yzSoundScore(big){
+  yzTone(660,0,0.14,"triangle",0.16);
+  yzTone(880,0.1,0.2,"triangle",0.16);
+  if(big){
+    yzTone(1046,0.2,0.22,"triangle",0.18);
+    yzTone(1318,0.32,0.34,"triangle",0.18);
+    yzTone(1568,0.46,0.4,"sine",0.14);
+  }
+}
+function yzSoundPop(){yzTone(320,0,0.09,"square",0.07);yzTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+var YZ_PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function yzDieHtml(face,held,pickable,rolling,idx){
+  if(face==null)
+    return '<button type="button" class="yz-die empty" disabled aria-label="尚未擲骰">?</button>';
+  var pips="";
+  for(var i=0;i<9;i++){
+    if(YZ_PIPS[face].indexOf(i)>=0)
+      pips+='<span class="pip'+(face===1?" red":"")+'"></span>';
+    else pips+="<span></span>";
+  }
+  return '<button type="button" class="yz-die'+(held?" held":"")+
+    (pickable?" pickable":"")+(rolling?" rolling":"")+'" data-yz-die="'+idx+
+    '" '+(pickable?"":"disabled")+' aria-label="骰子 '+face+' 點'+
+    (held?"，已保留":"")+'">'+pips+
+    (held?'<span class="yz-held-tag">保留</span>':"")+"</button>";
+}
+function yzMyViewPlayer(){
+  if(!YZ.view)return null;
+  for(var i=0;i<YZ.view.players.length;i++)
+    if(YZ.view.players[i].id===YZ.myId)return YZ.view.players[i];
+  return null;
+}
+function yzSetConn(on,text){
+  $("yzConnDot").className="dot "+(on?"on":"off");
+  $("yzConnText").textContent=text;
+}
+function yzRender(){
+  var view=YZ.view;
+  var inGame=!!view;
+  $("yzSetup").classList.toggle("hidden",inGame);
+  $("yzGame").classList.toggle("hidden",!inGame);
+  $("yzRoomPill").classList.toggle("hidden",!(YZ.code&&YZ.role!=="solo"));
+  if(YZ.code)$("yzRoomCode").textContent=YZ.code;
+  if(!view)return;
+
+  var me=yzMyViewPlayer();
+  var current=null;
+  view.players.forEach(function(p){if(p.id===view.turnId)current=p});
+  var myTurn=!!(me&&current&&me.id===current.id&&view.phase==="playing");
+  var animating=YZ.animTicks>0;
+
+  /* invite panel: host waiting room */
+  var showInvite=YZ.role==="host"&&view.phase!=="playing";
+  $("yzInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("yzInviteLink").textContent=yzInviteUrl();
+
+  /* player chips */
+  $("yzPlayers").innerHTML=view.players.map(function(p){
+    var t=yzTotals(p);
+    var tags=[];
+    if(p.id===YZ.myId)tags.push("你");
+    if(p.isBot)tags.push(YZ_LEVEL_ZH[p.botLevel]||"電腦");
+    if(p.left)tags.push("已離開");
+    else if(!p.connected&&!p.isBot)tags.push("離線中");
+    var canKick=(YZ.role==="host"||YZ.role==="solo")&&p.id!==YZ.myId&&!p.left;
+    return '<span class="yz-chip'+(current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((!p.connected&&!p.isBot)||p.left?" off":"")+
+      (YZ.throwPick&&p.id!==YZ.myId?" throwable":"")+
+      '" data-yz-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="yz-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      (tags.length?'<span class="yz-tag">'+esc(tags.join("・"))+"</span>":"")+
+      '<span class="yz-chip-total">'+t.total+" 分</span>"+
+      (canKick?'<button type="button" class="yz-kick" data-yz-kick="'+esc(p.id)+
+        '" title="移除這位玩家" aria-label="移除 '+esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join("");
+
+  /* turn banner + dice + roll button */
+  var banner="";
+  if(view.phase==="lobby"){
+    banner=YZ.role==="host"
+      ?"等待朋友加入（"+view.players.filter(function(p){return !p.left}).length+
+        " / "+YZ_MAX_PLAYERS+" 人），人到齊按「開始遊戲」"
+      :"等待房主開始遊戲…（目前 "+
+        view.players.filter(function(p){return !p.left}).length+" 人）";
+  }else if(view.phase==="finished"){
+    var ranked=yzRankings(view.players);
+    if(ranked.length){
+      var topTotal2=yzTotals(ranked[0]).total;
+      var winners2=ranked.filter(function(p){return yzTotals(p).total===topTotal2});
+      banner="🏆 "+(winners2.length>1?"並列冠軍 ":"冠軍 ")+
+        winners2.map(function(p){return esc(p.name)}).join("、")+"・"+topTotal2+" 分";
+    }else banner="遊戲結束";
+  }else if(current){
+    banner="第 "+yzRoundOf(view)+" / 13 回合・輪到 "+esc(current.avatar||"")+" "+
+      esc(current.name)+(myTurn?' <span class="yz-you">（你）</span>':"")+
+      (!current.connected&&!current.isBot?"（離線中，房主可移除）":"")+
+      (view.rolled
+        ?"・剩 "+view.rollsLeft+" 次擲骰"+
+          (myTurn?(view.rollsLeft>0?"，點骰子保留、點金色格填分":"，請點金色格填分"):"")
+        :(myTurn?"・按「擲骰子」開始":"・等待擲骰"));
+    if(view.rolled&&view.dice&&yzIsYahtzee(view.dice)&&
+       current.scores.yahtzee===50)
+      banner+='<br><span class="yz-you">🎲 快艇獎勵 +100！依 Joker 規則填格</span>';
+  }
+  $("yzTurnBanner").innerHTML=banner;
+
+  var pickable=myTurn&&view.rolled&&view.rollsLeft>0&&!animating;
+  var diceHtml="";
+  for(var i=0;i<5;i++){
+    var face=view.dice?view.dice[i]:null;
+    var held=!!(view.held&&view.held[i]);
+    if(animating&&view.dice&&!held)
+      face=1+Math.floor(Math.random()*6);
+    diceHtml+=yzDieHtml(face,held,pickable,animating&&!!view.dice&&!held,i);
+  }
+  $("yzDice").innerHTML=diceHtml;
+
+  var rollBtn=$("yzRollBtn");
+  var canRoll=myTurn&&view.rollsLeft>0&&!animating&&!YZ.pending;
+  rollBtn.disabled=!canRoll;
+  rollBtn.textContent=view.phase!=="playing"?"🎲 擲骰子"
+    :!myTurn?"等待 "+(current?current.name:"")+"…"
+    :view.rollsLeft>0?"🎲 擲骰子（剩 "+view.rollsLeft+" 次）"
+    :"已擲完，請選計分格";
+  $("yzLastAction").innerHTML=view.lastAction||"";
+
+  /* host tools */
+  var isHostLike=YZ.role==="host"||YZ.role==="solo";
+  $("yzHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var activeCount=view.players.filter(function(p){return !p.left}).length;
+    $("yzStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("yzStartBtn").disabled=activeCount<2;
+    $("yzStartBtn").textContent=activeCount<2
+      ?"開始遊戲（至少 2 人）":"開始遊戲（"+activeCount+" 人）";
+    $("yzAgainBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase!=="playing"&&activeCount<YZ_MAX_PLAYERS;
+    $("yzAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("yzAddBotLevel").classList.toggle("hidden",!canAddBot);
+  }
+
+  yzRenderScore(view,current,myTurn,animating);
+  yzRenderResult(view);
+  yzRenderChat(view);
+}
+function yzRenderScore(view,current,myTurn,animating){
+  var players=view.players;
+  var head='<tr><th class="cat">計分格</th>'+players.map(function(p){
+    return '<th class="'+(p.id===YZ.myId?"me":"")+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      '" title="'+esc(p.name)+'">'+esc(p.avatar||"")+" "+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</th>";
+  }).join("")+"</tr>";
+  function cellFor(p,cat){
+    var val=p.scores[cat];
+    var cls=p.id===YZ.myId?"me":"";
+    if(val!=null)
+      return '<td class="filled '+(val===0?"zero ":"")+cls+'">'+val+"</td>";
+    if(view.phase==="playing"&&current&&p.id===current.id&&
+       view.rolled&&view.dice&&!animating){
+      var pv=yzPreview(p.scores,view.dice,cat);
+      if(!pv.allowed)
+        return '<td class="blocked '+cls+'" title="Joker 規則：這一格不能填">—</td>';
+      var label=pv.score+(pv.bonus?'<small> +100</small>':"");
+      if(myTurn)
+        return '<td class="pick" data-yz-cat="'+cat+'" role="button" tabindex="0" '+
+          'aria-label="填入'+esc(yzCat(cat).label)+" "+pv.score+' 分">'+label+"</td>";
+      return '<td class="preview '+cls+'">'+label+"</td>";
+    }
+    return '<td class="open '+cls+'">·</td>';
+  }
+  function rowFor(cat){
+    var def=yzCat(cat);
+    return '<tr><td class="cat">'+def.label+
+      (def.hint?"<small>"+def.hint+"</small>":"")+"</td>"+
+      players.map(function(p){return cellFor(p,cat)}).join("")+"</tr>";
+  }
+  var html='<table class="yz-score"><thead>'+head+"</thead><tbody>";
+  html+='<tr class="section"><td colspan="'+(players.length+1)+'">上半區（滿 63 分 +35）</td></tr>';
+  YZ_UPPER.forEach(function(k){html+=rowFor(k)});
+  html+='<tr class="subtotal"><td class="cat">上半區小計</td>'+
+    players.map(function(p){
+      var t=yzTotals(p);
+      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+t.upper+"/63"+
+        (t.upperBonus?'<span class="yz-bonus-badge">+35</span>':"")+"</td>";
+    }).join("")+"</tr>";
+  html+='<tr class="section"><td colspan="'+(players.length+1)+'">下半區</td></tr>';
+  YZ_LOWER.forEach(function(k){html+=rowFor(k)});
+  html+='<tr class="subtotal"><td class="cat">快艇獎勵</td>'+
+    players.map(function(p){
+      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+
+        (p.bonusCount?"×"+p.bonusCount+"（+"+(p.bonusCount*100)+"）":"—")+"</td>";
+    }).join("")+"</tr>";
+  html+='<tr class="grand"><td class="cat">總分</td>'+
+    players.map(function(p){
+      return '<td class="'+(p.id===YZ.myId?"me":"")+'">'+yzTotals(p).total+"</td>";
+    }).join("")+"</tr>";
+  html+="</tbody></table>";
+  $("yzScoreWrap").innerHTML=html;
+}
+function yzRenderResult(view){
+  var box=$("yzResult");
+  if(view.phase!=="finished"){box.classList.add("hidden");box.innerHTML="";return}
+  var ranked=yzRankings(view.players);
+  var medals=["🥇","🥈","🥉"];
+  var html="<h3>🏆 結算排名</h3><ol class=\"yz-result-list\">";
+  var rankNo=0,prevTotal=null;
+  ranked.forEach(function(p,i){
+    var t=yzTotals(p);
+    if(t.total!==prevTotal){rankNo=i+1;prevTotal=t.total}
+    html+="<li><span class=\"yz-rank\">"+(medals[rankNo-1]||"第 "+rankNo+" 名")+"</span>"+
+      '<span class="yz-rname">'+esc(p.avatar||"")+" "+esc(p.name)+
+      (p.left?"（已離開）":"")+
+      '<span class="yz-rdetail">上半區 '+t.upper+
+      (t.upperBonus?"（+35 獎勵）":"")+"・下半區 "+t.lower+
+      "・快艇獎勵 ×"+(p.bonusCount||0)+
+      (p.scores.yahtzee===50?"・擲出快艇 🎲":"")+"</span></span>"+
+      '<span class="yz-rtotal">'+t.total+" 分</span></li>";
+  });
+  html+="</ol><div class=\"yz-result-btns\">";
+  if(YZ.role==="host"||YZ.role==="solo")
+    html+='<button id="yzAgainBtn2" class="primary">再來一場</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">等房主按「再來一場」</span>';
+  html+='<button id="yzCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="yzResultBackBtn">回大廳</button></div>';
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var again=$("yzAgainBtn2");
+  if(again)again.addEventListener("click",yzHostAgain);
+  $("yzCopyResultBtn").addEventListener("click",function(){
+    yzCopyText(yzResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("yzResultBackBtn").addEventListener("click",function(){yzLeave(true)});
+  if(YZ.resultShownFor!==view.gameNo){
+    YZ.resultShownFor=view.gameNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function yzResultText(view){
+  var ranked=yzRankings(view.players);
+  var medals=["🥇","🥈","🥉"];
+  var lines=["🎲 快艇骰子結算（第 "+view.gameNo+" 場）"];
+  ranked.forEach(function(p,i){
+    var t=yzTotals(p);
+    lines.push((medals[i]||"第 "+(i+1)+" 名")+" "+p.name+"："+t.total+" 分"+
+      "（上半 "+t.upper+(t.upperBonus?"+35":"")+"・下半 "+t.lower+
+      "・快艇獎勵 ×"+(p.bonusCount||0)+"）");
+  });
+  return lines.join("\n");
+}
+function yzRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===YZ.lastChatKey)return;
+  YZ.lastChatKey=key;
+  var box=$("yzChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="yz-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="yz-chat-msg"><b>'+esc(m.avatar||"")+" "+esc(m.name)+
+      "：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="yz-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+/* New authoritative state arrived (local or from host): animate/sound
+   on fresh events, then render. */
+function yzOnNewState(){
+  var view=YZ.view;
+  if(view&&view.seq!==YZ.lastSeq){
+    var first=YZ.lastSeq<0;
+    YZ.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="roll"){
+        YZ.animTicks=6;
+        yzSoundRoll();
+        clearInterval(YZ.animTimer);
+        YZ.animTimer=setInterval(function(){
+          YZ.animTicks--;
+          if(YZ.animTicks<=0)clearInterval(YZ.animTimer);
+          yzRender();
+        },90);
+      }else if(view.event==="score"){
+        yzSoundScore(view.bigEvent);
+      }else if(view.event==="start"){
+        yzTone(523,0,0.15,"triangle",0.15);
+        yzTone(784,0.12,0.22,"triangle",0.15);
+      }
+    }
+  }
+  yzRender();
+}
+
+/* ---------- player actions ---------- */
+function yzAct(act,payload){
+  payload=payload||{};
+  if(YZ.role==="guest"){
+    if(YZ.conn&&YZ.conn.open){
+      var msg={t:"yz-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{YZ.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!Y)return;
+  var me=yzPlayerById(YZ.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="roll")ok=yzDoRoll(me);
+  else if(act==="hold")ok=yzDoHold(me,payload.i);
+  else if(act==="score")ok=yzDoScore(me,payload.cat);
+  else if(act==="chat"){
+    ok=yzAddChat(me,payload.text);
+    if(ok&&YZ.role==="solo")yzMaybeBotReply();
+  }
+  else if(act==="throw"){yzDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)yzAfterHostChange();
+}
+function yzMaybeBotReply(){
+  if(!Y||Math.random()>0.4)return;
+  var bots=Y.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  var lines=["含住！","處理！","那不可能！","想騙喔！","好骰好骰","這把我快艇預定","要抽！"];
+  setTimeout(function(){
+    if(!Y)return;
+    yzAddChat(bot,lines[Math.floor(Math.random()*lines.length)]);
+    yzAfterHostChange();
+  },900+Math.random()*900);
+}
+function yzDoThrow(from,toId,emoji){
+  if(!Y)return false;
+  if(YZ_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=yzPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"yz-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(YZ.role==="host")yzBroadcast(msg);
+  yzAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function yzAnimateThrow(fromId,toId,emoji){
+  var layer=$("yzThrowLayer");
+  var fromEl=document.querySelector('[data-yz-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector('[data-yz-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="yz-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    yzSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+(dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function yzHostStart(){
+  if(!Y||(YZ.role!=="host"&&YZ.role!=="solo"))return;
+  if(Y.phase==="lobby"&&yzStartGame())yzAfterHostChange();
+}
+function yzHostAgain(){
+  if(!Y||(YZ.role!=="host"&&YZ.role!=="solo"))return;
+  if(Y.phase==="finished"&&yzStartGame())yzAfterHostChange();
+}
+function yzHostAddBot(){
+  if(!Y||(YZ.role!=="host"&&YZ.role!=="solo"))return;
+  if(Y.phase==="playing")return;
+  if(yzActivePlayers().length>=YZ_MAX_PLAYERS)return;
+  var used=Y.players.filter(function(p){return p.isBot}).length;
+  var level=$("yzAddBotLevel").value||"normal";
+  yzAddPlayer("yzbot-"+Date.now()+"-"+used,
+    YZ_BOT_NAMES[used%YZ_BOT_NAMES.length],
+    YZ_BOT_AVATARS[used%YZ_BOT_AVATARS.length],true,level,null);
+  Y.seq++;Y.event="join";Y.bigEvent=false;
+  yzAfterHostChange();
+}
+function yzHostKick(id){
+  if(!Y||(YZ.role!=="host"&&YZ.role!=="solo"))return;
+  var p=yzPlayerById(id);
+  if(!p||p.id===YZ.myId||p.left)return;
+  var wasCurrent=yzCurrent()===p&&Y.phase==="playing";
+  if(Y.phase==="lobby"){
+    Y.players=Y.players.filter(function(x){return x!==p});
+  }else{
+    p.left=true;p.connected=false;
+  }
+  if(p.conn){try{p.conn.send({t:"yz-error",
+    message:"你已被房主移出快艇骰子房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  yzSysChat(p.name+" 已被房主移出。");
+  Y.seq++;Y.event="kick";Y.bigEvent=false;
+  if(wasCurrent)yzAdvanceTurn();
+  else if(Y.phase==="playing"){
+    var active=yzActivePlayers();
+    if(active.length&&active.every(function(x){return yzTotals(x).filled>=13})){
+      Y.phase="finished";yzResetTurn();
+    }
+  }
+  yzAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function yzInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=yahtzee&yz="+
+    encodeURIComponent(YZ.code||"")+"#yz="+encodeURIComponent(YZ.code||"");
+}
+function yzBroadcast(msg){
+  if(!Y)return;
+  Y.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function yzMyName(){
+  var name=($("yzName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("yzName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function yzEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.remove("hidden");
+  $("yzVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("yzName").value)
+    $("yzName").value=($("nameInput").value||"").trim()||saved;
+  window.scrollTo(0,0);
+  yzRender();
+}
+function yzResetSession(){
+  clearTimeout(YZ.botTimer);clearTimeout(YZ.reconnectTimer);
+  clearInterval(YZ.animTimer);
+  if(YZ.conn){try{YZ.conn.close()}catch(e){}}
+  if(YZ.peer){try{YZ.peer.destroy()}catch(e){}}
+  Y=null;YZ.role=null;YZ.peer=null;YZ.conn=null;YZ.code=null;
+  YZ.view=null;YZ.lastSeq=-1;YZ.lastChatKey="";YZ.resultShownFor=-1;YZ.animTicks=0;YZ.pending=false;
+  YZ.throwPick=null;YZ.reconnectTries=0;YZ.creating=false;YZ.joining=false;
+  $("yzCreateBtn").disabled=false;$("yzJoinBtn").disabled=false;
+  $("yzSoloBtn").disabled=false;
+  yzSetConn(false,"尚未開始");
+}
+function yzLeave(toLobby){
+  YZ.leaving=true;
+  if(YZ.role==="guest"&&YZ.conn&&YZ.conn.open){
+    try{YZ.conn.send({t:"yz-act",act:"leave"})}catch(e){}
+  }
+  if(YZ.role==="host")yzBroadcast({t:"yz-error",
+    message:"房主已離開，快艇骰子房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("yz_session")}catch(e){}
+  yzResetSession();
+  YZ.leaving=false;
+  if(toLobby){
+    $("yahtzee").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  yzRender();
+}
+function yzStartSolo(){
+  var name=yzMyName();
+  yzResetSession();
+  YZ.role="solo";YZ.myId=myClientId;YZ.code=null;
+  Y=yzNewState();
+  yzAddPlayer(YZ.myId,name,myAvatar,false,null,null);
+  var count=Math.max(1,Math.min(5,Number($("yzBotCount").value)||3));
+  var level=$("yzBotLevel").value||"normal";
+  for(var i=0;i<count;i++)
+    yzAddPlayer("yzbot-solo-"+i,YZ_BOT_NAMES[i%YZ_BOT_NAMES.length],
+      YZ_BOT_AVATARS[i%YZ_BOT_AVATARS.length],true,level,null);
+  yzSetConn(true,"單機模式・跟 "+count+" 位"+YZ_LEVEL_ZH[level]+"電腦玩");
+  yzStartGame();
+  yzAfterHostChange();
+}
+function yzCreateRoom(attempt){
+  if(YZ.creating)return;
+  attempt=attempt||0;
+  var name=yzMyName();
+  YZ.creating=true;
+  $("yzCreateBtn").disabled=true;$("yzSoloBtn").disabled=true;
+  yzSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-yahtzee-"+code.toLowerCase(),PEER_OPTS);
+    YZ.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||YZ.peer!==thisPeer)return;
+      YZ.creating=false;
+      $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
+      yzSetConn(false,"建立房間逾時");
+      showBanner("建立快艇骰子房間逾時：連不上連線伺服器，請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(YZ.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      YZ.creating=false;
+      $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
+      YZ.role="host";YZ.code=code;YZ.myId=myClientId;
+      Y=yzNewState();
+      yzAddPlayer(YZ.myId,name,myAvatar,false,null,null);
+      yzSetConn(true,"你是房主，房間已開啟");
+      showBanner("快艇骰子房間已建立！複製邀請連結傳給朋友（最多 6 人），人到齊後按「開始遊戲」。也可以先加入電腦陪打。");
+      yzAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){yzHostOnData(conn,msg)});
+      conn.on("close",function(){yzHostOnClose(conn)});
+      conn.on("error",function(){yzHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(YZ.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        YZ.creating=false;
+        if(attempt<5)yzCreateRoom(attempt+1);
+        else{
+          $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);YZ.creating=false;
+        $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
+        yzSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+"），請檢查網路後再試。",true);
+        return;
+      }
+      yzSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(YZ.peer!==thisPeer||YZ.role!=="host"||YZ.leaving)return;
+      yzSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    YZ.creating=false;
+    $("yzCreateBtn").disabled=false;$("yzSoloBtn").disabled=false;
+    yzSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，或換個網路後重新整理再試。",true);
+  });
+}
+function yzHostOnClose(conn){
+  if(!Y)return;
+  var p=conn._yzId?yzPlayerById(conn._yzId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    yzSysChat(p.name+" 斷線了（座位保留，點原邀請連結可回來）。");
+    Y.seq++;Y.event="leave";Y.bigEvent=false;
+    yzAfterHostChange();
+  }
+}
+function yzHostOnData(conn,msg){
+  if(!Y||!msg)return;
+  if(msg.t==="yz-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"yz-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=yzPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"yz-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;existing.left=false;
+      conn._yzId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      yzSysChat(existing.name+" 回到座位了。");
+      Y.seq++;Y.event="join";Y.bigEvent=false;
+      try{conn.send({t:"yz-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      yzAfterHostChange();
+      return;
+    }
+    if(Y.phase==="playing"){
+      reject("這場快艇骰子已經開始了。請等這場結束（房主按再來一場前加入），或請房主重新建立房間。");
+      return;
+    }
+    if(yzActivePlayers().length>=YZ_MAX_PLAYERS){
+      reject("房間已滿（最多 "+YZ_MAX_PLAYERS+" 人）。");
+      return;
+    }
+    var p=yzAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._yzId=p.id;
+    yzSysChat(p.name+" 加入房間。");
+    Y.seq++;Y.event="join";Y.bigEvent=false;
+    try{conn.send({t:"yz-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    yzAfterHostChange();
+    return;
+  }
+  if(msg.t!=="yz-act")return;
+  var player=conn._yzId?yzPlayerById(conn._yzId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="roll")ok=yzDoRoll(player);
+  else if(msg.act==="hold")ok=yzDoHold(player,Number(msg.i));
+  else if(msg.act==="score")ok=yzDoScore(player,String(msg.cat||""));
+  else if(msg.act==="chat")ok=yzAddChat(player,msg.text);
+  else if(msg.act==="throw"){yzDoThrow(player,String(msg.toId||""),String(msg.emoji||""));return}
+  else if(msg.act==="leave"){
+    player.left=true;player.connected=false;
+    yzSysChat(player.name+" 離開了。");
+    Y.seq++;Y.event="leave";Y.bigEvent=false;
+    if(Y.phase==="playing"&&yzCurrent()===player)yzAdvanceTurn();
+    yzAfterHostChange();
+    return;
+  }
+  if(ok)yzAfterHostChange();
+}
+function yzParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/yz=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function yzJoinRoom(code,isReconnect){
+  if(YZ.joining&&!isReconnect)return;
+  code=yzParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=yzMyName();
+  if(!isReconnect){
+    yzResetSession();
+    YZ.reconnectTries=0;
+  }
+  YZ.joining=true;YZ.leaving=false;
+  YZ.role="guest";YZ.code=code;YZ.myId=myClientId;
+  $("yzJoinBtn").disabled=true;$("yzSoloBtn").disabled=true;
+  yzSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(YZ.role!=="guest"||YZ.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    YZ.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||YZ.peer!==thisPeer)return;
+      yzGuestFailed("連線逾時：找不到房間 "+code+"，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(YZ.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-yahtzee-"+code.toLowerCase(),
+        {reliable:true});
+      YZ.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"yz-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="yz-welcome"){
+          welcomed=true;clearTimeout(timer);
+          YZ.joining=false;YZ.reconnectTries=0;
+          YZ.myId=msg.playerId||myClientId;
+          $("yzJoinBtn").disabled=false;$("yzSoloBtn").disabled=false;
+          yzSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("yz_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="yz-state"){
+          YZ.view=msg.state;
+          yzOnNewState();
+        }else if(msg.t==="yz-throw"){
+          yzAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="yz-error"){
+          clearTimeout(timer);
+          yzGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(YZ.leaving||YZ.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)yzGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(YZ.peer!==thisPeer||YZ.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        yzGuestFailed("找不到房間 "+code+"：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        yzGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+"），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    yzGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，或換個網路後重新整理再試。");
+  });
+}
+function yzGuestReconnect(){
+  if(YZ.leaving||YZ.role!=="guest")return;
+  YZ.reconnectTries++;
+  if(YZ.reconnectTries>6){
+    yzGuestFailed("與房主的連線中斷，自動重連失敗。點原邀請連結或重新輸入房間碼可回到座位（分數保留）。");
+    return;
+  }
+  yzSetConn(false,"連線中斷，自動重連中（第 "+YZ.reconnectTries+" 次）…");
+  var code=YZ.code;
+  if(YZ.peer){try{YZ.peer.destroy()}catch(e){}YZ.peer=null}
+  YZ.conn=null;YZ.joining=false;
+  YZ.reconnectTimer=setTimeout(function(){
+    if(!YZ.leaving&&YZ.role==="guest")yzJoinRoom(code,true);
+  },1200*YZ.reconnectTries);
+}
+function yzGuestFailed(message){
+  var code=YZ.code;
+  yzResetSession();
+  if(code)$("yzCodeInput").value=code;
+  yzSetConn(false,"尚未開始");
+  showBanner(message,true);
+  yzRender();
+}
+function yzCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- wiring ---------- */
+function yzSendChat(){
+  var input=$("yzChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  yzAct("chat",{text:text});
+}
+function yzInit(){
+  $("yzVer").textContent=APP_VERSION;
+  var entry=$("yahtzeeBtn");
+  if(entry)entry.addEventListener("click",function(){
+    yzEnterScreen();
+    setTimeout(function(){
+      if(!$("yzName").value)$("yzName").focus();
+    },250);
+  });
+  $("yzBackBtn").addEventListener("click",function(){
+    var inActiveGame=YZ.view&&YZ.view.phase==="playing";
+    if(inActiveGame&&Date.now()>YZ.backArmUntil){
+      YZ.backArmUntil=Date.now()+3500;
+      $("yzBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("yzBackBtn").textContent="← 回大廳"},3600);
+      showBanner(YZ.role==="host"
+        ?"你是房主，離開會結束整個快艇骰子房間。再按一次「確定離開」確認。"
+        :"離開後這場分數就結束了。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("yzBackBtn").textContent="← 回大廳";
+    yzLeave(true);
+  });
+  $("yzSoloBtn").addEventListener("click",yzStartSolo);
+  $("yzCreateBtn").addEventListener("click",function(){yzCreateRoom(0)});
+  $("yzJoinBtn").addEventListener("click",function(){
+    yzJoinRoom($("yzCodeInput").value,false);
+  });
+  $("yzCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")yzJoinRoom($("yzCodeInput").value,false);
+  });
+  $("yzRollBtn").addEventListener("click",function(){
+    YZ.pending=true;
+    yzAct("roll");
+    yzRender();
+    setTimeout(function(){YZ.pending=false;yzRender()},700);
+  });
+  $("yzDice").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-yz-die]");
+    if(!btn||btn.disabled)return;
+    yzAct("hold",{i:Number(btn.getAttribute("data-yz-die"))});
+  });
+  $("yzScoreWrap").addEventListener("click",function(e){
+    var cell=e.target.closest("[data-yz-cat]");
+    if(!cell)return;
+    YZ.pending=true;
+    yzAct("score",{cat:cell.getAttribute("data-yz-cat")});
+    setTimeout(function(){YZ.pending=false;yzRender()},700);
+  });
+  $("yzScoreWrap").addEventListener("keydown",function(e){
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    var cell=e.target.closest("[data-yz-cat]");
+    if(!cell)return;
+    e.preventDefault();
+    yzAct("score",{cat:cell.getAttribute("data-yz-cat")});
+  });
+  $("yzStartBtn").addEventListener("click",yzHostStart);
+  $("yzAgainBtn").addEventListener("click",yzHostAgain);
+  $("yzAddBotBtn").addEventListener("click",yzHostAddBot);
+  $("yzPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-yz-kick]");
+    if(kick){
+      yzHostKick(kick.getAttribute("data-yz-kick"));
+      return;
+    }
+    var chip=e.target.closest("[data-yz-chip]");
+    if(chip&&YZ.throwPick){
+      var toId=chip.getAttribute("data-yz-chip");
+      if(toId!==YZ.myId){
+        if(YZ.role==="guest")yzAct("throw",{toId:toId,emoji:YZ.throwPick});
+        else{
+          var me=yzPlayerById(YZ.myId);
+          if(me)yzDoThrow(me,toId,YZ.throwPick);
+        }
+      }
+    }
+  });
+  $("yzCopyBtn").addEventListener("click",function(){
+    yzCopyText(yzInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("yzCopyTextBtn").addEventListener("click",function(){
+    yzCopyText("🎲 快艇骰子開桌啦！\n點連結、輸入名字就能加入，不用註冊：\n"+
+      yzInviteUrl()+
+      "\n・5 顆骰子每回合擲 3 次，13 格計分比總分"+
+      "\n・上半區滿 63 分 +35，快艇第二次起每次 +100"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+" 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("yzChatSend").addEventListener("click",yzSendChat);
+  $("yzChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")yzSendChat();
+  });
+  /* throw bar + quick phrases */
+  var throwBar=$("yzThrowBar");
+  throwBar.innerHTML='<span class="yz-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    YZ_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-yz-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-yz-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-yz-throw");
+    YZ.throwPick=YZ.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-yz-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-yz-throw")===YZ.throwPick);
+    });
+    yzRender();
+  });
+  var quick=$("yzQuick");
+  quick.innerHTML=YZ_QUICK.map(function(text){
+    return '<button type="button" data-yz-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-yz-quick]");
+    if(btn)yzAct("chat",{text:btn.getAttribute("data-yz-quick")});
+  });
+
+  /* invite landing: ?game=yahtzee&yz=CODE (poker uses ?room=, so the
+     two invite kinds never collide) */
+  var params=new URLSearchParams(location.search);
+  var yzCode=params.get("yz");
+  if(!yzCode){
+    var hm=(location.hash||"").match(/yz=([^&#]+)/i);
+    if(hm)yzCode=decodeURIComponent(hm[1]);
+  }
+  if(yzCode){
+    var code=yzParseCode(yzCode);
+    yzEnterScreen();
+    $("yzCodeInput").value=code;
+    var note=$("yzInviteNote");
+    note.textContent="🎲 朋友邀請你加入快艇骰子房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊。也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(localStorage.getItem("yz_session")||"null")}
+    catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("yzName").value=savedSession.name;
+      showBanner("偵測到你在快艇骰子房間 "+code+" 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(YZ.role==null&&!$("yahtzee").classList.contains("hidden"))
+          yzJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("yzName").value)$("yzName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",yzInit);
+else yzInit();
 })();
 </script>
 </body>
