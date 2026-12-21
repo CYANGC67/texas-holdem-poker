@@ -5828,6 +5828,16 @@ body:has(#yahtzee:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 .yz-ladder-cell.current .yz-ladder-name{color:#ffe9a8}
 .yz-ladder-here{display:block;font-size:.68rem;font-weight:900;
   color:#f0cd72;margin-top:2px}
+/* v2026.12.21.10: every tier lists its III/II/I divisions with
+   thresholds; the current division row is highlighted. */
+.yz-div-rows{margin-top:5px;display:grid;gap:2px}
+.yz-div-row{display:flex;justify-content:space-between;gap:2px;
+  padding:2px 5px;border-radius:6px;font-size:.68rem;font-weight:800;
+  font-variant-numeric:tabular-nums;color:#8fa396;white-space:nowrap}
+.yz-div-row.reached{color:#c9d4cb}
+.yz-div-row.current{background:rgba(227,185,89,.28);color:#ffe9a8;
+  box-shadow:inset 0 0 0 1px rgba(240,205,114,.7)}
+.yz-div-row .yz-div-you{color:#f0cd72;font-weight:900}
 .yz-showcase-stats{display:grid;grid-template-columns:repeat(4,1fr);
   gap:8px;max-width:560px;margin:16px auto 0}
 .yz-stat{border:1px solid rgba(255,255,255,.09);border-radius:12px;
@@ -6342,9 +6352,9 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.9</h2>
+<h2>最新更新 v2026.12.21.10</h2>
 <ul>
-<li>👑 性奴大老二進貢改版：<b>不再看牌指定挑牌，改成自動給最大的牌</b>——發牌後性奴最大的 2 張自動給國王、平民最大的 1 張自動給貴族（大小依大老二牌序與花色），不回贈，進貢後國王 15 張、貴族 14 張、平民 12 張、性奴 11 張。進貢畫面只顯示被拿走的那幾張，剩下的手牌不會被別人看到；幾秒後自動開打，房主也可按「知道了，開打」直接開始。其他規則、快艇骰子與德州撲克照舊。</li>
+<li>🏅 快艇骰子牌位小段修正：八階每階正式分 <b>III→II→I 三小段</b>，共 24 小段（銅牌III 0 分→銅牌II 100 分→銅牌I 200 分→銀牌III 300 分……菁英I 6000 分起），不再銅牌直接跳銀牌。牌位展示畫面的階梯列出每一小段門檻並標出你在哪一段；大廳、牌位卡與結算的進度條改算<b>距下一小段</b>，結算升段／降段也會顯示並慶祝（跨大階才是升階／降階）。既有牌位分不變，自動換算到對應小段；電腦強度也隨小段逐步變強，骰子機率照舊公平。德州撲克與性奴大老二照舊。</li>
 </ul>
     </div>
   </section>
@@ -6425,7 +6435,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
         <p><b>上半區</b>一點～六點：只算該點數的總和（例如三顆 4 填「四點」得 12 分）。上半區總分達到 <b>63 分</b>以上，額外獎勵 <b>+35 分</b>。</p>
         <p><b>下半區</b>：三條／四條得 5 顆總和、葫蘆 25 分、小順 30 分、大順 40 分、<b>快艇（5 顆全同點）50 分</b>、機會得 5 顆總和。</p>
         <p><b>快艇獎勵</b>：快艇格已填 50 分後，再擲出快艇每次額外 <b>+100 分</b>，並依 Joker 規則填格（對應點數的上半區還空著就必須填那格；否則可填下半區，葫蘆／小順／大順得滿分）。快艇格填 0 分則沒有獎勵。</p>
-        <p><b>🏅 牌位模式</b>：銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 III／II／I 小段，積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多，贏高牌位對手加更多、輸給低牌位扣更多。牌位模式不能選電腦難度，電腦強度由牌位決定——牌位越高，電腦的保留骰子、選格期望值、上半區 +35 規劃與快艇獎勵策略越接近最佳解，低牌位電腦會犯合理錯誤；骰子機率完全公平，運氣不灌水。朋友連線牌位房同樣結算積分，房內電腦強度由房主牌位決定。</p>
+        <p><b>🏅 牌位模式</b>：銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 <b>III→II→I 三小段</b>（共 24 小段：銅牌III 0 分、銅牌II 100 分、銅牌I 200 分、銀牌III 300 分……菁英III 5000 分、菁英II 5500 分、菁英I 6000 分起），不會銅牌直接跳銀牌；進度條以距下一小段計算，結算升段／降段都會顯示。積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多，贏高牌位對手加更多、輸給低牌位扣更多。牌位模式不能選電腦難度，電腦強度由牌位決定——牌位越高，電腦的保留骰子、選格期望值、上半區 +35 規劃與快艇獎勵策略越接近最佳解，低牌位電腦會犯合理錯誤；骰子機率完全公平，運氣不灌水。朋友連線牌位房同樣結算積分，房內電腦強度由房主牌位決定。</p>
       </details>
     </div>
 
@@ -7191,7 +7201,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
         <h3>快艇獎勵與 Joker</h3>
         <p>快艇格已填 50 分後，再擲出快艇每次額外 <b>+100 分</b>，並依 Joker 規則填格：對應點數的上半區還空著就必須填那格；否則可填下半區，葫蘆／小順／大順得滿分。快艇格填 0 分則沒有獎勵。</p>
         <h3>🏅 牌位模式</h3>
-        <p>銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 III／II／I 小段，積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多；贏高牌位對手加更多，輸給低牌位扣更多。</p>
+        <p>銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，每階再分 <b>III→II→I 三小段</b>（共 24 小段：銅牌III 0 分、銅牌II 100 分、銅牌I 200 分、銀牌III 300 分……菁英III 5000 分、菁英II 5500 分、菁英I 6000 分起），不會銅牌直接跳銀牌；進度條以距下一小段計算，結算升段／降段都會顯示。積分存在這台裝置。結算依名次、與每位對手的分差、對手人數與牌位差增減積分：贏越多分加越多，輸越多分扣越多；贏高牌位對手加更多，輸給低牌位扣更多。</p>
         <p>牌位模式不能選電腦難度，電腦強度由牌位決定——牌位越高，電腦的保留骰子、選格期望值、上半區 +35 規劃與快艇獎勵策略越接近最佳解；低牌位電腦會犯合理錯誤。骰子機率完全公平，運氣不灌水。朋友連線牌位房同樣結算積分，房內電腦強度由房主牌位決定。</p>
       </div>
     </div>
@@ -7401,7 +7411,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.9</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.10</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -7417,7 +7427,7 @@ body.perf-mode .bt-tribute .bt-card{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.9";
+var APP_VERSION="v2026.12.21.10";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -28436,7 +28446,13 @@ var YZ_BOT_AVATARS=["🤖","🦊","🐼","🦉","🐙"];
 var YZ_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
 
 /* ---------- ranked mode （牌位模式） ----------
-   Eight tiers, each split into III/II/I divisions by progress.
+   Eight tiers, each split into III -> II -> I divisions (24 steps
+   total, v2026.12.21.10): 銅牌III 0 / 銅牌II 100 / 銅牌I 200 /
+   銀牌III 300 ... 菁英III 5000 / 菁英II 5500 / 菁英I 6000.
+   Tier entry points are unchanged from before, so existing points
+   map onto the matching division with nothing lost. Progress bars
+   and "distance to next" always target the next DIVISION, and
+   settlement celebrates division ups/downs, not only tier jumps.
    Points live on this device. Settlement is pairwise against every
    opponent: margin drives the size (win bigger = gain more, lose
    bigger = lose more), opponent count normalises the total, and
@@ -28473,17 +28489,37 @@ function yzTierIdx(pts){
   for(var i=0;i<YZ_RANKS.length;i++)if(pts>=YZ_RANKS[i].min)idx=i;
   return idx;
 }
-/* {idx,tier,division,label,next,nextMin,progress(0..1 within tier)} */
+/* The 24 divisions, thresholds strictly increasing. Elite has no
+   next tier, so its span is a nominal 1500 (5000/5500/6000). */
+var YZ_DIV_NAMES=["III","II","I"];
+var YZ_DIVISIONS=[];
+YZ_RANKS.forEach(function(tier,ti){
+  var span=ti+1<YZ_RANKS.length?YZ_RANKS[ti+1].min-tier.min:1500;
+  YZ_DIV_NAMES.forEach(function(dn,d){
+    var min=tier.min+Math.round(span*d/3);
+    YZ_DIVISIONS.push({tierIdx:ti,tier:tier,divInTier:d,divName:dn,
+      name:tier.name+dn,label:tier.icon+" "+tier.name+dn,min:min});
+  });
+});
+function yzDivIdx(pts){
+  var idx=0;
+  for(var i=0;i<YZ_DIVISIONS.length;i++)
+    if(pts>=YZ_DIVISIONS[i].min)idx=i;
+  return idx;
+}
+/* {idx(tier),divIdx(0..23),divInTier,tier,division("III"),name
+   ("銅牌III"),label,min,nextDiv,next(tier),progress(0..1 within
+   the current division)} */
 function yzRankInfo(pts){
   pts=Math.max(0,Math.floor(pts||0));
-  var idx=yzTierIdx(pts),tier=YZ_RANKS[idx];
-  var next=idx+1<YZ_RANKS.length?YZ_RANKS[idx+1]:null;
-  var progress=next?(pts-tier.min)/(next.min-tier.min):1;
-  var division="";
-  if(next)division=progress<1/3?" III":progress<2/3?" II":" I";
-  return{idx:idx,tier:tier,division:division,
-    label:tier.icon+" "+tier.name+division,
-    next:next,progress:Math.max(0,Math.min(1,progress))};
+  var divIdx=yzDivIdx(pts),cur=YZ_DIVISIONS[divIdx];
+  var nextDiv=divIdx+1<YZ_DIVISIONS.length?YZ_DIVISIONS[divIdx+1]:null;
+  var progress=nextDiv?(pts-cur.min)/(nextDiv.min-cur.min):1;
+  return{idx:cur.tierIdx,divIdx:divIdx,divInTier:cur.divInTier,
+    tier:cur.tier,division:cur.divName,name:cur.name,label:cur.label,
+    min:cur.min,nextDiv:nextDiv,
+    next:cur.tierIdx+1<YZ_RANKS.length?YZ_RANKS[cur.tierIdx+1]:null,
+    progress:Math.max(0,Math.min(1,progress))};
 }
 function yzRankDelta(myPts,myTotal,opponents){
   if(!opponents.length)return 0;
@@ -28592,9 +28628,25 @@ var YZ_LEVEL_PARAMS={
   normal:{samples:26, noise:4.5, mistake:0,    early:0,    threshold:2.2, quality:1,   rollValue:4.5},
   hard:  {samples:170,noise:0,   mistake:0,    early:0,    threshold:0,   quality:1,   rollValue:4.5}
 };
+/* Interpolate between tier parameter sets so strength also steps
+   up III -> II -> I within a tier (thinking only, dice stay fair). */
+function yzSkillAt(pos){
+  pos=Math.max(0,Math.min(YZ_SKILL.length-1,pos));
+  var lo=Math.floor(pos),hi=Math.min(YZ_SKILL.length-1,lo+1),f=pos-lo;
+  if(!f||lo===hi)return YZ_SKILL[lo];
+  var a=YZ_SKILL[lo],b=YZ_SKILL[hi],out={};
+  Object.keys(a).forEach(function(k){out[k]=a[k]+(b[k]-a[k])*f});
+  out.samples=Math.round(out.samples);
+  return out;
+}
 function yzBotParams(p){
-  if(p&&typeof p.botSkill==="number")
+  if(p&&typeof p.botSkill==="number"){
+    if(typeof p.rankPts==="number"){
+      var info=yzRankInfo(p.rankPts);
+      return yzSkillAt(info.idx+info.divInTier/3);
+    }
     return YZ_SKILL[Math.max(0,Math.min(YZ_SKILL.length-1,p.botSkill))];
+  }
   return YZ_LEVEL_PARAMS[(p&&p.botLevel)||"normal"]||YZ_LEVEL_PARAMS.normal;
 }
 /* Placement value: raw score adjusted for the upper bonus race and
@@ -29531,7 +29583,8 @@ function yzApplyRankResult(view){
   if(store.best==null||myTotal>store.best)store.best=myTotal;
   var record={delta:after-before,before:before,after:after,
     fromLabel:yzRankInfo(before).label,toLabel:yzRankInfo(after).label,
-    fromIdx:yzTierIdx(before),toIdx:yzTierIdx(after),total:myTotal};
+    fromIdx:yzTierIdx(before),toIdx:yzTierIdx(after),
+    fromDiv:yzDivIdx(before),toDiv:yzDivIdx(after),total:myTotal};
   store.lastKey=key;store.lastRecord=record;
   yzRankSave(store);
   return record;
@@ -29539,21 +29592,26 @@ function yzApplyRankResult(view){
 function yzRankResultHtml(record){
   if(!record)return"";
   var info=yzRankInfo(record.after);
-  var move=record.toIdx>record.fromIdx
-    ?"🎉 升階！"+record.fromLabel+" → "+record.toLabel
-    :record.toIdx<record.fromIdx
-    ?"降階："+record.fromLabel+" → "+record.toLabel
-    :"目前牌位 "+record.toLabel;
-  var nextText=info.next
-    ?"距離 "+info.next.icon+" "+info.next.name+" 還差 "+
-      (info.next.min-record.after)+" 分"
-    :"已達最高牌位";
+  /* derive from points so records saved before divisions existed
+     still show the right 升段/降段 */
+  var fromInfo=yzRankInfo(record.before);
+  var tierUp=info.idx>fromInfo.idx,tierDown=info.idx<fromInfo.idx;
+  var move=info.divIdx>fromInfo.divIdx
+    ?"🎉 "+(tierUp?"升階":"升段")+"！"+fromInfo.label+" → "+info.label
+    :info.divIdx<fromInfo.divIdx
+    ?(tierDown?"降階":"降段")+"："+fromInfo.label+" → "+info.label
+    :"目前牌位 "+info.label;
+  var nextText=info.nextDiv
+    ?"距離 "+info.nextDiv.label+" 還差 "+
+      (info.nextDiv.min-record.after)+" 分"
+    :"已達最高牌位 "+info.label;
   var promote="";
-  if(record.toIdx>record.fromIdx){
+  if(info.divIdx>fromInfo.divIdx){
     promote='<div class="yz-promote">'+
       '<div class="yz-emblem yz-emblem-'+info.tier.k+'" aria-hidden="true">'+
       info.tier.icon+"</div>"+
-      '<div class="yz-promote-title">🎉 升階！'+info.label+"</div></div>";
+      '<div class="yz-promote-title">🎉 '+(tierUp?"升階":"升段")+"！"+
+      info.label+"</div></div>";
   }
   return '<div class="yz-rank-result">'+promote+
     '<div class="yz-rank-delta '+(record.delta>=0?"up":"down")+'">'+
@@ -29772,7 +29830,8 @@ function yzRenderLobbyRank(){
   el.innerHTML="<span>🏅 目前牌位</span>"+
     '<span class="yz-tier-'+info.tier.k+'">'+info.label+"</span>"+
     '<span class="yz-rank-pts">'+store.pts+" 分"+
-    (info.next?"・距 "+info.next.name+" 還差 "+(info.next.min-store.pts)+" 分"
+    (info.nextDiv?"・距 "+info.nextDiv.name+" 還差 "+
+      (info.nextDiv.min-store.pts)+" 分"
       :"・最高牌位")+"</span>";
 }
 function yzRenderRankCard(){
@@ -29783,13 +29842,14 @@ function yzRenderRankCard(){
     '<span class="yz-rank-name yz-tier-'+info.tier.k+'">'+info.label+"</span>"+
     '<span class="yz-rank-pts">'+store.pts+" 分</span>"+
     '<span class="yz-rank-next">'+
-    (info.next?"距離 "+info.next.icon+" "+info.next.name+" 還差 "+
-      (info.next.min-store.pts)+" 分":"已達最高牌位")+"<br>"+
+    (info.nextDiv?"距離 "+info.nextDiv.label+" 還差 "+
+      (info.nextDiv.min-store.pts)+" 分":"已達最高牌位 "+info.label)+"<br>"+
     "牌位戰績 "+store.games+" 場・冠軍 "+store.wins+" 次</span></div>"+
     '<div class="yz-rank-bar"><div class="yz-rank-fill" style="width:'+
     Math.round(info.progress*100)+'%"></div></div>'+
     '<div class="yz-rank-note">銅牌→銀牌→金牌→白金→鑽石→大師→宗師→菁英，'+
-    "每階分 III／II／I。結算依名次、分差、對手人數與牌位差增減積分；"+
+    "每階分 III→II→I 三小段（共 24 小段），進度條是距下一小段。"+
+    "結算依名次、分差、對手人數與牌位差增減積分；"+
     "電腦強度由牌位決定（思考變強，骰子機率公平不灌水），不能手選難度。</div>";
 }
 function yzRenderShowcase(){
@@ -29799,12 +29859,19 @@ function yzRenderShowcase(){
   var ladder=YZ_RANKS.map(function(t,i){
     var cls="yz-ladder-cell yz-emblem-"+t.k+
       (i<info.idx?" reached":"")+(i===info.idx?" current":"");
+    var rows=YZ_DIVISIONS.filter(function(d){return d.tierIdx===i})
+      .map(function(d){
+        var dIdx=YZ_DIVISIONS.indexOf(d);
+        var dCls="yz-div-row"+(dIdx<info.divIdx?" reached":"")+
+          (dIdx===info.divIdx?" current":"");
+        return '<div class="'+dCls+'"><span>'+d.divName+
+          (dIdx===info.divIdx?' <span class="yz-div-you">◀你</span>':"")+
+          "</span><span>"+d.min+" 分</span></div>";
+      }).join("");
     return '<div class="'+cls+'">'+
       '<div class="yz-ladder-icon" aria-hidden="true">'+t.icon+"</div>"+
       '<div class="yz-ladder-name">'+t.name+"</div>"+
-      '<div class="yz-ladder-min">'+t.min+" 分起</div>"+
-      (i===info.idx?'<span class="yz-ladder-here">你在這裡</span>':"")+
-      "</div>";
+      '<div class="yz-div-rows">'+rows+"</div></div>";
   }).join("");
   var winRate=store.games?Math.round(store.wins/store.games*100)+"%":"—";
   body.innerHTML=
@@ -29817,22 +29884,23 @@ function yzRenderShowcase(){
       '<div class="yz-rank-bar"><div class="yz-rank-fill" style="width:'+
         Math.round(info.progress*100)+'%"></div></div>'+
       '<div class="yz-showcase-bar-labels"><span>'+
-        info.tier.icon+" "+info.tier.name+" "+info.tier.min+" 分</span>"+
-        "<span>"+(info.next
-          ?info.next.icon+" "+info.next.name+" "+info.next.min+" 分"
+        info.label+" "+info.min+" 分</span>"+
+        "<span>"+(info.nextDiv
+          ?info.nextDiv.label+" "+info.nextDiv.min+" 分"
           :"最高牌位")+"</span></div></div>"+
-    '<div class="yz-showcase-next">'+(info.next
-      ?"距離 "+info.next.icon+" "+info.next.name+" 還差 "+
-        (info.next.min-store.pts)+" 分"
-      :"🏆 已達最高牌位，守住菁英！")+"</div>"+
-    '<div class="yz-ladder" aria-label="八階牌位一覽">'+ladder+"</div>"+
+    '<div class="yz-showcase-next">'+(info.nextDiv
+      ?"距離 "+info.nextDiv.label+" 還差 "+
+        (info.nextDiv.min-store.pts)+" 分"
+      :"🏆 已達最高牌位 "+info.label+"，守住菁英！")+"</div>"+
+    '<div class="yz-ladder" aria-label="八階二十四小段牌位一覽">'+ladder+"</div>"+
     '<div class="yz-showcase-stats">'+
       '<div class="yz-stat"><b>'+store.games+"</b><span>牌位場次</span></div>"+
       '<div class="yz-stat"><b>'+store.wins+"</b><span>冠軍次數</span></div>"+
       '<div class="yz-stat"><b>'+winRate+"</b><span>奪冠率</span></div>"+
       '<div class="yz-stat"><b>'+(store.best==null?"—":store.best)+
         "</b><span>單場最高分</span></div></div>"+
-    '<p class="yz-showcase-note">贏的總分越高加越多、輸的分差越大扣越多。'+
+    '<p class="yz-showcase-note">每階分 III→II→I 三小段，共 24 小段，'+
+    "升段、降段結算都會顯示。贏的總分越高加越多、輸的分差越大扣越多。"+
     "電腦強度由你的牌位決定——牌位越高思考越接近最佳策略，"+
     "骰子機率完全公平，不能手選難度。</p>";
 }
