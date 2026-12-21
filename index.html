@@ -5980,7 +5980,8 @@ body:has(#bigtwo:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 .bt-chip-name{display:block;overflow:hidden;text-overflow:ellipsis;
   white-space:nowrap}
 .bt-chip-sub{display:block;color:var(--muted);font-size:.76rem;font-weight:700;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  line-height:1.4;overflow-wrap:break-word}
+.bt-wins{color:#ffe9a8;font-weight:900;white-space:nowrap}
 .bt-role{flex:0 0 auto;border-radius:999px;padding:3px 9px;font-size:.78rem;
   font-weight:900;white-space:nowrap;border:1px solid}
 .bt-role-king{background:linear-gradient(180deg,#f0cd72,#c99a35);
@@ -6074,10 +6075,12 @@ body:has(#bigtwo:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 .bt-tribute-cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
   padding:4px 2px}
 .bt-tribute .bt-actions{margin-top:10px;align-items:center}
-.bt-tribute-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  justify-content:center;margin-top:10px}
-.bt-tribute-who{font-weight:900;color:#f3e2c8;line-height:1.5;
-  text-align:center;min-width:0}
+.bt-tribute-task{border-top:1px solid rgba(227,185,89,.35);
+  margin-top:10px;padding-top:2px}
+.bt-tribute-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  justify-content:center;margin-top:8px}
+.bt-tribute-who{font-weight:900;color:#f3e2c8;line-height:1.45;
+  text-align:center;min-width:0;flex:1 1 82px;overflow-wrap:anywhere}
 .bt-tribute-who small{display:block;color:var(--muted);font-weight:800}
 .bt-tribute-arrow{font-size:1.15rem;flex:0 0 auto}
 .bt-tribute .bt-card{animation:btTributePop .45s ease both}
@@ -6584,10 +6587,10 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       <div class="yz-feat-row"><span class="yz-feat">🤖 電腦 1–5 位</span><span class="yz-feat">👥 朋友連線</span><span class="yz-feat">🎨 8 款骰子造型</span><span class="yz-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-bigtwo" id="lobbyBigtwoZone">
-      <div class="lobby-zone-head"><h2>👑 性奴大老二</h2><span>4 人・身分進貢・連續多輪</span><button type="button" id="btRulesBtnLobby" class="ghost bt-rules-btn" aria-haspopup="dialog" title="性奴大老二規則">📖 規則</button></div>
-      <p class="bt-entry-desc">4 人大老二。第一輪名次決定身分：第一名國王、第二名貴族、第三名平民、第四名性奴。之後每輪發牌後自動進貢——性奴最大的 2 張自動給國王、平民最大的 1 張自動給貴族，不看牌、不回贈；進貢完照常打，該輪名次決定下一輪身分。牌型只有單張、對子、順子、葫蘆、鐵支、同花順，沒有同花、也沒有三條。</p>
+      <div class="lobby-zone-head"><h2>👑 性奴大老二</h2><span>4 人・身分進貢回贈・連續多輪</span><button type="button" id="btRulesBtnLobby" class="ghost bt-rules-btn" aria-haspopup="dialog" title="性奴大老二規則">📖 規則</button></div>
+      <p class="bt-entry-desc">4 人大老二。第一輪名次決定身分：第一名國王、第二名貴族、第三名平民、第四名性奴。之後每輪發牌後自動進貢＋回贈——性奴最大的 2 張自動給國王、國王最小的 2 張回贈性奴；平民最大的 1 張自動給貴族、貴族最小的 1 張回贈平民，不看牌，交換完四人各 13 張；打完該輪名次決定下一輪身分。座位旁記錄勝場，第一輪定位賽不算、第二輪起第一名 +1 勝。牌型只有單張、對子、順子、葫蘆、鐵支、同花順，沒有同花、也沒有三條。</p>
       <button id="bigtwoBtn" class="mode-btn bigtwo-entry"><b>👑 進入性奴大老二</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
-      <div class="bt-feat-row"><span class="bt-feat">👑 國王／貴族／平民／性奴</span><span class="bt-feat">🎴 自動進貢最大牌</span><span class="bt-feat">🤖 電腦難度可選</span><span class="bt-feat">🎨 8 款牌面造型</span><span class="bt-feat">🏆 結算貼 LINE</span></div>
+      <div class="bt-feat-row"><span class="bt-feat">👑 國王／貴族／平民／性奴</span><span class="bt-feat">🎴 進貢最大・回贈最小</span><span class="bt-feat">🏆 勝場紀錄（定位賽不算）</span><span class="bt-feat">🤖 電腦難度可選</span><span class="bt-feat">🎨 8 款牌面造型</span><span class="bt-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-sevens" id="lobbySevensZone">
       <div class="lobby-zone-head"><h2>7️⃣ 排七</h2><span>4 人・蓋牌計分・低分贏</span><button type="button" id="svRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="排七規則">📖 規則</button></div>
@@ -6773,9 +6776,9 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.13</h2>
+<h2>最新更新 v2026.12.21.14</h2>
 <ul>
-<li>♠ <b>橋牌喊價位階更正</b>：<b>small 是最小的喊價</b>，位階改為 <b>small &lt; ♣梅花 &lt; ♦方塊 &lt; ♥紅心 &lt; ♠黑桃 &lt; 無王</b>。同墩數時 small 最低，例如 1 small 之後任何 1 花色都能蓋、1 無王之後要喊 2 small；喊牌合法性、電腦喊牌與規則說明同步。small 局牌大小反轉、<b>2 最大 A 最小</b>不變。其他遊戲照舊。</li>
+<li>👑 <b>性奴大老二進貢回贈＋勝場紀錄</b>：進貢後國王／貴族也要把最小的牌給回去——性奴最大的 2 張給國王、國王最小的 2 張回贈性奴；平民最大的 1 張給貴族、貴族最小的 1 張回贈平民（都自動選、不看牌），交換完四人各 13 張。每個人座位旁邊顯示幾勝（🏆 勝場），第一輪定位賽不算、從第二輪起第一名 +1 勝，結算與 LINE 文字也帶勝場。其他遊戲照舊。</li>
 </ul>
     </div>
   </section>
@@ -6944,7 +6947,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       <div class="yz-mode-grid">
         <div class="yz-mode">
           <h3>🤖 單機跟電腦</h3>
-          <p class="note" style="margin-top:0">你 + 3 位電腦，剛好 4 人。第一輪決定國王／貴族／平民／性奴，之後每輪進貢再打，連續多輪。</p>
+          <p class="note" style="margin-top:0">你 + 3 位電腦，剛好 4 人。第一輪決定國王／貴族／平民／性奴，之後每輪進貢＋回贈再打，連續多輪。</p>
           <label for="btBotLevel">電腦難度</label>
           <select id="btBotLevel">
             <option value="easy">簡單（隨性出牌、常 PASS）</option>
@@ -6962,13 +6965,14 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
             <input id="btCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
             <button id="btJoinBtn" class="primary">加入房間</button>
           </div>
-          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人，進貢自動給最大的牌，只顯示進貢的那幾張，不會看到別人的手牌。</p>
+          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人，進貢自動給最大的牌、回贈自動給最小的牌，只顯示進貢與回贈的那幾張，不會看到別人的手牌。</p>
         </div>
       </div>
       <details class="bt-rules">
         <summary>性奴大老二規則（簡版，完整版按上方「📖 規則」）</summary>
         <p><b>身分</b>：第一輪照常打大老二，名次決定身分——第一名<b>國王</b>、第二名<b>貴族</b>、第三名<b>平民</b>、第四名<b>性奴</b>。</p>
-        <p><b>進貢</b>：之後每輪發牌後、開打前自動進貢：<b>性奴最大的 2 張自動給國王、平民最大的 1 張自動給貴族</b>（大小依牌序與花色，不看牌指定）。進貢不回贈，所以進貢後手牌張數不同（國王 15 張、貴族 14 張、平民 12 張、性奴 11 張）。</p>
+        <p><b>進貢＋回贈</b>：之後每輪發牌後、開打前自動交換：<b>性奴最大的 2 張自動給國王，國王再把自己最小的 2 張回贈性奴；平民最大的 1 張自動給貴族，貴族再把自己最小的 1 張回贈平民</b>（大小依牌序與花色，不看牌指定）。交換完四人各 13 張。</p>
+        <p><b>勝場</b>：每個人座位旁邊顯示 🏆 幾勝。<b>第一輪定位賽不算</b>，從第二輪起每輪第一名 +1 勝，連續多輪累計（新開一場重置）。</p>
         <p><b>牌型</b>：只有單張、對子、順子、葫蘆、鐵支、同花順，沒有同花、也沒有三條（3 張牌不能出，只能出 1、2、5 張；5 張同花色但不連號也不能出）。</p>
         <p><b>大老二</b>：牌大小 2 最大、3 最小，花色黑桃＞紅心＞方塊＞梅花。持有梅花 3 者先出、第一手須含梅花 3。跟牌須同張數且更大，或 PASS；繞一圈沒人跟，由最後出牌者重新領出。先出完者依序第一、二、三名，剩最後一人第四名，該輪名次決定下一輪身分。</p>
       </details>
@@ -7009,7 +7013,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
         <div class="bt-host-tools hidden" id="btHostTools">
           <span class="bt-host-hint hidden" id="btHostHint"></span>
           <button id="btStartBtn" class="primary hidden">開始遊戲</button>
-          <button id="btNextBtn" class="primary hidden">下一輪（進貢後開打）</button>
+          <button id="btNextBtn" class="primary hidden">下一輪（進貢＋回贈後開打）</button>
           <select id="btAddBotLevel" aria-label="加入電腦的難度">
             <option value="easy">簡單電腦</option>
             <option value="normal" selected>普通電腦</option>
@@ -7852,17 +7856,18 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     <div class="modal">
       <div class="yz-rules-head"><h2 id="btRulesTitle">👑 性奴大老二規則</h2><button type="button" id="btRulesCloseBtn" class="primary">關閉</button></div>
       <div class="yz-rules-body">
-        <h3>身分與進貢（這個玩法的主軸）</h3>
+        <h3>身分與進貢＋回贈（這個玩法的主軸）</h3>
         <p>固定 <b>4 人</b>，一副 52 張牌，每人發 13 張，連續打多輪。</p>
         <p><b>第一輪</b>還沒有身分，照常打大老二。該輪名次決定身分：<b>第一名＝國王、第二名＝貴族、第三名＝平民、第四名＝性奴</b>，身分徽章顯示在座位旁。</p>
-        <p><b>之後每一輪</b>發牌後、開打前自動進貢（不用挑、也看不到對方手牌）：</p>
-        <p>👑 <b>性奴最大的 2 張自動給國王</b>：依大老二牌序與花色取最大的 2 張。</p>
-        <p>🎩 <b>平民最大的 1 張自動給貴族</b>：依大老二牌序與花色取最大的 1 張。</p>
-        <p><b>進貢不回贈</b>，所以進貢後手牌張數不一樣：國王 15 張、貴族 14 張、平民 12 張、性奴 11 張。張數多不一定好——國王要出完 15 張才算第一名，性奴只剩 11 張、但最大的好牌被拿走了。</p>
-        <p>進貢完照常打大老二。該輪名次決定下一輪身分（第一名國王、第二名貴族、第三名平民、第四名性奴），一輪接一輪，直到有人離開房間。</p>
+        <p><b>之後每一輪</b>發牌後、開打前自動進貢＋回贈（不用挑、也看不到對方手牌）：</p>
+        <p>👑 <b>性奴最大的 2 張自動給國王</b>，接著<b>國王把自己最小的 2 張回贈性奴</b>：都依大老二牌序與花色自動取，不用挑。</p>
+        <p>🎩 <b>平民最大的 1 張自動給貴族</b>，接著<b>貴族把自己最小的 1 張回贈平民</b>。</p>
+        <p>交換完<b>四人各 13 張</b>。性奴／平民失去最大的好牌、換回對方最小的牌；國王／貴族拿到大牌、丟掉自己最小的牌。</p>
+        <p><b>勝場紀錄</b>：每個人座位旁邊顯示 🏆 幾勝。<b>第一輪是定位賽、不計勝場</b>；從第二輪起，每輪第一名 +1 勝，連續多輪累計不重置（新開一場才重置），結算與 LINE 文字也會帶勝場。</p>
+        <p>交換完照常打大老二。該輪名次決定下一輪身分（第一名國王、第二名貴族、第三名平民、第四名性奴），一輪接一輪，直到有人離開房間。</p>
         <h3>大老二基本規則</h3>
         <p><b>牌大小</b>：2 最大，依序 2＞A＞K＞Q＞J＞10＞9＞8＞7＞6＞5＞4＞3，3 最小。<b>花色大小</b>：黑桃 ♠＞紅心 ♥＞方塊 ♦＞梅花 ♣（點數相同時比花色）。</p>
-        <p><b>開局</b>：持有<b>梅花 3</b> 的人先出，第一手必須包含梅花 3（每一輪都一樣，進貢後看梅花 3 在誰手上）。</p>
+        <p><b>開局</b>：持有<b>梅花 3</b> 的人先出，第一手必須包含梅花 3（每一輪都一樣，交換後看梅花 3 在誰手上）。</p>
         <p><b>跟牌</b>：下一家必須出<b>相同張數、且更大</b>的牌型，壓不過或不想壓就 <b>PASS</b>。繞一圈都沒人跟（其他人都 PASS），由最後出牌者重新領出，可以出任意合法牌型。若最後出牌者剛好出完手牌，則由他的下家重新領出。</p>
         <p><b>名次</b>：先出完手牌者第一名，之後依序第二、第三名；只剩一人還沒出完時他就是第四名，該輪結束，不用把剩下的牌打完。</p>
         <h3>牌型（只能出 1、2、5 張）</h3>
@@ -7876,7 +7881,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
         <div class="yz-rule-row"><span class="yz-rule-name">同花順</span><span>同花色又連號</span><span class="yz-rule-pts">最大</span></div>
         <p>同型 5 張比大小：順子／同花順比最大那張牌（點數相同再比花色）；葫蘆比 3 張那組的點數；鐵支比四張的點數。</p>
         <h3>其他</h3>
-        <p>手牌只有自己看得到；進貢是自動給最大的牌，畫面只顯示進貢的那幾張，剩下的手牌不會被別人看到。</p>
+        <p>手牌只有自己看得到；進貢自動給最大的牌、回贈自動給最小的牌，畫面只顯示進貢與回贈的那幾張，剩下的手牌不會被別人看到。</p>
         <p>單機跟 3 位電腦（難度可選，電腦會合理出牌）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該輪照常打完。</p>
       </div>
     </div>
@@ -8106,7 +8111,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.13</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.14</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -8122,7 +8127,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.13";
+var APP_VERSION="v2026.12.21.14";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -31275,9 +31280,12 @@ else yzInit();
    commoner, 4th slave); later rounds deal, then auto-tribute
    before play: the slave's 2 largest cards go to the king and
    the commoner's largest card goes to the noble (by Big Two
-   rank then suit). Nobody picks and nobody sees another hand;
-   only the tribute cards themselves are shown to everyone.
-   No cards are given back, so hand sizes differ (15/14/12/11).
+   rank then suit); the king/noble then give their own
+   smallest cards back (2 / 1), so everyone holds 13 again.
+   Nobody picks and nobody sees another hand; only the
+   tribute and return cards are shown to everyone.
+   Wins (1st places) are tracked per seat from round 2 on;
+   round 1 is the seeding round and does not count.
    Each round's ranks decide the next round's roles.
    Privacy: the host sends every player a personal view with
    their own hand only, plus the public tribute cards.
@@ -31484,6 +31492,14 @@ function btAutoTributeCards(hand,count){
   var sorted=btSortCards(hand);
   return sorted.slice(Math.max(0,sorted.length-count));
 }
+/* Auto-return: the `count` smallest cards of a hand (head of
+   the sorted hand, same id order as above). Chosen from the
+   recipient's dealt hand before the tribute cards are added,
+   so a tribute card never bounces straight back. */
+function btAutoReturnCards(hand,count){
+  if(!hand||!count||count<1)return [];
+  return btSortCards(hand).slice(0,count);
+}
 /* BT-PURE-END */
 
 var BT_ROLES=[
@@ -31583,6 +31599,7 @@ function btViewFor(playerId){
       var victim=btPlayerById(task.victimId);
       return{pickerId:task.pickerId,victimId:task.victimId,
         count:task.count,cards:task.cards.slice(),
+        returnCards:(task.returnCards||[]).slice(),
         pickerRole:picker?picker.role:null,
         victimRole:victim?victim.role:null};
     })};
@@ -31642,29 +31659,38 @@ function btStartRound(){
        taken (and nothing else) before play begins */
     var slaveCards=btAutoTributeCards(slave.hand,2);
     var commonerCards=btAutoTributeCards(commoner.hand,1);
-    slave.hand=slave.hand.filter(function(c){
-      return slaveCards.indexOf(c)<0});
-    king.hand=btSortCards(king.hand.concat(slaveCards));
-    commoner.hand=commoner.hand.filter(function(c){
-      return commonerCards.indexOf(c)<0});
-    noble.hand=btSortCards(noble.hand.concat(commonerCards));
+    var kingReturn=btAutoReturnCards(king.hand,2);
+    var nobleReturn=btAutoReturnCards(noble.hand,1);
+    slave.hand=btSortCards(slave.hand.filter(function(c){
+      return slaveCards.indexOf(c)<0}).concat(kingReturn));
+    king.hand=btSortCards(king.hand.filter(function(c){
+      return kingReturn.indexOf(c)<0}).concat(slaveCards));
+    commoner.hand=btSortCards(commoner.hand.filter(function(c){
+      return commonerCards.indexOf(c)<0}).concat(nobleReturn));
+    noble.hand=btSortCards(noble.hand.filter(function(c){
+      return nobleReturn.indexOf(c)<0}).concat(commonerCards));
     B.phase="tribute";
     B.tribute={tasks:[
-      {pickerId:king.id,victimId:slave.id,count:2,cards:slaveCards},
+      {pickerId:king.id,victimId:slave.id,count:2,cards:slaveCards,
+       returnCards:kingReturn},
       {pickerId:noble.id,victimId:commoner.id,count:1,
-       cards:commonerCards}
+       cards:commonerCards,returnCards:nobleReturn}
     ]};
     B.turnIdx=B.players.indexOf(king);
-    B.lastAction="第 "+B.roundNo+" 輪自動進貢：⛓️ 性奴 "+slave.name+
+    B.lastAction="第 "+B.roundNo+" 輪自動進貢＋回贈：⛓️ 性奴 "+slave.name+
       " 最大的 2 張（"+slaveCards.map(btCardText).join(" ")+
-      "）給 👑 國王 "+king.name+"；🧑 平民 "+commoner.name+
-      " 最大的 1 張（"+commonerCards.map(btCardText).join(" ")+
-      "）給 🎩 貴族 "+noble.name+"。不回贈，國王 15 張、貴族 14 張、"+
-      "平民 12 張、性奴 11 張。";
-    btSysChat("🎴 第 "+B.roundNo+" 輪自動進貢：性奴最大的 2 張 "+
-      slaveCards.map(btCardText).join(" ")+" → 國王；平民最大的 1 張 "+
+      "）給 👑 國王 "+king.name+"，國王最小的 2 張（"+
+      kingReturn.map(btCardText).join(" ")+"）回贈性奴；🧑 平民 "+
+      commoner.name+" 最大的 1 張（"+
       commonerCards.map(btCardText).join(" ")+
-      " → 貴族（不回贈、只顯示進貢的牌）。");
+      "）給 🎩 貴族 "+noble.name+"，貴族最小的 1 張（"+
+      nobleReturn.map(btCardText).join(" ")+"）回贈平民。四人各 13 張。";
+    btSysChat("🎴 第 "+B.roundNo+" 輪自動進貢＋回贈：性奴最大的 2 張 "+
+      slaveCards.map(btCardText).join(" ")+" → 國王，國王最小的 2 張 "+
+      kingReturn.map(btCardText).join(" ")+" → 性奴；平民最大的 1 張 "+
+      commonerCards.map(btCardText).join(" ")+
+      " → 貴族，貴族最小的 1 張 "+nobleReturn.map(btCardText).join(" ")+
+      " → 平民（四人各 13 張、只顯示進貢與回贈的牌）。");
   }else{
     B.tribute=null;
     btBeginPlay();
@@ -31694,7 +31720,7 @@ function btFinishTribute(){
   if(!B||B.phase!=="tribute")return false;
   clearTimeout(BT.tributeTimer);BT.tributeTimer=null;
   btBeginPlay();
-  B.lastAction="進貢完成，開打！"+B.lastAction;
+  B.lastAction="進貢＋回贈完成，開打！"+B.lastAction;
   btSysChat("🎴 "+B.lastAction);
   B.seq++;B.event="tribute";
   return true;
@@ -31717,11 +31743,15 @@ function btFinishRound(){
     return (a.rank||9)-(b.rank||9)});
   ranked.forEach(function(p,i){
     p.nextRole=BT_ROLES[i].k;
-    if(i===0)p.wins++;
+    /* round 1 is the seeding round: it sets roles but the
+       winner does not gain a win; from round 2 on, 1st +1 */
+    if(i===0&&B.roundNo>1)p.wins++;
   });
   var king=ranked[0],slave=ranked[3];
   B.lastAction="🏆 第 "+B.roundNo+" 輪結束："+king.name+
-    " 第一名，下一輪是 👑 國王；"+slave.name+" 第四名，下一輪是 ⛓️ 性奴。";
+    " 第一名，下一輪是 👑 國王"+
+    (B.roundNo>1?"（🏆 "+king.wins+" 勝）":"（定位賽，不計勝場）")+
+    "；"+slave.name+" 第四名，下一輪是 ⛓️ 性奴。";
   btSysChat("🏆 第 "+B.roundNo+" 輪名次："+
     ranked.map(function(p,i){
       return "第"+(i+1)+"名 "+p.name+"（下一輪"+
@@ -31937,10 +31967,10 @@ function btRender(){
     else if(p.takeover)sub.push("電腦接手");
     else if(p.left)sub.push("已離開");
     else if(!p.connected)sub.push("離線中・電腦暫代");
+    sub.push("🏆"+(p.wins||0)+"勝");
     if(p.rank)sub.push("第 "+p.rank+" 名出完");
     else if(view.phase==="playing"&&p.lastAct)sub.push(p.lastAct);
     if(view.phase!=="lobby")sub.push(p.handCount+" 張");
-    if(p.wins)sub.push("👑×"+p.wins);
     var canKick=(BT.role==="host"||BT.role==="solo")&&
       p.id!==BT.myId&&!p.left&&view.phase==="lobby";
     return '<span class="bt-chip'+
@@ -31953,7 +31983,14 @@ function btRender(){
       '<span class="bt-chip-main">'+
       '<span class="bt-chip-name" title="'+esc(p.name)+'">'+
       esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
-      '<span class="bt-chip-sub">'+esc(sub.join("・")||" ")+"</span></span>"+
+      '<span class="bt-chip-sub">'+sub.map(function(x,i){
+        var html=x.indexOf("🏆")===0
+          ?'<span class="bt-wins">'+esc(x)+"</span>":esc(x);
+        /* wins end the first line; hand count / rank go below
+           so "13 張" never splits across lines on phones */
+        return html+(x.indexOf("🏆")===0&&i<sub.length-1
+          ?"<br>":i<sub.length-1?"・":"");
+      }).join("")+"</span></span>"+
       '<span class="bt-role '+(role?"bt-role-"+role.k:"bt-role-none")+'">'+
       (role?role.label:"身分未定")+"</span>"+
       (canKick?'<button type="button" class="bt-kick" data-bt-kick="'+
@@ -31972,8 +32009,8 @@ function btRender(){
     bannerSub="目前 "+activeCount+" / 4 人"+
       (BT.role==="host"?"，湊滿 4 人按「開始遊戲」（可加電腦補滿）":"");
   }else if(view.phase==="tribute"&&tribute){
-    bannerTop="🎴 第 "+view.roundNo+" 輪自動進貢";
-    bannerSub="性奴最大的 2 張給國王、平民最大的 1 張給貴族，馬上開打";
+    bannerTop="🎴 第 "+view.roundNo+" 輪自動進貢＋回贈";
+    bannerSub="最大牌進貢、最小牌回贈，四人各 13 張";
   }else if(view.phase==="finished"){
     var ranked=view.players.slice().sort(function(a,b){
       return (a.rank||9)-(b.rank||9)});
@@ -32003,11 +32040,11 @@ function btRender(){
   if(view.phase==="lobby"){
     centreLabel="湊滿 4 人開打";
     centreCards='<div class="bt-centre-empty">第一輪名次決定'+
-      "國王／貴族／平民／性奴，之後每輪先進貢再打。</div>";
+      "國王／貴族／平民／性奴，之後每輪先進貢＋回贈再打。</div>";
   }else if(view.phase==="tribute"){
-    centreLabel="🎴 <b>自動進貢</b>（不回贈）";
-    centreCards='<div class="bt-centre-empty">最大的牌自動進貢，'+
-      "只顯示進貢的那幾張，剩下的手牌不會被看到。</div>";
+    centreLabel="🎴 <b>自動進貢＋回贈</b>（四人各 13 張）";
+    centreCards='<div class="bt-centre-empty">最大牌進貢、最小牌回贈，'+
+      "只顯示交換的那幾張，剩下的手牌不會被看到。</div>";
   }else if(view.lastPlay){
     var lp=btViewPlayer(view,view.lastPlay.playerId);
     centreLabel=esc(lp?lp.name:"")+" 出的 <b>"+
@@ -32021,7 +32058,7 @@ function btRender(){
   }else if(view.phase==="finished"){
     centreLabel="🏆 本輪結束";
     centreCards='<div class="bt-centre-empty">看下方結算，'+
-      "下一輪發牌後先進貢。</div>";
+      "下一輪發牌後先進貢＋回贈。</div>";
   }else{
     centreLabel=current?esc(current.name)+" 領出":"領出";
     centreCards='<div class="bt-centre-empty">新的一圈，'+
@@ -32037,23 +32074,39 @@ function btRender(){
       var picker=btViewPlayer(view,task.pickerId);
       var victim=btViewPlayer(view,task.victimId);
       var pr=btRoleDef(task.pickerRole),vr=btRoleDef(task.victimRole);
-      return '<div class="bt-tribute-row">'+
+      var give='<div class="bt-tribute-row">'+
         '<span class="bt-tribute-who">'+esc(vr?vr.label:"")+" "+
         esc(victim?victim.name:"")+
-        "<small>最大的 "+task.count+" 張</small></span>"+
+        "<small>進貢最大的 "+task.count+" 張</small></span>"+
         '<span class="bt-tribute-cards">'+
         task.cards.map(function(c){return btCardHtml(c,{})}).join("")+
         "</span>"+
         '<span class="bt-tribute-arrow" aria-hidden="true">➡️</span>'+
         '<span class="bt-tribute-who">'+esc(pr?pr.label:"")+" "+
         esc(picker?picker.name:"")+"</span></div>";
+      var back="";
+      if(task.returnCards&&task.returnCards.length){
+        back='<div class="bt-tribute-row">'+
+          '<span class="bt-tribute-who">'+esc(pr?pr.label:"")+" "+
+          esc(picker?picker.name:"")+
+          "<small>回贈最小的 "+task.returnCards.length+" 張</small></span>"+
+          '<span class="bt-tribute-cards">'+
+          task.returnCards.map(function(c){
+            return btCardHtml(c,{})}).join("")+
+          "</span>"+
+          '<span class="bt-tribute-arrow" aria-hidden="true">➡️</span>'+
+          '<span class="bt-tribute-who">'+esc(vr?vr.label:"")+" "+
+          esc(victim?victim.name:"")+"</span></div>";
+      }
+      return '<div class="bt-tribute-task">'+give+back+"</div>";
     }).join("");
     var canStart=BT.role==="host"||BT.role==="solo";
     btSetHtml($("btTribute"),
-      '<div class="bt-tribute"><h3>🎴 自動進貢（最大牌）</h3>'+
+      '<div class="bt-tribute"><h3>🎴 自動進貢＋回贈</h3>'+
       "<p>不用挑、也看不到對方手牌：<b>性奴最大的 2 張給國王、"+
-      "平民最大的 1 張給貴族</b>（大小依牌序與花色），不回贈。"+
-      "下面只顯示進貢的牌。</p>"+rows+
+      "國王最小的 2 張回贈性奴；平民最大的 1 張給貴族、"+
+      "貴族最小的 1 張回贈平民</b>（大小依牌序與花色），"+
+      "交換完四人各 13 張。下面只顯示交換的牌。</p>"+rows+
       '<div class="bt-actions">'+
       (canStart
         ?'<button type="button" id="btTributeDoneBtn" class="primary">'+
@@ -32072,7 +32125,7 @@ function btRender(){
     (myRole?"・"+myRole.label:"");
   $("btHandNote").textContent=view.phase==="playing"
     ?(myTurn?"點牌選取，再按「出牌」":"等輪到你")
-    :view.phase==="tribute"?"自動進貢中，馬上開打":"";
+    :view.phase==="tribute"?"自動進貢＋回贈中，馬上開打":"";
   if(myHand.length){
     btSetHtml($("btHand"),myHand.map(function(c){
       return btCardHtml(c,{pickable:view.phase==="playing",
@@ -32165,14 +32218,18 @@ function btRenderResult(view){
       '<span class="bt-rdetail">第 '+(i+1)+" 名"+
       (oldRole?"・本輪"+oldRole.short:"・第一輪")+
       " → 下一輪 <b>"+(newRole?newRole.label:"")+"</b>"+
-      (p.wins?"・累計國王 👑×"+p.wins:"")+"</span></span>"+
+      "・🏆 "+(p.wins||0)+" 勝</span></span>"+
       (newRole?'<span class="bt-role bt-role-'+newRole.k+'">'+
         newRole.label+"</span>":"")+"</li>";
   });
-  html+="</ol><div class=\"bt-result-btns\">";
+  html+="</ol>"+'<p class="note" style="margin:0 0 10px">'+
+    (view.roundNo===1
+      ?"第一輪是定位賽，不計勝場；從第二輪起第一名 +1 勝。"
+      :"勝場累計中（定位賽不算，第二輪起第一名 +1 勝）。")+
+    "</p><div class=\"bt-result-btns\">";
   if(BT.role==="host"||BT.role==="solo")
     html+='<button id="btNextBtn2" class="primary">'+
-      "下一輪（發牌→進貢→開打）</button>";
+      "下一輪（發牌→進貢＋回贈→開打）</button>";
   else
     html+='<span class="muted small" style="align-self:center">'+
       "等房主開下一輪</span>";
@@ -32204,11 +32261,13 @@ function btResultText(view){
   ranked.forEach(function(p,i){
     var newRole=btRoleDef(p.nextRole);
     lines.push(medals[i]+" "+p.name+"：第 "+(i+1)+" 名，下一輪"+
-      (newRole?newRole.label:"")+
-      (p.wins?"（累計國王 👑×"+p.wins+"）":""));
+      (newRole?newRole.label:"")+"（🏆 "+(p.wins||0)+" 勝）");
   });
-  lines.push("下一輪自動進貢：性奴最大的 2 張給國王、"+
-    "平民最大的 1 張給貴族，不回贈。");
+  if(view.roundNo===1)
+    lines.push("第一輪定位賽不計勝場，第二輪起第一名 +1 勝。");
+  lines.push("下一輪自動進貢＋回贈：性奴最大的 2 張給國王、"+
+    "國王最小的 2 張回贈；平民最大的 1 張給貴族、"+
+    "貴族最小的 1 張回贈，四人各 13 張。");
   return lines.join("\n");
 }
 function btRenderChat(view){
@@ -32912,8 +32971,9 @@ function btInit(){
     btCopyText("👑 性奴大老二開桌啦！\n"+
       "點連結、輸入名字就能加入，不用註冊：\n"+btInviteUrl()+
       "\n・固定 4 人大老二，第一輪名次決定國王／貴族／平民／性奴"+
-      "\n・之後每輪自動進貢：性奴最大的 2 張給國王、"+
-      "平民最大的 1 張給貴族，不回贈"+
+      "\n・之後每輪自動進貢＋回贈：性奴最大的 2 張給國王、"+
+      "國王最小的 2 張回贈；平民最大的 1 張給貴族、貴族最小的 1 張回贈"+
+      "\n・座位旁記錄勝場，第一輪定位賽不算、第二輪起第一名 +1 勝"+
       "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
       " 再點連結。",
       "LINE 邀請文字已複製！");
