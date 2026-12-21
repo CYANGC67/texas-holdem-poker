@@ -5341,6 +5341,25 @@ body:has(#yahtzee:not(.hidden)) #chatPanel{display:none}
 .yz-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .yz-quick button{min-height:38px;padding:5px 11px;font-size:.9rem}
 #yzThrowLayer{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+/* v2026.12.21.15: yahtzee celebration overlay. pointer-events:none
+   throughout, so the score table stays tappable while it plays. */
+#yzYahtzeeFx{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.yz-fx-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,216,96,.6),rgba(255,180,0,.2) 46%,transparent 74%);animation:yz-fx-flash 2.6s ease-out both}
+@keyframes yz-fx-flash{0%{opacity:0}12%{opacity:1}55%{opacity:.8}100%{opacity:0}}
+.yz-fx-card{position:absolute;left:50%;top:15%;transform:translate(-50%,0);text-align:center;padding:14px 28px 16px;border-radius:20px;background:rgba(26,19,4,.85);border:2px solid var(--gold,#d4af37);box-shadow:0 0 44px rgba(255,200,60,.6),0 14px 34px rgba(0,0,0,.5);max-width:min(92vw,500px);animation:yz-fx-pop .45s cubic-bezier(.2,1.6,.4,1) both}
+#yzYahtzeeFx.bonus .yz-fx-card{border-width:3px;box-shadow:0 0 70px rgba(255,210,80,.9),0 14px 38px rgba(0,0,0,.55)}
+#yzYahtzeeFx.out .yz-fx-card{transition:opacity .35s,transform .35s;opacity:0;transform:translate(-50%,-16px) scale(.94)}
+@keyframes yz-fx-pop{0%{opacity:0;transform:translate(-50%,28px) scale(.55)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.yz-fx-dice{font-size:2rem;letter-spacing:.16em;color:#ffe9a8;line-height:1.15}
+.yz-fx-title{font-size:clamp(2.5rem,11vw,4.3rem);font-weight:1000;color:#ffd75e;text-shadow:0 0 26px rgba(255,190,40,.85),0 3px 0 #8a5a00;line-height:1.15;white-space:nowrap}
+#yzYahtzeeFx.bonus .yz-fx-title{color:#fff0b3;font-size:clamp(2.1rem,9.5vw,3.7rem)}
+.yz-fx-sub{color:#fff3d6;font-weight:800;font-size:1rem;margin-top:3px}
+.yz-fx-confetti{position:absolute;top:-4vh;width:9px;height:15px;border-radius:2px;opacity:0;animation-name:yz-fx-fall;animation-timing-function:linear;animation-fill-mode:both}
+@keyframes yz-fx-fall{0%{opacity:0;transform:translateY(0) rotate(0deg)}8%{opacity:1}100%{opacity:.9;transform:translateY(114vh) rotate(720deg)}}
+body.perf-mode .yz-fx-confetti{display:none!important}
+#yzYahtzeeFx.reduced .yz-fx-card{animation:none}
+#yzYahtzeeFx.reduced .yz-fx-flash{animation:none;opacity:.55}
+@media (prefers-reduced-motion:reduce){.yz-fx-confetti{display:none!important}.yz-fx-card{animation:none}.yz-fx-flash{animation:none;opacity:.55}}
 .yz-fly{position:absolute;font-size:34px;transform:translate(-50%,-50%);
   filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .yz-rules{margin-top:14px;color:var(--muted);line-height:1.75;font-size:.92rem}
@@ -6045,7 +6064,11 @@ body:has(#bigtwo:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   margin:16px 0 4px;font-weight:900}
 .bt-hand-label .bt-hand-note{color:var(--muted);font-size:.84rem;font-weight:700}
 .bt-hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
-  padding:16px 2px 6px;min-height:96px}
+  padding:16px 2px 6px;min-height:96px;
+  /* v2026.12.21.15 swipe-select: the hand owns pointer gestures, so
+     swiping across cards never scrolls the page or selects text */
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent}
 .bt-hand-empty{color:var(--muted);font-weight:800;align-self:center;
   line-height:1.6;text-align:center}
 .bt-sel-info{text-align:center;color:var(--muted);font-weight:800;
@@ -6776,9 +6799,11 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.14</h2>
+<h2>最新更新 v2026.12.21.15</h2>
 <ul>
-<li>👑 <b>性奴大老二進貢回贈＋勝場紀錄</b>：進貢後國王／貴族也要把最小的牌給回去——性奴最大的 2 張給國王、國王最小的 2 張回贈性奴；平民最大的 1 張給貴族、貴族最小的 1 張回贈平民（都自動選、不看牌），交換完四人各 13 張。每個人座位旁邊顯示幾勝（🏆 勝場），第一輪定位賽不算、從第二輪起第一名 +1 勝，結算與 LINE 文字也帶勝場。其他遊戲照舊。</li>
+<li>🎲 <b>快艇骰子積分不會再被更新重置</b>：牌位積分與戰績存在固定的本機位置（不跟版本號綁在一起），每次更新都不清除、不覆寫，還會自動備份一份；萬一舊紀錄在別的位置，會自動遷移回來。成就、稱號、獎盃、朋友排行榜、造型等本機紀錄同樣保留，不因更新消失。</li>
+<li>🎉 <b>骰出快艇有特效了</b>：五顆同點一停下，全畫面金光＋彩帶＋大字「快艇！」＋音效震動，並標示是誰骰的——自己、電腦、朋友骰出都看得到。第二次起的快艇獎勵 +100 特效更隆重。特效不擋計分表，幾秒自動消失，效能模式自動關彩帶。</li>
+<li>👑 <b>大老二可以滑過去選牌了</b>：手指或滑鼠按住滑過手牌，一次選多張；滑過已選的牌就取消選取。單點選牌照舊，滑選時不會誤觸出牌、畫面也不會跟著捲動。</li>
 </ul>
     </div>
   </section>
@@ -8111,7 +8136,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.14</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.15</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -8127,7 +8152,43 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.14";
+var APP_VERSION="v2026.12.21.15";
+/* v2026.12.21.15: local records must survive every app update.
+   All record keys are FIXED strings (never derived from APP_VERSION)
+   and nothing clears storage on a version change. As a second line
+   of defence, each append-only record is mirrored to a "__backup"
+   key at startup: if the primary copy is ever missing/emptied (bad
+   update, partial storage wipe) it is restored from the mirror;
+   otherwise the mirror is refreshed. Keys whose removal is a real
+   user action (frame unequip, room sessions) are deliberately NOT
+   mirrored, so nothing the user removed comes back. */
+(function preserveLocalRecords(){
+  var KEYS=["yz_rank_v1","poker_titles_v1","poker_trophies_v1",
+    "poker_ach_wall_v1","poker_friend_board_v1","poker_rivals_v1",
+    "poker_notes_v1","poker_fav_hands_v1","poker_weekly_v1",
+    "poker_personal_v1","poker_wish_pool_v1","yz_dice_skin",
+    "bt_card_skin","poker_avatar","poker_name","poker_client_id"];
+  function looksValid(v){
+    if(v==null||v==="")return false;
+    var c=v.charAt(0);
+    if(c==="{"||c==="["){
+      try{JSON.parse(v);return true}catch(e){return false}
+    }
+    return true;
+  }
+  KEYS.forEach(function(k){
+    var cur=null,bak=null;
+    try{cur=localStorage.getItem(k)}catch(e){}
+    try{bak=localStorage.getItem(k+"__backup")}catch(e){}
+    if(looksValid(cur)){
+      if(bak!==cur)try{localStorage.setItem(k+"__backup",cur)}catch(e){}
+    }else if(looksValid(bak)){
+      /* Primary missing or corrupt: restore, never let a corrupt
+         primary overwrite a good backup. */
+      try{localStorage.setItem(k,bak)}catch(e){}
+    }
+  });
+})();
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -29168,10 +29229,19 @@ var YZ_RANKS=[
   {k:"grandmaster",name:"宗師",icon:"👑",min:3600},
   {k:"elite",name:"菁英",icon:"🏆",min:5000}
 ];
+/* Rank points live under a FIXED key that never contains the app
+   version, so updating the page can never orphan or reset them
+   (v2026.12.21.15). Every save also writes a mirror backup, and
+   load migrates from the backup or any legacy key variant if the
+   primary copy is missing/corrupt, choosing the record with the
+   most games (games only ever grows, so that is the newest). */
 var YZ_RANK_KEY="yz_rank_v1";
-function yzRankLoad(){
+var YZ_RANK_BACKUP_KEY=YZ_RANK_KEY+"__backup";
+var YZ_RANK_LEGACY_KEYS=["yz_rank","yahtzee_rank_v1","yz_ranked_v1",
+  "poker_yz_rank_v1","yz_rank_v0"];
+function yzRankParse(raw){
   try{
-    var r=JSON.parse(localStorage.getItem(YZ_RANK_KEY)||"null");
+    var r=JSON.parse(raw||"null");
     if(r&&typeof r.pts==="number")
       return{pts:Math.max(0,Math.floor(r.pts)),
         games:Math.max(0,Math.floor(r.games||0)),
@@ -29179,10 +29249,49 @@ function yzRankLoad(){
         best:typeof r.best==="number"?Math.max(0,Math.floor(r.best)):null,
         lastKey:r.lastKey||"",lastRecord:r.lastRecord||null};
   }catch(e){}
-  return{pts:0,games:0,wins:0,best:null,lastKey:"",lastRecord:null};
+  return null;
+}
+function yzRankLoad(){
+  var candidates=[],seen={};
+  function consider(key){
+    if(!key||seen[key])return;
+    seen[key]=1;
+    try{
+      var rec=yzRankParse(localStorage.getItem(key));
+      if(rec)candidates.push(rec);
+    }catch(e){}
+  }
+  consider(YZ_RANK_KEY);
+  consider(YZ_RANK_BACKUP_KEY);
+  YZ_RANK_LEGACY_KEYS.forEach(consider);
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&/(yz|yahtzee)/i.test(k)&&/rank/i.test(k))consider(k);
+    }
+  }catch(e){}
+  if(!candidates.length)
+    return{pts:0,games:0,wins:0,best:null,lastKey:"",lastRecord:null};
+  candidates.sort(function(a,b){
+    return (b.games-a.games)||(b.pts-a.pts)});
+  var best=candidates[0];
+  /* Repair/migrate primary + backup to the winning record. Legacy
+     keys are left untouched, never deleted. */
+  try{
+    var str=JSON.stringify(best);
+    if(localStorage.getItem(YZ_RANK_KEY)!==str)
+      localStorage.setItem(YZ_RANK_KEY,str);
+    if(localStorage.getItem(YZ_RANK_BACKUP_KEY)!==str)
+      localStorage.setItem(YZ_RANK_BACKUP_KEY,str);
+  }catch(e){}
+  return best;
 }
 function yzRankSave(r){
-  try{localStorage.setItem(YZ_RANK_KEY,JSON.stringify(r))}catch(e){}
+  try{
+    var str=JSON.stringify(r);
+    localStorage.setItem(YZ_RANK_KEY,str);
+    localStorage.setItem(YZ_RANK_BACKUP_KEY,str);
+  }catch(e){}
 }
 function yzTierIdx(pts){
   var idx=0;
@@ -29851,6 +29960,68 @@ function yzSoundScoreTier(score,bonus,cat,upperBonus){
   yzTone(164,0.11,0.22,"square",0.07);
 }
 function yzSoundScore(big){yzSoundScoreTier(big?40:15,0,"",false)}
+/* v2026.12.21.15: full-screen yahtzee celebration, fired when the
+   dice settle on five of a kind — whoever rolled it (me, a bot, or
+   a friend; the roller is named). A repeat yahtzee (box already at
+   50, so +100 bonus) gets the grander version. pointer-events:none
+   so scoring is never blocked; auto-dismisses in a few seconds.
+   Perf mode / reduced motion: no confetti, just the banner. */
+var YZ_FX_SEQ=-1,YZ_FX_TIMER=null;
+function yzYahtzeeFx(view){
+  if(!view||view.seq===YZ_FX_SEQ)return;
+  YZ_FX_SEQ=view.seq;
+  var roller=null;
+  (view.players||[]).forEach(function(p){
+    if(p.id===view.turnId)roller=p});
+  if(!roller||!view.dice)return;
+  var bonus=!!(roller.scores&&roller.scores.yahtzee===50);
+  var face=view.dice[0];
+  var perf=document.body.classList.contains("perf-mode");
+  var reduce=!!(window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var notes=bonus?[523,659,784,1047,1319,1568,2093]
+                 :[523,659,784,1047,1568];
+  notes.forEach(function(f,i){
+    yzTone(f,i*0.1,0.34,"triangle",0.19)});
+  yzTone(2093,notes.length*0.1+0.05,0.6,"sine",0.13);
+  if(navigator.vibrate){
+    try{navigator.vibrate(bonus?[80,40,80,40,180]:[70,40,120])}catch(e){}
+  }
+  var old=document.getElementById("yzYahtzeeFx");
+  if(old)old.remove();
+  var el=document.createElement("div");
+  el.id="yzYahtzeeFx";
+  el.className=(bonus?"bonus":"")+(reduce?" reduced":"");
+  el.setAttribute("aria-hidden","true");
+  var confetti="";
+  if(!perf&&!reduce){
+    var colors=["#ffd75e","#ff8a5c","#6ee7a0","#6ec3ff","#ff7eb6","#fff3d6"];
+    var n=bonus?95:55;
+    for(var i=0;i<n;i++){
+      confetti+='<i class="yz-fx-confetti" style="left:'+
+        (Math.random()*100).toFixed(1)+'vw;background:'+
+        colors[i%colors.length]+';animation-duration:'+
+        (1.7+Math.random()*1.5).toFixed(2)+'s;animation-delay:'+
+        (Math.random()*0.55).toFixed(2)+'s"></i>';
+    }
+  }
+  var faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+  var diceRow="";
+  for(var d=0;d<5;d++)diceRow+=faces[face-1]||"🎲";
+  el.innerHTML='<div class="yz-fx-flash"></div>'+confetti+
+    '<div class="yz-fx-card"><div class="yz-fx-dice">'+diceRow+'</div>'+
+    '<div class="yz-fx-title">'+(bonus?"快艇獎勵 +100！":"快艇！")+'</div>'+
+    '<div class="yz-fx-sub">'+esc(roller.avatar||"")+" "+
+    esc(roller.name)+" 擲出五顆 "+face+"！"+
+    (bonus?"（第 "+((roller.bonusCount||0)+1)+" 次快艇）":"")+
+    "</div></div>";
+  document.body.appendChild(el);
+  clearTimeout(YZ_FX_TIMER);
+  YZ_FX_TIMER=setTimeout(function(){
+    el.classList.add("out");
+    setTimeout(function(){el.remove()},380);
+  },bonus?3300:2500);
+}
 function yzSoundHold(held){
   yzTone(held?740:520,0,0.08,"triangle",0.11);
   yzTone(held?988:392,0.06,0.10,"triangle",0.10);
@@ -30424,6 +30595,11 @@ function yzOnNewState(){
           YZ.animTimer=setTimeout(function(){
             YZ.animating=false;yzRender();
           },1140);
+        }
+        if(view.dice&&yzIsYahtzee(view.dice)){
+          var fxView=view;
+          setTimeout(function(){yzYahtzeeFx(fxView)},
+            (!reduceMotion&&!perf)?1160:200);
         }
       }else if(view.event==="score"){
         var ls=view.lastScore;
@@ -32124,7 +32300,7 @@ function btRender(){
   $("btHandTitle").textContent="你的手牌（"+myHand.length+" 張）"+
     (myRole?"・"+myRole.label:"");
   $("btHandNote").textContent=view.phase==="playing"
-    ?(myTurn?"點牌選取，再按「出牌」":"等輪到你")
+    ?(myTurn?"點牌或按住滑過選牌，再按「出牌」":"等輪到你（可先滑選）")
     :view.phase==="tribute"?"自動進貢＋回贈中，馬上開打":"";
   if(myHand.length){
     btSetHtml($("btHand"),myHand.map(function(c){
@@ -32922,7 +33098,83 @@ function btInit(){
     btTone(at>=0?440:660,0,0.06,"triangle",0.07);
     btRender();
   }
-  $("btHand").addEventListener("click",btCardTap);
+  /* v2026.12.21.15: swipe-select. Press and slide across the hand
+     (finger or mouse) to select several cards in one gesture;
+     sliding across already-selected cards deselects them. The
+     gesture paints every visited card to the opposite of the first
+     card's state (each card once per gesture, so re-entering a card
+     never flips it back). A plain tap still goes through btCardTap
+     untouched, and the click trailing a real swipe is swallowed so
+     it cannot toggle the first card back or hit anything else.
+     touch-action:none on .bt-hand keeps the page from scrolling. */
+  var btSwipe=null,btSwipeSuppressClick=false;
+  function btSwipeApply(card){
+    if(!btSwipe||btSwipe.seen[card])return;
+    btSwipe.seen[card]=1;
+    var at=BT.sel.indexOf(card),changed=false;
+    if(btSwipe.select&&at<0){
+      if(BT.sel.length<5){BT.sel.push(card);changed=true}
+    }else if(!btSwipe.select&&at>=0){
+      BT.sel.splice(at,1);changed=true;
+    }
+    if(changed){
+      btTone(btSwipe.select?660:440,0,0.05,"triangle",0.06);
+      btRender();
+    }
+  }
+  function btSwipeCardAt(x,y){
+    var el=document.elementFromPoint(x,y);
+    var btn=el&&el.closest?el.closest("[data-bt-card]"):null;
+    if(!btn||!$("btHand").contains(btn))return null;
+    return Number(btn.getAttribute("data-bt-card"));
+  }
+  $("btHand").addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    var btn=e.target.closest?e.target.closest("[data-bt-card]"):null;
+    if(!btn)return;
+    var card=Number(btn.getAttribute("data-bt-card"));
+    btSwipe={id:e.pointerId,startCard:card,
+      select:BT.sel.indexOf(card)<0,active:false,seen:{},
+      x:e.clientX,y:e.clientY};
+    try{$("btHand").setPointerCapture(e.pointerId)}catch(err){}
+  });
+  $("btHand").addEventListener("pointermove",function(e){
+    if(!btSwipe||e.pointerId!==btSwipe.id)return;
+    var dx=e.clientX-btSwipe.x,dy=e.clientY-btSwipe.y;
+    if(!btSwipe.active){
+      var card=btSwipeCardAt(e.clientX,e.clientY);
+      if(Math.hypot(dx,dy)<9&&
+         (card===null||card===btSwipe.startCard))return;
+      btSwipe.active=true;
+      btSwipeApply(btSwipe.startCard);
+    }
+    /* interpolate so a fast swipe cannot skip cards between events */
+    var steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/12));
+    for(var i=1;i<=steps;i++){
+      var c=btSwipeCardAt(btSwipe.x+dx*i/steps,btSwipe.y+dy*i/steps);
+      if(c!==null)btSwipeApply(c);
+    }
+    btSwipe.x=e.clientX;btSwipe.y=e.clientY;
+    e.preventDefault();
+  });
+  function btSwipeEnd(e){
+    if(!btSwipe||e.pointerId!==btSwipe.id)return;
+    if(btSwipe.active){
+      btSwipeSuppressClick=true;
+      setTimeout(function(){btSwipeSuppressClick=false},350);
+    }
+    btSwipe=null;
+  }
+  $("btHand").addEventListener("pointerup",btSwipeEnd);
+  $("btHand").addEventListener("pointercancel",btSwipeEnd);
+  $("btHand").addEventListener("click",function(e){
+    if(btSwipeSuppressClick){
+      btSwipeSuppressClick=false;
+      e.preventDefault();e.stopPropagation();
+      return;
+    }
+    btCardTap(e);
+  });
   $("btTribute").addEventListener("click",function(e){
     if(e.target.closest("#btTributeDoneBtn"))btAct("tributeDone");
   });
