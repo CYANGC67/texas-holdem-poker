@@ -6155,7 +6155,7 @@ body.perf-mode .bt-card.pickable{transition:none}
     </div>
     <div class="lobby-zone lobby-zone-bigtwo" id="lobbyBigtwoZone">
       <div class="lobby-zone-head"><h2>👑 性奴大老二</h2><span>4 人・身分進貢・連續多輪</span><button type="button" id="btRulesBtnLobby" class="ghost bt-rules-btn" aria-haspopup="dialog" title="性奴大老二規則">📖 規則</button></div>
-      <p class="bt-entry-desc">4 人大老二。第一輪名次決定身分：第一名國王、第二名貴族、第三名平民、第四名性奴。之後每輪發牌後先進貢——性奴給國王 2 張（國王指定）、平民給貴族 1 張（貴族指定），不回贈；進貢完照常打，該輪名次決定下一輪身分。</p>
+      <p class="bt-entry-desc">4 人大老二。第一輪名次決定身分：第一名國王、第二名貴族、第三名平民、第四名性奴。之後每輪發牌後先進貢——性奴給國王 2 張（國王指定）、平民給貴族 1 張（貴族指定），不回贈；進貢完照常打，該輪名次決定下一輪身分。牌型只有單張、對子、順子、同花、葫蘆、鐵支、同花順，沒有三條。</p>
       <button id="bigtwoBtn" class="mode-btn bigtwo-entry"><b>👑 進入性奴大老二</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="bt-feat-row"><span class="bt-feat">👑 國王／貴族／平民／性奴</span><span class="bt-feat">🎴 進貢指定挑牌</span><span class="bt-feat">🤖 電腦難度可選</span><span class="bt-feat">🎨 8 款牌面造型</span><span class="bt-feat">🏆 結算貼 LINE</span></div>
     </div>
@@ -6331,12 +6331,9 @@ body.perf-mode .bt-card.pickable{transition:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.6</h2>
+<h2>最新更新 v2026.12.21.7</h2>
 <ul>
-<li>👑 新增第三個遊戲「性奴大老二」，大廳有自己的獨立入口按鈕（快艇歸快艇、大老二歸大老二、德州歸德州）：固定 4 人大老二，第一輪名次決定身分——第一名國王、第二名貴族、第三名平民、第四名性奴，身分徽章顯示在座位旁。</li>
-<li>🎴 之後每輪發牌後先進貢：性奴給國王 2 張（國王看性奴手牌指定挑走）、平民給貴族 1 張（貴族看平民手牌指定挑走），不回贈，所以手牌變成國王 15 張、貴族 14 張、平民 12 張、性奴 11 張；進貢完照常打，該輪名次決定下一輪身分，連續多輪。</li>
-<li>🤖 單機跟 3 位電腦（難度可選，電腦會合理出牌與挑進貢好牌），或朋友連線 4 人開房邀請加入不用註冊（房主可加電腦補滿）；手牌只傳本人、進貢挑牌只有指定者看得到對方手牌。聊天、丟表情、結算複製貼 LINE 都有。</li>
-<li>🎨 大老二牌面造型 8 款可選（經典白／霓虹夜／櫻花粉／黑金／海洋藍／貓掌／皇家紫金／薄荷綠），存本機、自己看的，預覽固定各自外觀。大廳大老二區與遊戲畫面都有「📖 規則」按鈕，含大老二牌型與身分進貢完整說明。</li>
+<li>🃏 修正性奴大老二牌型：只有單張、對子、順子、同花、葫蘆、鐵支、同花順，<b>沒有三條</b>，3 張牌不能出。遊戲判定、電腦出牌、選牌提示與規則說明已全部拿掉三條；身分進貢與其他規則不變，快艇骰子與德州撲克照舊。</li>
 </ul>
     </div>
   </section>
@@ -6530,6 +6527,7 @@ body.perf-mode .bt-card.pickable{transition:none}
         <summary>性奴大老二規則（簡版，完整版按上方「📖 規則」）</summary>
         <p><b>身分</b>：第一輪照常打大老二，名次決定身分——第一名<b>國王</b>、第二名<b>貴族</b>、第三名<b>平民</b>、第四名<b>性奴</b>。</p>
         <p><b>進貢</b>：之後每輪發牌後、開打前先進貢：<b>性奴給國王 2 張，由國王看性奴手牌指定挑走；平民給貴族 1 張，由貴族看平民手牌指定挑走</b>。進貢不回贈，所以進貢後手牌張數不同（國王 15 張、貴族 14 張、平民 12 張、性奴 11 張）。</p>
+        <p><b>牌型</b>：只有單張、對子、順子、同花、葫蘆、鐵支、同花順，沒有三條（3 張牌不能出，只能出 1、2、5 張）。</p>
         <p><b>大老二</b>：牌大小 2 最大、3 最小，花色黑桃＞紅心＞方塊＞梅花。持有梅花 3 者先出、第一手須含梅花 3。跟牌須同張數且更大，或 PASS；繞一圈沒人跟，由最後出牌者重新領出。先出完者依序第一、二、三名，剩最後一人第四名，該輪名次決定下一輪身分。</p>
       </details>
     </div>
@@ -7204,17 +7202,17 @@ body.perf-mode .bt-card.pickable{transition:none}
         <p><b>開局</b>：持有<b>梅花 3</b> 的人先出，第一手必須包含梅花 3（每一輪都一樣，進貢後看梅花 3 在誰手上）。</p>
         <p><b>跟牌</b>：下一家必須出<b>相同張數、且更大</b>的牌型，壓不過或不想壓就 <b>PASS</b>。繞一圈都沒人跟（其他人都 PASS），由最後出牌者重新領出，可以出任意合法牌型。若最後出牌者剛好出完手牌，則由他的下家重新領出。</p>
         <p><b>名次</b>：先出完手牌者第一名，之後依序第二、第三名；只剩一人還沒出完時他就是第四名，該輪結束，不用把剩下的牌打完。</p>
-        <h3>牌型（只能出 1、2、3、5 張）</h3>
+        <h3>牌型（只能出 1、2、5 張）</h3>
+        <p>牌型只有<b>單張、對子、順子、同花、葫蘆、鐵支、同花順</b>，<b>沒有三條</b>——3 張牌不能出。</p>
         <div class="yz-rule-row"><span class="yz-rule-name">單張</span><span>1 張，比點數、再比花色</span><span class="yz-rule-pts">黑桃 2 最大</span></div>
         <div class="yz-rule-row"><span class="yz-rule-name">對子</span><span>2 張同點，比點數、再比最大花色</span><span class="yz-rule-pts">對 2 最大</span></div>
-        <div class="yz-rule-row"><span class="yz-rule-name">三條</span><span>3 張同點，比點數</span><span class="yz-rule-pts">三條 2 最大</span></div>
         <p><b>5 張牌型</b>由小到大：<b>順子＜同花＜葫蘆＜鐵支＜同花順</b>。5 張跟 5 張比時，牌型大的直接贏，不用同型。</p>
         <div class="yz-rule-row"><span class="yz-rule-name">順子</span><span>5 張連號，3-4-5-6-7 最小、10-J-Q-K-A 最大；2 不能組順子（J-Q-K-A-2、A-2-3-4-5 都不算）</span><span class="yz-rule-pts">比最大牌</span></div>
         <div class="yz-rule-row"><span class="yz-rule-name">同花</span><span>5 張同花色（不連號）</span><span class="yz-rule-pts">比最大牌</span></div>
-        <div class="yz-rule-row"><span class="yz-rule-name">葫蘆</span><span>三條＋對子</span><span class="yz-rule-pts">比三條點數</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">葫蘆</span><span>3 張同點＋對子</span><span class="yz-rule-pts">比 3 張那組點數</span></div>
         <div class="yz-rule-row"><span class="yz-rule-name">鐵支</span><span>4 張同點＋1 張任意</span><span class="yz-rule-pts">比四張點數</span></div>
         <div class="yz-rule-row"><span class="yz-rule-name">同花順</span><span>同花色又連號</span><span class="yz-rule-pts">最大</span></div>
-        <p>同型 5 張比大小：順子／同花／同花順比最大那張牌（點數相同再比花色）；葫蘆比三條的點數；鐵支比四張的點數。</p>
+        <p>同型 5 張比大小：順子／同花／同花順比最大那張牌（點數相同再比花色）；葫蘆比 3 張那組的點數；鐵支比四張的點數。</p>
         <h3>其他</h3>
         <p>手牌只有自己看得到；進貢挑牌時，只有指定者（國王／貴族）看得到對方（性奴／平民）的手牌，其他人只看到「進貢中」。</p>
         <p>單機跟 3 位電腦（難度可選，電腦會合理出牌、也會挑進貢的好牌）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該輪照常打完。</p>
@@ -7393,7 +7391,7 @@ body.perf-mode .bt-card.pickable{transition:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.6</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.7</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -7409,7 +7407,7 @@ body.perf-mode .bt-card.pickable{transition:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.6";
+var APP_VERSION="v2026.12.21.7";
 /* Room settings (host-chosen at creation; solo uses the same form).
    Defaults preserve the original rules exactly. */
 var DEFAULT_SETTINGS={gameMode:"cash",startChips:1500,sb:10,bb:20,maxPlayers:9,anteOn:false,ante:10,straddleOn:false,sevenTwoOn:false,levelMinutes:7,actionSeconds:30,pace:"normal"};
@@ -30531,7 +30529,7 @@ var BT_FIVE_LABEL={straight:"順子",flush:"同花",full:"葫蘆",
    flush. Straights run 3-4-5-6-7 .. 10-J-Q-K-A; a 2 can never be
    in a straight (J-Q-K-A-2 and A-2-3-4-5 do not count). */
 function btEvaluate(cards){
-  if(!cards||![1,2,3,5].includes(cards.length))return null;
+  if(!cards||![1,2,5].includes(cards.length))return null;
   var sorted=btSortCards(cards);
   var ranks=sorted.map(btRank),suits=sorted.map(btSuit);
   var counts={};
@@ -30550,11 +30548,6 @@ function btEvaluate(cards){
   if(cards.length===2){
     if(ranks[0]!==ranks[1])return null;
     return{type:"pair",cat:-1,count:2,label:"對子",
-      key:[ranks[0],maxSuitOf(ranks[0])]};
-  }
-  if(cards.length===3){
-    if(!(ranks[0]===ranks[1]&&ranks[1]===ranks[2]))return null;
-    return{type:"triple",cat:-1,count:3,label:"三條",
       key:[ranks[0],maxSuitOf(ranks[0])]};
   }
   /* five cards */
@@ -30607,10 +30600,10 @@ function btCombinations(cards,n){
   return out;
 }
 /* Every legal move from `hand`: following `lastCombo` (same count,
-   bigger) or leading (any 1/2/3/5). mustClub3 = first play of the
-   round must include the club 3. */
+   bigger) or leading (any 1/2/5 — no triples in Big Two here).
+   mustClub3 = first play of the round must include the club 3. */
 function btLegalMoves(hand,lastCombo,mustClub3){
-  var sizes=lastCombo?[lastCombo.count]:[1,2,3,5];
+  var sizes=lastCombo?[lastCombo.count]:[1,2,5];
   var moves=[];
   sizes.forEach(function(n){
     if(n>hand.length)return;
@@ -30632,7 +30625,7 @@ function btRankCounts(hand){
 }
 /* Cost of playing a move (lower = bot prefers it). Rewards shedding
    several cards and keeping structure; punishes breaking pairs /
-   triples / quads and spending 2s or high control cards early. */
+   full-house groups / quads and spending 2s early. */
 function btMoveCost(hand,move,ctx){
   var combo=move.combo,cards=move.cards;
   var strength;
@@ -30707,7 +30700,7 @@ function btBotChooseMove(hand,lastCombo,ctx){
 }
 /* Tribute pick: take the cards that help the picker most — high
    cards, 2s, and cards matching ranks already in the picker's
-   hand (making pairs/triples). Greedy, second pick also values
+   hand (making pairs / full houses). Greedy, second pick values
    pairing with the first. */
 function btBotPickTribute(myHand,victimHand,count,level){
   var myCounts=btRankCounts(myHand);
@@ -31381,10 +31374,10 @@ function btRender(){
     if(!BT.sel.length){
       selText=view.lastPlay
         ?"選同張數（"+view.lastPlay.cards.length+" 張）更大的牌，或 PASS"
-        :"選 1／2／3／5 張領出";
+        :"選 1／2／5 張領出";
     }else if(!selCombo){
       selText='<span class="bt-bad">這不是合法牌型（只能單張／對子／'+
-        "三條／5 張順子・同花・葫蘆・鐵支・同花順）</span>";
+        "5 張順子・同花・葫蘆・鐵支・同花順，沒有三條）</span>";
     }else if(view.mustClub3&&BT.sel.indexOf(0)<0){
       selText='<span class="bt-bad">第一手必須包含梅花 3</span>';
     }else if(view.lastPlay&&!btBeats(selCombo,view.lastPlay.combo)){
