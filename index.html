@@ -6745,7 +6745,161 @@ body:has(#bluff:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 }
 body.perf-mode .bl-reveal-cards .bt-card{animation:none}
 
+
+/* ===== v2026.12.22.1: 撿紅點 (Pick Red) — seventh game, own
+   lobby zone + button, own screen, own PeerJS namespace
+   (dz-pickred-<code>). Card faces reuse the Big Two 8 skins
+   (shared bt_card_skin storage); --bt-* variables re-declared
+   on #pickred. Chips/chat/result reuse the sv-* classes, hand
+   reuses bt-hand/bt-card. */
+.lobby-zone-pickred{background:linear-gradient(165deg,rgba(185,28,28,.42),
+  rgba(48,8,8,.36) 55%);border-color:#e05a5a}
+.lobby-zone-pickred .pk-entry-desc{color:#ffe1e1;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.pickred-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#dc2626,#7f1d1d);
+  border-color:#fca5a5;color:#fff1f1}
+.pickred-entry:hover:not(:disabled){border-color:var(--gold)}
+.pk-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pk-feat{border:1px solid rgba(252,165,165,.45);background:rgba(72,12,12,.55);
+  color:#ffe1e1;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-pickred{display:none}
+body:has(#pickred:not(.hidden)) .version-tag{display:none}
+body:has(#pickred:not(.hidden)) #chatPanel{display:none}
+body:has(#pickred:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#pickred{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#pickred[data-pk-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#pickred[data-pk-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#pickred[data-pk-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#pickred[data-pk-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#pickred[data-pk-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#pickred[data-pk-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#pickred[data-pk-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#pickred[data-pk-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+#pkRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pk-skin-panel{border-color:#e05a5a;
+  background:linear-gradient(170deg,rgba(185,28,28,.30),rgba(48,8,8,.38))}
+.pk-skin-bar button{border-color:#e05a5a;
+  background:linear-gradient(180deg,#dc2626,#7f1d1d);color:#fff1f1}
+#pickred .sv-chip{align-items:flex-start}
+#pickred .sv-chip-sub{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.45}
+.pk-wins{color:#ffe9a8;font-weight:900;white-space:nowrap}
+.pk-double-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.76rem;font-weight:900;white-space:nowrap;
+  border:1px solid #fca5a5;
+  background:linear-gradient(180deg,#dc2626,#991b1b);color:#fff1f1}
+/* points badge on scoring cards */
+#pickred .bt-card .pk-pts{position:absolute;left:3px;bottom:3px;
+  background:linear-gradient(180deg,#dc2626,#991b1b);color:#fff;
+  border-radius:999px;padding:1px 6px;font-size:10px;font-weight:900;
+  line-height:1.35;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#pickred .bt-card .bt-pip{bottom:16px}
+/* centre: table （海底） + deck */
+.pk-centre{border:1px solid #a83a3a;border-radius:16px;
+  padding:14px 12px;margin-top:10px;
+  background:radial-gradient(ellipse 90% 94% at 50% 36%,
+    rgba(220,38,38,.26),rgba(84,16,16,.58) 58%,rgba(40,6,6,.88));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.pk-centre-head{display:flex;flex-wrap:wrap;gap:6px 14px;
+  justify-content:center;align-items:center;color:#ffd9d9;
+  font-weight:900;font-size:.94rem;text-align:center}
+.pk-centre-head b{color:#ffe9a8}
+.pk-deck-info{display:inline-flex;align-items:center;gap:7px}
+.pk-back{display:inline-block;width:26px;height:36px;border-radius:5px;
+  border:2px solid #fca5a5;vertical-align:middle;
+  background:repeating-linear-gradient(45deg,#b91c1c 0 6px,#7f1d1d 6px 12px);
+  box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.pk-double-banner{margin-top:10px;text-align:center;font-weight:900;
+  color:#fff1f1;background:linear-gradient(180deg,#dc2626,#991b1b);
+  border:1px solid #fca5a5;border-radius:12px;padding:9px 10px;
+  line-height:1.55}
+.pk-flip-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:center;margin-top:12px}
+.pk-flip-label{color:#ffd9d9;font-weight:900;line-height:1.5}
+.pk-flip-card{outline:3px solid var(--gold);outline-offset:2px;
+  animation:pkFlip .45s ease both}
+@keyframes pkFlip{from{transform:rotateY(88deg) scale(.9);opacity:.3}
+  to{transform:none;opacity:1}}
+.pk-lastpair{display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  justify-content:center;margin-top:12px;color:#ffd9d9;font-weight:900}
+.pk-lastpair-pts{color:#ffe9a8}
+.pk-table{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
+  padding:14px 2px 4px}
+.pk-table-empty{color:#f3c2c2;font-weight:800;line-height:1.65;
+  padding:16px 4px;text-align:center}
+#pickred .bt-card.pk-match{outline:3px solid var(--gold);
+  outline-offset:2px;cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.55),0 0 18px rgba(227,185,89,.75);
+  animation:pkPulse 1s ease-in-out infinite alternate}
+@keyframes pkPulse{from{transform:translateY(0)}
+  to{transform:translateY(-5px)}}
+#pickred .bt-card.pk-dim{opacity:.5}
+#pickred .bt-card.pk-can{outline:2px solid rgba(227,185,89,.85);
+  outline-offset:2px}
+.pk-centre-note{color:#f3c2c2;font-weight:700;font-size:.84rem;
+  line-height:1.65;text-align:center;margin-top:10px}
+/* action box */
+.pk-action-box{margin-top:12px;border:1px dashed rgba(252,165,165,.65);
+  border-radius:14px;padding:12px}
+.pk-action-label{font-weight:900;line-height:1.6}
+.pk-action-label b{color:#ffe9a8}
+.pk-eat-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.pk-eat-row button{min-height:52px;flex:1 1 42%;font-size:1.02rem;
+  border-radius:13px;font-weight:900}
+.pk-action-note{color:var(--muted);font-weight:800;font-size:.88rem;
+  line-height:1.65;margin-top:9px}
+#pickred .pk-hand{touch-action:auto}
+@media (max-width:560px){
+  .pk-centre{padding:12px 8px}
+  .pk-table{gap:6px}
+  .pk-centre-head{font-size:.88rem;gap:4px 10px}
+}
+@media (max-width:380px){
+  .pk-action-box{padding:10px 8px}
+  .pk-eat-row button{flex-basis:100%}
+  #pickred .bt-card{width:44px;height:63px}
+  #pickred .bt-card .bt-rank{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pk-flip-card{animation:none}
+  #pickred .bt-card.pk-match{animation:none}
+  #pickred .bt-card.pickable{transition:none}
+}
+body.perf-mode .pk-flip-card{animation:none}
+body.perf-mode #pickred .bt-card.pk-match{animation:none}
+
 </style>
+
 
 </head>
 <body>
@@ -6756,7 +6910,7 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">六個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">七個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -6790,6 +6944,12 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
       <p class="bl-entry-desc">4 人吹牛，每人 13 張。輪流蓋牌出 1–4 張並喊牌，例如「一張 2」「兩張 2」，喊的要比上一手大；只有下一家能抓——抓到吹牛，出牌者收走桌上全部牌，抓錯換抓的人收。先出完手牌者勝。</p>
       <button id="bluffBtn" class="mode-btn bluff-entry"><b>🤥 進入吹牛</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="bl-feat-row"><span class="bl-feat">🤥 蓋牌喊「兩張 2」</span><span class="bl-feat">🔍 只有下一家能抓</span><span class="bl-feat">🤖 電腦難度可選</span><span class="bl-feat">🎨 8 款牌面造型</span><span class="bl-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-pickred" id="lobbyPickredZone">
+      <div class="lobby-zone-head"><h2>🔴 撿紅點</h2><span>4 人・配對吃紅牌・梅花A 40 分</span><button type="button" id="pkRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="撿紅點規則">📖 規則</button></div>
+      <p class="pk-entry-desc">4 人撿紅點，每人 6 張、桌面先翻 4 張（海底）。輪流打一張手牌跟桌面配對（A配9、2配8、3配7、4配6、5配5、10/J/Q/K配同點），再從牌堆翻一張配對。計分牌：梅花A 40 分、黑桃A 30 分、紅A 20 分，總分 280、標準分 70；同一回合吃到雙紅五，其他每人各給 10 分！</p>
+      <button id="pickredBtn" class="mode-btn pickred-entry"><b>🔴 進入撿紅點</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
+      <div class="pk-feat-row"><span class="pk-feat">♣ 梅花A 40 分</span><span class="pk-feat">🎉 雙紅五 +30</span><span class="pk-feat">🤖 電腦難度可選</span><span class="pk-feat">🎨 8 款牌面造型</span><span class="pk-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -6963,9 +7123,9 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.16</h2>
+<h2>最新更新 v2026.12.22.1</h2>
 <ul>
-<li>🤥 <b>新增第六個遊戲「吹牛」</b>：大廳自己一個入口。4 人、每人 13 張，輪流蓋牌出 1–4 張並喊牌，例如「一張 2」「兩張 2」，喊的要比上一手大（先比點數 2 最小、A 最大，同點數張數多者大，四張 A 最大）。<b>只有下一家能抓</b>：抓到吹牛，出牌者收走桌上全部牌；抓錯，抓的人收。先出完手牌者勝，出完最後一手仍可被下一家抓。單機跟 3 位電腦（難度可選，電腦會吹牛也會抓）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、滑過去選牌、結算複製 LINE、勝場紀錄。</li>
+<li>🔴 <b>新增第七個遊戲「撿紅點」</b>：大廳自己一個入口。4 人、每人 6 張、桌面（海底）先翻 4 張、其餘 24 張當牌堆。輪流打一張手牌跟桌面配對（A配9、2配8、3配7、4配6、5配5，10/J/Q/K只配同點數），配到收走兩張、配不到留在桌面；接著從牌堆翻一張再配對一次。計分：<b>梅花A 40 分、黑桃A 30 分</b>、紅A各 20 分、紅2–8照點數、紅9/10/J/Q/K各 10 分、其他黑牌 0 分，總分 280、標準分 70，結算顯示每人得分與跟 70 的差。<b>雙紅五</b>：同一回合吃到兩張紅 5，其他每人各給 10 分（他 +30、其他各 -10）。桌面可配對的牌會高亮、牌面標分數、已吃分數即時顯示。單機跟 3 位電腦（難度可選，電腦會挑高分吃、避免送分）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE、勝場紀錄。</li>
 </ul>
     </div>
   </section>
@@ -7549,6 +7709,113 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
       </div>
     </div>
     <div id="blThrowLayer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 撿紅點 (Pick Red) -->
+  <section id="pickred" class="hidden" aria-label="撿紅點">
+    <div class="sv-head">
+      <button id="pkBackBtn" class="ghost">← 回大廳</button>
+      <h2>🔴 撿紅點</h2>
+      <button type="button" id="pkRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="撿紅點規則">📖 規則</button>
+      <span class="pill"><span id="pkConnDot" class="dot"></span><span id="pkConnText">尚未開始</span></span>
+      <span class="pill hidden" id="pkRoomPill">房間碼 <b id="pkRoomCode">—</b></span>
+      <span class="sv-ver" id="pkVer"></span>
+    </div>
+
+    <div class="sv-skin-bar pk-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="pkSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="pkSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二、排七、橋牌、吹牛共用）</span>
+    </div>
+    <div id="pkSkinPanel" class="sv-skin-panel pk-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="pkSkinGrid"></div>
+    </div>
+
+    <div id="pkSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="pkInviteNote"></div>
+      <label for="pkName">你的名字</label>
+      <input id="pkName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <p class="note" style="margin-top:0">你 + 3 位電腦。每人 6 張、桌面翻 4 張：打手牌配對桌面牌，再翻一張牌堆牌配對。梅花A 40 分、黑桃A 30 分、紅牌有分，總分 280、標準分 70。</p>
+          <label for="pkBotLevel">電腦難度</label>
+          <select id="pkBotLevel">
+            <option value="easy">簡單（亂吃亂放，常送分）</option>
+            <option value="normal" selected>普通（會挑高分吃）</option>
+            <option value="hard">困難（會算牌、留紅五拚雙紅五）</option>
+          </select>
+          <button id="pkSoloBtn" class="primary yz-big">開始單機（4 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="pkCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="pkCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="pkCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="pkJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人；桌面牌與已吃分數全桌都看得到。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>撿紅點規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>發牌</b>：4 人、每人 <b>6 張</b>手牌，桌面（海底）先翻 <b>4 張</b>，剩下 24 張當牌堆。</p>
+        <p><b>配對</b>：A配9、2配8、3配7、4配6、5配5（加起來 10）；10、J、Q、K 只配同點數。花色不影響配對。</p>
+        <p><b>回合</b>：輪到你，打出一張手牌：桌面有可配的牌就選一張配對、兩張一起收走；配不到，打出的牌留在桌面。接著從牌堆<b>翻一張</b>，翻出的牌再跟桌面配對（包含剛打出的牌），配到收走、配不到留在桌面。24 回合後手牌與牌堆剛好用完，桌面剩下的牌沒人吃、不計分。</p>
+        <p><b>計分</b>：梅花A <b>40 分</b>、黑桃A <b>30 分</b>、紅A（紅心/方塊）各 <b>20 分</b>、紅2–8照點數、紅9/10/J/Q/K各 <b>10 分</b>、其他黑牌 0 分。總分 <b>280</b>、標準分 <b>70</b>，分數最高者勝。</p>
+        <p><b>雙紅五</b>：同一回合內以紅 5 吃紅 5（紅心5＋方塊5，不論是打手牌吃還是翻牌吃），其他每位玩家各給他 10 分：結算他 <b>+30</b>、其他各 <b>-10</b>。</p>
+      </details>
+    </div>
+
+    <div id="pkGame" class="hidden">
+      <div id="pkInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="pkInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="pkCopyBtn" class="primary">複製邀請連結</button>
+          <button id="pkCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。固定 4 人，湊滿後按「開始遊戲」，也可以先加入電腦補滿。</p>
+      </div>
+
+      <div id="pkPlayers" class="sv-players" aria-label="玩家"></div>
+
+      <div id="pkResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="pkTurnBanner" aria-live="polite"></div>
+        <div id="pkCentre"></div>
+        <div id="pkActionBox"></div>
+        <div class="bt-hand-label"><span id="pkHandTitle">你的手牌</span><span class="bt-hand-note" id="pkHandNote"></span></div>
+        <div class="bt-hand pk-hand" id="pkHand" aria-label="你的手牌"></div>
+        <div class="sv-last" id="pkLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="pkHostTools">
+          <span class="sv-host-hint hidden" id="pkHostHint"></span>
+          <button id="pkStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="pkNextBtn" class="primary hidden">再來一場</button>
+          <select id="pkAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="pkAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="pkThrowBar"></div>
+        <div class="sv-chat-msgs" id="pkChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="pkChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="pkChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="pkQuick"></div>
+      </div>
+    </div>
+    <div id="pkThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -8258,6 +8525,32 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="pkRulesModal" role="dialog" aria-modal="true" aria-labelledby="pkRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="pkRulesTitle">🔴 撿紅點規則</h2><button type="button" id="pkRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>固定 <b>4 人</b>。每人發 <b>6 張</b>手牌，桌面（海底）先翻開 <b>4 張</b>，剩下 24 張當牌堆。照順序輪流，每回合做兩件事：<b>打一張手牌配對</b>，再<b>翻一張牌堆牌配對</b>。24 回合後每人手牌出完、牌堆也剛好翻完（4×6＋4＋24＝52），桌面剩下的牌沒人吃、<b>不計分</b>。</p>
+        <h3>配對規則</h3>
+        <p>打出的牌（或翻出的牌）跟桌面一張牌湊成一對，就把兩張一起收走；湊不到就留在桌面。桌面有好幾張可配時，自己選一張吃。花色不影響配對，只看點數：</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">和為 10</span><span>A配9、2配8、3配7、4配6、5配5</span><span class="yz-rule-pts">配對</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">同點數</span><span>10配10、J配J、Q配Q、K配K（大牌只配同點）</span><span class="yz-rule-pts">配對</span></div>
+        <p>翻牌配對時，剛打出的那張牌也算桌面牌——打出去配不到、翻一張剛好吃掉它，是撿紅點最爽的時刻。</p>
+        <h3>計分（總分 280・標準分 70）</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">♣ 梅花A</span><span>全場最大一張</span><span class="yz-rule-pts">40 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">♠ 黑桃A</span><span></span><span class="yz-rule-pts">30 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">♥♦ 紅A</span><span>紅心A、方塊A 各一張</span><span class="yz-rule-pts">各 20 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">♥♦ 紅2–8</span><span>照點數</span><span class="yz-rule-pts">2–8 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">♥♦ 紅9/10/J/Q/K</span><span></span><span class="yz-rule-pts">各 10 分</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">其他黑牌</span><span>黑桃/梅花的 2–K</span><span class="yz-rule-pts">0 分</span></div>
+        <p>全部有分牌加起來 <b>280 分</b>，4 人平均、也就是<b>標準分 70 分</b>。結算顯示每人得分、跟 70 的差（正負），分數最高者勝；座位旁記錄勝場，可連續多場。</p>
+        <h3>雙紅五</h3>
+        <p><b>同一回合內以紅 5 吃紅 5</b>（紅心5 配方塊5，不論是打手牌吃、還是翻牌吃到桌面或剛打出的紅 5），觸發雙紅五獎勵：其他每位玩家各給他 10 分——結算時他 <b>+30 分</b>、其他三人各 <b>-10 分</b>，畫面與結算都會標示。兩張紅 5 被不同人分開吃掉就不算。</p>
+        <h3>其他</h3>
+        <p>輪到你時，手牌有金框的表示可以跟桌面配對；選好手牌後桌面可配的牌會高亮跳動，點它（或按吃牌按鈕）收走。牌面左下角標了分數，已吃分數即時顯示在座位旁。手牌只有自己看得到，桌面牌與已吃分數全桌公開。單機跟 3 位電腦（難度可選：困難電腦會挑高分吃、避免把紅牌送給下一家、留紅五拚雙紅五）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該場照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -8446,7 +8739,7 @@ body.perf-mode .bl-reveal-cards .bt-card{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.16";
+var APP_VERSION="v2026.12.22.1";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -27269,7 +27562,7 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="六個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
+  $("lobbySub").textContent="七個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
@@ -31193,6 +31486,7 @@ function yzEnterScreen(){
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -32920,6 +33214,7 @@ function btEnterScreen(){
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -34523,6 +34818,7 @@ function svEnterScreen(){
   $("bigtwo").classList.add("hidden");
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -36478,6 +36774,7 @@ function brEnterScreen(){
   $("bigtwo").classList.add("hidden");
   $("sevens").classList.add("hidden");
   $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
   $("bridge").classList.remove("hidden");
   $("brVer").textContent=APP_VERSION;
   var saved="";
@@ -38130,6 +38427,7 @@ function blEnterScreen(){
   $("bigtwo").classList.add("hidden");
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
+  $("pickred").classList.add("hidden");
   $("bluff").classList.remove("hidden");
   $("blVer").textContent=APP_VERSION;
   var saved="";
@@ -38167,6 +38465,7 @@ function blLeave(toLobby){
   BL.leaving=false;
   if(toLobby){
     $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -38767,6 +39066,1642 @@ function blInit(){
 if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",blInit);
 else blInit();
+})();
+
+
+/* ================= v2026.12.22.1: 撿紅點 (Pick Red) ==========
+   Seventh game, independent module like Bluff: own lobby zone +
+   entry button, own screen, own PeerJS namespace
+   (dz-pickred-<code>), host-authoritative. Fixed 4 players,
+   6 cards each, 4 face-up on the table （海底）, 24 in the deck.
+   Turn: play a hand card — pair it with a matching table card
+   and take both, or leave it on the table — then flip the top
+   deck card and pair it the same way (the just-played card
+   counts). Pairs: A-9, 2-8, 3-7, 4-6, 5-5 (sum 10);
+   10/J/Q/K pair only with the same rank. Suit never matters
+   for pairing. 24 turns x (1 hand + 1 flip) uses all 52 cards;
+   leftover table cards score for nobody.
+   Scoring (user-specified): ♣A 40, ♠A 30, red A 20 each,
+   red 2-8 face value, red 9/10/J/Q/K 10 each, other black 0.
+   Total 280, par 70. Double red five: pairing ♥5 with ♦5 in
+   one turn (either the hand play or the flip) pays +30 from
+   the other three (-10 each) at settlement.
+   Privacy: host sends each player a personal view (own hand
+   only; table/taken scores are public).
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* PK-PURE-START (no DOM below until PK-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1). suit 0..3 = spades,
+   hearts, diamonds, clubs. rank 1..13 = A..K. */
+var PK_SUITS=["♠","♥","♦","♣"];
+var PK_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var PK_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function pkSuit(c){return Math.floor(c/13)}
+function pkRank(c){return c%13+1}
+function pkIsRed(c){var s=pkSuit(c);return s===1||s===2}
+function pkCardText(c){return PK_SUITS[pkSuit(c)]+PK_RANKS[pkRank(c)-1]}
+function pkSortCards(cards){
+  return cards.slice().sort(function(a,b){
+    if(pkRank(a)!==pkRank(b))return pkRank(a)-pkRank(b);
+    return pkSuit(a)-pkSuit(b);
+  });
+}
+/* Pairing: ranks up to 9 pair to sum 10 (A-9 ... 5-5);
+   10/J/Q/K pair only with the same rank. */
+function pkMatches(a,b){
+  var ra=pkRank(a),rb=pkRank(b);
+  if(ra<=9&&rb<=9)return ra+rb===10;
+  return ra===rb;
+}
+function pkMatchRank(rank){return rank<=9?10-rank:rank}
+/* Scoring: ♣A 40, ♠A 30, red A 20, red 2-8 face,
+   red 9/10/J/Q/K 10, other black cards 0. Total 280. */
+function pkCardPoints(c){
+  var s=pkSuit(c),r=pkRank(c);
+  if(r===1)return s===3?40:s===0?30:20;
+  if(s===1||s===2)return r<=8?r:10;
+  return 0;
+}
+function pkTakenPoints(cards){
+  var sum=0;
+  cards.forEach(function(c){sum+=pkCardPoints(c)});
+  return sum;
+}
+function pkIsRedFive(c){return pkRank(c)===5&&pkIsRed(c)}
+/* Double red five: the pair is ♥5 + ♦5. */
+function pkIsDoubleRedFive(a,b){
+  return pkIsRedFive(a)&&pkIsRedFive(b)&&a!==b;
+}
+function pkTableMatches(card,table){
+  return table.filter(function(t){return pkMatches(card,t)});
+}
+/* Bot choice for the hand play. ctx: {level, takenAll} where
+   takenAll is every publicly taken card (for counting what is
+   still unseen). Returns {card, tableCard} with tableCard null
+   when discarding onto the table. Bots chase points, deny the
+   table's scoring cards, hold a red 5 for the double, and
+   avoid discarding points the next players can eat. */
+function pkBotChoosePlay(hand,table,level,takenAll){
+  level=level||"normal";
+  takenAll=takenAll||[];
+  var noise=level==="easy"?16:level==="hard"?1.5:5;
+  function seenCount(rank){
+    var n=0;
+    table.concat(takenAll).concat(hand).forEach(function(c){
+      if(pkRank(c)===rank)n++;
+    });
+    return n;
+  }
+  var best=null,bestScore=-Infinity;
+  hand.forEach(function(card){
+    var matches=pkTableMatches(card,table);
+    if(matches.length){
+      matches.forEach(function(t){
+        var gain=pkCardPoints(card)+pkCardPoints(t);
+        var score=gain*2+pkCardPoints(t);
+        if(pkIsDoubleRedFive(card,t))score+=90;
+        /* hold a red 5 for the double while the other red 5
+           may still show up */
+        if(pkIsRedFive(card)&&!pkIsRedFive(t)&&level!=="easy"){
+          var otherRedFiveSeen=takenAll.some(pkIsRedFive)||
+            table.some(pkIsRedFive);
+          if(!otherRedFiveSeen)score-=level==="hard"?22:12;
+        }
+        /* a big A eating a black 9 wastes a little potential */
+        if(pkRank(card)===1&&pkCardPoints(t)===0&&level==="hard")
+          score-=3;
+        score+=(Math.random()-0.5)*noise*2;
+        if(score>bestScore){
+          bestScore=score;best={card:card,tableCard:t};
+        }
+      });
+    }else{
+      var pts=pkCardPoints(card);
+      var remaining=4-seenCount(pkMatchRank(pkRank(card)));
+      var riskW=level==="hard"?0.55:level==="normal"?0.3:0.08;
+      var score=-pts*2.2-remaining*pts*riskW;
+      /* discarding a red 5 can hand someone the double */
+      if(pkIsRedFive(card)&&level!=="easy")score-=14;
+      /* keep Aces while 9s are still out there */
+      if(pkRank(card)===1)score-=6;
+      /* black face cards are the safest throwaways */
+      if(pts===0&&pkRank(card)>=10)score+=2;
+      score+=(Math.random()-0.5)*noise*2;
+      if(score>bestScore){
+        bestScore=score;best={card:card,tableCard:null};
+      }
+    }
+  });
+  return best;
+}
+/* Bot choice for the flipped card: take the richest match. */
+function pkBotChooseFlip(flip,table,level){
+  var matches=pkTableMatches(flip,table);
+  if(!matches.length)return null;
+  var noise=level==="easy"?14:level==="hard"?0.5:3;
+  var best=null,bestScore=-Infinity;
+  matches.forEach(function(t){
+    var score=pkCardPoints(t)*2;
+    if(pkIsDoubleRedFive(flip,t))score+=90;
+    score+=(Math.random()-0.5)*noise*2;
+    if(score>bestScore){bestScore=score;best=t}
+  });
+  return best;
+}
+/* PK-PURE-END */
+
+var PK_THROW_EMOJIS=["🍅","🥚","💩","🌸","🍺","🎂","🏆","💰"];
+var PK_QUICK=["吃紅點！","梅花A我的！","雙紅五！","那不可能！",
+  "想騙喔！","含住！"];
+var PK_BOT_NAMES=["電腦・紅點王","電腦・阿撿","電腦・牌后","電腦・小紅"];
+var PK_BOT_AVATARS=["🤖","🦊","🐼","🦉"];
+var PK_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var PK_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var PK_SKIN_KEY="bt_card_skin"; /* shared with 大老二/排七/橋牌/吹牛 */
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var PK={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  lastSeq:-1,lastChatKey:"",resultShownFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  selCard:null,skin:"classic"
+};
+function pkNewState(){
+  return{phase:"lobby",players:[],roundNo:0,leaderIdx:0,turnIdx:0,
+    stage:"play",table:[],deck:[],pendingFlip:null,
+    lastPair:null,lastFlip:null,doubleRedFiveId:null,
+    lastResult:null,lastAction:"",seq:0,event:"",chat:[]};
+}
+function pkPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function pkActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function pkCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+function pkUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function pkAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:pkUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,hand:[],taken:[],lastAct:"",lastThrowAt:0,wins:0};
+  S.players.push(p);
+  return p;
+}
+function pkIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function pkSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function pkAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+function pkViewFor(playerId){
+  var me=pkPlayerById(playerId);
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    leaderId:S.players[S.leaderIdx]?S.players[S.leaderIdx].id:null,
+    turnId:pkCurrent()?pkCurrent().id:null,
+    stage:S.stage,table:S.table.slice(),deckCount:S.deck.length,
+    pendingFlip:S.pendingFlip,lastPair:S.lastPair,
+    lastFlip:S.lastFlip,doubleRedFiveId:S.doubleRedFiveId,
+    myHand:me?me.hand.slice():[],
+    lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,
+        connected:p.connected,left:p.left,
+        handCount:p.hand.length,takenCount:p.taken.length,
+        score:pkTakenPoints(p.taken),lastAct:p.lastAct,
+        wins:p.wins};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function pkShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function pkStartRound(){
+  if(pkActivePlayers().length!==4)return false;
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+  });
+  S.roundNo++;
+  var deck=[];
+  for(var c=0;c<52;c++)deck.push(c);
+  pkShuffle(deck);
+  S.table=deck.slice(0,4);
+  S.players.forEach(function(p,i){
+    p.hand=pkSortCards(deck.slice(4+i*6,4+i*6+6));
+    p.taken=[];p.lastAct="";
+  });
+  S.deck=deck.slice(28); /* 24 cards */
+  S.stage="play";S.pendingFlip=null;
+  S.lastPair=null;S.lastFlip=null;S.doubleRedFiveId=null;
+  S.lastResult=null;
+  S.leaderIdx=(S.roundNo-1)%4;
+  S.turnIdx=S.leaderIdx;
+  S.phase="playing";
+  S.lastAction="第 "+S.roundNo+" 場開始！桌面先翻 4 張（海底），"+
+    S.players[S.leaderIdx].name+" 先出牌：打一張手牌跟桌面配對"+
+    "（A配9、2配8、3配7、4配6、5配5、10/J/Q/K配同點），"+
+    "再從牌堆翻一張配對。紅牌與黑A有分，梅花A 40 分最大！";
+  pkSysChat("🔴 撿紅點第 "+S.roundNo+" 場開始，"+
+    S.players[S.leaderIdx].name+" 先出。總分 280、標準分 70，"+
+    "梅花A 40 分、黑桃A 30 分！");
+  S.seq++;S.event="start";
+  return true;
+}
+/* Collect a pair for p; returns points gained and flags the
+   double red five when ♥5 meets ♦5. */
+function pkCollect(p,a,b,via){
+  p.taken.push(a);p.taken.push(b);
+  var pts=pkCardPoints(a)+pkCardPoints(b);
+  var dbl=pkIsDoubleRedFive(a,b)&&!S.doubleRedFiveId;
+  if(dbl)S.doubleRedFiveId=p.id;
+  S.lastPair={id:p.id,cards:[a,b],points:pts,via:via,doubleRed:dbl};
+  return{points:pts,doubleRed:dbl};
+}
+function pkDoubleNote(p){
+  return "🎉 雙紅五！"+p.name+" 同一回合吃到兩張紅 5，"+
+    "結算其他每人各給他 10 分（他 +30、其他各 -10）！";
+}
+function pkFinishRound(){
+  S.phase="finished";S.stage="play";S.pendingFlip=null;
+  var rows=S.players.map(function(p){
+    var raw=pkTakenPoints(p.taken);
+    var bonus=S.doubleRedFiveId
+      ?(p.id===S.doubleRedFiveId?30:-10):0;
+    return{id:p.id,rawScore:raw,bonus:bonus,score:raw+bonus,
+      diff:raw+bonus-70,doubleRed:p.id===S.doubleRedFiveId,
+      wins:p.wins};
+  });
+  var top=Math.max.apply(null,rows.map(function(r){return r.score}));
+  rows.forEach(function(r){
+    r.rank=1+rows.filter(function(x){return x.score>r.score}).length;
+    if(r.score===top){
+      var p=pkPlayerById(r.id);
+      if(p){p.wins++;r.wins=p.wins}
+    }
+  });
+  rows.sort(function(a,b){return b.score-a.score});
+  S.lastResult={ranking:rows,tableLeft:S.table.slice()};
+  var winners=rows.filter(function(r){return r.score===top})
+    .map(function(r){var p=pkPlayerById(r.id);return p?p.name:""});
+  S.lastAction="🏆 "+winners.join("、")+" 以 "+top+" 分拿下第 "+
+    S.roundNo+" 場！（標準分 70）"+
+    (S.table.length?"桌面剩 "+S.table.length+" 張沒人吃，不計分。":"")+
+    (S.doubleRedFiveId?"本場有人吃到雙紅五，獎勵已計入結算。":"");
+  pkSysChat(S.lastAction);
+  S.seq++;S.event="finish";
+}
+/* Advance to the next player with cards, or finish. */
+function pkEndTurn(){
+  S.stage="play";S.pendingFlip=null;
+  var allEmpty=S.players.every(function(p){return p.hand.length===0});
+  if(allEmpty&&S.deck.length===0){pkFinishRound();return}
+  for(var step=1;step<=4;step++){
+    var idx=(S.turnIdx+step)%4;
+    if(S.players[idx]&&S.players[idx].hand.length>0){
+      S.turnIdx=idx;return;
+    }
+  }
+  /* nobody has hand cards but deck remains (cannot happen with
+     6 each + 24 deck; finish defensively) */
+  pkFinishRound();
+}
+/* After the hand play: flip the deck card. If it can pair, the
+   same player picks the match (stage flip-pick); else it stays
+   on the table and the turn passes. Returns text to append. */
+function pkFlipStep(p){
+  if(S.deck.length===0){
+    S.lastFlip=null;
+    pkEndTurn();
+    return "牌堆翻完了。";
+  }
+  var flip=S.deck.pop();
+  S.lastFlip=flip;
+  var matches=pkTableMatches(flip,S.table);
+  if(matches.length){
+    S.stage="flip-pick";S.pendingFlip=flip;
+    return "翻到 "+pkCardText(flip)+"（"+pkCardPoints(flip)+
+      " 分），可以配對，選一張桌面牌吃掉！";
+  }
+  S.table.push(flip);
+  pkEndTurn();
+  return "翻到 "+pkCardText(flip)+"，配不到，留在桌面。";
+}
+function pkDoPlay(p,card,tableCard){
+  if(!S||S.phase!=="playing"||S.stage!=="play"||pkCurrent()!==p)
+    return false;
+  card=Number(card);
+  if(!(card>=0&&card<=51)||p.hand.indexOf(card)<0)return false;
+  var matches=pkTableMatches(card,S.table);
+  var text="";
+  if(matches.length){
+    tableCard=Number(tableCard);
+    if(matches.indexOf(tableCard)<0)return false;
+    p.hand=p.hand.filter(function(c){return c!==card});
+    S.table=S.table.filter(function(c){return c!==tableCard});
+    var got=pkCollect(p,card,tableCard,"hand");
+    p.lastAct="吃 "+pkCardText(card)+"+"+pkCardText(tableCard)+
+      "（+"+got.points+"分）";
+    text=p.name+" 打出 "+pkCardText(card)+" 吃掉桌面的 "+
+      pkCardText(tableCard)+"，+"+got.points+" 分（已吃 "+
+      pkTakenPoints(p.taken)+" 分）。";
+    if(got.doubleRed){text+=pkDoubleNote(p);pkSysChat(pkDoubleNote(p))}
+  }else{
+    if(tableCard!=null&&tableCard!=="")return false;
+    p.hand=p.hand.filter(function(c){return c!==card});
+    S.table.push(card);
+    S.lastPair=null;
+    p.lastAct="放 "+pkCardText(card)+" 上桌面";
+    text=p.name+" 打出 "+pkCardText(card)+"，桌面沒有可配的，"+
+      "留在桌面。";
+  }
+  S.players.forEach(function(x){if(x!==p)x.lastAct=x.lastAct||""});
+  text+=pkFlipStep(p);
+  if(S.phase==="playing"&&S.stage==="play"){
+    var next=pkCurrent();
+    text+="輪到 "+next.name+" 出牌。";
+  }
+  S.lastAction=text;
+  S.seq++;
+  S.event=S.phase==="finished"?"finish"
+    :S.stage==="flip-pick"?"flip-pick"
+    :(S.lastPair&&S.lastPair.doubleRed)?"double"
+    :matches.length?"pair":"play";
+  return true;
+}
+function pkDoFlipPick(p,tableCard){
+  if(!S||S.phase!=="playing"||S.stage!=="flip-pick"||
+     pkCurrent()!==p||S.pendingFlip==null)return false;
+  tableCard=Number(tableCard);
+  if(S.table.indexOf(tableCard)<0||
+     !pkMatches(S.pendingFlip,tableCard))return false;
+  var flip=S.pendingFlip;
+  S.table=S.table.filter(function(c){return c!==tableCard});
+  var got=pkCollect(p,flip,tableCard,"flip");
+  p.lastAct="翻 "+pkCardText(flip)+" 吃 "+pkCardText(tableCard)+
+    "（+"+got.points+"分）";
+  var text=p.name+" 翻到 "+pkCardText(flip)+" 吃掉桌面的 "+
+    pkCardText(tableCard)+"，+"+got.points+" 分（已吃 "+
+    pkTakenPoints(p.taken)+" 分）。";
+  if(got.doubleRed){text+=pkDoubleNote(p);pkSysChat(pkDoubleNote(p))}
+  pkEndTurn();
+  if(S.phase==="playing"){
+    var next=pkCurrent();
+    text+="輪到 "+next.name+" 出牌。";
+  }
+  S.lastAction=text;
+  S.seq++;
+  S.event=S.phase==="finished"?"finish":got.doubleRed?"double":"pair";
+  return true;
+}
+function pkAfterHostChange(){
+  PK.view=pkViewFor(PK.myId);
+  if(PK.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"pk-state",state:pkViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  pkOnNewState();
+  pkScheduleBot();
+}
+function pkScheduleBot(){
+  clearTimeout(PK.botTimer);
+  if(!S||S.phase!=="playing")return;
+  var current=pkCurrent();
+  if(!current||current.left||!pkIsBotControlled(current))return;
+  var delay=(!current.isBot&&!current.takeover)?2600:1000;
+  PK.botTimer=setTimeout(pkBotStep,delay);
+}
+function pkBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var current=pkCurrent();
+  if(!current||current.left||!pkIsBotControlled(current))return;
+  var level=current.botLevel||"normal";
+  var ok=false;
+  if(S.stage==="flip-pick"){
+    var pick=pkBotChooseFlip(S.pendingFlip,S.table,level);
+    if(pick!=null)ok=pkDoFlipPick(current,pick);
+  }else{
+    var takenAll=[];
+    S.players.forEach(function(p){takenAll=takenAll.concat(p.taken)});
+    var choice=pkBotChoosePlay(current.hand,S.table,level,takenAll);
+    if(choice)ok=pkDoPlay(current,choice.card,choice.tableCard);
+  }
+  if(!ok){
+    /* fallback: first hand card, eat first match or discard;
+       flip-pick takes the first match */
+    if(S.stage==="flip-pick"){
+      var m=pkTableMatches(S.pendingFlip,S.table);
+      if(m.length)ok=pkDoFlipPick(current,m[0]);
+    }else if(current.hand.length){
+      var card=current.hand[0];
+      var mm=pkTableMatches(card,S.table);
+      ok=pkDoPlay(current,card,mm.length?mm[0]:null);
+    }
+  }
+  if(ok)pkAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var pkAudio=null;
+function pkTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!pkAudio)
+      pkAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(pkAudio.state==="suspended")pkAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=pkAudio.currentTime+(delay||0);
+    var osc=pkAudio.createOscillator(),gain=pkAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(pkAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function pkSoundPlay(){pkTone(520,0,0.09,"triangle",0.1);
+  pkTone(392,0.06,0.1,"triangle",0.08)}
+function pkSoundPair(){[880,1175,1568].forEach(function(f,i){
+  pkTone(f,i*0.07,0.14,"triangle",0.12)})}
+function pkSoundFlip(){pkTone(740,0,0.08,"square",0.06);
+  pkTone(988,0.07,0.12,"triangle",0.1)}
+function pkSoundDouble(){[523,659,784,1046,1318].forEach(function(f,i){
+  pkTone(f,i*0.1,0.2,"triangle",0.14)})}
+function pkSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  pkTone(f,i*0.13,0.24,"triangle",0.14)})}
+function pkSoundPop(){pkTone(320,0,0.09,"square",0.07);
+  pkTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+function pkSetConn(on,text){
+  $("pkConnDot").className="dot "+(on?"on":"off");
+  $("pkConnText").textContent=text;
+}
+function pkSetHtml(el,html){
+  if(el._pkHtml!==html){el._pkHtml=html;el.innerHTML=html}
+}
+function pkCardHtml(card,opts){
+  opts=opts||{};
+  var red=pkIsRed(card);
+  var pts=pkCardPoints(card);
+  var cls="bt-card"+(red?" red":"")+
+    (opts.pickable?" pickable":" static")+
+    (opts.selected?" selected":"")+(opts.extraCls?" "+opts.extraCls:"");
+  var inner='<span class="bt-rank">'+PK_RANKS[pkRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+PK_SUITS[pkSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    PK_SUITS[pkSuit(card)]+"</span>"+
+    (pts>0?'<span class="pk-pts">'+pts+"分</span>":"");
+  var label=PK_SUIT_ZH[pkSuit(card)]+PK_RANKS[pkRank(card)-1]+
+    (pts>0?"，"+pts+"分":"，0分");
+  if(opts.pickable)
+    return '<button type="button" class="'+cls+'" '+
+      (opts.dataAttr||"data-pk-card")+'="'+card+
+      '" aria-label="'+label+'" aria-pressed="'+
+      String(!!opts.selected)+'">'+inner+"</button>";
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function pkViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function pkCentreHtml(view,myTurn){
+  if(view.phase==="lobby")return "";
+  var selMatches=[];
+  if(myTurn&&view.stage==="play"&&PK.selCard!=null)
+    selMatches=pkTableMatches(PK.selCard,view.table);
+  var flipMatches=[];
+  if(myTurn&&view.stage==="flip-pick"&&view.pendingFlip!=null)
+    flipMatches=pkTableMatches(view.pendingFlip,view.table);
+  var highlight=selMatches.concat(flipMatches);
+  var html='<div class="pk-centre">';
+  html+='<div class="pk-centre-head">'+
+    '<span>🃏 桌面（海底）<b>'+view.table.length+"</b> 張</span>"+
+    '<span class="pk-deck-info"><span class="pk-back" aria-hidden="true"></span>'+
+    "牌堆 <b>"+view.deckCount+"</b> 張</span>"+
+    '<span>總分 280・標準分 70</span></div>';
+  if(view.doubleRedFiveId){
+    var dblP=pkViewPlayer(view,view.doubleRedFiveId);
+    html+='<div class="pk-double-banner">🎉 雙紅五！'+
+      esc(dblP?dblP.name:"")+
+      " 吃到兩張紅 5，結算 +30、其他各 -10</div>";
+  }
+  if(view.stage==="flip-pick"&&view.pendingFlip!=null){
+    var flipper=pkViewPlayer(view,view.turnId);
+    html+='<div class="pk-flip-row">'+
+      '<span class="pk-flip-label">'+esc(flipper?flipper.name:"")+
+      " 翻到</span>"+
+      pkCardHtml(view.pendingFlip,{extraCls:"pk-flip-card"})+
+      '<span class="pk-flip-label">'+
+      (myTurn?"點桌面高亮的牌配對吃掉！"
+        :"等他選桌面牌配對…")+"</span></div>";
+  }else if(view.lastPair&&view.phase==="playing"){
+    var lp=view.lastPair;
+    var who=pkViewPlayer(view,lp.id);
+    html+='<div class="pk-lastpair">'+
+      "<span>"+esc(who?who.name:"")+
+      (lp.via==="flip"?" 翻牌吃 ":" 吃 ")+"</span>"+
+      lp.cards.map(function(c){return pkCardHtml(c)}).join("")+
+      '<span class="pk-lastpair-pts">+'+lp.points+" 分</span></div>";
+  }
+  if(view.table.length){
+    html+='<div class="pk-table" aria-label="桌面牌">'+
+      view.table.map(function(c){
+        var isMatch=highlight.indexOf(c)>=0;
+        var dim=highlight.length&&!isMatch;
+        return pkCardHtml(c,{
+          pickable:isMatch,
+          dataAttr:"data-pk-table",
+          extraCls:(isMatch?"pk-match":"")+(dim?" pk-dim":"")});
+      }).join("")+"</div>";
+  }else{
+    html+='<div class="pk-table-empty">'+
+      (view.phase==="finished"?"桌面牌全部被吃完了！"
+        :"桌面空了，打出的牌會留在這裡。")+"</div>";
+  }
+  html+='<div class="pk-centre-note">配對：A配9・2配8・3配7・4配6・5配5・'+
+    "10/J/Q/K配同點。計分：♣A 40・♠A 30・紅A 20・紅2–8照點數・"+
+    "紅9/10/J/Q/K 各10・其他黑牌 0 分。</div>";
+  html+="</div>";
+  return html;
+}
+function pkActionHtml(view,myTurn){
+  if(!myTurn||view.phase!=="playing")return "";
+  var html='<div class="pk-action-box">';
+  if(view.stage==="flip-pick"&&view.pendingFlip!=null){
+    var flip=view.pendingFlip;
+    var matches=pkTableMatches(flip,view.table);
+    html+='<div class="pk-action-label">翻到 <b>'+pkCardText(flip)+
+      "</b>（"+pkCardPoints(flip)+" 分），選一張桌面牌配對收走：</div>"+
+      '<div class="pk-eat-row">'+matches.map(function(t){
+        var total=pkCardPoints(flip)+pkCardPoints(t);
+        return '<button type="button" class="primary pk-eat-btn" '+
+          'data-pk-flipeat="'+t+'">吃 '+pkCardText(t)+"（+"+total+
+          " 分）"+(pkIsDoubleRedFive(flip,t)?" 🎉雙紅五":"")+
+          "</button>";
+      }).join("")+"</div>";
+    return html+"</div>";
+  }
+  if(PK.selCard==null||(view.myHand||[]).indexOf(PK.selCard)<0){
+    html+='<div class="pk-action-label">點一張手牌：桌面有可配的牌會'+
+      "高亮，點它配對收走；配不到就把牌放到桌面。"+
+      "打完手牌會再從牌堆翻一張配對。</div>";
+    return html+"</div>";
+  }
+  var card=PK.selCard;
+  var selMatches=pkTableMatches(card,view.table);
+  if(selMatches.length){
+    html+='<div class="pk-action-label">已選 <b>'+pkCardText(card)+
+      "</b>（"+pkCardPoints(card)+
+      " 分），點桌面高亮的牌，或按下面按鈕吃：</div>"+
+      '<div class="pk-eat-row">'+selMatches.map(function(t){
+        var total=pkCardPoints(card)+pkCardPoints(t);
+        return '<button type="button" class="primary pk-eat-btn" '+
+          'data-pk-eat="'+t+'">吃 '+pkCardText(t)+"（+"+total+
+          " 分）"+(pkIsDoubleRedFive(card,t)?" 🎉雙紅五":"")+
+          "</button>";
+      }).join("")+
+      '<button type="button" id="pkClearBtn">取消選取</button></div>';
+  }else{
+    html+='<div class="pk-action-label"><b>'+pkCardText(card)+
+      "</b>（"+pkCardPoints(card)+
+      " 分）桌面沒有可配的牌（需要 "+
+      PK_RANKS[pkMatchRank(pkRank(card))-1]+"）。</div>"+
+      '<div class="pk-eat-row">'+
+      '<button type="button" id="pkDiscardBtn" class="primary pk-eat-btn">'+
+      "把 "+pkCardText(card)+" 放到桌面</button>"+
+      '<button type="button" id="pkClearBtn">換一張</button></div>'+
+      '<div class="pk-action-note">放上桌面後會從牌堆翻一張，'+
+      "翻到的牌可以跟它配對。</div>";
+  }
+  return html+"</div>";
+}
+function pkRender(){
+  var view=PK.view;
+  var inGame=!!view;
+  $("pkSetup").classList.toggle("hidden",inGame);
+  $("pkGame").classList.toggle("hidden",!inGame);
+  $("pkRoomPill").classList.toggle("hidden",
+    !(PK.code&&PK.role!=="solo"));
+  if(PK.code)$("pkRoomCode").textContent=PK.code;
+  if(!view)return;
+
+  var me=pkViewPlayer(view,PK.myId);
+  var current=pkViewPlayer(view,view.turnId);
+  var myTurn=view.phase==="playing"&&me&&current&&
+    me.id===current.id;
+  if(!myTurn||view.stage!=="play")PK.selCard=null;
+  if(PK.selCard!=null&&(view.myHand||[]).indexOf(PK.selCard)<0)
+    PK.selCard=null;
+
+  var showInvite=PK.role==="host"&&view.phase==="lobby";
+  $("pkInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("pkInviteLink").textContent=pkInviteUrl();
+
+  /* player chips */
+  pkSetHtml($("pkPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===PK.myId)sub.push("你");
+    if(p.isBot)sub.push(PK_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.phase!=="lobby"){
+      sub.push("手牌 "+p.handCount+" 張");
+      sub.push("已吃 "+p.score+" 分（"+p.takenCount+" 張）");
+    }
+    if(p.lastAct)sub.push(p.lastAct);
+    var canKick=(PK.role==="host"||PK.role==="solo")&&
+      p.id!==PK.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (PK.throwPick&&p.id!==PK.myId?" throwable":"")+
+      '" data-pk-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      (view.doubleRedFiveId===p.id
+        ?'<span class="pk-double-badge">雙紅五 +30</span>':"")+
+      '<span class="pk-wins" title="勝場">🏆'+p.wins+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-pk-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=PK.role==="host"?"等待朋友加入（固定 4 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 4 人"+
+      (PK.role==="host"?"，湊滿按「開始遊戲」（可加電腦補滿）":"");
+  }else if(view.phase==="finished"){
+    var champ=view.lastResult&&view.lastResult.ranking[0]
+      ?pkViewPlayer(view,view.lastResult.ranking[0].id):null;
+    bannerTop="🏆 "+esc(champ?champ.name:"")+" 拿下本場！";
+    bannerSub="看下方結算（標準分 70）"+
+      (PK.role==="guest"?"，等房主開下一場":"，可再來一場累計勝場");
+  }else if(view.phase==="playing"&&current){
+    bannerTop="第 "+view.roundNo+" 場・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"");
+    if(myTurn){
+      bannerSub=view.stage==="flip-pick"
+        ?"翻到 "+pkCardText(view.pendingFlip)+
+          "！點桌面高亮的牌配對吃掉"
+        :"打一張手牌配對桌面牌，再翻一張牌堆牌配對";
+    }else{
+      bannerSub=view.stage==="flip-pick"
+        ?"等 "+esc(current.name)+" 選桌面牌配對翻到的牌"
+        :"等 "+esc(current.name)+" 出牌（你已吃 "+
+          (me?me.score:0)+" 分）";
+    }
+  }
+  pkSetHtml($("pkTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  pkSetHtml($("pkCentre"),pkCentreHtml(view,myTurn));
+  pkSetHtml($("pkActionBox"),pkActionHtml(view,myTurn));
+
+  /* my hand */
+  var myHand=view.myHand||[];
+  $("pkHandTitle").textContent="你的手牌（"+myHand.length+" 張）"+
+    (me&&view.phase!=="lobby"?"・已吃 "+me.score+" 分":"");
+  $("pkHandNote").textContent=
+    view.phase==="lobby"?"還沒發牌"
+    :myTurn&&view.stage==="play"
+      ?"點手牌選取，有金框的牌可以跟桌面配對"
+    :myTurn&&view.stage==="flip-pick"?"先選桌面牌配對翻到的牌"
+    :view.phase==="playing"?"等輪到你":"";
+  if(myHand.length){
+    pkSetHtml($("pkHand"),
+      pkSortCards(myHand).map(function(c){
+        var canMatch=myTurn&&view.stage==="play"&&
+          pkTableMatches(c,view.table).length>0;
+        return pkCardHtml(c,{pickable:myTurn&&view.stage==="play",
+          selected:PK.selCard===c,
+          extraCls:canMatch?"pk-can":""});
+      }).join(""));
+  }else{
+    pkSetHtml($("pkHand"),
+      '<div class="bt-hand-empty">'+
+      (view.phase==="lobby"?"還沒發牌，湊滿 4 人開局。"
+       :"手牌出完了，看結算！")+"</div>");
+  }
+
+  pkSetHtml($("pkLastAction"),esc(view.lastAction||""));
+
+  /* host tools */
+  var isHostLike=PK.role==="host"||PK.role==="solo";
+  $("pkHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("pkStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("pkStartBtn").disabled=count!==4;
+    $("pkStartBtn").textContent=count===4
+      ?"開始遊戲（4 人）":"開始遊戲（還差 "+(4-count)+" 人）";
+    $("pkNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<4;
+    $("pkAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("pkAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("pkHostHint");
+    var hintText=view.phase==="lobby"&&count<4
+      ?"固定 4 人：等朋友加入，或加入電腦補滿":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  pkRenderResult(view);
+  pkRenderChat(view);
+}
+function pkRenderResult(view){
+  var box=$("pkResult");
+  if(view.phase!=="finished"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._pkHtml){box._pkHtml="";box.innerHTML=""}
+    return;
+  }
+  var medals=["👑","🥈","🥉","💀"];
+  var html="<h3>🔴 撿紅點第 "+view.roundNo+" 場結算</h3>"+
+    '<p class="note" style="margin-top:0">總分 280・標準分 70'+
+    (view.lastResult.tableLeft&&view.lastResult.tableLeft.length
+      ?"・桌面剩 "+view.lastResult.tableLeft.length+
+       " 張沒人吃（不計分）："+
+       view.lastResult.tableLeft.map(pkCardText).join(" ")
+      :"・桌面牌全部被吃完了")+"</p>"+
+    '<ol class="sv-result-list">'+
+    view.lastResult.ranking.map(function(r,i){
+      var p=pkViewPlayer(view,r.id);
+      var detail="吃牌 "+r.rawScore+" 分"+
+        (r.bonus?"・雙紅五獎勵 "+(r.bonus>0?"+":"")+r.bonus+" 分":"")+
+        "・比標準分 70 "+(r.diff>=0?"+":"")+r.diff+
+        "・累計勝場 "+r.wins;
+      return "<li><div class=\"sv-result-top\">"+
+        '<span class="sv-rank-no">'+medals[i]+"</span>"+
+        '<span class="sv-rname">'+esc(p?p.name:"")+
+        (r.id===PK.myId?"（你）":"")+
+        (r.doubleRed?' <span class="pk-double-badge">🎉 雙紅五</span>':"")+
+        '<span class="sv-rdetail">第 '+r.rank+" 名・"+detail+
+        "</span></span>"+
+        '<span class="sv-result-score">'+r.score+" 分</span>"+
+        "</div></li>";
+    }).join("")+'</ol><div class="sv-result-btns">';
+  if(PK.role==="host"||PK.role==="solo")
+    html+='<button id="pkNextBtn2" class="primary">再來一場（累計勝場）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一場</span>";
+  html+='<button id="pkCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="pkResultBackBtn">回大廳</button></div>';
+  if(box._pkHtml===html){box.classList.remove("hidden");return}
+  box._pkHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("pkNextBtn2");
+  if(next)next.addEventListener("click",pkHostNext);
+  $("pkCopyResultBtn").addEventListener("click",function(){
+    pkCopyText(pkResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("pkResultBackBtn").addEventListener("click",function(){
+    pkLeave(true)});
+  if(PK.resultShownFor!==view.roundNo){
+    PK.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function pkResultText(view){
+  var medals=["👑","🥈","🥉","💀"];
+  var lines=["🔴 撿紅點第 "+view.roundNo+" 場結算（總分 280・標準分 70）"];
+  view.lastResult.ranking.forEach(function(r,i){
+    var p=pkViewPlayer(view,r.id);
+    lines.push(medals[i]+" 第 "+r.rank+" 名 "+(p?p.name:"")+" "+
+      r.score+" 分（比 70 "+(r.diff>=0?"+":"")+r.diff+"）"+
+      (r.doubleRed?" 🎉雙紅五 +30":"")+
+      (r.bonus<0?" 雙紅五 -10":"")+
+      "（累計勝場 "+r.wins+"）");
+  });
+  return lines.join("\n");
+}
+function pkRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===PK.lastChatKey)return;
+  PK.lastChatKey=key;
+  var box=$("pkChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function pkOnNewState(){
+  var view=PK.view;
+  if(view&&view.seq!==PK.lastSeq){
+    var first=PK.lastSeq<0;
+    PK.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="double")pkSoundDouble();
+      else if(view.event==="pair")pkSoundPair();
+      else if(view.event==="flip-pick")pkSoundFlip();
+      else if(view.event==="play"||view.event==="start")pkSoundPlay();
+      else if(view.event==="finish")pkSoundFinish();
+    }
+  }
+  pkRender();
+}
+
+/* ---------- player actions ---------- */
+function pkAct(act,payload){
+  payload=payload||{};
+  if(PK.role==="guest"){
+    if(PK.conn&&PK.conn.open){
+      var msg={t:"pk-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{PK.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=pkPlayerById(PK.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="play")ok=pkDoPlay(me,payload.card,payload.tableCard);
+  else if(act==="flipPick")ok=pkDoFlipPick(me,payload.tableCard);
+  else if(act==="chat"){
+    ok=pkAddChat(me,payload.text);
+    if(ok&&PK.role==="solo")pkMaybeBotReply();
+  }
+  else if(act==="throw"){pkDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)pkAfterHostChange();
+  else if(act==="play"||act==="flipPick")pkRender();
+}
+function pkMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    pkAddChat(bot,PK_QUICK[Math.floor(Math.random()*PK_QUICK.length)]);
+    pkAfterHostChange();
+  },900+Math.random()*900);
+}
+function pkBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function pkDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(PK_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=pkPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"pk-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(PK.role==="host")pkBroadcast(msg);
+  pkAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function pkAnimateThrow(fromId,toId,emoji){
+  var layer=$("pkThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-pk-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-pk-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    pkSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function pkHostStart(){
+  if(!S||(PK.role!=="host"&&PK.role!=="solo"))return;
+  if(S.phase==="lobby"&&pkStartRound())pkAfterHostChange();
+}
+function pkHostNext(){
+  if(!S||(PK.role!=="host"&&PK.role!=="solo"))return;
+  if(S.phase==="finished"&&pkStartRound())pkAfterHostChange();
+}
+function pkHostAddBot(){
+  if(!S||(PK.role!=="host"&&PK.role!=="solo"))return;
+  if(S.phase!=="lobby"||pkActivePlayers().length>=4)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("pkAddBotLevel").value||"normal";
+  pkAddPlayer("pkbot-"+Date.now()+"-"+used,
+    PK_BOT_NAMES[used%PK_BOT_NAMES.length],
+    PK_BOT_AVATARS[used%PK_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  pkAfterHostChange();
+}
+function pkHostKick(id){
+  if(!S||(PK.role!=="host"&&PK.role!=="solo"))return;
+  var p=pkPlayerById(id);
+  if(!p||p.id===PK.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"pk-error",
+    message:"你已被房主移出撿紅點房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  pkSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  pkAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function pkInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=pickred&pk="+
+    encodeURIComponent(PK.code||"")+"#pk="+encodeURIComponent(PK.code||"");
+}
+function pkMyName(){
+  var name=($("pkName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("pkName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function pkEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.add("hidden");
+  $("bridge").classList.add("hidden");
+  $("bluff").classList.add("hidden");
+  $("pickred").classList.remove("hidden");
+  $("pkVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("pkName").value)
+    $("pkName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(PK_SKIN_KEY)||"classic"}catch(e){}
+  pkApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  pkRender();
+}
+function pkResetSession(){
+  clearTimeout(PK.botTimer);clearTimeout(PK.reconnectTimer);
+  if(PK.conn){try{PK.conn.close()}catch(e){}}
+  if(PK.peer){try{PK.peer.destroy()}catch(e){}}
+  S=null;PK.role=null;PK.peer=null;PK.conn=null;PK.code=null;
+  PK.view=null;PK.lastSeq=-1;PK.lastChatKey="";PK.resultShownFor=-1;
+  PK.selCard=null;PK.throwPick=null;
+  PK.reconnectTries=0;PK.creating=false;PK.joining=false;
+  $("pkCreateBtn").disabled=false;$("pkJoinBtn").disabled=false;
+  $("pkSoloBtn").disabled=false;
+  pkSetConn(false,"尚未開始");
+}
+function pkLeave(toLobby){
+  PK.leaving=true;
+  if(PK.role==="guest"&&PK.conn&&PK.conn.open){
+    try{PK.conn.send({t:"pk-act",act:"leave"})}catch(e){}
+  }
+  if(PK.role==="host")pkBroadcast({t:"pk-error",
+    message:"房主已離開，撿紅點房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("pk_session")}catch(e){}
+  pkResetSession();
+  PK.leaving=false;
+  if(toLobby){
+    $("pickred").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  pkRender();
+}
+function pkStartSolo(){
+  var name=pkMyName();
+  pkResetSession();
+  PK.role="solo";PK.myId=myClientId;PK.code=null;
+  S=pkNewState();
+  pkAddPlayer(PK.myId,name,myAvatar,false,null,null);
+  var level=$("pkBotLevel").value||"normal";
+  for(var i=0;i<3;i++)
+    pkAddPlayer("pkbot-solo-"+i,PK_BOT_NAMES[i%PK_BOT_NAMES.length],
+      PK_BOT_AVATARS[i%PK_BOT_AVATARS.length],true,level,null);
+  pkSetConn(true,"單機模式・撿紅點");
+  pkStartRound();
+  pkAfterHostChange();
+}
+function pkCreateRoom(attempt){
+  if(PK.creating)return;
+  attempt=attempt||0;
+  var name=pkMyName();
+  PK.creating=true;
+  $("pkCreateBtn").disabled=true;$("pkSoloBtn").disabled=true;
+  pkSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-pickred-"+code.toLowerCase(),PEER_OPTS);
+    PK.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||PK.peer!==thisPeer)return;
+      PK.creating=false;
+      $("pkCreateBtn").disabled=false;$("pkSoloBtn").disabled=false;
+      pkSetConn(false,"建立房間逾時");
+      showBanner("建立撿紅點房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(PK.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      PK.creating=false;
+      $("pkCreateBtn").disabled=false;$("pkSoloBtn").disabled=false;
+      PK.role="host";PK.code=code;PK.myId=myClientId;
+      S=pkNewState();
+      pkAddPlayer(PK.myId,name,myAvatar,false,null,null);
+      pkSetConn(true,"你是房主，房間已開啟");
+      showBanner("撿紅點房間已建立！複製邀請連結傳給朋友"+
+        "（固定 4 人），湊滿後按「開始遊戲」。" +
+        "也可以加入電腦補滿。");
+      pkAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){pkHostOnData(conn,msg)});
+      conn.on("close",function(){pkHostOnClose(conn)});
+      conn.on("error",function(){pkHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(PK.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        PK.creating=false;
+        if(attempt<5)pkCreateRoom(attempt+1);
+        else{
+          $("pkCreateBtn").disabled=false;$("pkSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);PK.creating=false;
+        $("pkCreateBtn").disabled=false;$("pkSoloBtn").disabled=false;
+        pkSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      pkSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(PK.peer!==thisPeer||PK.role!=="host"||PK.leaving)return;
+      pkSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    PK.creating=false;
+    $("pkCreateBtn").disabled=false;$("pkSoloBtn").disabled=false;
+    pkSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function pkHostOnClose(conn){
+  if(!S)return;
+  var p=conn._pkId?pkPlayerById(conn._pkId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    pkSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    pkAfterHostChange();
+  }
+}
+function pkHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="pk-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"pk-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=pkPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"pk-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._pkId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      pkSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"pk-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      pkAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場撿紅點已經開始了（固定 4 人）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(pkActivePlayers().length>=4){
+      reject("房間已滿（固定 4 人）。");
+      return;
+    }
+    var p=pkAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._pkId=p.id;
+    pkSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"pk-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    pkAfterHostChange();
+    return;
+  }
+  if(msg.t!=="pk-act")return;
+  var player=conn._pkId?pkPlayerById(conn._pkId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="play")
+    ok=pkDoPlay(player,Number(msg.card),
+      msg.tableCard==null?null:Number(msg.tableCard));
+  else if(msg.act==="flipPick")
+    ok=pkDoFlipPick(player,Number(msg.tableCard));
+  else if(msg.act==="chat")ok=pkAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    pkDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      pkSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      pkSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    pkAfterHostChange();
+    return;
+  }
+  if(ok)pkAfterHostChange();
+}
+function pkParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/[?&#]pk=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function pkJoinRoom(code,isReconnect){
+  if(PK.joining&&!isReconnect)return;
+  code=pkParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=pkMyName();
+  if(!isReconnect){
+    pkResetSession();
+    PK.reconnectTries=0;
+  }
+  PK.joining=true;PK.leaving=false;
+  PK.role="guest";PK.code=code;PK.myId=myClientId;
+  $("pkJoinBtn").disabled=true;$("pkSoloBtn").disabled=true;
+  pkSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(PK.role!=="guest"||PK.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    PK.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||PK.peer!==thisPeer)return;
+      pkGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(PK.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-pickred-"+code.toLowerCase(),
+        {reliable:true});
+      PK.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"pk-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="pk-welcome"){
+          welcomed=true;clearTimeout(timer);
+          PK.joining=false;PK.reconnectTries=0;
+          PK.myId=msg.playerId||myClientId;
+          $("pkJoinBtn").disabled=false;$("pkSoloBtn").disabled=false;
+          pkSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("pk_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="pk-state"){
+          PK.view=msg.state;
+          pkOnNewState();
+        }else if(msg.t==="pk-throw"){
+          pkAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="pk-error"){
+          clearTimeout(timer);
+          pkGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(PK.leaving||PK.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)pkGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(PK.peer!==thisPeer||PK.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        pkGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        pkGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    pkGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function pkGuestReconnect(){
+  if(PK.leaving||PK.role!=="guest")return;
+  PK.reconnectTries++;
+  if(PK.reconnectTries>6){
+    pkGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  pkSetConn(false,"連線中斷，自動重連中（第 "+PK.reconnectTries+" 次）…");
+  var code=PK.code;
+  if(PK.peer){try{PK.peer.destroy()}catch(e){}PK.peer=null}
+  PK.conn=null;PK.joining=false;
+  PK.reconnectTimer=setTimeout(function(){
+    if(!PK.leaving&&PK.role==="guest")pkJoinRoom(code,true);
+  },1200*PK.reconnectTries);
+}
+function pkGuestFailed(message){
+  var code=PK.code;
+  pkResetSession();
+  if(code)$("pkCodeInput").value=code;
+  pkSetConn(false,"尚未開始");
+  showBanner(message,true);
+  pkRender();
+}
+function pkCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with Big Two/Sevens/Bridge/Bluff) ---------- */
+function pkValidSkin(k){
+  return PK_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function pkApplySkin(k,save){
+  PK.skin=pkValidSkin(k);
+  $("pickred").setAttribute("data-pk-skin",PK.skin);
+  var def=PK_SKINS.filter(function(s){return s.k===PK.skin})[0];
+  $("pkSkinCur").textContent=def?def.label:PK.skin;
+  var grid=$("pkSkinGrid");
+  if(grid)grid.querySelectorAll("[data-pk-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-pk-skin-opt")===PK.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(PK_SKIN_KEY,PK.skin)}catch(e){}}
+}
+function pkInitSkin(){
+  var grid=$("pkSkinGrid");
+  grid.innerHTML=PK_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-pk-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">A<small>♠</small></span>'+
+      '<span class="bt-mini-card red">2<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(PK_SKIN_KEY)||"classic"}catch(e){}
+  pkApplySkin(saved,false);
+  $("pkSkinBtn").addEventListener("click",function(){
+    var panel=$("pkSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("pkSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pk-skin-opt]");
+    if(!btn)return;
+    pkApplySkin(btn.getAttribute("data-pk-skin-opt"),true);
+    pkTone(880,0,0.08,"triangle",0.08);
+    $("pkSkinPanel").classList.add("hidden");
+    $("pkSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function pkSendChat(){
+  var input=$("pkChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  pkAct("chat",{text:text});
+}
+function pkInit(){
+  $("pkVer").textContent=APP_VERSION;
+  pkInitSkin();
+  var entry=$("pickredBtn");
+  if(entry)entry.addEventListener("click",function(){
+    pkEnterScreen();
+    setTimeout(function(){
+      if(!$("pkName").value)$("pkName").focus();
+    },250);
+  });
+  function pkSetRulesOpen(open){
+    var m=$("pkRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("pkRulesCloseBtn").focus();
+  }
+  ["pkRulesBtnLobby","pkRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){pkSetRulesOpen(true)});
+  });
+  $("pkRulesCloseBtn").addEventListener("click",function(){
+    pkSetRulesOpen(false)});
+  $("pkRulesModal").addEventListener("click",function(e){
+    if(e.target===$("pkRulesModal"))pkSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("pkRulesModal").classList.contains("hidden"))
+      pkSetRulesOpen(false)});
+  $("pkBackBtn").addEventListener("click",function(){
+    var inActiveGame=PK.view&&PK.view.phase==="playing";
+    if(inActiveGame&&Date.now()>PK.backArmUntil){
+      PK.backArmUntil=Date.now()+3500;
+      $("pkBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("pkBackBtn").textContent="← 回大廳"},3600);
+      showBanner(PK.role==="host"
+        ?"你是房主，離開會結束整個撿紅點房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("pkBackBtn").textContent="← 回大廳";
+    pkLeave(true);
+  });
+  $("pkSoloBtn").addEventListener("click",pkStartSolo);
+  $("pkCreateBtn").addEventListener("click",function(){
+    pkCreateRoom(0)});
+  $("pkJoinBtn").addEventListener("click",function(){
+    pkJoinRoom($("pkCodeInput").value,false);
+  });
+  $("pkCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")pkJoinRoom($("pkCodeInput").value,false);
+  });
+  $("pkStartBtn").addEventListener("click",pkHostStart);
+  $("pkNextBtn").addEventListener("click",pkHostNext);
+  $("pkAddBotBtn").addEventListener("click",pkHostAddBot);
+  $("pkPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-pk-kick]");
+    if(kick){pkHostKick(kick.getAttribute("data-pk-kick"));return}
+    var chip=e.target.closest("[data-pk-chip]");
+    if(chip&&PK.throwPick){
+      var toId=chip.getAttribute("data-pk-chip");
+      if(toId!==PK.myId)
+        pkAct("throw",{toId:toId,emoji:PK.throwPick});
+    }
+  });
+  $("pkHand").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pk-card]");
+    if(!btn)return;
+    var view=PK.view;
+    if(!view||view.phase!=="playing"||view.stage!=="play"||
+       view.turnId!==PK.myId)return;
+    var card=Number(btn.getAttribute("data-pk-card"));
+    PK.selCard=PK.selCard===card?null:card;
+    pkTone(PK.selCard==null?440:660,0,0.06,"triangle",0.07);
+    pkRender();
+  });
+  $("pkCentre").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pk-table]");
+    if(!btn)return;
+    var view=PK.view;
+    if(!view||view.phase!=="playing"||view.turnId!==PK.myId)return;
+    var tableCard=Number(btn.getAttribute("data-pk-table"));
+    if(view.stage==="flip-pick"){
+      pkAct("flipPick",{tableCard:tableCard});
+    }else if(PK.selCard!=null){
+      var card=PK.selCard;
+      PK.selCard=null;
+      pkAct("play",{card:card,tableCard:tableCard});
+    }
+  });
+  $("pkActionBox").addEventListener("click",function(e){
+    var eat=e.target.closest("[data-pk-eat]");
+    if(eat&&PK.selCard!=null){
+      var card=PK.selCard;
+      PK.selCard=null;
+      pkAct("play",{card:card,
+        tableCard:Number(eat.getAttribute("data-pk-eat"))});
+      return;
+    }
+    var flipEat=e.target.closest("[data-pk-flipeat]");
+    if(flipEat){
+      pkAct("flipPick",{
+        tableCard:Number(flipEat.getAttribute("data-pk-flipeat"))});
+      return;
+    }
+    if(e.target.closest("#pkDiscardBtn")&&PK.selCard!=null){
+      var discard=PK.selCard;
+      PK.selCard=null;
+      pkAct("play",{card:discard,tableCard:null});
+      return;
+    }
+    if(e.target.closest("#pkClearBtn")){
+      PK.selCard=null;
+      pkRender();
+    }
+  });
+  $("pkCopyBtn").addEventListener("click",function(){
+    pkCopyText(pkInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("pkCopyTextBtn").addEventListener("click",function(){
+    pkCopyText("🔴 撿紅點開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+pkInviteUrl()+
+      "\n・固定 4 人，每人 6 張、桌面翻 4 張，打手牌配對再翻一張配對"+
+      "\n・梅花A 40 分、黑桃A 30 分、紅牌有分，總分 280、標準分 70"+
+      "\n・雙紅五：同一回合吃到兩張紅 5，其他每人各給 10 分！"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("pkChatSend").addEventListener("click",pkSendChat);
+  $("pkChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")pkSendChat();
+  });
+  var throwBar=$("pkThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    PK_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-pk-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pk-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-pk-throw");
+    PK.throwPick=PK.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-pk-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-pk-throw")===PK.throwPick);
+    });
+    pkRender();
+  });
+  var quick=$("pkQuick");
+  quick.innerHTML=PK_QUICK.map(function(text){
+    return '<button type="button" data-pk-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-pk-quick]");
+    if(btn)pkAct("chat",{text:btn.getAttribute("data-pk-quick")});
+  });
+
+  /* invite landing: ?game=pickred&pk=CODE (poker ?room=,
+     yahtzee ?yz=, bigtwo ?bt=, sevens ?sv=, bridge ?br=,
+     bluff ?bl=) */
+  var params=new URLSearchParams(location.search);
+  var pkCode=params.get("pk");
+  if(!pkCode){
+    var hm=(location.hash||"").match(/pk=([^&#]+)/i);
+    if(hm)pkCode=decodeURIComponent(hm[1]);
+  }
+  if(pkCode){
+    var code=pkParseCode(pkCode);
+    pkEnterScreen();
+    $("pkCodeInput").value=code;
+    var note=$("pkInviteNote");
+    note.textContent="🔴 朋友邀請你加入撿紅點房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（固定 4 人）。"+
+      "也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("pk_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("pkName").value=savedSession.name;
+      showBanner("偵測到你在撿紅點房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(PK.role==null&&!$("pickred").classList.contains("hidden"))
+          pkJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("pkName").value)$("pkName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",pkInit);
+else pkInit();
 })();
 
 </script>
