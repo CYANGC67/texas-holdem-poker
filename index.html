@@ -6898,6 +6898,196 @@ body:has(#pickred:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 body.perf-mode .pk-flip-card{animation:none}
 body.perf-mode #pickred .bt-card.pk-match{animation:none}
 
+/* ===== v2026.12.22.2: 抽鬼牌 (Old Maid) — eighth game, own
+   lobby zone + button, own screen, own PeerJS namespace
+   (dz-oldmaid-<code>). Other players' hands are spread face
+   down on the table; on your turn you tap the exact back you
+   want to draw from the next player. Card faces reuse the
+   Big Two 8 skins (shared bt_card_skin storage); --bt-*
+   variables re-declared on #oldmaid. Chips/chat/result reuse
+   the sv-* classes, hand reuses bt-hand/bt-card. */
+.lobby-zone-oldmaid{background:linear-gradient(165deg,rgba(109,40,217,.45),
+  rgba(24,8,48,.4) 55%);border-color:#a78bfa}
+.lobby-zone-oldmaid .om-entry-desc{color:#ede9fe;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.oldmaid-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#7c3aed,#3b1470);
+  border-color:#c4b5fd;color:#f5f3ff}
+.oldmaid-entry:hover:not(:disabled){border-color:var(--gold)}
+.om-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.om-feat{border:1px solid rgba(196,181,253,.5);background:rgba(46,16,101,.55);
+  color:#ede9fe;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-oldmaid{display:none}
+body:has(#oldmaid:not(.hidden)) .version-tag{display:none}
+body:has(#oldmaid:not(.hidden)) #chatPanel{display:none}
+body:has(#oldmaid:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#oldmaid{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#oldmaid[data-om-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#oldmaid[data-om-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#oldmaid[data-om-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#oldmaid[data-om-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#oldmaid[data-om-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#oldmaid[data-om-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#oldmaid[data-om-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#oldmaid[data-om-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+#omRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.om-skin-panel{border-color:#a78bfa;
+  background:linear-gradient(170deg,rgba(109,40,217,.32),rgba(24,8,48,.42))}
+.om-skin-bar button{border-color:#a78bfa;
+  background:linear-gradient(180deg,#7c3aed,#3b1470);color:#f5f3ff}
+#oldmaid .sv-chip{align-items:flex-start}
+#oldmaid .sv-chip-sub{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.45}
+.om-wins{color:#ffe9a8;font-weight:900;white-space:nowrap}
+.om-joker-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.76rem;font-weight:900;white-space:nowrap;
+  border:1px solid #c4b5fd;
+  background:linear-gradient(180deg,#7c3aed,#4c1d95);color:#f5f3ff}
+.om-rank-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.76rem;font-weight:900;white-space:nowrap;
+  border:1px solid var(--gold);color:#ffe9a8;
+  background:rgba(120,90,10,.35)}
+/* joker face card */
+#oldmaid .bt-card.om-joker{background:linear-gradient(165deg,#2e1065,#12062e 70%);
+  border-color:#a78bfa;color:#ede9fe;
+  box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 18px rgba(167,139,250,.75)}
+#oldmaid .bt-card.om-joker .om-joker-face{position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;font-size:26px;line-height:1.05}
+#oldmaid .bt-card.om-joker .om-joker-face small{font-size:11px;
+  font-weight:900;letter-spacing:.14em;color:#c4b5fd}
+/* centre table: other players' hands spread face down */
+.om-centre{border:1px solid #6d4bb8;border-radius:16px;
+  padding:14px 12px;margin-top:10px;
+  background:radial-gradient(ellipse 90% 94% at 50% 32%,
+    rgba(124,58,237,.3),rgba(46,16,101,.55) 58%,rgba(18,6,46,.9));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.om-centre-head{display:flex;flex-wrap:wrap;gap:6px 14px;
+  justify-content:center;align-items:center;color:#ddd6fe;
+  font-weight:900;font-size:.94rem;text-align:center}
+.om-centre-head b{color:#ffe9a8}
+.om-joker-banner{margin-top:10px;text-align:center;font-weight:900;
+  color:#f5f3ff;background:linear-gradient(180deg,#7c3aed,#4c1d95);
+  border:1px solid #c4b5fd;border-radius:12px;padding:9px 10px;
+  line-height:1.55;animation:omJokerShake .5s ease both}
+@keyframes omJokerShake{0%,100%{transform:none}
+  20%{transform:translateX(-4px) rotate(-.6deg)}
+  45%{transform:translateX(4px) rotate(.6deg)}
+  70%{transform:translateX(-3px)}}
+.om-reveal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  justify-content:center;margin-top:12px;color:#ede9fe;font-weight:900;
+  line-height:1.5;text-align:center}
+.om-reveal .bt-card{width:52px;height:74px}
+.om-flip-card{outline:3px solid var(--gold);outline-offset:2px;
+  animation:omFlip .5s ease both}
+.om-flip-card.om-joker{outline-color:#c4b5fd;
+  animation:omFlip .5s ease both,omJokerShake .5s ease .45s both}
+@keyframes omFlip{from{transform:rotateY(88deg) scale(.9);opacity:.3}
+  to{transform:none;opacity:1}}
+.om-pair-note{color:#ffe9a8}
+.om-row{margin-top:14px;border:1px solid rgba(167,139,250,.35);
+  border-radius:14px;padding:10px 10px 12px;background:rgba(24,8,48,.45)}
+.om-row.om-target{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.4),0 0 20px rgba(227,185,89,.22);
+  background:rgba(60,36,8,.35)}
+.om-row-head{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;
+  color:#ede9fe;font-weight:900;line-height:1.5}
+.om-row-head .om-row-count{color:#c4b5fd;font-size:.86rem}
+.om-row-tag{border-radius:999px;padding:2px 9px;font-size:.76rem;
+  font-weight:900;white-space:nowrap;border:1px solid var(--gold);
+  color:#ffe9a8;background:rgba(120,90,10,.4)}
+.om-row-tag.om-tag-joker{border-color:#c4b5fd;color:#f5f3ff;
+  background:linear-gradient(180deg,#7c3aed,#4c1d95)}
+.om-row-tag.om-tag-out{border-color:rgba(196,181,253,.5);color:#ddd6fe;
+  background:rgba(76,29,149,.4)}
+.om-backs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  padding:12px 2px 2px}
+.om-back{position:relative;width:32px;height:46px;flex:0 0 auto;
+  border-radius:6px;border:2px solid #a78bfa;padding:0;
+  background:repeating-linear-gradient(45deg,#5b21b6 0 6px,#2e1065 6px 12px);
+  box-shadow:0 4px 10px rgba(0,0,0,.5);color:#ede9fe}
+.om-back::after{content:"👻";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:15px;opacity:.5}
+.om-back.om-back-lg{width:44px;height:62px;border-radius:8px}
+.om-back.om-back-lg::after{font-size:20px}
+button.om-back.pickable{cursor:pointer;min-height:0;
+  transition:transform .13s,border-color .13s,box-shadow .13s;
+  -webkit-tap-highlight-color:transparent}
+button.om-back.pickable:hover,button.om-back.pickable:focus-visible{
+  transform:translateY(-6px);border-color:var(--gold);
+  box-shadow:0 12px 20px rgba(0,0,0,.55),0 0 16px rgba(227,185,89,.65)}
+button.om-back.pickable:active{transform:translateY(-2px) scale(.96)}
+.om-back .om-back-no{position:absolute;left:50%;bottom:-7px;
+  transform:translateX(-50%);background:#1c0a3d;color:#ddd6fe;
+  border:1px solid rgba(167,139,250,.7);border-radius:999px;
+  padding:0 6px;font-size:10px;font-weight:900;line-height:1.5;z-index:1}
+.om-backs.om-backs-lg{padding-bottom:10px;row-gap:14px}
+.om-row-empty{color:#c4b5fd;font-weight:800;text-align:center;
+  padding:10px 4px 2px;line-height:1.6}
+.om-centre-note{color:#c4b5fd;font-weight:700;font-size:.84rem;
+  line-height:1.65;text-align:center;margin-top:12px}
+/* action box */
+.om-action-box{margin-top:12px;border:1px dashed rgba(196,181,253,.65);
+  border-radius:14px;padding:12px}
+.om-action-label{font-weight:900;line-height:1.65}
+.om-action-label b{color:#ffe9a8}
+.om-action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.om-action-row button{min-height:52px;flex:1 1 42%;font-size:1.02rem;
+  border-radius:13px;font-weight:900}
+.om-shuffle-btn{background:linear-gradient(180deg,#7c3aed,#4c1d95);
+  border-color:#c4b5fd;color:#f5f3ff}
+.om-action-note{color:var(--muted);font-weight:800;font-size:.88rem;
+  line-height:1.65;margin-top:9px}
+#oldmaid .om-hand{touch-action:auto}
+@media (max-width:560px){
+  .om-centre{padding:12px 8px}
+  .om-centre-head{font-size:.88rem;gap:4px 10px}
+  .om-back.om-back-lg{width:42px;height:60px}
+}
+@media (max-width:380px){
+  .om-action-box{padding:10px 8px}
+  .om-action-row button{flex-basis:100%}
+  #oldmaid .bt-card{width:44px;height:63px}
+  #oldmaid .bt-card .bt-rank{font-size:16px}
+  .om-back{width:30px;height:43px}
+  .om-back.om-back-lg{width:40px;height:57px}
+  .om-backs{gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .om-flip-card,.om-joker-banner{animation:none}
+  button.om-back.pickable{transition:none}
+}
+body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
+
 </style>
 
 
@@ -6910,7 +7100,7 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">七個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">八個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -6950,6 +7140,12 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
       <p class="pk-entry-desc">4 人撿紅點，每人 6 張、桌面先翻 4 張（海底）。輪流打一張手牌跟桌面配對（A配9、2配8、3配7、4配6、5配5、10/J/Q/K配同點），再從牌堆翻一張配對。計分牌：梅花A 40 分、黑桃A 30 分、紅A 20 分，總分 280、標準分 70；同一回合吃到雙紅五，其他每人各給 10 分！</p>
       <button id="pickredBtn" class="mode-btn pickred-entry"><b>🔴 進入撿紅點</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="pk-feat-row"><span class="pk-feat">♣ 梅花A 40 分</span><span class="pk-feat">🎉 雙紅五 +30</span><span class="pk-feat">🤖 電腦難度可選</span><span class="pk-feat">🎨 8 款牌面造型</span><span class="pk-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-oldmaid" id="lobbyOldmaidZone">
+      <div class="lobby-zone-head"><h2>👻 抽鬼牌</h2><span>4 人・自己挑牌抽・剩鬼牌輸</span><button type="button" id="omRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="抽鬼牌規則">📖 規則</button></div>
+      <p class="om-entry-desc">4 人抽鬼牌，52 張＋1 張鬼牌全發完，開局自動丟掉同點數成對的牌。其他人的牌蓋著攤開一排在桌上，輪到你自己挑下家的一張抽——點哪張抽哪張；抽到湊對丟掉、抽到鬼牌全桌都知道換人。被抽前記得洗牌，最後剩鬼牌的人輸。</p>
+      <button id="oldmaidBtn" class="mode-btn oldmaid-entry"><b>👻 進入抽鬼牌</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
+      <div class="om-feat-row"><span class="om-feat">👆 自己挑位置抽</span><span class="om-feat">🔀 被抽前洗牌</span><span class="om-feat">🤖 電腦難度可選</span><span class="om-feat">🎨 8 款牌面造型</span><span class="om-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -7123,9 +7319,9 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.22.1</h2>
+<h2>最新更新 v2026.12.22.2</h2>
 <ul>
-<li>🔴 <b>新增第七個遊戲「撿紅點」</b>：大廳自己一個入口。4 人、每人 6 張、桌面（海底）先翻 4 張、其餘 24 張當牌堆。輪流打一張手牌跟桌面配對（A配9、2配8、3配7、4配6、5配5，10/J/Q/K只配同點數），配到收走兩張、配不到留在桌面；接著從牌堆翻一張再配對一次。計分：<b>梅花A 40 分、黑桃A 30 分</b>、紅A各 20 分、紅2–8照點數、紅9/10/J/Q/K各 10 分、其他黑牌 0 分，總分 280、標準分 70，結算顯示每人得分與跟 70 的差。<b>雙紅五</b>：同一回合吃到兩張紅 5，其他每人各給 10 分（他 +30、其他各 -10）。桌面可配對的牌會高亮、牌面標分數、已吃分數即時顯示。單機跟 3 位電腦（難度可選，電腦會挑高分吃、避免送分）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE、勝場紀錄。</li>
+<li>👻 <b>新增第八個遊戲「抽鬼牌」</b>：大廳自己一個入口。4 人、52 張＋1 張鬼牌共 53 張全發完（13／13／13／14），開局自動丟掉同點數成對的牌。<b>其他人的牌蓋著攤開一排在桌上</b>，輪到你從下家那排<b>自己挑一張</b>點選抽走（點哪張抽哪張、位置編號看得到）；抽到的牌翻開給全桌看，湊成對自動丟掉、抽到鬼牌有專屬特效音效、全桌都知道鬼牌換人。怕被猜中位置隨時可按「🔀 洗牌」打亂自己手牌順序。手牌出完依序離場定名次，最後剩鬼牌的人輸。單機跟 3 位電腦（難度可選，困難電腦會記住鬼牌位置機率挑牌、被抽前必洗牌）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE、勝場紀錄。</li>
 </ul>
     </div>
   </section>
@@ -7816,6 +8012,113 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
       </div>
     </div>
     <div id="pkThrowLayer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 抽鬼牌 (Old Maid) -->
+  <section id="oldmaid" class="hidden" aria-label="抽鬼牌">
+    <div class="sv-head">
+      <button id="omBackBtn" class="ghost">← 回大廳</button>
+      <h2>👻 抽鬼牌</h2>
+      <button type="button" id="omRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="抽鬼牌規則">📖 規則</button>
+      <span class="pill"><span id="omConnDot" class="dot"></span><span id="omConnText">尚未開始</span></span>
+      <span class="pill hidden" id="omRoomPill">房間碼 <b id="omRoomCode">—</b></span>
+      <span class="sv-ver" id="omVer"></span>
+    </div>
+
+    <div class="sv-skin-bar om-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="omSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="omSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二、排七、橋牌、吹牛、撿紅點共用）</span>
+    </div>
+    <div id="omSkinPanel" class="sv-skin-panel om-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="omSkinGrid"></div>
+    </div>
+
+    <div id="omSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="omInviteNote"></div>
+      <label for="omName">你的名字</label>
+      <input id="omName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <p class="note" style="margin-top:0">你 + 3 位電腦。52 張＋1 張鬼牌全發完，開局自動丟掉同點數成對的牌。其他人的牌蓋著攤在桌上，輪到你時自己挑下家的一張抽；抽到成對就丟掉，最後剩鬼牌的人輸。</p>
+          <label for="omBotLevel">電腦難度</label>
+          <select id="omBotLevel">
+            <option value="easy">簡單（亂抽、不太洗牌，鬼牌位置好猜）</option>
+            <option value="normal" selected>普通（會洗牌、會避開已知鬼牌）</option>
+            <option value="hard">困難（記住鬼牌位置機率、被抽前必洗牌）</option>
+          </select>
+          <button id="omSoloBtn" class="primary yz-big">開始單機（4 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="omCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="omCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="omCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="omJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人；其他人只看得到你攤在桌上的蓋牌排數與張數，看不到牌面。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>抽鬼牌規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>發牌</b>：4 人，52 張＋1 張<b>鬼牌</b>共 53 張全部發完（13／13／13／14）。開局自動把手上<b>同點數成對</b>的牌全部丟掉（花色不拘，鬼牌沒有對、丟不掉）。</p>
+        <p><b>抽牌</b>：其他玩家的牌以<b>牌背攤開一排在桌上</b>（蓋牌，看不到牌面）。輪到你，從<b>下家</b>（下一位還有手牌的人）那排蓋牌裡<b>自己挑一張</b>點選抽走——點哪張就抽哪張，位置就是真實位置。</p>
+        <p><b>配對</b>：抽到的牌跟自己手牌同點數就自動丟掉一對；沒成對就留在手上（抽到鬼牌也留著，全桌會看到鬼牌換人）。</p>
+        <p><b>洗牌</b>：怕被抽的人猜中位置，隨時可以按「🔀 洗牌」打亂自己手牌的順序（有短暫冷卻）。</p>
+        <p><b>勝負</b>：手牌出完的人先離場，名次依出完順序；最後只剩<b>鬼牌</b>在手上的人輸。</p>
+      </details>
+    </div>
+
+    <div id="omGame" class="hidden">
+      <div id="omInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="omInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="omCopyBtn" class="primary">複製邀請連結</button>
+          <button id="omCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。固定 4 人，湊滿後按「開始遊戲」，也可以先加入電腦補滿。</p>
+      </div>
+
+      <div id="omPlayers" class="sv-players" aria-label="玩家"></div>
+
+      <div id="omResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="omTurnBanner" aria-live="polite"></div>
+        <div id="omCentre"></div>
+        <div id="omActionBox"></div>
+        <div class="bt-hand-label"><span id="omHandTitle">你的手牌</span><span class="bt-hand-note" id="omHandNote"></span></div>
+        <div class="bt-hand om-hand" id="omHand" aria-label="你的手牌"></div>
+        <div class="sv-last" id="omLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="omHostTools">
+          <span class="sv-host-hint hidden" id="omHostHint"></span>
+          <button id="omStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="omNextBtn" class="primary hidden">再來一場</button>
+          <select id="omAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="omAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="omThrowBar"></div>
+        <div class="sv-chat-msgs" id="omChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="omChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="omChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="omQuick"></div>
+      </div>
+    </div>
+    <div id="omThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -8551,6 +8854,26 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="omRulesModal" role="dialog" aria-modal="true" aria-labelledby="omRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="omRulesTitle">👻 抽鬼牌規則</h2><button type="button" id="omRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>固定 <b>4 人</b>。52 張牌＋1 張<b>鬼牌</b>共 53 張全部發完（13／13／13／14，莊家多拿一張，每場輪換）。開局自動把每個人手上<b>同點數成對</b>的牌全部丟掉（花色不拘），鬼牌沒有對、丟不掉。之後照順序輪流抽牌，直到只剩鬼牌。</p>
+        <h3>自己挑牌抽</h3>
+        <p>其他玩家的牌以<b>牌背攤開一排在桌上</b>（蓋牌，看不到牌面，鬼牌也藏在裡面）。輪到你，從<b>下家</b>（下一位還有手牌的人）那排蓋牌裡<b>自己挑一張</b>點選——點哪張就抽哪張，牌背的位置就是手牌的真實位置（左到右編號）。抽到的牌會翻開給全桌看。</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">抽到成對</span><span>跟自己手牌同點數，兩張一起丟掉</span><span class="yz-rule-pts">丟一對</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">沒成對</span><span>留在自己手上（攤開順序的最後一張）</span><span class="yz-rule-pts">留著</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">👻 抽到鬼牌</span><span>全桌都看得到鬼牌換人，鬼牌在誰手上是公開的</span><span class="yz-rule-pts">小心！</span></div>
+        <h3>洗牌</h3>
+        <p>你的手牌左到右的順序，就是別人抽你的位置。怕被猜中（尤其鬼牌剛到你手上、大家都知道它在最後一張），隨時按「<b>🔀 洗牌</b>」打亂順序（冷卻約 1 秒）。被抽的那一刻來不及洗就只能聽天由命。</p>
+        <h3>勝負與名次</h3>
+        <p>手牌出完的人先離場（被抽完也算），名次依出完順序第 1、2、3 名；最後只剩<b>鬼牌</b>在手上的人第 4 名、輸了。座位旁記錄<b>勝場</b>（第 1 名 +1），結算可複製結果貼 LINE，按「再來一場」繼續累計勝場。</p>
+        <h3>其他</h3>
+        <p>手牌只有自己看得到，別人只看得到你的蓋牌排數與張數。單機跟 3 位電腦（難度可選：困難電腦會記住鬼牌的已知位置機率挑牌、被抽前必洗牌；簡單電腦亂抽也不太洗牌，鬼牌位置很好猜）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該場照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -8739,7 +9062,7 @@ body.perf-mode #pickred .bt-card.pk-match{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.22.1";
+var APP_VERSION="v2026.12.22.2";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -31487,6 +31810,7 @@ function yzEnterScreen(){
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -33215,6 +33539,7 @@ function btEnterScreen(){
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -34819,6 +35144,7 @@ function svEnterScreen(){
   $("bridge").classList.add("hidden");
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -36775,6 +37101,7 @@ function brEnterScreen(){
   $("sevens").classList.add("hidden");
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
   $("bridge").classList.remove("hidden");
   $("brVer").textContent=APP_VERSION;
   var saved="";
@@ -38428,6 +38755,7 @@ function blEnterScreen(){
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
   $("bluff").classList.remove("hidden");
   $("blVer").textContent=APP_VERSION;
   var saved="";
@@ -38466,6 +38794,7 @@ function blLeave(toLobby){
   if(toLobby){
     $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -40147,6 +40476,7 @@ function pkLeave(toLobby){
   PK.leaving=false;
   if(toLobby){
     $("pickred").classList.add("hidden");
+  $("oldmaid").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -40703,6 +41033,1546 @@ if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",pkInit);
 else pkInit();
 })();
+
+
+/* ================= v2026.12.22.2: 抽鬼牌 (Old Maid) ==========
+   Eighth game, independent module like Pick Red: own lobby
+   zone + button, own screen, own PeerJS namespace
+   (dz-oldmaid-<code>), host-authoritative. Fixed 4 players,
+   52 cards + 1 joker = 53 dealt out (13/13/13/14). Opening
+   pairs (same rank) are discarded automatically. Other
+   players' hands are spread face down on the table; on your
+   turn you tap the exact back you want from the next player
+   who still has cards — position is the real position. A
+   drawn card pairing with your hand is discarded; the joker
+   never pairs. Empty hand leaves in finishing order; the
+   last player holding the joker loses. Anyone may shuffle
+   their own hand order (short cooldown) so the drawer cannot
+   track a position. Drawing the joker is revealed to the
+   whole table (who holds it is public once seen; its exact
+   position is tracked host-side for hard bots until the
+   holder shuffles).
+   Privacy: host sends each player a personal view (own hand
+   only; others are hand counts + face-down rows).
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* OM-PURE-START (no DOM below until OM-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1); 52 = joker.
+   suit 0..3 = spades, hearts, diamonds, clubs. rank 1..13. */
+var OM_SUITS=["♠","♥","♦","♣"];
+var OM_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var OM_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+var OM_JOKER=52;
+function omIsJoker(c){return c===OM_JOKER}
+function omSuit(c){return Math.floor(c/13)}
+function omRank(c){return omIsJoker(c)?0:c%13+1}
+function omIsRed(c){var s=omSuit(c);return s===1||s===2}
+function omCardText(c){
+  return omIsJoker(c)?"👻鬼牌":OM_SUITS[omSuit(c)]+OM_RANKS[omRank(c)-1];
+}
+/* Remove every same-rank pair from a hand, keeping the order
+   of what remains (position matters on the table). Returns
+   {hand, pairs:[[a,b],...]}. The joker never pairs. */
+function omDiscardPairs(hand){
+  var rest=hand.slice(),pairs=[],i,j;
+  for(i=0;i<rest.length;i++){
+    if(omIsJoker(rest[i]))continue;
+    for(j=i+1;j<rest.length;j++){
+      if(!omIsJoker(rest[j])&&omRank(rest[j])===omRank(rest[i])){
+        pairs.push([rest[i],rest[j]]);
+        rest.splice(j,1);rest.splice(i,1);
+        i=-1;break;
+      }
+    }
+  }
+  return{hand:rest,pairs:pairs};
+}
+/* Bot draw choice: which index of the target's spread to take.
+   knownJokerPos is the publicly tracked joker position in that
+   spread, or -1 when unknown/shuffled. Hard always avoids a
+   known joker, normal usually does, easy draws blind. */
+function omBotPickIndex(count,level,knownJokerPos){
+  if(count<=1)return 0;
+  var avoid=-1;
+  if(knownJokerPos>=0&&knownJokerPos<count){
+    if(level==="hard")avoid=knownJokerPos;
+    else if(level==="normal"&&Math.random()<0.7)avoid=knownJokerPos;
+  }
+  for(var tries=0;tries<24;tries++){
+    var idx=Math.floor(Math.random()*count);
+    if(idx!==avoid)return idx;
+  }
+  return avoid===0?1:0;
+}
+/* How likely a bot shuffles its own spread before being drawn
+   from (hard always, so a tracked joker position goes stale). */
+function omBotShuffleChance(level){
+  return level==="hard"?1:level==="normal"?0.45:0.08;
+}
+/* OM-PURE-END */
+
+var OM_THROW_EMOJIS=["👻","🍅","🥚","💩","🌸","🍺","🎂","🏆"];
+var OM_QUICK=["鬼牌別來！","抽我啊！","不要抽中間！","那不可能！",
+  "想騙喔！","含住！"];
+var OM_BOT_NAMES=["電腦・鬼王","電腦・阿抽","電腦・牌后","電腦・小鬼"];
+var OM_BOT_AVATARS=["👻","🦊","🐼","🦉"];
+var OM_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var OM_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var OM_SKIN_KEY="bt_card_skin"; /* shared with the other card games */
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var OM={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  lastSeq:-1,lastChatKey:"",resultShownFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  skin:"classic",drawing:false
+};
+function omNewState(){
+  return{phase:"lobby",players:[],roundNo:0,leaderIdx:0,turnIdx:0,
+    outCount:0,drawCount:0,lastDraw:null,lastShuffleId:null,
+    jokerKnownHolderId:null,jokerPos:-1,
+    lastResult:null,lastAction:"",seq:0,event:"",chat:[]};
+}
+function omPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function omActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function omCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+/* Next player after idx who still holds cards (the 下家 you
+   draw from); null when nobody else has cards. */
+function omNextAliveIdx(idx){
+  for(var step=1;step<=4;step++){
+    var i=(idx+step)%4;
+    if(S.players[i]&&S.players[i].hand.length>0)return i;
+  }
+  return null;
+}
+function omTarget(){
+  var idx=omNextAliveIdx(S.turnIdx);
+  return idx==null?null:S.players[idx];
+}
+function omAliveCount(){
+  return S.players.filter(function(p){return p.hand.length>0}).length;
+}
+function omUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function omAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:omUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,hand:[],rank:null,pairs:0,lastAct:"",
+    lastThrowAt:0,lastShuffleAt:0,wins:0};
+  S.players.push(p);
+  return p;
+}
+function omIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function omSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function omAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+function omViewFor(playerId){
+  var me=omPlayerById(playerId);
+  var target=S.phase==="playing"?omTarget():null;
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    leaderId:S.players[S.leaderIdx]?S.players[S.leaderIdx].id:null,
+    turnId:omCurrent()?omCurrent().id:null,
+    targetId:target?target.id:null,
+    drawCount:S.drawCount,lastDraw:S.lastDraw,
+    lastShuffleId:S.lastShuffleId,
+    jokerKnownHolderId:S.jokerKnownHolderId,
+    myHand:me?me.hand.slice():[],
+    lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,
+        connected:p.connected,left:p.left,
+        handCount:p.hand.length,rank:p.rank,pairs:p.pairs,
+        lastAct:p.lastAct,wins:p.wins};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function omShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function omAssignRank(p){
+  if(p.hand.length===0&&p.rank==null&&S.phase==="playing"){
+    p.rank=++S.outCount;
+    return true;
+  }
+  return false;
+}
+/* Before a human draws, a bot target may shuffle its spread
+   (hard always) so a tracked joker position goes stale. Runs
+   inside the same state change that set up the turn. */
+function omPrepareTurn(){
+  if(S.phase!=="playing")return;
+  var cur=omCurrent(),target=omTarget();
+  if(!cur||!target||omIsBotControlled(cur))return;
+  if(!omIsBotControlled(target)||target.hand.length<2)return;
+  var level=target.botLevel||"normal";
+  if(Math.random()<omBotShuffleChance(level)){
+    omShuffle(target.hand);
+    if(S.jokerKnownHolderId===target.id)S.jokerPos=-1;
+    S.lastShuffleId=target.id;
+  }
+}
+function omStartRound(){
+  if(omActivePlayers().length!==4)return false;
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+  });
+  S.roundNo++;
+  S.leaderIdx=(S.roundNo-1)%4;
+  var deck=[];
+  for(var c=0;c<=52;c++)deck.push(c);
+  omShuffle(deck);
+  var at=0,notes=[];
+  S.players.forEach(function(p,i){
+    var size=i===S.leaderIdx?14:13;
+    var dealt=deck.slice(at,at+size);at+=size;
+    var res=omDiscardPairs(dealt);
+    p.hand=res.hand;p.rank=null;p.pairs=res.pairs.length;
+    p.lastAct="";
+    notes.push(p.name+" 丟 "+res.pairs.length+" 對、剩 "+
+      p.hand.length+" 張");
+  });
+  S.outCount=0;S.drawCount=0;S.lastDraw=null;S.lastShuffleId=null;
+  S.jokerKnownHolderId=null;S.jokerPos=-1;S.lastResult=null;
+  S.phase="playing";
+  S.players.forEach(omAssignRank);
+  S.turnIdx=S.players[S.leaderIdx].hand.length>0
+    ?S.leaderIdx:omNextAliveIdx(S.leaderIdx);
+  omPrepareTurn();
+  S.lastAction="第 "+S.roundNo+" 場開始！53 張全發完，開局自動丟對："+
+    notes.join("；")+"。"+omCurrent().name+
+    " 先抽——其他人的牌蓋著攤在桌上，自己挑下家的一張抽！";
+  omSysChat("👻 抽鬼牌第 "+S.roundNo+" 場開始，"+omCurrent().name+
+    " 先抽。最後剩鬼牌的人輸！");
+  S.seq++;S.event="start";
+  return true;
+}
+function omFinishRound(){
+  S.phase="finished";
+  var loser=S.players.filter(function(p){
+    return p.hand.length>0})[0]||null;
+  if(loser&&loser.rank==null)loser.rank=4;
+  var rows=S.players.map(function(p){
+    return{id:p.id,rank:p.rank||4,pairs:p.pairs,wins:p.wins,
+      joker:loser?p.id===loser.id:false};
+  });
+  rows.sort(function(a,b){return a.rank-b.rank});
+  if(rows[0]){
+    var champ=omPlayerById(rows[0].id);
+    if(champ){champ.wins++;rows[0].wins=champ.wins}
+  }
+  S.lastResult={ranking:rows,loserId:loser?loser.id:null};
+  var champP=rows[0]?omPlayerById(rows[0].id):null;
+  S.lastAction="👻 結算！"+(loser?loser.name:"")+
+    " 最後只剩鬼牌，輸了！👑 "+(champP?champP.name:"")+
+    " 最先出完手牌，拿下第 "+S.roundNo+" 場！";
+  omSysChat(S.lastAction);
+  S.seq++;S.event="finish";
+}
+function omDoDraw(p,index){
+  if(!S||S.phase!=="playing"||omCurrent()!==p)return false;
+  var target=omTarget();
+  if(!target||target===p)return false;
+  index=Number(index);
+  if(!(index>=0&&index<target.hand.length))return false;
+  var card=target.hand.splice(index,1)[0];
+  S.drawCount++;S.lastShuffleId=null;
+  /* tracked joker position shifts when a card before it goes */
+  if(S.jokerKnownHolderId===target.id&&!omIsJoker(card)&&
+     S.jokerPos>index)S.jokerPos--;
+  var paired=null;
+  if(omIsJoker(card)){
+    S.jokerKnownHolderId=p.id;
+    S.jokerPos=p.hand.length; /* appended at the end */
+    p.hand.push(card);
+  }else{
+    var mateIdx=-1;
+    for(var i=0;i<p.hand.length;i++){
+      if(!omIsJoker(p.hand[i])&&omRank(p.hand[i])===omRank(card)){
+        mateIdx=i;break;
+      }
+    }
+    if(mateIdx>=0){
+      paired=p.hand.splice(mateIdx,1)[0];
+      p.pairs++;
+      if(S.jokerKnownHolderId===p.id&&S.jokerPos>mateIdx)S.jokerPos--;
+    }else{
+      p.hand.push(card);
+    }
+  }
+  S.lastDraw={fromId:target.id,toId:p.id,card:card,paired:paired,
+    joker:omIsJoker(card),pos:index+1,drawNo:S.drawCount};
+  var text=p.name+" 從 "+target.name+" 那排第 "+(index+1)+
+    " 張抽到 "+omCardText(card);
+  if(omIsJoker(card)){
+    p.lastAct="抽到鬼牌👻";
+    text+="！👻 鬼牌換人，現在在 "+p.name+" 手上（剩 "+
+      p.hand.length+" 張）！";
+    omSysChat("👻 "+p.name+" 抽到鬼牌了！鬼牌現在在他手上。");
+  }else if(paired!=null){
+    p.lastAct="抽 "+omCardText(card)+" 湊對丟掉";
+    text+="，跟手上的 "+omCardText(paired)+
+      " 湊成一對，丟掉！（剩 "+p.hand.length+" 張）";
+  }else{
+    p.lastAct="抽 "+omCardText(card)+" 留著";
+    text+="，沒成對，留在手上（剩 "+p.hand.length+" 張）。";
+  }
+  var outNotes=[];
+  if(omAssignRank(target))
+    outNotes.push(target.name+" 手牌被抽完了，第 "+target.rank+" 名離場！");
+  if(omAssignRank(p))
+    outNotes.push(p.name+" 手牌出完了，第 "+p.rank+" 名離場！");
+  if(outNotes.length){text+=outNotes.join("");omSysChat(outNotes.join(""))}
+  if(omAliveCount()<=1){
+    S.lastAction=text;
+    omFinishRound();
+    return true;
+  }
+  var nextIdx=omNextAliveIdx(S.turnIdx);
+  S.turnIdx=nextIdx==null?S.turnIdx:nextIdx;
+  omPrepareTurn();
+  text+="輪到 "+omCurrent().name+" 抽 "+omTarget().name+" 的牌。";
+  S.lastAction=text;
+  S.seq++;
+  S.event=omIsJoker(card)?"joker":paired!=null?"pair":"draw";
+  return true;
+}
+function omDoShuffle(p,force){
+  if(!S||S.phase!=="playing"||p.hand.length<2)return false;
+  var now=Date.now();
+  if(!force&&now-(p.lastShuffleAt||0)<1200)return false;
+  p.lastShuffleAt=now;
+  omShuffle(p.hand);
+  if(S.jokerKnownHolderId===p.id)S.jokerPos=-1;
+  S.lastShuffleId=p.id;
+  S.seq++;S.event="shuffle";
+  return true;
+}
+function omAfterHostChange(){
+  OM.view=omViewFor(OM.myId);
+  if(OM.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"om-state",state:omViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  omOnNewState();
+  omScheduleBot();
+}
+function omScheduleBot(){
+  clearTimeout(OM.botTimer);
+  if(!S||S.phase!=="playing")return;
+  var current=omCurrent();
+  if(!current||current.left||!omIsBotControlled(current))return;
+  var target=omTarget();
+  /* give a human target time to hit 洗牌 before the bot draws */
+  var delay=(!current.isBot&&!current.takeover)?2600
+    :target&&!omIsBotControlled(target)?2100:1300;
+  if(S.lastDraw&&S.lastDraw.joker)delay+=500;
+  OM.botTimer=setTimeout(omBotStep,delay);
+}
+function omBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var current=omCurrent();
+  if(!current||current.left||!omIsBotControlled(current))return;
+  var target=omTarget();
+  if(!target)return;
+  /* bot target shuffles before a bot draws too */
+  if(omIsBotControlled(target)&&target.hand.length>=2){
+    var tLevel=target.botLevel||"normal";
+    if(Math.random()<omBotShuffleChance(tLevel)){
+      omShuffle(target.hand);
+      if(S.jokerKnownHolderId===target.id)S.jokerPos=-1;
+      S.lastShuffleId=target.id;
+    }
+  }
+  var level=current.botLevel||"normal";
+  var knownPos=S.jokerKnownHolderId===target.id?S.jokerPos:-1;
+  var idx=omBotPickIndex(target.hand.length,level,knownPos);
+  if(omDoDraw(current,idx))omAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var omAudio=null;
+function omTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!omAudio)
+      omAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(omAudio.state==="suspended")omAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=omAudio.currentTime+(delay||0);
+    var osc=omAudio.createOscillator(),gain=omAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(omAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function omSoundDraw(){omTone(740,0,0.08,"square",0.06);
+  omTone(988,0.07,0.12,"triangle",0.1)}
+function omSoundPair(){[880,1175,1568].forEach(function(f,i){
+  omTone(f,i*0.07,0.14,"triangle",0.12)})}
+function omSoundJoker(){[659,622,587,466].forEach(function(f,i){
+  omTone(f,i*0.16,0.24,"sawtooth",0.07)});
+  omTone(233,0.1,0.6,"triangle",0.12)}
+function omSoundShuffle(){[440,554,440,554].forEach(function(f,i){
+  omTone(f,i*0.05,0.06,"square",0.05)})}
+function omSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  omTone(f,i*0.13,0.24,"triangle",0.14)})}
+function omSoundPop(){omTone(320,0,0.09,"square",0.07);
+  omTone(180,0.05,0.12,"square",0.06)}
+
+
+/* ---------- rendering ---------- */
+function omSetConn(on,text){
+  $("omConnDot").className="dot "+(on?"on":"off");
+  $("omConnText").textContent=text;
+}
+function omSetHtml(el,html){
+  if(el._omHtml!==html){el._omHtml=html;el.innerHTML=html}
+}
+function omCardHtml(card,opts){
+  opts=opts||{};
+  var cls="bt-card static"+(opts.extraCls?" "+opts.extraCls:"");
+  if(omIsJoker(card)){
+    return '<span class="'+cls+' om-joker" role="img" aria-label="鬼牌">'+
+      '<span class="om-joker-face" aria-hidden="true">👻'+
+      "<small>鬼牌</small></span></span>";
+  }
+  var red=omIsRed(card);
+  cls="bt-card static"+(red?" red":"")+
+    (opts.extraCls?" "+opts.extraCls:"");
+  var inner='<span class="bt-rank">'+OM_RANKS[omRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+OM_SUITS[omSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    OM_SUITS[omSuit(card)]+"</span>";
+  var label=OM_SUIT_ZH[omSuit(card)]+OM_RANKS[omRank(card)-1];
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function omViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+/* Centre table: every other player's hand spread face down.
+   The target （下家） row is first and largest; on my turn its
+   backs are buttons — tap the exact position to draw it. */
+function omCentreHtml(view,myTurn){
+  if(view.phase==="lobby")return "";
+  var html='<div class="om-centre">';
+  html+='<div class="om-centre-head">'+
+    "<span>👻 抽鬼牌・第 <b>"+view.roundNo+"</b> 場</span>"+
+    "<span>已抽 <b>"+view.drawCount+"</b> 次</span>"+
+    (view.jokerKnownHolderId
+      ?"<span>鬼牌在 <b>"+
+        esc((omViewPlayer(view,view.jokerKnownHolderId)||{}).name||"")+
+        "</b> 手上</span>"
+      :"<span>鬼牌還沒露面</span>")+"</div>";
+  if(view.lastDraw&&view.phase==="playing"){
+    var ld=view.lastDraw;
+    var drawer=omViewPlayer(view,ld.toId);
+    var from=omViewPlayer(view,ld.fromId);
+    if(ld.joker){
+      html+='<div class="om-joker-banner">👻 '+
+        esc(drawer?drawer.name:"")+" 從 "+esc(from?from.name:"")+
+        " 那排第 "+ld.pos+" 張抽到鬼牌！鬼牌換人了！</div>";
+    }
+    html+='<div class="om-reveal"><span>'+
+      esc(drawer?drawer.name:"")+" 從 "+esc(from?from.name:"")+
+      " 抽到</span>"+omCardHtml(ld.card,{extraCls:"om-flip-card"})+
+      (ld.paired!=null
+        ?'<span class="om-pair-note">＋</span>'+
+          omCardHtml(ld.paired,{extraCls:"om-flip-card"})+
+          '<span class="om-pair-note">湊成一對，丟掉！</span>'
+        :ld.joker?'<span class="om-pair-note">留著…祝好運</span>'
+        :"<span>沒成對，留著</span>")+"</div>";
+  }
+  if(view.phase==="finished"&&view.lastResult){
+    var loser=omViewPlayer(view,view.lastResult.loserId);
+    html+='<div class="om-joker-banner">👻 '+
+      esc(loser?loser.name:"")+" 最後只剩鬼牌，輸了！</div>"+
+      '<div class="om-reveal">'+
+      omCardHtml(OM_JOKER,{extraCls:"om-flip-card"})+"</div>";
+  }
+  /* rows: target first, then the rest in seat order; skip me */
+  var others=view.players.filter(function(p){return p.id!==OM.myId});
+  others.sort(function(a,b){
+    var at=a.id===view.targetId?0:1,bt=b.id===view.targetId?0:1;
+    return at-bt||a.seat-b.seat;
+  });
+  others.forEach(function(p){
+    var isTarget=view.phase==="playing"&&p.id===view.targetId;
+    var isTurn=view.phase==="playing"&&p.id===view.turnId;
+    html+='<div class="om-row'+(isTarget?" om-target":"")+'">';
+    html+='<div class="om-row-head"><span>'+esc(p.avatar||"🙂")+" "+
+      esc(p.name)+'</span><span class="om-row-count">剩 '+
+      p.handCount+" 張・已丟 "+p.pairs+" 對</span>";
+    if(isTarget)
+      html+='<span class="om-row-tag">'+
+        (myTurn?"👇 點一張抽":"下家・要被抽")+"</span>";
+    if(isTurn&&!isTarget)
+      html+='<span class="om-row-tag">輪到他抽</span>';
+    if(view.jokerKnownHolderId===p.id&&p.handCount>0)
+      html+='<span class="om-row-tag om-tag-joker">👻 鬼牌在這</span>';
+    if(p.rank&&p.handCount===0)
+      html+='<span class="om-row-tag om-tag-out">第 '+p.rank+
+        " 名離場</span>";
+    if(view.phase==="finished"&&p.handCount>0)
+      html+='<span class="om-row-tag om-tag-joker">👻 輸家</span>';
+    if(view.lastShuffleId===p.id&&view.phase==="playing")
+      html+='<span class="om-row-tag om-tag-out">🔀 剛洗牌</span>';
+    html+="</div>";
+    if(p.handCount>0){
+      var lg=isTarget;
+      html+='<div class="om-backs'+(lg?" om-backs-lg":"")+
+        '" aria-label="'+esc(p.name)+" 的蓋牌（"+p.handCount+' 張）">';
+      for(var i=0;i<p.handCount;i++){
+        if(isTarget&&myTurn){
+          html+='<button type="button" class="om-back om-back-lg pickable" '+
+            'data-om-draw="'+i+'" aria-label="抽 '+esc(p.name)+
+            " 的第 "+(i+1)+' 張蓋牌">'+
+            '<span class="om-back-no">'+(i+1)+"</span></button>";
+        }else{
+          html+='<span class="om-back'+(lg?" om-back-lg":"")+
+            '" aria-hidden="true">'+
+            (lg?'<span class="om-back-no">'+(i+1)+"</span>":"")+"</span>";
+        }
+      }
+      html+="</div>";
+    }else{
+      html+='<div class="om-row-empty">'+
+        (p.rank?"手牌出完了，第 "+p.rank+" 名 🎉":"沒有手牌了")+"</div>";
+    }
+    html+="</div>";
+  });
+  html+='<div class="om-centre-note">其他人的牌蓋著攤在桌上，位置就是真實位置；'+
+    "輪到你時點下家那排自己挑一張抽。被抽前可以洗牌打亂順序。"+
+    "抽到同點數湊對丟掉，最後剩鬼牌的人輸。</div>";
+  html+="</div>";
+  return html;
+}
+function omActionHtml(view,myTurn){
+  if(view.phase!=="playing")return "";
+  var me=omViewPlayer(view,OM.myId);
+  var target=omViewPlayer(view,view.targetId);
+  var current=omViewPlayer(view,view.turnId);
+  var iAmTarget=target&&target.id===OM.myId;
+  var html='<div class="om-action-box">';
+  if(myTurn){
+    html+='<div class="om-action-label">輪到你！點上面 <b>'+
+      esc(target?target.name:"")+"</b> 那排蓋牌，<b>自己挑一張</b>抽"+
+      (view.jokerKnownHolderId===(target&&target.id)
+        ?"——小心，👻 鬼牌就在他手上！":"。")+"</div>";
+  }else if(iAmTarget){
+    html+='<div class="om-action-label">⚠️ <b>'+
+      esc(current?current.name:"")+
+      "</b> 要從你這排抽牌！怕他猜中位置就快洗牌。</div>";
+  }else{
+    html+='<div class="om-action-label">等 <b>'+
+      esc(current?current.name:"")+"</b> 從 <b>"+
+      esc(target?target.name:"")+"</b> 那排抽一張…</div>";
+  }
+  if(me&&me.handCount>=2){
+    html+='<div class="om-action-row">'+
+      '<button type="button" id="omShuffleBtn" class="om-shuffle-btn">'+
+      "🔀 洗牌（打亂我的順序）</button></div>"+
+      '<div class="om-action-note">你的牌攤開順序（下方手牌左到右）'+
+      "就是別人抽的位置；洗牌後鬼牌位置就猜不到了（冷卻約 1 秒）。</div>";
+  }else if(me&&me.handCount===1){
+    html+='<div class="om-action-note">你只剩 1 張了'+
+      (view.jokerKnownHolderId===OM.myId?"——而且是鬼牌，快被抽走吧！"
+        :"，被抽走就出完離場！")+"</div>";
+  }
+  return html+"</div>";
+}
+function omRender(){
+  var view=OM.view;
+  var inGame=!!view;
+  $("omSetup").classList.toggle("hidden",inGame);
+  $("omGame").classList.toggle("hidden",!inGame);
+  $("omRoomPill").classList.toggle("hidden",
+    !(OM.code&&OM.role!=="solo"));
+  if(OM.code)$("omRoomCode").textContent=OM.code;
+  if(!view)return;
+
+  var me=omViewPlayer(view,OM.myId);
+  var current=omViewPlayer(view,view.turnId);
+  var target=omViewPlayer(view,view.targetId);
+  var myTurn=view.phase==="playing"&&me&&current&&
+    me.id===current.id;
+
+  var showInvite=OM.role==="host"&&view.phase==="lobby";
+  $("omInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("omInviteLink").textContent=omInviteUrl();
+
+  /* player chips */
+  omSetHtml($("omPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===OM.myId)sub.push("你");
+    if(p.isBot)sub.push(OM_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.phase!=="lobby"){
+      sub.push(view.phase==="finished"&&p.handCount>0
+        ?"剩鬼牌・輸了"
+        :p.rank?"第 "+p.rank+" 名離場":"剩 "+p.handCount+" 張");
+      sub.push("已丟 "+p.pairs+" 對");
+    }
+    if(p.lastAct)sub.push(p.lastAct);
+    var canKick=(OM.role==="host"||OM.role==="solo")&&
+      p.id!==OM.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (OM.throwPick&&p.id!==OM.myId?" throwable":"")+
+      '" data-om-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      (view.jokerKnownHolderId===p.id&&p.handCount>0
+        ?'<span class="om-joker-badge">👻 鬼牌</span>':"")+
+      (p.rank?'<span class="om-rank-badge">第 '+p.rank+" 名</span>":"")+
+      '<span class="om-wins" title="勝場">🏆'+p.wins+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-om-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=OM.role==="host"?"等待朋友加入（固定 4 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 4 人"+
+      (OM.role==="host"?"，湊滿按「開始遊戲」（可加電腦補滿）":"");
+  }else if(view.phase==="finished"){
+    var loser=view.lastResult?omViewPlayer(view,view.lastResult.loserId):null;
+    var champ=view.lastResult&&view.lastResult.ranking[0]
+      ?omViewPlayer(view,view.lastResult.ranking[0].id):null;
+    bannerTop="👻 "+esc(loser?loser.name:"")+" 剩鬼牌輸了！";
+    bannerSub="👑 "+esc(champ?champ.name:"")+" 最先出完・看下方結算"+
+      (OM.role==="guest"?"，等房主開下一場":"，可再來一場累計勝場");
+  }else if(view.phase==="playing"&&current){
+    bannerTop="第 "+view.roundNo+" 場・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"")+
+      " 抽 "+esc(target?target.name:"")+" 的牌";
+    if(myTurn){
+      bannerSub="點 "+esc(target?target.name:"")+
+        " 那排蓋牌，自己挑一張抽！"+
+        (view.jokerKnownHolderId===(target&&target.id)
+          ?"👻 鬼牌就在他手上，小心！":"");
+    }else if(target&&target.id===OM.myId){
+      bannerSub="⚠️ 他要抽你的牌！快按洗牌打亂位置";
+    }else{
+      bannerSub="等 "+esc(current.name)+" 挑牌抽（你剩 "+
+        (me?me.handCount:0)+" 張）";
+    }
+  }
+  omSetHtml($("omTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  omSetHtml($("omCentre"),omCentreHtml(view,myTurn));
+  omSetHtml($("omActionBox"),omActionHtml(view,myTurn));
+
+  /* my hand, in real spread order (left to right = positions) */
+  var myHand=view.myHand||[];
+  var iHoldJoker=myHand.indexOf(OM_JOKER)>=0;
+  $("omHandTitle").textContent="你的手牌（"+myHand.length+" 張）"+
+    (me&&view.phase!=="lobby"?"・已丟 "+me.pairs+" 對":"")+
+    (iHoldJoker?"・👻 鬼牌在你手上":"");
+  $("omHandNote").textContent=
+    view.phase==="lobby"?"還沒發牌"
+    :myTurn?"先挑下家的牌抽，你的牌不用選"
+    :view.phase==="playing"&&target&&target.id===OM.myId
+      ?"左到右就是別人抽的位置，可洗牌打亂"
+    :view.phase==="playing"?"左到右就是別人抽你的位置":"";
+  if(myHand.length){
+    omSetHtml($("omHand"),
+      myHand.map(function(c){return omCardHtml(c)}).join(""));
+  }else{
+    omSetHtml($("omHand"),
+      '<div class="bt-hand-empty">'+
+      (view.phase==="lobby"?"還沒發牌，湊滿 4 人開局。"
+       :me&&me.rank?"手牌出完了，第 "+me.rank+" 名離場 🎉"
+       :"手牌出完了！")+"</div>");
+  }
+
+  omSetHtml($("omLastAction"),esc(view.lastAction||""));
+
+  /* host tools */
+  var isHostLike=OM.role==="host"||OM.role==="solo";
+  $("omHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("omStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("omStartBtn").disabled=count!==4;
+    $("omStartBtn").textContent=count===4
+      ?"開始遊戲（4 人）":"開始遊戲（還差 "+(4-count)+" 人）";
+    $("omNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<4;
+    $("omAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("omAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("omHostHint");
+    var hintText=view.phase==="lobby"&&count<4
+      ?"固定 4 人：等朋友加入，或加入電腦補滿":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  omRenderResult(view);
+  omRenderChat(view);
+}
+function omRenderResult(view){
+  var box=$("omResult");
+  if(view.phase!=="finished"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._omHtml){box._omHtml="";box.innerHTML=""}
+    return;
+  }
+  var medals=["👑","🥈","🥉","👻"];
+  var loser=omViewPlayer(view,view.lastResult.loserId);
+  var html="<h3>👻 抽鬼牌第 "+view.roundNo+" 場結算</h3>"+
+    '<p class="note" style="margin-top:0">'+
+    esc(loser?loser.name:"")+
+    " 最後只剩鬼牌，輸了！名次依手牌出完順序。</p>"+
+    '<ol class="sv-result-list">'+
+    view.lastResult.ranking.map(function(r,i){
+      var p=omViewPlayer(view,r.id);
+      var detail="累計勝場 "+r.wins;
+      return "<li><div class=\"sv-result-top\">"+
+        '<span class="sv-rank-no">'+medals[i]+"</span>"+
+        '<span class="sv-rname">'+esc(p?p.name:"")+
+        (r.id===OM.myId?"（你）":"")+
+        (r.joker?' <span class="om-joker-badge">👻 鬼牌</span>':"")+
+        '<span class="sv-rdetail">第 '+r.rank+" 名・"+detail+
+        "</span></span>"+
+        '<span class="sv-result-score">'+
+        (r.joker?"輸":"丟 "+r.pairs+" 對")+"</span>"+
+        "</div></li>";
+    }).join("")+'</ol><div class="sv-result-btns">';
+  if(OM.role==="host"||OM.role==="solo")
+    html+='<button id="omNextBtn2" class="primary">再來一場（累計勝場）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一場</span>";
+  html+='<button id="omCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="omResultBackBtn">回大廳</button></div>';
+  if(box._omHtml===html){box.classList.remove("hidden");return}
+  box._omHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("omNextBtn2");
+  if(next)next.addEventListener("click",omHostNext);
+  $("omCopyResultBtn").addEventListener("click",function(){
+    omCopyText(omResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("omResultBackBtn").addEventListener("click",function(){
+    omLeave(true)});
+  if(OM.resultShownFor!==view.roundNo){
+    OM.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function omResultText(view){
+  var medals=["👑","🥈","🥉","👻"];
+  var lines=["👻 抽鬼牌第 "+view.roundNo+" 場結算"];
+  view.lastResult.ranking.forEach(function(r,i){
+    var p=omViewPlayer(view,r.id);
+    lines.push(medals[i]+" 第 "+r.rank+" 名 "+(p?p.name:"")+
+      (r.joker?"（剩鬼牌，輸了）":"")+
+      "（丟 "+r.pairs+" 對・累計勝場 "+r.wins+"）");
+  });
+  return lines.join("\n");
+}
+function omRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===OM.lastChatKey)return;
+  OM.lastChatKey=key;
+  var box=$("omChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function omOnNewState(){
+  var view=OM.view;
+  if(view&&view.seq!==OM.lastSeq){
+    var first=OM.lastSeq<0;
+    OM.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="joker")omSoundJoker();
+      else if(view.event==="pair")omSoundPair();
+      else if(view.event==="draw"||view.event==="start")omSoundDraw();
+      else if(view.event==="shuffle")omSoundShuffle();
+      else if(view.event==="finish")omSoundFinish();
+    }
+  }
+  omRender();
+}
+
+/* ---------- player actions ---------- */
+function omAct(act,payload){
+  payload=payload||{};
+  if(OM.role==="guest"){
+    if(OM.conn&&OM.conn.open){
+      var msg={t:"om-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{OM.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=omPlayerById(OM.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="draw")ok=omDoDraw(me,payload.index);
+  else if(act==="shuffle")ok=omDoShuffle(me);
+  else if(act==="chat"){
+    ok=omAddChat(me,payload.text);
+    if(ok&&OM.role==="solo")omMaybeBotReply();
+  }
+  else if(act==="throw"){omDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)omAfterHostChange();
+  else if(act==="draw"||act==="shuffle")omRender();
+}
+function omMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    omAddChat(bot,OM_QUICK[Math.floor(Math.random()*OM_QUICK.length)]);
+    omAfterHostChange();
+  },900+Math.random()*900);
+}
+function omBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function omDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(OM_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=omPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"om-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(OM.role==="host")omBroadcast(msg);
+  omAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function omAnimateThrow(fromId,toId,emoji){
+  var layer=$("omThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-om-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-om-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    omSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function omHostStart(){
+  if(!S||(OM.role!=="host"&&OM.role!=="solo"))return;
+  if(S.phase==="lobby"&&omStartRound())omAfterHostChange();
+}
+function omHostNext(){
+  if(!S||(OM.role!=="host"&&OM.role!=="solo"))return;
+  if(S.phase==="finished"&&omStartRound())omAfterHostChange();
+}
+function omHostAddBot(){
+  if(!S||(OM.role!=="host"&&OM.role!=="solo"))return;
+  if(S.phase!=="lobby"||omActivePlayers().length>=4)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("omAddBotLevel").value||"normal";
+  omAddPlayer("ombot-"+Date.now()+"-"+used,
+    OM_BOT_NAMES[used%OM_BOT_NAMES.length],
+    OM_BOT_AVATARS[used%OM_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  omAfterHostChange();
+}
+function omHostKick(id){
+  if(!S||(OM.role!=="host"&&OM.role!=="solo"))return;
+  var p=omPlayerById(id);
+  if(!p||p.id===OM.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"om-error",
+    message:"你已被房主移出抽鬼牌房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  omSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  omAfterHostChange();
+}
+
+
+/* ---------- networking ---------- */
+function omInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=oldmaid&om="+
+    encodeURIComponent(OM.code||"")+"#om="+encodeURIComponent(OM.code||"");
+}
+function omMyName(){
+  var name=($("omName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("omName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function omEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.add("hidden");
+  $("bridge").classList.add("hidden");
+  $("bluff").classList.add("hidden");
+  $("pickred").classList.add("hidden");
+  $("oldmaid").classList.remove("hidden");
+  $("omVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("omName").value)
+    $("omName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(OM_SKIN_KEY)||"classic"}catch(e){}
+  omApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  omRender();
+}
+function omResetSession(){
+  clearTimeout(OM.botTimer);clearTimeout(OM.reconnectTimer);
+  if(OM.conn){try{OM.conn.close()}catch(e){}}
+  if(OM.peer){try{OM.peer.destroy()}catch(e){}}
+  S=null;OM.role=null;OM.peer=null;OM.conn=null;OM.code=null;
+  OM.view=null;OM.lastSeq=-1;OM.lastChatKey="";OM.resultShownFor=-1;
+  OM.throwPick=null;OM.drawing=false;
+  OM.reconnectTries=0;OM.creating=false;OM.joining=false;
+  $("omCreateBtn").disabled=false;$("omJoinBtn").disabled=false;
+  $("omSoloBtn").disabled=false;
+  omSetConn(false,"尚未開始");
+}
+function omLeave(toLobby){
+  OM.leaving=true;
+  if(OM.role==="guest"&&OM.conn&&OM.conn.open){
+    try{OM.conn.send({t:"om-act",act:"leave"})}catch(e){}
+  }
+  if(OM.role==="host")omBroadcast({t:"om-error",
+    message:"房主已離開，抽鬼牌房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("om_session")}catch(e){}
+  omResetSession();
+  OM.leaving=false;
+  if(toLobby){
+    $("oldmaid").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  omRender();
+}
+function omStartSolo(){
+  var name=omMyName();
+  omResetSession();
+  OM.role="solo";OM.myId=myClientId;OM.code=null;
+  S=omNewState();
+  omAddPlayer(OM.myId,name,myAvatar,false,null,null);
+  var level=$("omBotLevel").value||"normal";
+  for(var i=0;i<3;i++)
+    omAddPlayer("ombot-solo-"+i,OM_BOT_NAMES[i%OM_BOT_NAMES.length],
+      OM_BOT_AVATARS[i%OM_BOT_AVATARS.length],true,level,null);
+  omSetConn(true,"單機模式・抽鬼牌");
+  omStartRound();
+  omAfterHostChange();
+}
+function omCreateRoom(attempt){
+  if(OM.creating)return;
+  attempt=attempt||0;
+  var name=omMyName();
+  OM.creating=true;
+  $("omCreateBtn").disabled=true;$("omSoloBtn").disabled=true;
+  omSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-oldmaid-"+code.toLowerCase(),PEER_OPTS);
+    OM.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||OM.peer!==thisPeer)return;
+      OM.creating=false;
+      $("omCreateBtn").disabled=false;$("omSoloBtn").disabled=false;
+      omSetConn(false,"建立房間逾時");
+      showBanner("建立抽鬼牌房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(OM.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      OM.creating=false;
+      $("omCreateBtn").disabled=false;$("omSoloBtn").disabled=false;
+      OM.role="host";OM.code=code;OM.myId=myClientId;
+      S=omNewState();
+      omAddPlayer(OM.myId,name,myAvatar,false,null,null);
+      omSetConn(true,"你是房主，房間已開啟");
+      showBanner("抽鬼牌房間已建立！複製邀請連結傳給朋友"+
+        "（固定 4 人），湊滿後按「開始遊戲」。" +
+        "也可以加入電腦補滿。");
+      omAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){omHostOnData(conn,msg)});
+      conn.on("close",function(){omHostOnClose(conn)});
+      conn.on("error",function(){omHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(OM.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        OM.creating=false;
+        if(attempt<5)omCreateRoom(attempt+1);
+        else{
+          $("omCreateBtn").disabled=false;$("omSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);OM.creating=false;
+        $("omCreateBtn").disabled=false;$("omSoloBtn").disabled=false;
+        omSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      omSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(OM.peer!==thisPeer||OM.role!=="host"||OM.leaving)return;
+      omSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    OM.creating=false;
+    $("omCreateBtn").disabled=false;$("omSoloBtn").disabled=false;
+    omSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function omHostOnClose(conn){
+  if(!S)return;
+  var p=conn._omId?omPlayerById(conn._omId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    omSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    omAfterHostChange();
+  }
+}
+function omHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="om-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"om-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=omPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"om-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._omId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      omSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"om-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      omAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場抽鬼牌已經開始了（固定 4 人）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(omActivePlayers().length>=4){
+      reject("房間已滿（固定 4 人）。");
+      return;
+    }
+    var p=omAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._omId=p.id;
+    omSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"om-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    omAfterHostChange();
+    return;
+  }
+  if(msg.t!=="om-act")return;
+  var player=conn._omId?omPlayerById(conn._omId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="draw")ok=omDoDraw(player,Number(msg.index));
+  else if(msg.act==="shuffle")ok=omDoShuffle(player);
+  else if(msg.act==="chat")ok=omAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    omDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      omSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      omSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    omAfterHostChange();
+    return;
+  }
+  if(ok)omAfterHostChange();
+}
+function omParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/[?&#]om=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function omJoinRoom(code,isReconnect){
+  if(OM.joining&&!isReconnect)return;
+  code=omParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=omMyName();
+  if(!isReconnect){
+    omResetSession();
+    OM.reconnectTries=0;
+  }
+  OM.joining=true;OM.leaving=false;
+  OM.role="guest";OM.code=code;OM.myId=myClientId;
+  $("omJoinBtn").disabled=true;$("omSoloBtn").disabled=true;
+  omSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(OM.role!=="guest"||OM.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    OM.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||OM.peer!==thisPeer)return;
+      omGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(OM.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-oldmaid-"+code.toLowerCase(),
+        {reliable:true});
+      OM.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"om-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="om-welcome"){
+          welcomed=true;clearTimeout(timer);
+          OM.joining=false;OM.reconnectTries=0;
+          OM.myId=msg.playerId||myClientId;
+          $("omJoinBtn").disabled=false;$("omSoloBtn").disabled=false;
+          omSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("om_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="om-state"){
+          OM.view=msg.state;
+          OM.drawing=false;
+          omOnNewState();
+        }else if(msg.t==="om-throw"){
+          omAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="om-error"){
+          clearTimeout(timer);
+          omGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(OM.leaving||OM.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)omGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(OM.peer!==thisPeer||OM.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        omGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        omGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    omGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function omGuestReconnect(){
+  if(OM.leaving||OM.role!=="guest")return;
+  OM.reconnectTries++;
+  if(OM.reconnectTries>6){
+    omGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  omSetConn(false,"連線中斷，自動重連中（第 "+OM.reconnectTries+" 次）…");
+  var code=OM.code;
+  if(OM.peer){try{OM.peer.destroy()}catch(e){}OM.peer=null}
+  OM.conn=null;OM.joining=false;
+  OM.reconnectTimer=setTimeout(function(){
+    if(!OM.leaving&&OM.role==="guest")omJoinRoom(code,true);
+  },1200*OM.reconnectTries);
+}
+function omGuestFailed(message){
+  var code=OM.code;
+  omResetSession();
+  if(code)$("omCodeInput").value=code;
+  omSetConn(false,"尚未開始");
+  showBanner(message,true);
+  omRender();
+}
+function omCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with the other card games) ---------- */
+function omValidSkin(k){
+  return OM_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function omApplySkin(k,save){
+  OM.skin=omValidSkin(k);
+  $("oldmaid").setAttribute("data-om-skin",OM.skin);
+  var def=OM_SKINS.filter(function(s){return s.k===OM.skin})[0];
+  $("omSkinCur").textContent=def?def.label:OM.skin;
+  var grid=$("omSkinGrid");
+  if(grid)grid.querySelectorAll("[data-om-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-om-skin-opt")===OM.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(OM_SKIN_KEY,OM.skin)}catch(e){}}
+}
+function omInitSkin(){
+  var grid=$("omSkinGrid");
+  grid.innerHTML=OM_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-om-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">A<small>♠</small></span>'+
+      '<span class="bt-mini-card red">2<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(OM_SKIN_KEY)||"classic"}catch(e){}
+  omApplySkin(saved,false);
+  $("omSkinBtn").addEventListener("click",function(){
+    var panel=$("omSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("omSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-om-skin-opt]");
+    if(!btn)return;
+    omApplySkin(btn.getAttribute("data-om-skin-opt"),true);
+    omTone(880,0,0.08,"triangle",0.08);
+    $("omSkinPanel").classList.add("hidden");
+    $("omSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function omSendChat(){
+  var input=$("omChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  omAct("chat",{text:text});
+}
+function omInit(){
+  $("omVer").textContent=APP_VERSION;
+  omInitSkin();
+  var entry=$("oldmaidBtn");
+  if(entry)entry.addEventListener("click",function(){
+    omEnterScreen();
+    setTimeout(function(){
+      if(!$("omName").value)$("omName").focus();
+    },250);
+  });
+  function omSetRulesOpen(open){
+    var m=$("omRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("omRulesCloseBtn").focus();
+  }
+  ["omRulesBtnLobby","omRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){omSetRulesOpen(true)});
+  });
+  $("omRulesCloseBtn").addEventListener("click",function(){
+    omSetRulesOpen(false)});
+  $("omRulesModal").addEventListener("click",function(e){
+    if(e.target===$("omRulesModal"))omSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("omRulesModal").classList.contains("hidden"))
+      omSetRulesOpen(false)});
+  $("omBackBtn").addEventListener("click",function(){
+    var inActiveGame=OM.view&&OM.view.phase==="playing";
+    if(inActiveGame&&Date.now()>OM.backArmUntil){
+      OM.backArmUntil=Date.now()+3500;
+      $("omBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("omBackBtn").textContent="← 回大廳"},3600);
+      showBanner(OM.role==="host"
+        ?"你是房主，離開會結束整個抽鬼牌房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("omBackBtn").textContent="← 回大廳";
+    omLeave(true);
+  });
+  $("omSoloBtn").addEventListener("click",omStartSolo);
+  $("omCreateBtn").addEventListener("click",function(){
+    omCreateRoom(0)});
+  $("omJoinBtn").addEventListener("click",function(){
+    omJoinRoom($("omCodeInput").value,false);
+  });
+  $("omCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")omJoinRoom($("omCodeInput").value,false);
+  });
+  $("omStartBtn").addEventListener("click",omHostStart);
+  $("omNextBtn").addEventListener("click",omHostNext);
+  $("omAddBotBtn").addEventListener("click",omHostAddBot);
+  $("omPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-om-kick]");
+    if(kick){omHostKick(kick.getAttribute("data-om-kick"));return}
+    var chip=e.target.closest("[data-om-chip]");
+    if(chip&&OM.throwPick){
+      var toId=chip.getAttribute("data-om-chip");
+      if(toId!==OM.myId)
+        omAct("throw",{toId:toId,emoji:OM.throwPick});
+    }
+  });
+  /* draw: tap the exact face-down card you want */
+  $("omCentre").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-om-draw]");
+    if(!btn)return;
+    var view=OM.view;
+    if(!view||view.phase!=="playing"||view.turnId!==OM.myId)return;
+    if(OM.drawing)return;
+    OM.drawing=true;
+    setTimeout(function(){OM.drawing=false},900);
+    omAct("draw",{index:Number(btn.getAttribute("data-om-draw"))});
+  });
+  $("omActionBox").addEventListener("click",function(e){
+    if(e.target.closest("#omShuffleBtn"))omAct("shuffle",{});
+  });
+  $("omCopyBtn").addEventListener("click",function(){
+    omCopyText(omInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("omCopyTextBtn").addEventListener("click",function(){
+    omCopyText("👻 抽鬼牌開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+omInviteUrl()+
+      "\n・固定 4 人，52 張＋1 張鬼牌全發完，開局自動丟對"+
+      "\n・其他人的牌蓋著攤在桌上，輪到你自己挑下家一張抽"+
+      "\n・抽到湊對丟掉，最後剩鬼牌的人輸！被抽前記得洗牌"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("omChatSend").addEventListener("click",omSendChat);
+  $("omChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")omSendChat();
+  });
+  var throwBar=$("omThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    OM_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-om-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-om-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-om-throw");
+    OM.throwPick=OM.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-om-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-om-throw")===OM.throwPick);
+    });
+    omRender();
+  });
+  var quick=$("omQuick");
+  quick.innerHTML=OM_QUICK.map(function(text){
+    return '<button type="button" data-om-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-om-quick]");
+    if(btn)omAct("chat",{text:btn.getAttribute("data-om-quick")});
+  });
+
+  /* invite landing: ?game=oldmaid&om=CODE */
+  var params=new URLSearchParams(location.search);
+  var omCode=params.get("om");
+  if(!omCode){
+    var hm=(location.hash||"").match(/om=([^&#]+)/i);
+    if(hm)omCode=decodeURIComponent(hm[1]);
+  }
+  if(omCode){
+    var code=omParseCode(omCode);
+    omEnterScreen();
+    $("omCodeInput").value=code;
+    var note=$("omInviteNote");
+    note.textContent="👻 朋友邀請你加入抽鬼牌房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（固定 4 人）。"+
+      "也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("om_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("omName").value=savedSession.name;
+      showBanner("偵測到你在抽鬼牌房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(OM.role==null&&!$("oldmaid").classList.contains("hidden"))
+          omJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("omName").value)$("omName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",omInit);
+else omInit();
+})();
+
 
 </script>
 </body>
