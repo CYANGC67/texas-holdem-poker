@@ -6587,6 +6587,164 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   #bridge .bt-card.pickable{transition:none}
 }
 
+/* ===== v2026.12.21.16: 吹牛 (Bluff/Cheat) — sixth game, own
+   lobby zone + button, own screen, own PeerJS namespace
+   (dz-bluff-<code>). Card faces reuse the Big Two 8 skins
+   (shared bt_card_skin storage); --bt-* variables re-declared
+   on #bluff. Chips/chat/result reuse the sv-* classes, hand
+   reuses bt-hand/bt-card (incl. swipe-select). */
+.lobby-zone-bluff{background:linear-gradient(165deg,rgba(109,40,160,.42),
+  rgba(28,10,48,.36) 55%);border-color:#9a5fd0}
+.lobby-zone-bluff .bl-entry-desc{color:#eadcff;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.bluff-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#7c3aed,#4c1d95);
+  border-color:#b794e8;color:#f3eaff}
+.bluff-entry:hover:not(:disabled){border-color:var(--gold)}
+.bl-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bl-feat{border:1px solid rgba(196,160,245,.45);background:rgba(40,16,72,.55);
+  color:#eadcff;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-bluff{display:none}
+body:has(#bluff:not(.hidden)) .version-tag{display:none}
+body:has(#bluff:not(.hidden)) #chatPanel{display:none}
+body:has(#bluff:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#bluff{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#bluff[data-bl-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#bluff[data-bl-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#bluff[data-bl-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#bluff[data-bl-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#bluff[data-bl-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#bluff[data-bl-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#bluff[data-bl-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#bluff[data-bl-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+#blRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bl-skin-panel{border-color:#9a5fd0;
+  background:linear-gradient(170deg,rgba(109,40,160,.30),rgba(28,10,48,.38))}
+.bl-skin-bar button{border-color:#9a5fd0;
+  background:linear-gradient(180deg,#7c3aed,#4c1d95);color:#f3eaff}
+/* centre: pile + last claim */
+.bl-centre{border:1px solid #6d3aa8;border-radius:16px;
+  padding:14px 12px;margin-top:10px;text-align:center;
+  background:radial-gradient(ellipse 90% 94% at 50% 36%,
+    rgba(139,92,246,.30),rgba(46,16,84,.58) 58%,rgba(20,8,40,.86));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.bl-claim-main{font-size:1.28rem;font-weight:900;color:#f3eaff;
+  line-height:1.45}
+.bl-claim-main b{color:#ffe9a8}
+.bl-claim-sub{color:#cdb2f2;font-weight:800;font-size:.9rem;
+  line-height:1.6;margin-top:2px}
+.bl-pile-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  justify-content:center;margin-top:12px}
+.bl-pile{position:relative;width:76px;height:92px;flex:0 0 auto}
+.bl-back{position:absolute;width:52px;height:74px;border-radius:8px;
+  border:2px solid #c4a0f5;
+  background:repeating-linear-gradient(45deg,#5b21b6 0 7px,#4c1d95 7px 14px);
+  box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.bl-back::after{content:"🤥";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:22px}
+.bl-pile .bl-back:nth-child(1){left:0;top:14px;transform:rotate(-7deg)}
+.bl-pile .bl-back:nth-child(2){left:12px;top:7px;transform:rotate(2deg)}
+.bl-pile .bl-back:nth-child(3){left:24px;top:0;transform:rotate(8deg)}
+.bl-pile-count{position:absolute;right:-6px;bottom:-4px;z-index:2;
+  background:linear-gradient(180deg,#d9a83c,#a8741c);color:#2a1e04;
+  border-radius:999px;padding:2px 10px;font-weight:900;font-size:.86rem;
+  box-shadow:0 4px 10px rgba(0,0,0,.45);white-space:nowrap}
+.bl-lastplay{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bl-lastplay-cards{display:flex;gap:5px;justify-content:center;
+  min-height:74px;align-items:center}
+.bl-lastplay-cards .bl-back{position:relative;left:auto;top:auto;
+  transform:none}
+.bl-lastplay-label{color:#cdb2f2;font-weight:800;font-size:.84rem}
+.bl-centre-empty{color:#cdb2f2;font-weight:800;line-height:1.65;
+  padding:8px 4px}
+.bl-reveal-cards{display:flex;flex-wrap:wrap;gap:7px;
+  justify-content:center;padding:12px 2px 4px}
+.bl-reveal-cards .bt-card{animation:blFlip .5s ease both}
+.bl-reveal-cards .bt-card.match{outline:3px solid #4ade80;
+  outline-offset:2px}
+.bl-reveal-cards .bt-card.mismatch{outline:3px solid #f87171;
+  outline-offset:2px}
+@keyframes blFlip{from{transform:rotateY(88deg) scale(.9);opacity:.3}
+  to{transform:none;opacity:1}}
+.bl-verdict{font-size:1.14rem;font-weight:900;line-height:1.55;
+  margin-top:8px;color:#f3eaff}
+.bl-verdict.bad{color:#ffb3b3}
+.bl-verdict.good{color:#a7f3c4}
+/* action box: challenge + claim picker */
+.bl-action-box{margin-top:12px;border:1px dashed rgba(183,148,232,.6);
+  border-radius:14px;padding:12px}
+.bl-challenge-btn{width:100%;min-height:56px;font-size:1.08rem;
+  font-weight:900;border-radius:13px;color:#fff;
+  background:linear-gradient(180deg,#dc2626,#991b1b);
+  border-color:#fca5a5}
+.bl-challenge-btn:hover:not(:disabled){border-color:var(--gold)}
+.bl-action-or{text-align:center;color:var(--muted);font-weight:800;
+  margin:10px 0 2px;font-size:.9rem}
+.bl-rank-label{font-weight:900;margin:8px 0 6px;line-height:1.5}
+.bl-rank-row{display:flex;flex-wrap:wrap;gap:6px}
+.bl-rank-row button{min-height:48px;min-width:50px;flex:1 1 56px;
+  max-width:78px;padding:8px 6px;font-size:1.05rem;font-weight:900;
+  border-radius:12px}
+.bl-rank-row button.selected{border-color:var(--gold);background:#3a2f14;
+  color:#ffe9a8;box-shadow:0 0 0 2px rgba(227,185,89,.4)}
+.bl-rank-row button:disabled{opacity:.34}
+.bl-play-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.bl-play-row button{min-height:54px;flex:1 1 44%;font-size:1.04rem;
+  border-radius:13px;font-weight:900}
+.bl-action-note{color:#cdb2f2;font-weight:800;font-size:.88rem;
+  line-height:1.65;margin-top:9px}
+.bl-rank-badge{flex:0 0 auto;border-radius:999px;padding:3px 10px;
+  font-size:.8rem;font-weight:900;white-space:nowrap;
+  border:1px solid #a97e24;background:linear-gradient(180deg,#f0cd72,#c99a35);
+  color:#2a1f05}
+.bl-wins{color:#ffe9a8;font-weight:900;white-space:nowrap}
+@media (max-width:560px){
+  .bl-claim-main{font-size:1.14rem}
+  .bl-rank-row button{min-width:44px;flex-basis:48px;font-size:1rem}
+  .bl-pile{width:68px;height:86px}
+  .bl-back{width:46px;height:66px}
+  .bl-lastplay-cards{min-height:66px}
+}
+@media (max-width:380px){
+  .bl-rank-row button{min-width:40px;flex-basis:42px;padding:8px 3px}
+  .bl-action-box{padding:10px 8px}
+  .bl-pile-row{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bl-reveal-cards .bt-card{animation:none}
+  #bluff .bt-card.pickable{transition:none}
+}
+body.perf-mode .bl-reveal-cards .bt-card{animation:none}
+
 </style>
 
 </head>
@@ -6598,7 +6756,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">五個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">六個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -6626,6 +6784,12 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       <p class="br-entry-desc">4 人分兩隊（對家一隊），每人 13 張。先喊牌搶莊：喊「墩數＋王牌花色」或 Pass，喊價位階 <b>small</b>&lt;♣&lt;♦&lt;♥&lt;♠&lt;無王（small 最小）；喊 <b>small</b> 代表這局牌大小反轉——<b>2 最大、A 最小</b>（2&gt;3&gt;…&gt;K&gt;A）、沒有王牌。莊家對家攤明手，跟牌要跟領出花色，打滿 13 墩結算。</p>
       <button id="bridgeBtn" class="mode-btn bridge-entry"><b>♠ 進入橋牌</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="br-feat-row"><span class="br-feat">🗣️ 喊牌搶莊</span><span class="br-feat">🔻 small：2 最大 A 最小</span><span class="br-feat">🤖 電腦難度可選</span><span class="br-feat">🎨 8 款牌面造型</span><span class="br-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-bluff" id="lobbyBluffZone">
+      <div class="lobby-zone-head"><h2>🤥 吹牛</h2><span>4 人・蓋牌喊牌・下一家抓吹牛</span><button type="button" id="blRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="吹牛規則">📖 規則</button></div>
+      <p class="bl-entry-desc">4 人吹牛，每人 13 張。輪流蓋牌出 1–4 張並喊牌，例如「一張 2」「兩張 2」，喊的要比上一手大；只有下一家能抓——抓到吹牛，出牌者收走桌上全部牌，抓錯換抓的人收。先出完手牌者勝。</p>
+      <button id="bluffBtn" class="mode-btn bluff-entry"><b>🤥 進入吹牛</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
+      <div class="bl-feat-row"><span class="bl-feat">🤥 蓋牌喊「兩張 2」</span><span class="bl-feat">🔍 只有下一家能抓</span><span class="bl-feat">🤖 電腦難度可選</span><span class="bl-feat">🎨 8 款牌面造型</span><span class="bl-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -6799,11 +6963,9 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.21.15</h2>
+<h2>最新更新 v2026.12.21.16</h2>
 <ul>
-<li>🎲 <b>快艇骰子積分不會再被更新重置</b>：牌位積分與戰績存在固定的本機位置（不跟版本號綁在一起），每次更新都不清除、不覆寫，還會自動備份一份；萬一舊紀錄在別的位置，會自動遷移回來。成就、稱號、獎盃、朋友排行榜、造型等本機紀錄同樣保留，不因更新消失。</li>
-<li>🎉 <b>骰出快艇有特效了</b>：五顆同點一停下，全畫面金光＋彩帶＋大字「快艇！」＋音效震動，並標示是誰骰的——自己、電腦、朋友骰出都看得到。第二次起的快艇獎勵 +100 特效更隆重。特效不擋計分表，幾秒自動消失，效能模式自動關彩帶。</li>
-<li>👑 <b>大老二可以滑過去選牌了</b>：手指或滑鼠按住滑過手牌，一次選多張；滑過已選的牌就取消選取。單點選牌照舊，滑選時不會誤觸出牌、畫面也不會跟著捲動。</li>
+<li>🤥 <b>新增第六個遊戲「吹牛」</b>：大廳自己一個入口。4 人、每人 13 張，輪流蓋牌出 1–4 張並喊牌，例如「一張 2」「兩張 2」，喊的要比上一手大（先比點數 2 最小、A 最大，同點數張數多者大，四張 A 最大）。<b>只有下一家能抓</b>：抓到吹牛，出牌者收走桌上全部牌；抓錯，抓的人收。先出完手牌者勝，出完最後一手仍可被下一家抓。單機跟 3 位電腦（難度可選，電腦會吹牛也會抓）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、滑過去選牌、結算複製 LINE、勝場紀錄。</li>
 </ul>
     </div>
   </section>
@@ -7281,6 +7443,112 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       </div>
     </div>
     <div id="brThrowLayer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 吹牛 (Bluff / Cheat) -->
+  <section id="bluff" class="hidden" aria-label="吹牛">
+    <div class="sv-head">
+      <button id="blBackBtn" class="ghost">← 回大廳</button>
+      <h2>🤥 吹牛</h2>
+      <button type="button" id="blRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="吹牛規則">📖 規則</button>
+      <span class="pill"><span id="blConnDot" class="dot"></span><span id="blConnText">尚未開始</span></span>
+      <span class="pill hidden" id="blRoomPill">房間碼 <b id="blRoomCode">—</b></span>
+      <span class="sv-ver" id="blVer"></span>
+    </div>
+
+    <div class="sv-skin-bar bl-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="blSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="blSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二、排七、橋牌共用）</span>
+    </div>
+    <div id="blSkinPanel" class="sv-skin-panel bl-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="blSkinGrid"></div>
+    </div>
+
+    <div id="blSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="blInviteNote"></div>
+      <label for="blName">你的名字</label>
+      <input id="blName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機跟電腦</h3>
+          <p class="note" style="margin-top:0">你 + 3 位電腦。蓋牌喊「一張 2」「兩張 2」，喊的要比上一手大；只有下一家能抓吹牛，抓錯收走桌上全部牌。先出完手牌者勝。</p>
+          <label for="blBotLevel">電腦難度</label>
+          <select id="blBotLevel">
+            <option value="easy">簡單（亂喊、亂抓，很好騙）</option>
+            <option value="normal" selected>普通（會判斷、偶爾吹牛）</option>
+            <option value="hard">困難（會算牌、抓吹牛很準）</option>
+          </select>
+          <button id="blSoloBtn" class="primary yz-big">開始單機（4 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="blCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="blCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="blCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="blJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">固定 4 人開局。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦補滿 4 人。手牌只傳給本人；蓋牌內容抓牌前不公開，誰都看不到。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>吹牛規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>發牌</b>：4 人、一副 52 張、每人 13 張。領先的人先喊，之後照順序輪流。</p>
+        <p><b>蓋牌喊牌</b>：輪到你，蓋牌出 <b>1–4 張</b>並喊牌，例如「一張 2」「兩張 2」「三張 K」。蓋幾張就喊幾張（張數大家看得到），吹的是點數——蓋的牌可以不是喊的點數。喊的必須比上一手大：<b>先比點數</b>（2 最小、依序 3、4…K、A 最大），<b>同點數張數多者大</b>。例如一張 3 比四張 2 大、兩張 2 比一張 2 大；最大是<b>四張 A</b>，喊到四張 A 後下一家只能抓。</p>
+        <p><b>抓吹牛（只有下一家能抓）</b>：輪到你時，你可以抓上一手：翻開他蓋的牌，全部是喊的點數＝他沒吹，<b>你收走桌上全部牌</b>；只要有一張不是＝吹牛被抓，<b>他收走桌上全部牌</b>。不抓就蓋牌喊更大的。收牌的人下一輪領先、重新喊（任意喊）。</p>
+        <p><b>勝負</b>：先出完手牌者勝——出完最後一手仍可被下一家抓，抓到吹牛照樣收牌；抓錯或下一家沒抓（喊更大的），才算出完、名次確定。其餘人繼續打，依出完順序排第 2、3 名，最後剩一人第 4 名。座位旁記錄勝場（第 1 名 +1），可連續多輪。</p>
+      </details>
+    </div>
+
+    <div id="blGame" class="hidden">
+      <div id="blInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="blInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="blCopyBtn" class="primary">複製邀請連結</button>
+          <button id="blCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。固定 4 人，湊滿後按「開始遊戲」，也可以先加入電腦補滿。</p>
+      </div>
+
+      <div id="blPlayers" class="sv-players" aria-label="玩家"></div>
+
+      <div id="blResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="blTurnBanner" aria-live="polite"></div>
+        <div id="blCentre"></div>
+        <div id="blActionBox"></div>
+        <div class="bt-hand-label"><span id="blHandTitle">你的手牌</span><span class="bt-hand-note" id="blHandNote"></span></div>
+        <div class="bt-hand" id="blHand" aria-label="你的手牌"></div>
+        <div class="sv-last" id="blLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="blHostTools">
+          <span class="sv-host-hint hidden" id="blHostHint"></span>
+          <button id="blStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="blNextBtn" class="primary hidden">再來一場</button>
+          <select id="blAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="blAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="blThrowBar"></div>
+        <div class="sv-chat-msgs" id="blChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="blChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="blChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="blQuick"></div>
+      </div>
+    </div>
+    <div id="blThrowLayer" aria-hidden="true"></div>
   </section>
 
   <!-- Game -->
@@ -7964,6 +8232,32 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="blRulesModal" role="dialog" aria-modal="true" aria-labelledby="blRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="blRulesTitle">🤥 吹牛規則</h2><button type="button" id="blRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>基本流程</h3>
+        <p>固定 <b>4 人</b>，一副 52 張牌平均分、每人 <b>13 張</b>。領先的人先喊（每輪輪替），之後照順序輪流，每回合二選一：<b>蓋牌喊更大的</b>，或<b>抓上一家的吹牛</b>。</p>
+        <h3>蓋牌喊牌</h3>
+        <p>蓋牌出 <b>1–4 張</b>並喊牌，例如「<b>一張 2</b>」「<b>兩張 2</b>」「三張 K」。蓋幾張就喊幾張——張數大家都看得到，吹的是<b>點數</b>：蓋下去的牌可以全部、部分或完全不是你喊的點數，沒人抓就沒事。</p>
+        <p>喊的必須比上一手大，大小這樣比：<b>先比點數</b>，點數大者大（<b>2 最小</b>，依序 3、4、5…10、J、Q、K，<b>A 最大</b>）；<b>同點數張數多者大</b>。</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">兩張 2 &gt; 一張 2</span><span>同點數，張數多者大</span><span class="yz-rule-pts">✓</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">一張 3 &gt; 四張 2</span><span>先比點數，3 比 2 大</span><span class="yz-rule-pts">✓</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">四張 A</span><span>全場最大喊法，下一家只能抓</span><span class="yz-rule-pts">最大</span></div>
+        <p>領先重新喊時（開局或有人收牌後）可以任意喊，不受上一手限制。</p>
+        <h3>抓吹牛（只有下一家能抓）</h3>
+        <p>照順序進行：<b>只有輪到的下一家</b>可以抓上一手，其他人不能搶抓。輪到你時選「抓！」，立刻翻開上一家蓋的牌驗證：</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">抓到吹牛</span><span>翻開的牌只要有一張不是喊的點數</span><span class="yz-rule-pts">出牌者收走桌上全部牌</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">抓錯</span><span>翻開的牌全部是喊的點數，他沒吹</span><span class="yz-rule-pts">抓的人收走桌上全部牌</span></div>
+        <p>桌上全部牌＝這一輪到目前為止所有人蓋下去的牌，一次全收，收牌者手牌暴增。<b>收牌的人下一輪領先、重新喊</b>（任意喊）。不抓就蓋牌喊更大的，牌堆繼續累積、越堆越刺激。</p>
+        <h3>勝負與名次</h3>
+        <p><b>先出完手牌者勝</b>，但出完最後一手<b>仍可被下一家抓</b>：抓到吹牛照樣收走桌上全部牌、繼續打；下一家抓錯（他收牌）或沒抓（喊更大的），出完者的名次才確定。</p>
+        <p>有人出完後其餘人繼續打，依出完順序排第 2、3 名，最後剩一人第 4 名。座位旁記錄<b>勝場</b>（第 1 名 +1），結算可複製結果貼 LINE，按「再來一場」繼續累計勝場。</p>
+        <h3>其他</h3>
+        <p>選牌可以單點，也可以<b>按住滑過去一次選多張</b>（最多 4 張）。手牌只有自己看得到；蓋牌內容抓牌前不公開。單機跟 3 位電腦（難度可選：困難電腦會算牌、判斷你吹牛的機率）；朋友連線固定 4 人，房主可加入電腦補滿。有人中途離開時座位由電腦接手，該場照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -8136,7 +8430,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.15</div>
+<div class="version-tag" aria-hidden="true">v2026.12.21.16</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -8152,7 +8446,7 @@ body:has(#bridge:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.21.15";
+var APP_VERSION="v2026.12.21.16";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -26975,7 +27269,7 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="五個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
+  $("lobbySub").textContent="六個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
@@ -30898,6 +31192,7 @@ function yzEnterScreen(){
   $("bigtwo").classList.add("hidden");
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
+  $("bluff").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -32624,6 +32919,7 @@ function btEnterScreen(){
   $("yahtzee").classList.add("hidden");
   $("sevens").classList.add("hidden");
   $("bridge").classList.add("hidden");
+  $("bluff").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -34226,6 +34522,7 @@ function svEnterScreen(){
   $("yahtzee").classList.add("hidden");
   $("bigtwo").classList.add("hidden");
   $("bridge").classList.add("hidden");
+  $("bluff").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -36180,6 +36477,7 @@ function brEnterScreen(){
   $("yahtzee").classList.add("hidden");
   $("bigtwo").classList.add("hidden");
   $("sevens").classList.add("hidden");
+  $("bluff").classList.add("hidden");
   $("bridge").classList.remove("hidden");
   $("brVer").textContent=APP_VERSION;
   var saved="";
@@ -36748,6 +37046,1727 @@ function brInit(){
 if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",brInit);
 else brInit();
+})();
+
+/* ================= v2026.12.21.16: 吹牛 (Bluff) ===============
+   Sixth game, independent module like Bridge: own lobby zone +
+   entry button, own screen, own PeerJS namespace
+   (dz-bluff-<code>), host-authoritative. Fixed 4 players,
+   13 cards each. Turn order play: face-down 1-4 cards and
+   claim e.g. "一張 2" / "兩張 2" (cards placed = count claimed,
+   the bluff is the rank). A claim must beat the previous one:
+   rank first (2 lowest ... K, A highest), then count (more
+   cards of the same rank is bigger); 四張 A is the maximum, so
+   the next player can only challenge. Only the next player
+   (whose turn it is) may challenge: reveal the last play —
+   any card not of the claimed rank means the player takes the
+   whole pile, all matching means the challenger takes it.
+   Pile taker leads the next round of claims. Emptying your
+   hand is only confirmed once the next player fails to catch
+   you (challenges wrongly or plays a bigger claim); ranks by
+   order of going out, last player left is 4th. Wins tally
+   across rounds. Privacy: host sends each player a personal
+   view (own hand only; pile/last-play cards stay hidden until
+   a challenge reveals them).
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* BL-PURE-START (no DOM below until BL-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1). suit 0..3 = spades,
+   hearts, diamonds, clubs. rank 1..13 = A..K.
+   Claim rank index 0..12 = 2,3,...,K,A (2 lowest, A highest).
+   Claim value = rankIdx*4 + (count-1): rank first, then count,
+   so 一張3 > 四張2 and 四張A = 51 is the maximum claim. */
+var BL_SUITS=["♠","♥","♦","♣"];
+var BL_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var BL_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+var BL_CLAIM_LABEL=["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+var BL_COUNT_ZH=["","一","兩","三","四"];
+function blSuit(c){return Math.floor(c/13)}
+function blRank(c){return c%13+1}
+function blRankIdx(c){var r=blRank(c);return r===1?12:r-2}
+function blCardText(c){return BL_SUITS[blSuit(c)]+BL_RANKS[blRank(c)-1]}
+function blSortCards(cards){
+  return cards.slice().sort(function(a,b){
+    if(blRankIdx(a)!==blRankIdx(b))return blRankIdx(a)-blRankIdx(b);
+    return blSuit(a)-blSuit(b);
+  });
+}
+function blClaimValue(count,rankIdx){return rankIdx*4+(count-1)}
+function blClaimText(count,rankIdx){
+  return BL_COUNT_ZH[count]+"張 "+BL_CLAIM_LABEL[rankIdx];
+}
+function blClaimLegal(count,rankIdx,cur){
+  if(!(count>=1&&count<=4)||!(rankIdx>=0&&rankIdx<=12))return false;
+  if(!cur)return true;
+  return blClaimValue(count,rankIdx)>blClaimValue(cur.count,cur.rank);
+}
+/* Smallest claim rank that is legal for a given card count over
+   cur, or -1 when no rank works (must pick more cards/challenge). */
+function blMinClaimRank(count,cur){
+  for(var r=0;r<=12;r++)if(blClaimLegal(count,r,cur))return r;
+  return -1;
+}
+function blRankCounts(hand){
+  var counts=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+  hand.forEach(function(c){counts[blRankIdx(c)]++});
+  return counts;
+}
+/* Cards to place for a claim: honest cards of the claimed rank
+   first (up to honestUse), filled with junk (singletons and low
+   ranks first, so pairs/groups survive). Returns card ids. */
+function blPickCards(hand,count,rankIdx,honestUse){
+  var counts=blRankCounts(hand);
+  var honest=hand.filter(function(c){return blRankIdx(c)===rankIdx});
+  var junk=hand.filter(function(c){return blRankIdx(c)!==rankIdx})
+    .sort(function(a,b){
+      var ga=counts[blRankIdx(a)],gb=counts[blRankIdx(b)];
+      if(ga!==gb)return ga-gb;
+      return blRankIdx(a)-blRankIdx(b);
+    });
+  var use=Math.min(honestUse,honest.length,count);
+  var picked=honest.slice(0,use);
+  for(var i=0;picked.length<count&&i<junk.length;i++)picked.push(junk[i]);
+  for(var j=use;picked.length<count&&j<honest.length;j++)
+    picked.push(honest[j]);
+  return picked;
+}
+/* Bot decision. ctx: {level, claim:{count,rank}|null (claim to
+   beat / challenge), pileCount, lastHandCount (cards left for
+   the player who made the claim), seenCounts[13] (rank counts
+   revealed by earlier challenges this round)}.
+   Returns {type:"challenge"} or
+   {type:"play",cards:[...],claimRank}. Claim count always
+   equals cards.length; the bluff is in the rank. */
+function blBotDecide(hand,ctx){
+  var level=ctx.level||"normal";
+  var claim=ctx.claim||null;
+  var pile=ctx.pileCount||0;
+  var counts=blRankCounts(hand);
+  var noise=level==="easy"?2.6:level==="hard"?0.7:1.1;
+
+  if(claim){
+    var mine=counts[claim.rank];
+    var available=4-mine;
+    /* hard bots remember revealed cards: a rank seen a lot is
+       likelier to be sitting in someone's hand than claimed */
+    var seenBias=(level==="hard"&&ctx.seenCounts)
+      ?Math.min(0.08,(ctx.seenCounts[claim.rank]||0)*0.02):0;
+    var maxClaim=blClaimValue(claim.count,claim.rank)>=51;
+    if(maxClaim)return{type:"challenge"};
+    if(claim.count>available){
+      /* impossible claim: definitely bluffing */
+      if(level!=="easy"||Math.random()<0.75)
+        return{type:"challenge"};
+    }else{
+      var pHonest=[0,0.85,0.74,0.64,0.56][claim.count];
+      if(available===claim.count)pHonest*=0.85;
+      if(ctx.lastHandCount===0)pHonest*=0.92;
+      pHonest+=Math.min(pile,24)*0.004-seenBias;
+      var threshold=level==="easy"?0.22:level==="hard"?0.34:0.30;
+      threshold-=Math.min(pile,24)*0.004;
+      if(ctx.lastHandCount===0)threshold+=0.18;
+      /* protect a small hand; gamble when buried in cards */
+      if(hand.length<=6&&ctx.lastHandCount!==0)threshold-=0.12;
+      if(hand.length>=20)threshold+=0.03;
+      if(ctx.activeCount===2)threshold-=0.15;
+      /* no honest bigger claim available -> challenge more */
+      var hasHonest=false;
+      for(var r=0;r<=12&&!hasHonest;r++)
+        for(var c=1;c<=Math.min(4,counts[r]);c++)
+          if(blClaimLegal(c,r,claim))hasHonest=true;
+      if(!hasHonest)threshold+=0.08;
+      var jitter=(Math.random()-0.5)*(level==="easy"?0.34:
+        level==="hard"?0.05:0.16);
+      if(pHonest+jitter<threshold)return{type:"challenge"};
+    }
+  }
+
+  /* choose a play: score every legal claim + honesty variant */
+  var curValue=claim?blClaimValue(claim.count,claim.rank):-1;
+  var best=null,bestScore=-Infinity;
+  for(var rank=0;rank<=12;rank++){
+    for(var count=1;count<=4&&count<=hand.length;count++){
+      if(!blClaimLegal(count,rank,claim))continue;
+      var variants=[Math.min(count,counts[rank])];
+      if(counts[rank]>0&&count>1)variants.push(0);
+      for(var v=0;v<variants.length;v++){
+        var honestUse=variants[v];
+        var honesty=honestUse/count;
+        var value=blClaimValue(count,rank);
+        var score=count*(hand.length<=12?3.6:3.0)
+          -value*0.12
+          -(value-curValue)*0.25
+          +honesty*(level==="easy"?0.6:4.5)
+          -(1-honesty)*count*3.0
+          -Math.max(0,count-counts[rank])*3.2
+          +(count===hand.length?9:0)
+          +(Math.random()-0.5)*noise*2;
+        /* dumping a whole group honestly is efficient */
+        if(honestUse===counts[rank]&&counts[rank]>=2)score+=0.9;
+        /* bluffing big into a big pile is risky */
+        if(honesty<1)score-=Math.min(pile,24)*0.045*(1-honesty);
+        /* going out on a bluff: tempting but catchable */
+        if(count===hand.length&&honesty<1&&level!=="easy"&&
+           ctx.activeCount!==2)
+          score-=1.6;
+        if(score>bestScore){
+          bestScore=score;
+          best={type:"play",claimRank:rank,
+            cards:blPickCards(hand,count,rank,honestUse)};
+        }
+      }
+    }
+  }
+  if(best)return best;
+  /* no legal claim at all (only possible facing 四張A) */
+  return{type:"challenge"};
+}
+/* BL-PURE-END */
+
+var BL_THROW_EMOJIS=["🍅","🥚","💩","🌸","🍺","🎂","🏆","💰"];
+var BL_QUICK=["你吹牛！","抓你！","那不可能！","想騙喔！",
+  "含住！","處理！"];
+var BL_BOT_NAMES=["電腦・吹哥","電腦・小牛","電腦・牌后","電腦・阿抓"];
+var BL_BOT_AVATARS=["🤖","🦊","🐼","🦉"];
+var BL_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var BL_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var BL_SKIN_KEY="bt_card_skin"; /* shared with 大老二/排七/橋牌 */
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var BL={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  revealTimer:null,lastSeq:-1,lastChatKey:"",resultShownFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  sel:[],claimRank:null,skin:"classic"
+};
+function blNewState(){
+  return{phase:"lobby",players:[],roundNo:0,leaderIdx:0,turnIdx:0,
+    pile:[],lastPlay:null,pendingOutIdx:-1,finishOrder:[],
+    reveal:null,seenCounts:[0,0,0,0,0,0,0,0,0,0,0,0,0],
+    lastResult:null,lastAction:"",seq:0,event:"",chat:[]};
+}
+function blPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function blActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function blCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+function blUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function blAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:blUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,hand:[],lastAct:"",lastThrowAt:0,wins:0,rank:null};
+  S.players.push(p);
+  return p;
+}
+function blIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function blSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function blAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+/* next seat that is still in the game (rank not yet decided) */
+function blNextSeat(from){
+  for(var step=1;step<=4;step++){
+    var idx=(from+step)%4;
+    if(S.players[idx]&&S.players[idx].rank==null)return idx;
+  }
+  return from;
+}
+function blViewFor(playerId){
+  var me=blPlayerById(playerId);
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    leaderId:S.players[S.leaderIdx]?S.players[S.leaderIdx].id:null,
+    turnId:blCurrent()?blCurrent().id:null,
+    pileCount:S.pile.length,
+    lastPlay:S.lastPlay?{id:S.players[S.lastPlay.seat].id,
+      seat:S.lastPlay.seat,count:S.lastPlay.count,
+      rank:S.lastPlay.rank}:null,
+    pendingOutId:S.pendingOutIdx>=0&&S.players[S.pendingOutIdx]
+      ?S.players[S.pendingOutIdx].id:null,
+    reveal:S.reveal?{challengerId:S.players[S.reveal.challengerSeat].id,
+      playerId:S.players[S.reveal.playerSeat].id,
+      takerId:S.players[S.reveal.takerSeat].id,
+      cards:S.reveal.cards.slice(),count:S.reveal.count,
+      rank:S.reveal.rank,honest:S.reveal.honest,
+      pileCount:S.reveal.pileCount}:null,
+    myHand:me?me.hand.slice():[],
+    lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,
+        connected:p.connected,left:p.left,
+        handCount:p.hand.length,lastAct:p.lastAct,
+        wins:p.wins,rank:p.rank};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function blShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function blStartRound(){
+  if(blActivePlayers().length!==4)return false;
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+  });
+  S.roundNo++;
+  var deck=[];
+  for(var c=0;c<52;c++)deck.push(c);
+  blShuffle(deck);
+  S.players.forEach(function(p,i){
+    p.hand=blSortCards(deck.slice(i*13,i*13+13));
+    p.lastAct="";p.rank=null;
+  });
+  S.pile=[];S.lastPlay=null;S.pendingOutIdx=-1;
+  S.finishOrder=[];S.reveal=null;
+  S.seenCounts=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+  S.leaderIdx=(S.roundNo-1)%4;
+  S.turnIdx=S.leaderIdx;
+  S.phase="playing";
+  S.lastAction="第 "+S.roundNo+" 場開始！"+
+    S.players[S.leaderIdx].name+" 先喊（任意喊，例如一張 2）。"+
+    "只有下一家能抓，抓錯收走桌上全部牌！";
+  blSysChat("🤥 吹牛第 "+S.roundNo+" 場開始，"+
+    S.players[S.leaderIdx].name+" 先喊。記得：只有下一家能抓！");
+  S.seq++;S.event="start";
+  return true;
+}
+/* Confirm a player as out (rank decided). Returns true when the
+   round is finished (3 out, last player takes 4th). */
+function blConfirmOut(idx){
+  var p=S.players[idx];
+  if(!p||p.rank!=null)return false;
+  p.rank=S.finishOrder.length+1;
+  S.finishOrder.push(idx);
+  p.lastAct="第 "+p.rank+" 名出完";
+  blSysChat("🏁 "+p.name+" 出完手牌，第 "+p.rank+" 名！");
+  if(S.finishOrder.length>=3){
+    var last=S.players.filter(function(x){return x.rank==null})[0];
+    if(last){last.rank=4;S.finishOrder.push(S.players.indexOf(last))}
+    blFinishRound();
+    return true;
+  }
+  return false;
+}
+function blFinishRound(){
+  S.phase="finished";
+  S.pendingOutIdx=-1;
+  var winner=S.players[S.finishOrder[0]];
+  if(winner)winner.wins++;
+  S.lastResult={ranking:S.finishOrder.map(function(idx){
+    var p=S.players[idx];
+    return{id:p.id,rank:p.rank,wins:p.wins};
+  })};
+  S.lastAction="🏆 "+(winner?winner.name:"")+" 第 1 名！名次："+
+    S.finishOrder.map(function(idx,i){
+      return "第 "+(i+1)+" 名 "+S.players[idx].name;
+    }).join("、")+"。";
+  blSysChat(S.lastAction);
+  S.seq++;S.event="finish";
+}
+function blDoPlay(p,cards,claimRank){
+  if(!S||S.phase!=="playing"||blCurrent()!==p)return false;
+  if(!Array.isArray(cards)||cards.length<1||cards.length>4)return false;
+  claimRank=Number(claimRank);
+  var seen={},clean=[];
+  for(var i=0;i<cards.length;i++){
+    var c=Number(cards[i]);
+    if(!(c>=0&&c<=51)||seen[c]||p.hand.indexOf(c)<0)return false;
+    seen[c]=1;clean.push(c);
+  }
+  var cur=S.lastPlay?{count:S.lastPlay.count,rank:S.lastPlay.rank}:null;
+  if(!blClaimLegal(clean.length,claimRank,cur))return false;
+  var seat=S.players.indexOf(p);
+  /* playing a bigger claim instead of challenging confirms the
+     previous player's empty hand */
+  var confirmed=null;
+  if(S.pendingOutIdx>=0&&S.pendingOutIdx!==seat){
+    confirmed=S.players[S.pendingOutIdx];
+    var done=blConfirmOut(S.pendingOutIdx);
+    S.pendingOutIdx=-1;
+    if(done){S.seq++;return true}
+  }
+  p.hand=p.hand.filter(function(c){return !seen[c]});
+  clean.forEach(function(c){S.pile.push(c)});
+  S.lastPlay={seat:seat,cards:clean.slice(),
+    count:clean.length,rank:claimRank};
+  S.players.forEach(function(x){if(x!==p&&x.rank==null)x.lastAct=""});
+  p.lastAct="喊 "+blClaimText(clean.length,claimRank);
+  S.pendingOutIdx=p.hand.length===0?seat:-1;
+  S.turnIdx=blNextSeat(seat);
+  var next=S.players[S.turnIdx];
+  S.lastAction=(confirmed?confirmed.name+" 沒被抓，出完了！":"")+
+    p.name+" 蓋牌喊「"+blClaimText(clean.length,claimRank)+"」"+
+    (p.hand.length===0?"——手牌出完了！":"。")+
+    "桌上共 "+S.pile.length+" 張，輪到 "+next.name+
+    "：抓他，或喊更大的。";
+  S.seq++;S.event=p.hand.length===0?"out":"play";
+  return true;
+}
+function blDoChallenge(p){
+  if(!S||S.phase!=="playing"||blCurrent()!==p)return false;
+  if(!S.lastPlay)return false;
+  var seat=S.players.indexOf(p);
+  var playerSeat=S.lastPlay.seat;
+  if(seat===playerSeat)return false;
+  var cards=S.lastPlay.cards.slice();
+  var honest=cards.every(function(c){
+    return blRankIdx(c)===S.lastPlay.rank});
+  var takerSeat=honest?seat:playerSeat;
+  S.reveal={challengerSeat:seat,playerSeat:playerSeat,
+    takerSeat:takerSeat,cards:cards,count:S.lastPlay.count,
+    rank:S.lastPlay.rank,honest:honest,pileCount:S.pile.length};
+  cards.forEach(function(c){S.seenCounts[blRankIdx(c)]++});
+  S.phase="reveal";
+  var player=S.players[playerSeat];
+  S.players.forEach(function(x){if(x.rank==null)x.lastAct=""});
+  p.lastAct="🔍 抓！";
+  player.lastAct="喊 "+blClaimText(S.lastPlay.count,S.lastPlay.rank);
+  S.lastAction=p.name+" 抓 "+player.name+"！翻開是 "+
+    cards.map(blCardText).join(" ")+"——"+
+    (honest?"全部是 "+BL_CLAIM_LABEL[S.lastPlay.rank]+
+      "，他沒吹牛！"+p.name+" 抓錯，收走桌上 "+S.pile.length+" 張。"
+      :"有牌不是 "+BL_CLAIM_LABEL[S.lastPlay.rank]+
+      "，吹牛被抓！"+player.name+" 收走桌上 "+S.pile.length+" 張。");
+  blSysChat((honest?"😱 抓錯！":"🎉 抓到吹牛！")+S.lastAction);
+  S.seq++;S.event=honest?"challenge-wrong":"challenge-caught";
+  return true;
+}
+/* After the reveal pause: hand the pile to the taker, confirm
+   an honest empty hand, taker leads the next claims. */
+function blResolveReveal(){
+  if(!S||S.phase!=="reveal"||!S.reveal)return;
+  var r=S.reveal;
+  var taker=S.players[r.takerSeat];
+  var player=S.players[r.playerSeat];
+  taker.hand=blSortCards(taker.hand.concat(S.pile));
+  S.pile=[];S.lastPlay=null;S.reveal=null;
+  S.pendingOutIdx=-1;
+  S.phase="playing";
+  if(r.honest&&player.hand.length===0){
+    if(blConfirmOut(r.playerSeat)){S.seq++;return}
+  }
+  S.leaderIdx=r.takerSeat;
+  S.turnIdx=r.takerSeat;
+  S.lastAction=taker.name+" 收走 "+r.pileCount+" 張牌（手牌 "+
+    taker.hand.length+" 張），由他領先重新喊（任意喊）。";
+  S.seq++;S.event="lead";
+}
+function blAfterHostChange(){
+  BL.view=blViewFor(BL.myId);
+  if(BL.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"bl-state",state:blViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  blOnNewState();
+  blScheduleBot();
+}
+function blScheduleBot(){
+  clearTimeout(BL.botTimer);
+  clearTimeout(BL.revealTimer);
+  if(!S)return;
+  if(S.phase==="reveal"){
+    BL.revealTimer=setTimeout(function(){
+      blResolveReveal();
+      blAfterHostChange();
+    },3400);
+    return;
+  }
+  if(S.phase!=="playing")return;
+  var current=blCurrent();
+  if(!current||current.left||!blIsBotControlled(current))return;
+  var delay=(!current.isBot&&!current.takeover)?2600:900;
+  BL.botTimer=setTimeout(blBotStep,delay);
+}
+function blBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var current=blCurrent();
+  if(!current||current.left||!blIsBotControlled(current))return;
+  var claim=S.lastPlay?{count:S.lastPlay.count,rank:S.lastPlay.rank}:null;
+  var lastPlayer=S.lastPlay?S.players[S.lastPlay.seat]:null;
+  var decision=blBotDecide(current.hand,{
+    level:current.botLevel||"normal",claim:claim,
+    pileCount:S.pile.length,
+    lastHandCount:lastPlayer?lastPlayer.hand.length:null,
+    activeCount:S.players.filter(function(p){return p.rank==null}).length,
+    seenCounts:S.seenCounts});
+  var ok=false;
+  if(decision.type==="challenge")ok=blDoChallenge(current);
+  else ok=blDoPlay(current,decision.cards,decision.claimRank);
+  if(!ok){
+    /* fallback: smallest legal play, else challenge */
+    if(claim&&blClaimValue(claim.count,claim.rank)>=51)
+      ok=blDoChallenge(current);
+    else{
+      for(var count=1;count<=Math.min(4,current.hand.length)&&!ok;count++){
+        var r=blMinClaimRank(count,claim);
+        if(r>=0)ok=blDoPlay(current,
+          blPickCards(current.hand,count,r,0),r);
+      }
+      if(!ok&&claim)ok=blDoChallenge(current);
+    }
+  }
+  if(ok)blAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var blAudio=null;
+function blTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!blAudio)
+      blAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(blAudio.state==="suspended")blAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=blAudio.currentTime+(delay||0);
+    var osc=blAudio.createOscillator(),gain=blAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(blAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function blSoundPlay(){blTone(660,0,0.09,"triangle",0.11);
+  blTone(880,0.06,0.1,"triangle",0.09)}
+function blSoundChallenge(){[392,392,587].forEach(function(f,i){
+  blTone(f,i*0.11,0.14,"square",0.09)})}
+function blSoundCaught(){[784,988,1175,1568].forEach(function(f,i){
+  blTone(f,i*0.1,0.18,"triangle",0.13)})}
+function blSoundWrong(){[440,349,262].forEach(function(f,i){
+  blTone(f,i*0.13,0.2,"sawtooth",0.07)})}
+function blSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  blTone(f,i*0.13,0.24,"triangle",0.14)})}
+function blSoundPop(){blTone(320,0,0.09,"square",0.07);
+  blTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+function blSetConn(on,text){
+  $("blConnDot").className="dot "+(on?"on":"off");
+  $("blConnText").textContent=text;
+}
+function blSetHtml(el,html){
+  if(el._blHtml!==html){el._blHtml=html;el.innerHTML=html}
+}
+function blCardHtml(card,opts){
+  opts=opts||{};
+  var red=blSuit(card)===1||blSuit(card)===2;
+  var cls="bt-card"+(red?" red":"")+
+    (opts.pickable?" pickable":" static")+
+    (opts.selected?" selected":"")+(opts.extraCls?" "+opts.extraCls:"");
+  var inner='<span class="bt-rank">'+BL_RANKS[blRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+BL_SUITS[blSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    BL_SUITS[blSuit(card)]+"</span>";
+  var label=BL_SUIT_ZH[blSuit(card)]+BL_RANKS[blRank(card)-1];
+  if(opts.pickable)
+    return '<button type="button" class="'+cls+'" data-bl-card="'+card+
+      '" aria-label="'+label+'" aria-pressed="'+
+      String(!!opts.selected)+'">'+inner+"</button>";
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function blViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function blCentreHtml(view){
+  if(view.phase==="lobby")return "";
+  if(view.phase==="reveal"&&view.reveal){
+    var r=view.reveal;
+    var challenger=blViewPlayer(view,r.challengerId);
+    var player=blViewPlayer(view,r.playerId);
+    var taker=blViewPlayer(view,r.takerId);
+    return '<div class="bl-centre">'+
+      '<div class="bl-claim-main">🔍 '+esc(challenger?challenger.name:"")+
+      " 抓 "+esc(player?player.name:"")+" 的「"+
+      blClaimText(r.count,r.rank)+"」</div>"+
+      '<div class="bl-reveal-cards">'+
+      r.cards.map(function(c){
+        var match=blRankIdx(c)===r.rank;
+        return blCardHtml(c,{extraCls:match?"match":"mismatch"});
+      }).join("")+"</div>"+
+      '<div class="bl-verdict '+(r.honest?"bad":"good")+'">'+
+      (r.honest?"😱 全部是 "+BL_CLAIM_LABEL[r.rank]+
+        "，他沒吹牛！抓錯了！"
+        :"🎉 有牌不是 "+BL_CLAIM_LABEL[r.rank]+"，吹牛被抓！")+
+      "</div>"+
+      '<div class="bl-claim-sub">'+esc(taker?taker.name:"")+
+      " 收走桌上 "+r.pileCount+" 張牌，收完由他領先重新喊。</div>"+
+      "</div>";
+  }
+  if(view.phase==="finished"){
+    return '<div class="bl-centre"><div class="bl-claim-main">'+
+      "🏆 本場結束</div>"+
+      '<div class="bl-claim-sub">看下方結算名次與勝場。</div></div>';
+  }
+  if(!view.lastPlay){
+    var leader=blViewPlayer(view,view.leaderId);
+    return '<div class="bl-centre">'+
+      '<div class="bl-claim-main">🤥 '+
+      esc(leader?leader.name:"")+" 領先喊牌</div>"+
+      '<div class="bl-centre-empty">桌上還沒有牌。領先的人任意喊，'+
+      "例如一張 2、兩張 2；喊的越大，下一家越難接、越想抓你。</div>"+
+      "</div>";
+  }
+  var lp=view.lastPlay;
+  var claimer=blViewPlayer(view,lp.id);
+  var backs="";
+  for(var i=0;i<lp.count;i++)
+    backs+='<span class="bl-back" aria-hidden="true"></span>';
+  var maxClaim=blClaimValue(lp.count,lp.rank)>=51;
+  return '<div class="bl-centre">'+
+    '<div class="bl-claim-main">'+esc(claimer?claimer.name:"")+
+    " 喊：<b>「"+blClaimText(lp.count,lp.rank)+"」</b>"+
+    (view.pendingOutId===lp.id?" 🏁 手牌出完了！":"")+"</div>"+
+    '<div class="bl-claim-sub">'+
+    (maxClaim?"四張 A 是最大喊法，下一家只能抓！"
+      :"下一家可以抓他，或喊更大的（先比點數、同點數張數多者大）。")+
+    "</div>"+
+    '<div class="bl-pile-row">'+
+    '<div class="bl-pile" role="img" aria-label="桌上牌堆共 '+
+    view.pileCount+' 張"><span class="bl-back"></span>'+
+    '<span class="bl-back"></span><span class="bl-back"></span>'+
+    '<span class="bl-pile-count">桌上 '+view.pileCount+" 張</span></div>"+
+    '<div class="bl-lastplay"><div class="bl-lastplay-cards">'+backs+
+    '</div><span class="bl-lastplay-label">上一手蓋的 '+
+    lp.count+" 張（抓了才看得到）</span></div>"+
+    "</div></div>";
+}
+function blActionHtml(view,myTurn){
+  if(!myTurn||view.phase!=="playing")return "";
+  var cur=view.lastPlay?{count:view.lastPlay.count,
+    rank:view.lastPlay.rank}:null;
+  var claimer=view.lastPlay?blViewPlayer(view,view.lastPlay.id):null;
+  var html='<div class="bl-action-box">';
+  if(cur){
+    html+='<button type="button" id="blChallengeBtn" '+
+      'class="bl-challenge-btn">🔍 抓！翻開 '+
+      esc(claimer?claimer.name:"上一家")+" 的「"+
+      blClaimText(cur.count,cur.rank)+"」</button>"+
+      '<div class="bl-action-note">只有你（下一家）能抓。'+
+      "抓到吹牛他收走桌上 "+view.pileCount+" 張；抓錯換你收走 "+
+      view.pileCount+" 張。</div>"+
+      '<div class="bl-action-or">— 或不抓，蓋牌喊更大的 —</div>';
+  }
+  var selCount=BL.sel.length;
+  var minRank=selCount?blMinClaimRank(selCount,cur):-1;
+  if(selCount&&minRank>=0&&(BL.claimRank==null||
+     !blClaimLegal(selCount,BL.claimRank,cur))){
+    /* default: honest rank when selection is one rank, else min legal */
+    var selRanks=BL.sel.map(function(c){
+      var card=(view.myHand||[]).filter(function(x){return x===c})[0];
+      return card==null?null:blRankIdx(card);
+    });
+    var sameRank=selRanks.every(function(r){return r===selRanks[0]});
+    BL.claimRank=(sameRank&&selRanks[0]!=null&&
+      blClaimLegal(selCount,selRanks[0],cur))?selRanks[0]:minRank;
+  }
+  html+='<div class="bl-rank-label">'+
+    (cur?"選好要蓋的牌（1–4 張，可滑過去選），再選要喊的點數："
+        :"你是領先，選好要蓋的牌（1–4 張，可滑過去選），再選要喊的點數（任意喊）：")+
+    "</div>"+
+    '<div class="bl-rank-row" role="group" aria-label="選擇要喊的點數">';
+  for(var r=0;r<=12;r++){
+    var legal=selCount?blClaimLegal(selCount,r,cur)
+      :blMinClaimRank(1,cur)>=0&&
+        [1,2,3,4].some(function(c){return blClaimLegal(c,r,cur)});
+    html+='<button type="button" data-bl-rank="'+r+'"'+
+      (BL.claimRank===r?' class="selected"':"")+
+      (legal?"":" disabled")+
+      ' aria-pressed="'+String(BL.claimRank===r)+'">'+
+      BL_CLAIM_LABEL[r]+"</button>";
+  }
+  html+="</div>";
+  var canPlay=selCount>=1&&BL.claimRank!=null&&
+    blClaimLegal(selCount,BL.claimRank,cur);
+  html+='<div class="bl-play-row">'+
+    '<button type="button" id="blPlayBtn" class="primary"'+
+    (canPlay?"":" disabled")+">"+
+    (canPlay?"蓋牌喊「"+blClaimText(selCount,BL.claimRank)+"」"
+      :selCount?"這樣喊不夠大，換點數或多選幾張"
+      :"先選 1–4 張要蓋的牌")+"</button>"+
+    '<button type="button" id="blClearBtn"'+
+    (selCount?"":" disabled")+">清除選取</button></div>";
+  html+='<div class="bl-action-note">'+
+    (cur?"喊法大小：先比點數（2 最小、A 最大），同點數張數多者大。"+
+      "目前要喊比「"+blClaimText(cur.count,cur.rank)+"」大。"+
+      (selCount&&minRank<0?"你選的張數怎麼喊都不夠大，多選幾張或直接抓！"
+        :"")
+      :"蓋幾張喊幾張，點數可以吹牛——沒人抓就沒事，被抓就收走桌上全部牌。")+
+    "</div></div>";
+  return html;
+}
+function blRender(){
+  var view=BL.view;
+  var inGame=!!view;
+  $("blSetup").classList.toggle("hidden",inGame);
+  $("blGame").classList.toggle("hidden",!inGame);
+  $("blRoomPill").classList.toggle("hidden",
+    !(BL.code&&BL.role!=="solo"));
+  if(BL.code)$("blRoomCode").textContent=BL.code;
+  if(!view)return;
+
+  var me=blViewPlayer(view,BL.myId);
+  var current=blViewPlayer(view,view.turnId);
+  var myTurn=view.phase==="playing"&&me&&current&&
+    me.id===current.id&&me.rank==null;
+
+  var showInvite=BL.role==="host"&&view.phase==="lobby";
+  $("blInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("blInviteLink").textContent=blInviteUrl();
+
+  /* player chips */
+  blSetHtml($("blPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===BL.myId)sub.push("你");
+    if(p.isBot)sub.push(BL_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.phase!=="lobby"&&p.rank==null)
+      sub.push("手牌 "+p.handCount+" 張");
+    if(p.lastAct)sub.push(p.lastAct);
+    var canKick=(BL.role==="host"||BL.role==="solo")&&
+      p.id!==BL.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (BL.throwPick&&p.id!==BL.myId?" throwable":"")+
+      '" data-bl-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      (p.rank!=null?'<span class="bl-rank-badge">第 '+p.rank+" 名</span>":"")+
+      '<span class="bl-wins" title="勝場">🏆'+p.wins+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-bl-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=BL.role==="host"?"等待朋友加入（固定 4 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 4 人"+
+      (BL.role==="host"?"，湊滿按「開始遊戲」（可加電腦補滿）":"");
+  }else if(view.phase==="finished"){
+    var champ=view.lastResult&&view.lastResult.ranking[0]
+      ?blViewPlayer(view,view.lastResult.ranking[0].id):null;
+    bannerTop="🏆 "+esc(champ?champ.name:"")+" 第 1 名！";
+    bannerSub="看下方結算"+
+      (BL.role==="guest"?"，等房主開下一場":"，可再來一場累計勝場");
+  }else if(view.phase==="reveal"&&view.reveal){
+    bannerTop=view.reveal.honest?"😱 抓錯了！":"🎉 抓到吹牛！";
+    var taker=blViewPlayer(view,view.reveal.takerId);
+    bannerSub=esc(taker?taker.name:"")+" 收走桌上 "+
+      view.reveal.pileCount+" 張，準備由他領先重新喊";
+  }else if(view.phase==="playing"&&current){
+    bannerTop="第 "+view.roundNo+" 場・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"");
+    if(myTurn){
+      bannerSub=view.lastPlay
+        ?"只有你能抓上一手：抓他，或蓋牌喊更大的"
+        :"你領先：蓋 1–4 張，任意喊（例如一張 2）";
+    }else{
+      bannerSub=view.lastPlay
+        ?"等 "+esc(current.name)+" 決定抓不抓，或喊更大的"
+        :"等 "+esc(current.name)+" 領先喊牌";
+    }
+  }
+  blSetHtml($("blTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  blSetHtml($("blCentre"),blCentreHtml(view));
+  blSetHtml($("blActionBox"),blActionHtml(view,myTurn));
+  var challengeBtn=$("blChallengeBtn");
+  if(challengeBtn)challengeBtn.addEventListener("click",function(){
+    BL.sel=[];BL.claimRank=null;
+    blAct("challenge",{});
+  });
+  var playBtn=$("blPlayBtn");
+  if(playBtn)playBtn.addEventListener("click",function(){
+    if(!BL.sel.length||BL.claimRank==null)return;
+    var cards=BL.sel.slice(),rank=BL.claimRank;
+    BL.sel=[];BL.claimRank=null;
+    blAct("play",{cards:cards,claimRank:rank});
+  });
+  var clearBtn=$("blClearBtn");
+  if(clearBtn)clearBtn.addEventListener("click",function(){
+    BL.sel=[];BL.claimRank=null;blRender();
+  });
+
+  /* my hand */
+  var myHand=view.myHand||[];
+  /* drop selections that are no longer in hand */
+  BL.sel=BL.sel.filter(function(c){return myHand.indexOf(c)>=0});
+  $("blHandTitle").textContent="你的手牌（"+myHand.length+" 張）"+
+    (me&&me.rank!=null?"・第 "+me.rank+" 名":"");
+  $("blHandNote").textContent=
+    view.phase==="lobby"?"還沒發牌"
+    :me&&me.rank!=null?"你出完了，看戲聊天等結算"
+    :myTurn?"點選或滑過去選 1–4 張要蓋的牌"
+    :view.phase==="playing"?"等輪到你（只有下一家能抓）":"";
+  if(myHand.length){
+    blSetHtml($("blHand"),
+      blSortCards(myHand).map(function(c){
+        return blCardHtml(c,{pickable:myTurn,
+          selected:BL.sel.indexOf(c)>=0});
+      }).join(""));
+  }else{
+    blSetHtml($("blHand"),
+      '<div class="bt-hand-empty">'+
+      (view.phase==="lobby"?"還沒發牌，湊滿 4 人開局。":
+       me&&me.rank!=null?"手牌都出完了，名次確定！"
+       :"手牌出完了！等下一家抓不抓你…")+"</div>");
+  }
+
+  blSetHtml($("blLastAction"),esc(view.lastAction||""));
+
+  /* host tools */
+  var isHostLike=BL.role==="host"||BL.role==="solo";
+  $("blHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("blStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("blStartBtn").disabled=count!==4;
+    $("blStartBtn").textContent=count===4
+      ?"開始遊戲（4 人）":"開始遊戲（還差 "+(4-count)+" 人）";
+    $("blNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<4;
+    $("blAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("blAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("blHostHint");
+    var hintText=view.phase==="lobby"&&count<4
+      ?"固定 4 人：等朋友加入，或加入電腦補滿":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  blRenderResult(view);
+  blRenderChat(view);
+}
+function blRenderResult(view){
+  var box=$("blResult");
+  if(view.phase!=="finished"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._blHtml){box._blHtml="";box.innerHTML=""}
+    return;
+  }
+  var medals=["👑","🥈","🥉","💀"];
+  var html="<h3>🏆 吹牛第 "+view.roundNo+" 場結算</h3>"+
+    '<ol class="sv-result-list">'+
+    view.lastResult.ranking.map(function(r,i){
+      var p=blViewPlayer(view,r.id);
+      return "<li><div class=\"sv-result-top\">"+
+        '<span class="sv-rank-no">'+medals[i]+"</span>"+
+        '<span class="sv-rname">'+esc(p?p.name:"")+
+        (r.id===BL.myId?"（你）":"")+
+        '<span class="sv-rdetail">第 '+r.rank+" 名・累計勝場 "+
+        r.wins+"</span></span>"+
+        '<span class="sv-result-score">第 '+r.rank+" 名</span>"+
+        "</div></li>";
+    }).join("")+'</ol><div class="sv-result-btns">';
+  if(BL.role==="host"||BL.role==="solo")
+    html+='<button id="blNextBtn2" class="primary">再來一場（累計勝場）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一場</span>";
+  html+='<button id="blCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="blResultBackBtn">回大廳</button></div>';
+  if(box._blHtml===html){box.classList.remove("hidden");return}
+  box._blHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("blNextBtn2");
+  if(next)next.addEventListener("click",blHostNext);
+  $("blCopyResultBtn").addEventListener("click",function(){
+    blCopyText(blResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("blResultBackBtn").addEventListener("click",function(){
+    blLeave(true)});
+  if(BL.resultShownFor!==view.roundNo){
+    BL.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function blResultText(view){
+  var medals=["👑","🥈","🥉","💀"];
+  var lines=["🤥 吹牛第 "+view.roundNo+" 場結算"];
+  view.lastResult.ranking.forEach(function(r,i){
+    var p=blViewPlayer(view,r.id);
+    lines.push(medals[i]+" 第 "+r.rank+" 名 "+(p?p.name:"")+
+      "（累計勝場 "+r.wins+"）");
+  });
+  return lines.join("\n");
+}
+function blRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===BL.lastChatKey)return;
+  BL.lastChatKey=key;
+  var box=$("blChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function blOnNewState(){
+  var view=BL.view;
+  if(view&&view.seq!==BL.lastSeq){
+    var first=BL.lastSeq<0;
+    BL.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="challenge-caught")blSoundCaught();
+      else if(view.event==="challenge-wrong")blSoundWrong();
+      else if(view.event==="play"||view.event==="start"||
+              view.event==="lead"||view.event==="out")blSoundPlay();
+      else if(view.event==="finish")blSoundFinish();
+    }
+  }
+  blRender();
+}
+
+/* ---------- player actions ---------- */
+function blAct(act,payload){
+  payload=payload||{};
+  if(BL.role==="guest"){
+    if(BL.conn&&BL.conn.open){
+      var msg={t:"bl-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{BL.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=blPlayerById(BL.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="play")ok=blDoPlay(me,payload.cards,payload.claimRank);
+  else if(act==="challenge")ok=blDoChallenge(me);
+  else if(act==="chat"){
+    ok=blAddChat(me,payload.text);
+    if(ok&&BL.role==="solo")blMaybeBotReply();
+  }
+  else if(act==="throw"){blDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)blAfterHostChange();
+  else if(act==="play"||act==="challenge")blRender();
+}
+function blMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    blAddChat(bot,BL_QUICK[Math.floor(Math.random()*BL_QUICK.length)]);
+    blAfterHostChange();
+  },900+Math.random()*900);
+}
+function blBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function blDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(BL_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=blPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"bl-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(BL.role==="host")blBroadcast(msg);
+  blAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function blAnimateThrow(fromId,toId,emoji){
+  var layer=$("blThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-bl-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-bl-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    blSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function blHostStart(){
+  if(!S||(BL.role!=="host"&&BL.role!=="solo"))return;
+  if(S.phase==="lobby"&&blStartRound())blAfterHostChange();
+}
+function blHostNext(){
+  if(!S||(BL.role!=="host"&&BL.role!=="solo"))return;
+  if(S.phase==="finished"&&blStartRound())blAfterHostChange();
+}
+function blHostAddBot(){
+  if(!S||(BL.role!=="host"&&BL.role!=="solo"))return;
+  if(S.phase!=="lobby"||blActivePlayers().length>=4)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("blAddBotLevel").value||"normal";
+  blAddPlayer("blbot-"+Date.now()+"-"+used,
+    BL_BOT_NAMES[used%BL_BOT_NAMES.length],
+    BL_BOT_AVATARS[used%BL_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  blAfterHostChange();
+}
+function blHostKick(id){
+  if(!S||(BL.role!=="host"&&BL.role!=="solo"))return;
+  var p=blPlayerById(id);
+  if(!p||p.id===BL.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"bl-error",
+    message:"你已被房主移出吹牛房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  blSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  blAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function blInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=bluff&bl="+
+    encodeURIComponent(BL.code||"")+"#bl="+encodeURIComponent(BL.code||"");
+}
+function blMyName(){
+  var name=($("blName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("blName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function blEnterScreen(){
+  $("lobby").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("yahtzee").classList.add("hidden");
+  $("bigtwo").classList.add("hidden");
+  $("sevens").classList.add("hidden");
+  $("bridge").classList.add("hidden");
+  $("bluff").classList.remove("hidden");
+  $("blVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("blName").value)
+    $("blName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(BL_SKIN_KEY)||"classic"}catch(e){}
+  blApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  blRender();
+}
+function blResetSession(){
+  clearTimeout(BL.botTimer);clearTimeout(BL.reconnectTimer);
+  clearTimeout(BL.revealTimer);
+  if(BL.conn){try{BL.conn.close()}catch(e){}}
+  if(BL.peer){try{BL.peer.destroy()}catch(e){}}
+  S=null;BL.role=null;BL.peer=null;BL.conn=null;BL.code=null;
+  BL.view=null;BL.lastSeq=-1;BL.lastChatKey="";BL.resultShownFor=-1;
+  BL.sel=[];BL.claimRank=null;BL.throwPick=null;
+  BL.reconnectTries=0;BL.creating=false;BL.joining=false;
+  $("blCreateBtn").disabled=false;$("blJoinBtn").disabled=false;
+  $("blSoloBtn").disabled=false;
+  blSetConn(false,"尚未開始");
+}
+function blLeave(toLobby){
+  BL.leaving=true;
+  if(BL.role==="guest"&&BL.conn&&BL.conn.open){
+    try{BL.conn.send({t:"bl-act",act:"leave"})}catch(e){}
+  }
+  if(BL.role==="host")blBroadcast({t:"bl-error",
+    message:"房主已離開，吹牛房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("bl_session")}catch(e){}
+  blResetSession();
+  BL.leaving=false;
+  if(toLobby){
+    $("bluff").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  blRender();
+}
+function blStartSolo(){
+  var name=blMyName();
+  blResetSession();
+  BL.role="solo";BL.myId=myClientId;BL.code=null;
+  S=blNewState();
+  blAddPlayer(BL.myId,name,myAvatar,false,null,null);
+  var level=$("blBotLevel").value||"normal";
+  for(var i=0;i<3;i++)
+    blAddPlayer("blbot-solo-"+i,BL_BOT_NAMES[i%BL_BOT_NAMES.length],
+      BL_BOT_AVATARS[i%BL_BOT_AVATARS.length],true,level,null);
+  blSetConn(true,"單機模式・只有下一家能抓");
+  blStartRound();
+  blAfterHostChange();
+}
+function blCreateRoom(attempt){
+  if(BL.creating)return;
+  attempt=attempt||0;
+  var name=blMyName();
+  BL.creating=true;
+  $("blCreateBtn").disabled=true;$("blSoloBtn").disabled=true;
+  blSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-bluff-"+code.toLowerCase(),PEER_OPTS);
+    BL.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||BL.peer!==thisPeer)return;
+      BL.creating=false;
+      $("blCreateBtn").disabled=false;$("blSoloBtn").disabled=false;
+      blSetConn(false,"建立房間逾時");
+      showBanner("建立吹牛房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(BL.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      BL.creating=false;
+      $("blCreateBtn").disabled=false;$("blSoloBtn").disabled=false;
+      BL.role="host";BL.code=code;BL.myId=myClientId;
+      S=blNewState();
+      blAddPlayer(BL.myId,name,myAvatar,false,null,null);
+      blSetConn(true,"你是房主，房間已開啟");
+      showBanner("吹牛房間已建立！複製邀請連結傳給朋友"+
+        "（固定 4 人），湊滿後按「開始遊戲」。"+
+        "也可以加入電腦補滿。");
+      blAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){blHostOnData(conn,msg)});
+      conn.on("close",function(){blHostOnClose(conn)});
+      conn.on("error",function(){blHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(BL.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        BL.creating=false;
+        if(attempt<5)blCreateRoom(attempt+1);
+        else{
+          $("blCreateBtn").disabled=false;$("blSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);BL.creating=false;
+        $("blCreateBtn").disabled=false;$("blSoloBtn").disabled=false;
+        blSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      blSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(BL.peer!==thisPeer||BL.role!=="host"||BL.leaving)return;
+      blSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    BL.creating=false;
+    $("blCreateBtn").disabled=false;$("blSoloBtn").disabled=false;
+    blSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function blHostOnClose(conn){
+  if(!S)return;
+  var p=conn._blId?blPlayerById(conn._blId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    blSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    blAfterHostChange();
+  }
+}
+function blHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="bl-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"bl-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=blPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"bl-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._blId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      blSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"bl-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      blAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場吹牛已經開始了（固定 4 人）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(blActivePlayers().length>=4){
+      reject("房間已滿（固定 4 人）。");
+      return;
+    }
+    var p=blAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._blId=p.id;
+    blSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"bl-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    blAfterHostChange();
+    return;
+  }
+  if(msg.t!=="bl-act")return;
+  var player=conn._blId?blPlayerById(conn._blId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="play")
+    ok=blDoPlay(player,Array.isArray(msg.cards)?msg.cards.slice(0,4):[],
+      Number(msg.claimRank));
+  else if(msg.act==="challenge")ok=blDoChallenge(player);
+  else if(msg.act==="chat")ok=blAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    blDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      blSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      blSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    blAfterHostChange();
+    return;
+  }
+  if(ok)blAfterHostChange();
+}
+function blParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/[?&#]bl=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function blJoinRoom(code,isReconnect){
+  if(BL.joining&&!isReconnect)return;
+  code=blParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=blMyName();
+  if(!isReconnect){
+    blResetSession();
+    BL.reconnectTries=0;
+  }
+  BL.joining=true;BL.leaving=false;
+  BL.role="guest";BL.code=code;BL.myId=myClientId;
+  $("blJoinBtn").disabled=true;$("blSoloBtn").disabled=true;
+  blSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(BL.role!=="guest"||BL.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    BL.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||BL.peer!==thisPeer)return;
+      blGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(BL.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-bluff-"+code.toLowerCase(),
+        {reliable:true});
+      BL.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"bl-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="bl-welcome"){
+          welcomed=true;clearTimeout(timer);
+          BL.joining=false;BL.reconnectTries=0;
+          BL.myId=msg.playerId||myClientId;
+          $("blJoinBtn").disabled=false;$("blSoloBtn").disabled=false;
+          blSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("bl_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="bl-state"){
+          BL.view=msg.state;
+          blOnNewState();
+        }else if(msg.t==="bl-throw"){
+          blAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="bl-error"){
+          clearTimeout(timer);
+          blGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(BL.leaving||BL.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)blGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(BL.peer!==thisPeer||BL.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        blGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        blGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    blGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function blGuestReconnect(){
+  if(BL.leaving||BL.role!=="guest")return;
+  BL.reconnectTries++;
+  if(BL.reconnectTries>6){
+    blGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  blSetConn(false,"連線中斷，自動重連中（第 "+BL.reconnectTries+" 次）…");
+  var code=BL.code;
+  if(BL.peer){try{BL.peer.destroy()}catch(e){}BL.peer=null}
+  BL.conn=null;BL.joining=false;
+  BL.reconnectTimer=setTimeout(function(){
+    if(!BL.leaving&&BL.role==="guest")blJoinRoom(code,true);
+  },1200*BL.reconnectTries);
+}
+function blGuestFailed(message){
+  var code=BL.code;
+  blResetSession();
+  if(code)$("blCodeInput").value=code;
+  blSetConn(false,"尚未開始");
+  showBanner(message,true);
+  blRender();
+}
+function blCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with Big Two/Sevens/Bridge) ---------- */
+function blValidSkin(k){
+  return BL_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function blApplySkin(k,save){
+  BL.skin=blValidSkin(k);
+  $("bluff").setAttribute("data-bl-skin",BL.skin);
+  var def=BL_SKINS.filter(function(s){return s.k===BL.skin})[0];
+  $("blSkinCur").textContent=def?def.label:BL.skin;
+  var grid=$("blSkinGrid");
+  if(grid)grid.querySelectorAll("[data-bl-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-bl-skin-opt")===BL.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(BL_SKIN_KEY,BL.skin)}catch(e){}}
+}
+function blInitSkin(){
+  var grid=$("blSkinGrid");
+  grid.innerHTML=BL_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-bl-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">A<small>♠</small></span>'+
+      '<span class="bt-mini-card red">2<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(BL_SKIN_KEY)||"classic"}catch(e){}
+  blApplySkin(saved,false);
+  $("blSkinBtn").addEventListener("click",function(){
+    var panel=$("blSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("blSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bl-skin-opt]");
+    if(!btn)return;
+    blApplySkin(btn.getAttribute("data-bl-skin-opt"),true);
+    blTone(880,0,0.08,"triangle",0.08);
+    $("blSkinPanel").classList.add("hidden");
+    $("blSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function blSendChat(){
+  var input=$("blChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  blAct("chat",{text:text});
+}
+function blCardTap(card){
+  var view=BL.view;
+  if(!view||view.phase!=="playing")return;
+  var me=blViewPlayer(view,BL.myId);
+  if(!me||view.turnId!==BL.myId||me.rank!=null)return;
+  var at=BL.sel.indexOf(card);
+  if(at>=0)BL.sel.splice(at,1);
+  else{
+    if(BL.sel.length>=4){
+      showBanner("最多選 4 張（一次蓋 1–4 張）。",true);
+      return;
+    }
+    BL.sel.push(card);
+  }
+  blTone(at>=0?440:660,0,0.06,"triangle",0.07);
+  blRender();
+}
+function blInit(){
+  $("blVer").textContent=APP_VERSION;
+  blInitSkin();
+  var entry=$("bluffBtn");
+  if(entry)entry.addEventListener("click",function(){
+    blEnterScreen();
+    setTimeout(function(){
+      if(!$("blName").value)$("blName").focus();
+    },250);
+  });
+  function blSetRulesOpen(open){
+    var m=$("blRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("blRulesCloseBtn").focus();
+  }
+  ["blRulesBtnLobby","blRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){blSetRulesOpen(true)});
+  });
+  $("blRulesCloseBtn").addEventListener("click",function(){
+    blSetRulesOpen(false)});
+  $("blRulesModal").addEventListener("click",function(e){
+    if(e.target===$("blRulesModal"))blSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("blRulesModal").classList.contains("hidden"))
+      blSetRulesOpen(false)});
+  $("blBackBtn").addEventListener("click",function(){
+    var inActiveGame=BL.view&&(BL.view.phase==="playing"||
+      BL.view.phase==="reveal");
+    if(inActiveGame&&Date.now()>BL.backArmUntil){
+      BL.backArmUntil=Date.now()+3500;
+      $("blBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("blBackBtn").textContent="← 回大廳"},3600);
+      showBanner(BL.role==="host"
+        ?"你是房主，離開會結束整個吹牛房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("blBackBtn").textContent="← 回大廳";
+    blLeave(true);
+  });
+  $("blSoloBtn").addEventListener("click",blStartSolo);
+  $("blCreateBtn").addEventListener("click",function(){
+    blCreateRoom(0)});
+  $("blJoinBtn").addEventListener("click",function(){
+    blJoinRoom($("blCodeInput").value,false);
+  });
+  $("blCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")blJoinRoom($("blCodeInput").value,false);
+  });
+  $("blStartBtn").addEventListener("click",blHostStart);
+  $("blNextBtn").addEventListener("click",blHostNext);
+  $("blAddBotBtn").addEventListener("click",blHostAddBot);
+  $("blPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-bl-kick]");
+    if(kick){blHostKick(kick.getAttribute("data-bl-kick"));return}
+    var chip=e.target.closest("[data-bl-chip]");
+    if(chip&&BL.throwPick){
+      var toId=chip.getAttribute("data-bl-chip");
+      if(toId!==BL.myId)
+        blAct("throw",{toId:toId,emoji:BL.throwPick});
+    }
+  });
+  $("blActionBox").addEventListener("click",function(e){
+    var rankBtn=e.target.closest("[data-bl-rank]");
+    if(rankBtn&&!rankBtn.disabled){
+      BL.claimRank=Number(rankBtn.getAttribute("data-bl-rank"));
+      blTone(740,0,0.07,"triangle",0.08);
+      blRender();
+    }
+  });
+  /* swipe-select (same gesture as Big Two): press and slide
+     across the hand to select up to 4 cards in one gesture;
+     sliding across selected cards deselects. A plain tap still
+     toggles one card; the click trailing a swipe is swallowed.
+     touch-action:none on .bt-hand keeps the page from scrolling. */
+  var blSwipe=null,blSwipeSuppressClick=false;
+  function blSwipeApply(card){
+    if(!blSwipe||blSwipe.seen[card])return;
+    blSwipe.seen[card]=1;
+    var at=BL.sel.indexOf(card),changed=false;
+    if(blSwipe.select&&at<0){
+      if(BL.sel.length<4){BL.sel.push(card);changed=true}
+    }else if(!blSwipe.select&&at>=0){
+      BL.sel.splice(at,1);changed=true;
+    }
+    if(changed){
+      blTone(blSwipe.select?660:440,0,0.05,"triangle",0.06);
+      blRender();
+    }
+  }
+  function blSwipeCardAt(x,y){
+    var el=document.elementFromPoint(x,y);
+    var btn=el&&el.closest?el.closest("[data-bl-card]"):null;
+    if(!btn||!$("blHand").contains(btn))return null;
+    return Number(btn.getAttribute("data-bl-card"));
+  }
+  $("blHand").addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    var btn=e.target.closest?e.target.closest("[data-bl-card]"):null;
+    if(!btn)return;
+    var card=Number(btn.getAttribute("data-bl-card"));
+    blSwipe={id:e.pointerId,startCard:card,
+      select:BL.sel.indexOf(card)<0,active:false,seen:{},
+      x:e.clientX,y:e.clientY};
+    try{$("blHand").setPointerCapture(e.pointerId)}catch(err){}
+  });
+  $("blHand").addEventListener("pointermove",function(e){
+    if(!blSwipe||e.pointerId!==blSwipe.id)return;
+    var dx=e.clientX-blSwipe.x,dy=e.clientY-blSwipe.y;
+    if(!blSwipe.active){
+      var card=blSwipeCardAt(e.clientX,e.clientY);
+      if(Math.hypot(dx,dy)<9&&
+         (card===null||card===blSwipe.startCard))return;
+      blSwipe.active=true;
+      blSwipeApply(blSwipe.startCard);
+    }
+    var steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/12));
+    for(var i=1;i<=steps;i++){
+      var c=blSwipeCardAt(blSwipe.x+dx*i/steps,blSwipe.y+dy*i/steps);
+      if(c!==null)blSwipeApply(c);
+    }
+    blSwipe.x=e.clientX;blSwipe.y=e.clientY;
+    e.preventDefault();
+  });
+  function blSwipeEnd(e){
+    if(!blSwipe||e.pointerId!==blSwipe.id)return;
+    if(blSwipe.active){
+      blSwipeSuppressClick=true;
+      setTimeout(function(){blSwipeSuppressClick=false},350);
+    }
+    blSwipe=null;
+  }
+  $("blHand").addEventListener("pointerup",blSwipeEnd);
+  $("blHand").addEventListener("pointercancel",blSwipeEnd);
+  $("blHand").addEventListener("click",function(e){
+    if(blSwipeSuppressClick){
+      blSwipeSuppressClick=false;
+      e.preventDefault();e.stopPropagation();
+      return;
+    }
+    var btn=e.target.closest("[data-bl-card]");
+    if(btn)blCardTap(Number(btn.getAttribute("data-bl-card")));
+  });
+  $("blCopyBtn").addEventListener("click",function(){
+    blCopyText(blInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("blCopyTextBtn").addEventListener("click",function(){
+    blCopyText("🤥 吹牛開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+blInviteUrl()+
+      "\n・固定 4 人，蓋牌喊「一張 2」「兩張 2」，喊的要比上一手大"+
+      "\n・只有下一家能抓，抓錯收走桌上全部牌！"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("blChatSend").addEventListener("click",blSendChat);
+  $("blChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")blSendChat();
+  });
+  var throwBar=$("blThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    BL_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-bl-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bl-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-bl-throw");
+    BL.throwPick=BL.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-bl-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-bl-throw")===BL.throwPick);
+    });
+    blRender();
+  });
+  var quick=$("blQuick");
+  quick.innerHTML=BL_QUICK.map(function(text){
+    return '<button type="button" data-bl-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bl-quick]");
+    if(btn)blAct("chat",{text:btn.getAttribute("data-bl-quick")});
+  });
+
+  /* invite landing: ?game=bluff&bl=CODE (poker ?room=,
+     yahtzee ?yz=, bigtwo ?bt=, sevens ?sv=, bridge ?br=) */
+  var params=new URLSearchParams(location.search);
+  var blCode=params.get("bl");
+  if(!blCode){
+    var hm=(location.hash||"").match(/bl=([^&#]+)/i);
+    if(hm)blCode=decodeURIComponent(hm[1]);
+  }
+  if(blCode){
+    var code=blParseCode(blCode);
+    blEnterScreen();
+    $("blCodeInput").value=code;
+    var note=$("blInviteNote");
+    note.textContent="🤥 朋友邀請你加入吹牛房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（固定 4 人）。"+
+      "也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("bl_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("blName").value=savedSession.name;
+      showBanner("偵測到你在吹牛房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(BL.role==null&&!$("bluff").classList.contains("hidden"))
+          blJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("blName").value)$("blName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",blInit);
+else blInit();
 })();
 
 </script>
