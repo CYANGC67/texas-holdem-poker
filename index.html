@@ -7299,6 +7299,148 @@ body:has(#blackjack:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
 }
 body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
 
+/* ===== v2026.12.22.4: 暗棋連吃版 (Dark Chess) — tenth game,
+   own lobby zone + button, own screen, own PeerJS namespace
+   (dz-darkchess-<code>). 2 players, 4x8 banqi board, chain
+   captures may eat face-down pieces. Chips/chat/result reuse
+   the sv-* classes. */
+.lobby-zone-darkchess{background:linear-gradient(165deg,rgba(146,64,14,.5),
+  rgba(40,16,4,.45) 55%);border-color:#d97706}
+.lobby-zone-darkchess .dc-entry-desc{color:#fde8d7;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.darkchess-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#b45309,#7c2d12);
+  border-color:#fbbf24;color:#fff7ed}
+.darkchess-entry:hover:not(:disabled){border-color:var(--gold)}
+.dc-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dc-feat{border:1px solid rgba(251,191,36,.5);background:rgba(60,24,4,.55);
+  color:#fde8d7;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-darkchess{display:none}
+body:has(#darkchess:not(.hidden)) .version-tag{display:none}
+body:has(#darkchess:not(.hidden)) #chatPanel{display:none}
+body:has(#darkchess:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#darkchess{max-width:880px;margin:0 auto;overflow-anchor:none}
+#dcRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dc-color-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.76rem;font-weight:900;white-space:nowrap}
+.dc-badge-r{border:1px solid #fca5a5;color:#fff1f1;
+  background:linear-gradient(180deg,#dc2626,#7f1d1d)}
+.dc-badge-b{border:1px solid #9ca3af;color:#f3f4f6;
+  background:linear-gradient(180deg,#374151,#111827)}
+.dc-wins{flex:0 0 auto;font-weight:900;color:#ffe9a8;white-space:nowrap}
+.dc-record-line{color:#fde8d7;font-weight:800;margin:10px 0 0;
+  line-height:1.6}
+.dc-lobby-note{color:var(--muted);font-weight:700;line-height:1.7;
+  text-align:center;padding:14px 8px}
+/* board: 4 rows x 8 cols of round banqi discs on wood */
+.dc-board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;
+  max-width:560px;margin:10px auto 0;padding:10px;
+  border:1px solid #92400e;border-radius:16px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 64px),
+    linear-gradient(160deg,#a16207,#713f12 55%,#451a03);
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.55),0 12px 28px rgba(0,0,0,.4)}
+.dc-cell{position:relative;aspect-ratio:1;min-width:0;padding:2px;
+  border:1px solid rgba(253,230,138,.28);border-radius:10px;
+  background:rgba(69,26,3,.45);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.dc-cell:disabled{cursor:default;opacity:1}
+.dc-cell-last{box-shadow:inset 0 0 0 2px rgba(251,191,36,.85)}
+.dc-cell-from{box-shadow:inset 0 0 0 2px rgba(253,230,138,.35)}
+.dc-cell-sel{box-shadow:inset 0 0 0 3px var(--gold),
+  0 0 16px rgba(227,185,89,.55);background:rgba(120,72,8,.65)}
+.dc-cell-chain{animation:dcChainPulse 1s ease-in-out infinite}
+@keyframes dcChainPulse{
+  0%,100%{box-shadow:inset 0 0 0 3px #f59e0b,0 0 8px rgba(245,158,11,.5)}
+  50%{box-shadow:inset 0 0 0 3px #fbbf24,0 0 22px rgba(245,158,11,.95)}}
+.dc-cell-target{border-color:rgba(110,231,183,.9)}
+.dc-target-move{background:rgba(6,78,59,.5)}
+.dc-target-eat{background:rgba(127,29,29,.55);
+  box-shadow:inset 0 0 0 2px rgba(252,165,165,.9)}
+.dc-target-gamble{background:rgba(88,28,135,.5);
+  box-shadow:inset 0 0 0 2px rgba(216,180,254,.95)}
+.dc-dot{width:34%;height:34%;border-radius:50%;
+  background:rgba(110,231,183,.9);
+  box-shadow:0 0 10px rgba(110,231,183,.8)}
+.dc-disc{width:92%;height:92%;max-width:56px;max-height:56px;
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:900;
+  font-size:clamp(17px,5.4vw,26px);line-height:1;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  background:radial-gradient(circle at 35% 30%,#fff7e0,#f3dfae 62%,#d9b96a);
+  box-shadow:0 3px 7px rgba(0,0,0,.55),inset 0 0 0 2px rgba(146,64,14,.55),
+    inset 0 0 0 5px rgba(255,247,224,.65),inset 0 0 0 7px currentColor}
+.dc-disc-r{color:#b91c1c}
+.dc-disc-b{color:#1f2937}
+.dc-disc-down{color:rgba(253,230,138,.5);
+  background:radial-gradient(circle at 35% 30%,#92400e,#5b2c0c 62%,#3a1c05);
+  box-shadow:0 3px 7px rgba(0,0,0,.6),
+    inset 0 0 0 2px rgba(251,191,36,.45),
+    inset 0 0 0 6px rgba(0,0,0,.28)}
+.dc-down-glyph{font-size:.72em;opacity:.75}
+.dc-disc-anim{animation:dcFlipIn .45s ease both}
+@keyframes dcFlipIn{from{transform:rotateY(88deg) scale(.9);opacity:.3}
+  to{transform:none;opacity:1}}
+.dc-eat-badge,.dc-gamble-badge{position:absolute;top:-4px;right:-4px;
+  z-index:2;border-radius:999px;min-width:20px;height:20px;padding:0 4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:900;color:#fff;
+  box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.dc-eat-badge{background:linear-gradient(180deg,#dc2626,#7f1d1d);
+  border:1px solid #fca5a5}
+.dc-gamble-badge{background:linear-gradient(180deg,#9333ea,#581c87);
+  border:1px solid #d8b4fe}
+/* captured lists */
+.dc-captured{max-width:560px;margin:12px auto 0;display:grid;gap:8px}
+.dc-cap-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  border:1px solid rgba(217,119,6,.45);border-radius:12px;
+  padding:8px 10px;background:rgba(40,16,4,.4)}
+.dc-cap-name{font-weight:900;display:inline-flex;align-items:center;
+  gap:7px;flex-wrap:wrap}
+.dc-cap-info{color:#fde8d7;font-weight:800;font-size:.86rem;
+  white-space:nowrap}
+.dc-cap-discs{display:flex;flex-wrap:wrap;gap:3px;flex:1 1 100%}
+.dc-disc-mini{width:27px;height:27px;font-size:14px;flex:0 0 auto;
+  box-shadow:0 2px 4px rgba(0,0,0,.5),
+    inset 0 0 0 1px rgba(146,64,14,.55),inset 0 0 0 3px currentColor}
+.dc-cap-none{color:var(--muted);font-weight:700;font-size:.85rem}
+/* action / chain boxes */
+.dc-action-box{margin-top:12px;border:1px dashed rgba(217,119,6,.65);
+  border-radius:14px;padding:12px}
+.dc-action-label{font-weight:900;line-height:1.65}
+.dc-action-label b{color:#ffe9a8}
+.dc-action-note{color:var(--muted);font-weight:800;font-size:.86rem;
+  line-height:1.65;margin-top:9px}
+.dc-chain-box{margin-top:12px;border:2px solid #f59e0b;border-radius:14px;
+  padding:12px;background:linear-gradient(170deg,rgba(146,64,14,.4),
+  rgba(40,16,4,.5));box-shadow:0 0 22px rgba(245,158,11,.35)}
+.dc-chain-label{font-weight:900;line-height:1.65}
+.dc-chain-label b{color:#ffe9a8}
+.dc-end-chain-btn{display:block;width:100%;min-height:58px;margin-top:11px;
+  border-radius:13px;font-size:1.08rem;font-weight:900;
+  background:linear-gradient(180deg,#f59e0b,#b45309);
+  border:2px solid #fde68a;color:#451a03;
+  box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.dc-end-chain-btn:active{transform:translateY(1px)}
+@media (max-width:560px){
+  .dc-board{gap:3px;padding:7px}
+  .dc-cell{border-radius:8px;padding:1px}
+}
+@media (max-width:380px){
+  .dc-board{gap:2px;padding:6px}
+  .dc-action-box,.dc-chain-box{padding:10px 8px}
+  .dc-disc-mini{width:24px;height:24px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dc-disc-anim,.dc-cell-chain{animation:none}
+}
+body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
+
 </style>
 
 
@@ -7311,7 +7453,7 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">九個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🂡 21點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">十個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🂡 21點、♟️ 暗棋連吃版、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -7363,6 +7505,12 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
       <p class="bj-entry-desc">經典 21 點：每局自己下注，跟莊家比點數，越接近 21 越好、超過就爆牌。起手 21 點 Blackjack 賠 1.5 倍，還能分牌、加倍。單機打電腦莊家（可加電腦玩家同桌），朋友連線輪流當莊。</p>
       <button id="blackjackBtn" class="mode-btn blackjack-entry"><b>🂡 進入21點</b><span>單機打電腦莊家・朋友連線最多 7 人</span></button>
       <div class="bj-feat-row"><span class="bj-feat">🂡 Blackjack 賠 1.5 倍</span><span class="bj-feat">✂️ 分牌・加倍</span><span class="bj-feat">🤖 電腦基本策略</span><span class="bj-feat">🎨 8 款牌面造型</span><span class="bj-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-darkchess" id="lobbyDarkchessZone">
+      <div class="lobby-zone-head"><h2>♟️ 暗棋連吃版</h2><span>2 人・連吃蓋子也吃・吃不了就停</span><button type="button" id="dcRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="暗棋連吃版規則">📖 規則</button></div>
+      <p class="dc-entry-desc">2 人暗棋，4×8 棋盤紅黑各 16 子蓋著擺滿，翻子決定陣營。吃子可以<b>連吃</b>，連<b>蓋著的子都能吃</b>——翻開判定：敵子吃得下就吃掉繼續連，<b>同色或吃不了就停</b>；不想吃也可以按「結束連吃」停下。兵吃帥、炮隔一子跳吃。</p>
+      <button id="darkchessBtn" class="mode-btn darkchess-entry"><b>♟️ 進入暗棋連吃版</b><span>單機打電腦・朋友連線 2 人</span></button>
+      <div class="dc-feat-row"><span class="dc-feat">🔥 連吃蓋子也吃</span><span class="dc-feat">🛑 吃不了／同色就停</span><span class="dc-feat">✋ 不想吃可停</span><span class="dc-feat">🤖 電腦難度可選</span><span class="dc-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -7536,9 +7684,9 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.22.3</h2>
+<h2>最新更新 v2026.12.22.4</h2>
 <ul>
-<li>🂡 <b>新增第九個遊戲「21點」</b>：大廳自己一個入口。起始籌碼 <b>1,500</b>，每局自己下注（快捷籌碼 10／20／50／100／500＋自訂，不可超過持有籌碼；輸光可 Rebuy 補一組 1,500 並記錄次數）。每人先發 2 張、莊家一明一暗，A 算 1 或 11（軟點顯示如「7/17」）、J／Q／K 算 10；<b>要牌／停牌</b>、爆牌直接輸，起手 21 點 <b>Blackjack 賠 1.5 倍</b>（莊家也是 Blackjack 平手退注），起手同點數可<b>分牌</b>（分 A 只補一張、21 不算 Blackjack）、起手兩張可<b>加倍</b>只補一張；莊家 16 點以下必須要牌、<b>17 點以上停牌（含軟 17）</b>，平手退注。單機打電腦莊家，可加 1–5 位電腦玩家同桌（基本策略）；朋友連線最多 7 人<b>輪流當莊</b>（莊家該局不下注、無限賠付不扣籌碼），邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE（籌碼／淨損益／Rebuy 次數），結算後自動下一局。</li>
+<li>♟️ <b>新增第十個遊戲「暗棋連吃版」</b>：大廳自己一個入口。2 人對戰，4×8 棋盤紅黑各 16 子（帥／將 1、仕／士 2、相／象 2、俥／車 2、傌／馬 2、炮／包 2、兵／卒 5）蓋著隨機擺滿，輪流翻子或移動，<b>第一個翻開的顏色決定陣營</b>。大小帥將＞仕士＞相象＞俥車＞傌馬＞炮包＞兵卒（同級可互吃），<b>兵卒可吃帥將、帥將不可吃兵卒</b>，炮包隔一個子跳吃、不限大小。<b>連吃</b>：吃子後同一子可繼續連吃，連<b>蓋著的子都能吃</b>——翻開判定，敵子吃得下就吃掉續連，<b>同色或吃不了就停</b>（該子翻開留原地、換對方）；連吃中<b>不想吃也可以停</b>，有明顯的「結束連吃」按鈕。子被吃光或無路可走判輸，連續 60 步無吃子無翻子判和。單機打電腦（簡單／普通／困難，電腦會算連吃期望）、朋友連線 2 人邀請連結免註冊，附規則說明、聊天丟表情、被吃子列表、勝場紀錄、結算複製 LINE。</li>
 </ul>
     </div>
   </section>
@@ -8493,6 +8641,103 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
     <div id="bjThrowLayer" aria-hidden="true"></div>
   </section>
 
+  <!-- 暗棋連吃版 (Dark Chess) -->
+  <section id="darkchess" class="hidden" aria-label="暗棋連吃版">
+    <div class="sv-head">
+      <button id="dcBackBtn" class="ghost">← 回大廳</button>
+      <h2>♟️ 暗棋連吃版</h2>
+      <button type="button" id="dcRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="暗棋連吃版規則">📖 規則</button>
+      <span class="pill"><span id="dcConnDot" class="dot"></span><span id="dcConnText">尚未開始</span></span>
+      <span class="pill hidden" id="dcRoomPill">房間碼 <b id="dcRoomCode">—</b></span>
+      <span class="sv-ver" id="dcVer"></span>
+    </div>
+
+    <div id="dcSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="dcInviteNote"></div>
+      <label for="dcName">你的名字</label>
+      <input id="dcName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機打電腦</h3>
+          <p class="note" style="margin-top:0">2 人對戰，4×8 棋盤紅黑各 16 子蓋著擺滿。輪流翻子或移動，翻到什麼顏色你就是那一方。吃子可以<b>連吃</b>，連蓋著的子都能吃——翻開判定，吃不了或同色就停；不想吃也可以按「結束連吃」停下。</p>
+          <label for="dcBotLevel">電腦難度</label>
+          <select id="dcBotLevel">
+            <option value="easy">簡單（亂翻亂吃，連吃常亂停）</option>
+            <option value="normal" selected>普通（會算連吃期望、會躲威脅）</option>
+            <option value="hard">困難（精算蓋子機率、不輕易送帥給兵）</option>
+          </select>
+          <button id="dcSoloBtn" class="primary yz-big">開始單機（2 人）</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="dcCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="dcCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="dcCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="dcJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">2 人對戰。朋友點邀請連結進來，輸入名字就能加入，不用註冊。房主也可以加入電腦湊滿 2 人。蓋著的棋子真身只在房主那邊，誰都偷看不到。</p>
+        </div>
+      </div>
+      <p class="dc-record-line" id="dcRecordLine"></p>
+      <details class="sv-rules">
+        <summary>暗棋連吃版規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>棋盤</b>：2 人，4×8 共 32 格，紅黑各 16 子（帥／將 1、仕／士 2、相／象 2、俥／車 2、傌／馬 2、炮／包 2、兵／卒 5）全部蓋著隨機擺滿。</p>
+        <p><b>回合</b>：輪流<b>翻一子</b>，或移動自己已翻開的子上下左右一格（空格移動、或吃相鄰敵子）。第一個翻開的顏色決定翻者陣營，另一人是另一色。</p>
+        <p><b>大小</b>：帥將＞仕士＞相象＞俥車＞傌馬＞炮包＞兵卒，同級可互吃；<b>兵卒可吃帥將、帥將不可吃兵卒</b>。炮包吃子須<b>隔一個子跳吃</b>（炮台翻開蓋著都可）、不限大小，不能吃相鄰子；炮移動同一般子一格。</p>
+        <p><b>連吃</b>：吃掉一子後，同一子可在同一回合<b>繼續連吃</b>，連<b>蓋著的子也能吃</b>——嘗試吃蓋子時翻開判定：敵子且吃得下就吃掉並可繼續；<b>同色、或敵子但吃不了，就停</b>，該子翻開留在原地、換對方回合。連吃中<b>不想吃也可以停</b>，按明顯的「<b>結束連吃</b>」按鈕隨時停下。第一吃只能吃已翻開的敵子，連吃階段才可吃蓋子；翻子不連吃。</p>
+        <p><b>勝負</b>：一方子全被吃光、或輪到他無子可翻也無子可走，判輸。連續 <b>60 步</b>無吃子無翻子判和棋，避免死局。</p>
+      </details>
+    </div>
+
+    <div id="dcGame" class="hidden">
+      <div id="dcInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="dcInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="dcCopyBtn" class="primary">複製邀請連結</button>
+          <button id="dcCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。2 人對戰，湊滿後按「開始遊戲」，也可以先加入電腦。</p>
+      </div>
+
+      <div id="dcPlayers" class="sv-players" aria-label="玩家"></div>
+
+      <div id="dcResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="dcTurnBanner" aria-live="polite"></div>
+        <div id="dcCentre"></div>
+        <div id="dcActionBox"></div>
+        <div class="sv-last" id="dcLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="dcHostTools">
+          <span class="sv-host-hint hidden" id="dcHostHint"></span>
+          <button id="dcStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="dcNextBtn" class="primary hidden">再來一場</button>
+          <select id="dcAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="dcAddBotBtn" class="hidden">加入電腦</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="dcThrowBar"></div>
+        <div class="sv-chat-msgs" id="dcChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="dcChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="dcChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="dcQuick"></div>
+      </div>
+    </div>
+    <div id="dcThrowLayer" aria-hidden="true"></div>
+  </section>
+
   <!-- Game -->
   <section id="game" class="hidden">
     <div class="topbar">
@@ -9277,6 +9522,33 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="dcRulesModal" role="dialog" aria-modal="true" aria-labelledby="dcRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="dcRulesTitle">♟️ 暗棋連吃版規則</h2><button type="button" id="dcRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>棋盤與陣營</h3>
+        <p><b>2 人</b>對戰，4×8 共 32 格，紅黑各 <b>16 子</b>全部蓋著隨機擺滿：帥／將 1、仕／士 2、相／象 2、俥／車 2、傌／馬 2、炮／包 2、兵／卒 5。輪流行動，<b>第一個翻開的顏色決定翻者陣營</b>，另一人是另一色（每場重新決定）。</p>
+        <h3>每回合做一件事</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">翻子</span><span>點一個蓋著的子翻開（不連吃）</span><span class="yz-rule-pts">翻一子</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">移動</span><span>自己的明子上下左右移動一格到空格</span><span class="yz-rule-pts">走一格</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">吃子</span><span>吃相鄰的敵方明子（炮包除外，見下）</span><span class="yz-rule-pts">可連吃</span></div>
+        <h3>大小關係</h3>
+        <p><b>帥將 ＞ 仕士 ＞ 相象 ＞ 俥車 ＞ 傌馬 ＞ 炮包 ＞ 兵卒</b>，同級可互吃。特別規則：<b>兵／卒可以吃帥／將，但帥／將不能吃兵／卒</b>，帥將旁邊有蓋子要小心。</p>
+        <h3>炮／包</h3>
+        <p>炮包吃子必須<b>隔恰好一個子（炮台）跳過去吃</b>，炮台翻開或蓋著都可以當；跳吃<b>不限大小</b>，連帥將都能吃。炮包<b>不能吃相鄰的子</b>，移動跟一般子一樣走一格到空格。</p>
+        <h3>🔥 連吃（本版重點）</h3>
+        <p>吃掉一子後，<b>同一子可以在同一回合繼續連吃</b>，一路吃下去。連吃時<b>蓋著的子也能吃</b>：相鄰蓋子可直接嘗試吃，炮包連吃同樣隔一子跳吃蓋子。嘗試吃蓋子時<b>翻開判定</b>：</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">敵子・吃得下</span><span>吃掉它，可以繼續連吃（兵吃帥、炮跳吃不限大小都算吃得下）</span><span class="yz-rule-pts">繼續連</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">同色子</span><span>自己人！該子翻開留在原地，連吃結束</span><span class="yz-rule-pts">停</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">敵子・吃不了</span><span>比自己大、或帥將碰到兵卒：該子翻開留在原地，連吃結束</span><span class="yz-rule-pts">停</span></div>
+        <p>連吃中<b>不想吃也可以停</b>：畫面有明顯的「<b>✋ 結束連吃</b>」按鈕，隨時按就停下換對方，不強迫吃蓋子。注意：<b>第一吃只能吃已翻開的敵子</b>，連吃階段才可以吃蓋子；翻子不觸發連吃；連吃中只能吃子或結束，不能移動到空格。</p>
+        <h3>勝負與和棋</h3>
+        <p>一方子<b>全被吃光</b>判輸；輪到某方<b>無子可翻也無子可走</b>（無任何合法行動）判輸。連續 <b>60 步</b>沒有吃子也沒有翻子，判<b>和棋</b>避免死局（吃子或翻子會重置計數，畫面會顯示目前步數）。</p>
+        <h3>其他</h3>
+        <p>單機打電腦（三種難度：電腦會評估連吃蓋子的期望值、避開把帥將送給兵卒；簡單電腦比較亂來）；朋友連線 2 人，邀請連結免註冊，房主可加入電腦。蓋著的棋子真身只在房主那邊，客人偷看不到。結算可複製結果貼 LINE，按「再來一場」累計勝場；你的勝／敗／和紀錄存在這台裝置。有人中途離開時座位由電腦接手，該場照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -9465,7 +9737,7 @@ body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.22.3";
+var APP_VERSION="v2026.12.22.4";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -28288,7 +28560,7 @@ function restoreLobbyLayout(){
   $("settingsBox").classList.remove("hidden");
   $("inviteRules").classList.add("hidden");
   $("joinBtn").textContent="加入房間";
-  $("lobbySub").textContent="七個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
+  $("lobbySub").textContent="十個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🂡 21點、♟️ 暗棋連吃版、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。";
   $("codeLabel").textContent="房間碼（或貼上完整邀請連結）";
   $("joinDivider").textContent="或加入朋友的房間";
   $("joinBlock").insertBefore($("joinDivider"),$("joinBlock").firstChild);
@@ -32215,6 +32487,7 @@ function yzEnterScreen(){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -33945,6 +34218,7 @@ function btEnterScreen(){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -35551,6 +35825,7 @@ function svEnterScreen(){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -37509,6 +37784,7 @@ function brEnterScreen(){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
   $("bridge").classList.remove("hidden");
   $("brVer").textContent=APP_VERSION;
   var saved="";
@@ -39164,6 +39440,7 @@ function blEnterScreen(){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
   $("bluff").classList.remove("hidden");
   $("blVer").textContent=APP_VERSION;
   var saved="";
@@ -39204,6 +39481,7 @@ function blLeave(toLobby){
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -40887,6 +41165,7 @@ function pkLeave(toLobby){
     $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -42468,6 +42747,7 @@ function omLeave(toLobby){
   if(toLobby){
     $("oldmaid").classList.add("hidden");
   $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -44292,7 +44572,7 @@ function bjMyName(){
 }
 function bjEnterScreen(){
   ["lobby","game","yahtzee","bigtwo","sevens","bridge","bluff",
-    "pickred","oldmaid"].forEach(function(id){
+    "pickred","oldmaid","darkchess"].forEach(function(id){
     $(id).classList.add("hidden")});
   $("blackjack").classList.remove("hidden");
   $("bjVer").textContent=APP_VERSION;
@@ -44331,6 +44611,7 @@ function bjLeave(toLobby){
   BJ.leaving=false;
   if(toLobby){
     $("blackjack").classList.add("hidden");
+  $("darkchess").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -44880,6 +45161,1854 @@ function bjInit(){
 if(document.readyState==="loading")
   document.addEventListener("DOMContentLoaded",bjInit);
 else bjInit();
+})();
+</script>
+<script>
+/* ================= v2026.12.22.4: 暗棋連吃版 (Dark Chess) =====
+   Tenth game, independent module like Old Maid / Blackjack:
+   own lobby zone + button, own screen, own PeerJS namespace
+   (dz-darkchess-<code>), host-authoritative, 2 players.
+   Banqi on a 4x8 board, red/black 16 pieces each face down.
+   First flip decides colours. 連吃 (chain capture): after a
+   capture the same piece may keep capturing in the same turn,
+   including face-down pieces — a face-down target is revealed:
+   enemy + capturable = eaten, keep chaining; same colour or
+   not capturable = it stays revealed, chain ends, turn passes.
+   The player may also press 結束連吃 any time to stop.
+   Privacy: face-down identities live only on the host; every
+   view (host included) is sanitised, and the bot AI only ever
+   sees the sanitised board + captured lists.
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* DC-PURE-START (no DOM below until DC-PURE-END; unit-tested) */
+/* rank 7..1: 帥/將 仕/士 相/象 俥/車 傌/馬 炮/包 兵/卒 */
+var DC_COUNTS={7:1,6:2,5:2,4:2,3:2,2:2,1:5};
+var DC_GLYPH={r:{7:"帥",6:"仕",5:"相",4:"俥",3:"傌",2:"炮",1:"兵"},
+              b:{7:"將",6:"士",5:"象",4:"車",3:"馬",2:"包",1:"卒"}};
+var DC_VALUE={7:100,6:52,5:38,4:34,3:27,2:30,1:16};
+var DC_QUIET_DRAW=60;
+function dcGlyph(color,rank){return DC_GLYPH[color][rank]}
+function dcPieceLabel(color,rank){
+  return (color==="r"?"紅":"黑")+dcGlyph(color,rank);
+}
+function dcOpp(color){return color==="r"?"b":"r"}
+/* Can attacker rank eat defender rank (adjacent, non-cannon)?
+   Soldier eats general; general cannot eat soldier; else >=. */
+function dcCanEat(aRank,dRank){
+  if(aRank===1&&dRank===7)return true;
+  if(aRank===7&&dRank===1)return false;
+  return aRank>=dRank;
+}
+function dcRow(idx){return Math.floor(idx/8)}
+function dcCol(idx){return idx%8}
+function dcInBoard(r,c){return r>=0&&r<4&&c>=0&&c<8}
+var DC_DIRS=[[-1,0],[1,0],[0,-1],[0,1]];
+function dcIsDown(cell){return !!cell&&(cell.down===true||!cell.faceUp)}
+/* Targets for the face-up piece at idx.
+   chainMode=false (first action): move to empty, eat adjacent
+     face-up enemy (cannon: jump one screen to face-up enemy,
+     any rank; cannon never eats adjacent).
+   chainMode=true （連吃）: captures only — face-up enemy as
+     above, plus face-down pieces as "gamble" targets
+     (adjacent, or cannon jump over one screen). */
+function dcTargets(board,idx,chainMode){
+  var piece=board[idx],out=[];
+  if(!piece||dcIsDown(piece))return out;
+  var r=dcRow(idx),c=dcCol(idx);
+  DC_DIRS.forEach(function(d){
+    var r1=r+d[0],c1=c+d[1];
+    if(!dcInBoard(r1,c1))return;
+    var i1=r1*8+c1,cell=board[i1];
+    if(piece.rank===2){ /* cannon / 包 */
+      if(!cell){
+        if(!chainMode)out.push({to:i1,kind:"move"});
+        return;
+      }
+      /* cell is the screen; look one step beyond */
+      var r2=r1+d[0],c2=c1+d[1];
+      if(!dcInBoard(r2,c2))return;
+      var i2=r2*8+c2,target=board[i2];
+      if(!target)return;
+      if(dcIsDown(target)){
+        if(chainMode)out.push({to:i2,kind:"gamble"});
+      }else if(target.color!==piece.color){
+        out.push({to:i2,kind:"eat"});
+      }
+      return;
+    }
+    if(!cell){
+      if(!chainMode)out.push({to:i1,kind:"move"});
+    }else if(dcIsDown(cell)){
+      if(chainMode)out.push({to:i1,kind:"gamble"});
+    }else if(cell.color!==piece.color&&
+             dcCanEat(piece.rank,cell.rank)){
+      out.push({to:i1,kind:"eat"});
+    }
+  });
+  return out;
+}
+function dcDownCount(board){
+  var n=0;
+  board.forEach(function(cell){if(dcIsDown(cell))n++});
+  return n;
+}
+/* Any legal first action for colour: flip, move or capture. */
+function dcHasAction(board,color){
+  if(dcDownCount(board)>0)return true;
+  if(!color)return false;
+  for(var i=0;i<32;i++){
+    var cell=board[i];
+    if(cell&&!dcIsDown(cell)&&cell.color===color&&
+       dcTargets(board,i,false).length>0)return true;
+  }
+  return false;
+}
+/* Sanitised board: face-down identities removed. */
+function dcSanitize(board){
+  return board.map(function(cell){
+    if(!cell)return null;
+    if(dcIsDown(cell))return{down:true};
+    return{color:cell.color,rank:cell.rank,faceUp:true};
+  });
+}
+/* Composition of the face-down pool, from public information:
+   totals minus face-up minus captured. captured={r:[ranks],
+   b:[ranks]} = pieces each colour has lost. */
+function dcUnknownPool(board,captured){
+  var pool={r:{},b:{}},total=0;
+  ["r","b"].forEach(function(color){
+    for(var rank=1;rank<=7;rank++)
+      pool[color][rank]=DC_COUNTS[rank];
+  });
+  board.forEach(function(cell){
+    if(cell&&!dcIsDown(cell))pool[cell.color][cell.rank]--;
+  });
+  ["r","b"].forEach(function(color){
+    (captured[color]||[]).forEach(function(rank){
+      pool[color][rank]--;
+    });
+  });
+  ["r","b"].forEach(function(color){
+    for(var rank=1;rank<=7;rank++){
+      if(pool[color][rank]<0)pool[color][rank]=0;
+      total+=pool[color][rank];
+    }
+  });
+  pool.total=total;
+  return pool;
+}
+/* Is the piece at idx threatened by a face-up enemy?
+   (adjacent capturer, or enemy cannon with exactly one screen) */
+function dcThreatened(board,idx){
+  var piece=board[idx];
+  if(!piece||dcIsDown(piece))return false;
+  var r=dcRow(idx),c=dcCol(idx),found=false;
+  DC_DIRS.forEach(function(d){
+    if(found)return;
+    var r1=r+d[0],c1=c+d[1];
+    if(!dcInBoard(r1,c1))return;
+    var cell=board[r1*8+c1];
+    if(cell&&!dcIsDown(cell)&&cell.color!==piece.color&&
+       cell.rank!==2&&dcCanEat(cell.rank,piece.rank)){
+      found=true;return;
+    }
+    if(!cell)return;
+    var r2=r1+d[0],c2=c1+d[1];
+    if(!dcInBoard(r2,c2))return;
+    var beyond=board[r2*8+c2];
+    if(beyond&&!dcIsDown(beyond)&&beyond.color!==piece.color&&
+       beyond.rank===2)found=true;
+  });
+  return found;
+}
+/* Expected value of chain-attacking a face-down piece.
+   Outcomes from the unknown pool: own colour (revealed, chain
+   ends, small gain), enemy capturable (gain its value plus a
+   continuation bonus), enemy not capturable (revealed, chain
+   ends, attacker likely lost next turn). Cannon jumps land
+   two away, so the failure cost is lower. The bot never sees
+   the real identity — only this expectation. */
+function dcGambleEV(board,captured,myColor,attackerRank,cannonJump){
+  var pool=dcUnknownPool(board,captured);
+  if(pool.total<=0)return -999;
+  var ev=0,enemy=dcOpp(myColor),rank,p;
+  for(rank=1;rank<=7;rank++){
+    p=pool[myColor][rank]/pool.total;
+    if(p>0)ev+=p*6;
+  }
+  for(rank=1;rank<=7;rank++){
+    p=pool[enemy][rank]/pool.total;
+    if(p<=0)continue;
+    var capturable=cannonJump?true:dcCanEat(attackerRank,rank);
+    if(capturable)ev+=p*(DC_VALUE[rank]+10);
+    else ev-=p*DC_VALUE[attackerRank]*(cannonJump?0.45:0.75);
+  }
+  return ev;
+}
+/* One-ply continuation estimate after landing on `idx`:
+   best chain option there (eat value or gamble EV), floored
+   at 0 because the player may always stop. */
+function dcChainPotential(board,captured,myColor,idx){
+  var piece=board[idx];
+  if(!piece||dcIsDown(piece))return 0;
+  var best=0;
+  dcTargets(board,idx,true).forEach(function(t){
+    var score;
+    if(t.kind==="eat")score=DC_VALUE[board[t.to].rank];
+    else score=dcGambleEV(board,captured,myColor,piece.rank,
+      piece.rank===2);
+    if(score>best)best=score;
+  });
+  return best;
+}
+/* Bot choice on a SANITISED board. Returns
+   {type:"flip",idx} / {type:"move",from,to} /
+   {type:"chain",to} / {type:"end"} or null.
+   chainIdx>=0 means 連吃 phase with that piece. */
+function dcBotChoose(board,captured,myColor,level,chainIdx,quietSteps){
+  var dangerK=level==="hard"?0.7:level==="normal"?0.45:0.25;
+  function dangerPenalty(b,idx,rank){
+    return dcThreatened(b,idx)?DC_VALUE[rank]*dangerK:0;
+  }
+  /* Exact material from public info: face-up pieces plus the
+     known composition of the face-down pool. Used to press an
+     advantage (and to stall for the 60-step draw when behind). */
+  var materialDiff=0;
+  if(myColor){
+    var pool0=dcUnknownPool(board,captured);
+    ["r","b"].forEach(function(color){
+      var total=0,rank;
+      board.forEach(function(cell){
+        if(cell&&!dcIsDown(cell)&&cell.color===color)
+          total+=DC_VALUE[cell.rank];
+      });
+      for(rank=1;rank<=7;rank++)
+        total+=pool0[color][rank]*DC_VALUE[rank];
+      materialDiff+=color===myColor?total:-total;
+    });
+  }
+  var quiet=quietSteps||0;
+  var pressBonus=materialDiff>0
+    ?6+(quiet>35?(quiet-35)*0.9:0):0;
+  var stallBonus=materialDiff<0&&quiet>35?(quiet-35)*0.6:0;
+  function eatScore(from,to){
+    var piece=board[from],victim=board[to];
+    var sim=board.slice();sim[to]=piece;sim[from]=null;
+    return DC_VALUE[victim.rank]+pressBonus-stallBonus
+      +0.55*dcChainPotential(sim,captured,myColor,to)
+      -0.6*dangerPenalty(sim,to,piece.rank);
+  }
+  if(chainIdx!=null&&chainIdx>=0){
+    var piece=board[chainIdx];
+    if(!piece||dcIsDown(piece))return{type:"end"};
+    var options=dcTargets(board,chainIdx,true).map(function(t){
+      var score=t.kind==="eat"?eatScore(chainIdx,t.to)
+        :dcGambleEV(board,captured,myColor,piece.rank,
+           piece.rank===2)+pressBonus-stallBonus;
+      return{type:"chain",to:t.to,kind:t.kind,score:score};
+    });
+    if(!options.length)return{type:"end"};
+    if(level==="easy"){
+      if(Math.random()<0.35)return{type:"end"};
+      return options[Math.floor(Math.random()*options.length)];
+    }
+    options.sort(function(a,b){return b.score-a.score});
+    var threshold=level==="hard"?2:-2;
+    return options[0].score>threshold?options[0]:{type:"end"};
+  }
+  /* first action of the turn */
+  var flips=[],actions=[];
+  board.forEach(function(cell,i){
+    if(dcIsDown(cell))flips.push(i);
+  });
+  if(!myColor){
+    if(!flips.length)return null;
+    return{type:"flip",
+      idx:flips[Math.floor(Math.random()*flips.length)]};
+  }
+  var pool=dcUnknownPool(board,captured);
+  var avgPool=0;
+  if(pool.total>0){
+    ["r","b"].forEach(function(color){
+      for(var rank=1;rank<=7;rank++)
+        avgPool+=pool[color][rank]*DC_VALUE[rank];
+    });
+    avgPool/=pool.total;
+  }
+  flips.forEach(function(idx){
+    actions.push({type:"flip",idx:idx,
+      score:13+avgPool*0.14+(materialDiff<0?7:0)
+        +(materialDiff>0&&quiet>35?(quiet-35)*0.7:0)-stallBonus});
+  });
+  board.forEach(function(cell,from){
+    if(!cell||dcIsDown(cell)||cell.color!==myColor)return;
+    var threatened=dcThreatened(board,from);
+    dcTargets(board,from,false).forEach(function(t){
+      if(t.kind==="eat"){
+        actions.push({type:"move",from:from,to:t.to,kind:"eat",
+          score:eatScore(from,t.to)+4});
+      }else{
+        var sim=board.slice();sim[t.to]=cell;sim[from]=null;
+        var score=2-dangerPenalty(sim,t.to,cell.rank)+stallBonus;
+        if(threatened)score+=DC_VALUE[cell.rank]*0.5;
+        /* hunt: close distance to the nearest enemy/down piece,
+           and threaten weaker neighbours */
+        var nearest=function(at){
+          var best=99,ar=dcRow(at),ac=dcCol(at);
+          sim.forEach(function(nb,i){
+            if(i===at||!nb)return;
+            if(dcIsDown(nb)||nb.color!==myColor){
+              var d=Math.abs(dcRow(i)-ar)+Math.abs(dcCol(i)-ac);
+              if(d<best)best=d;
+            }
+          });
+          return best;
+        };
+        score+=(nearest(from)-nearest(t.to))*
+          (materialDiff>=0?3:1.5);
+        DC_DIRS.forEach(function(d){
+          var rr=dcRow(t.to)+d[0],cc=dcCol(t.to)+d[1];
+          if(!dcInBoard(rr,cc))return;
+          var nb=sim[rr*8+cc];
+          if(nb&&!dcIsDown(nb)&&nb.color!==myColor&&
+             cell.rank!==2&&dcCanEat(cell.rank,nb.rank))
+            score+=DC_VALUE[nb.rank]*0.14;
+        });
+        /* stepping next to action keeps options open */
+        var r=dcRow(t.to),c=dcCol(t.to),nearAction=false;
+        DC_DIRS.forEach(function(d){
+          var rr=r+d[0],cc=c+d[1];
+          if(!dcInBoard(rr,cc))return;
+          var nb=sim[rr*8+cc];
+          if(dcIsDown(nb))nearAction=true;
+          if(nb&&!dcIsDown(nb)&&nb.color!==myColor&&
+             cell.rank!==2&&dcCanEat(cell.rank,nb.rank))
+            nearAction=true;
+        });
+        if(nearAction)score+=4;
+        actions.push({type:"move",from:from,to:t.to,kind:"move",
+          score:score});
+      }
+    });
+  });
+  if(!actions.length)return null;
+  if(level==="easy"){
+    var weighted=[];
+    actions.forEach(function(a){
+      var w=a.kind==="eat"?3:a.type==="flip"?2:1;
+      for(var i=0;i<w;i++)weighted.push(a);
+    });
+    return weighted[Math.floor(Math.random()*weighted.length)];
+  }
+  var noise=level==="hard"?6:18;
+  actions.forEach(function(a){a.score+=Math.random()*noise});
+  actions.sort(function(a,b){return b.score-a.score});
+  return actions[0];
+}
+/* DC-PURE-END */
+
+var DC_THROW_EMOJIS=["♟️","🍅","🥚","💩","🌸","🍺","🎂","🏆"];
+var DC_QUICK=["連吃啦！","賭一把！","不要吃我的帥！","那不可能！",
+  "想騙喔！","含住！"];
+var DC_BOT_NAMES=["電腦・棋王","電腦・阿暗","電腦・連吃俠"];
+var DC_BOT_AVATARS=["♟️","🦊","🦉"];
+var DC_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var DC_RECORD_KEY="dc_record_v1";
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var DC={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  lastSeq:-1,lastChatKey:"",resultShownFor:-1,countedFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  sel:null,acting:false
+};
+function dcNewState(){
+  return{phase:"lobby",players:[],roundNo:0,leaderIdx:0,turnIdx:0,
+    board:[],chain:null,captured:{r:[],b:[]},
+    quietSteps:0,moveCount:0,lastMove:null,lastResult:null,
+    lastAction:"",seq:0,event:"",chat:[]};
+}
+function dcPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function dcCurrent(){
+  return S&&S.players[S.turnIdx]?S.players[S.turnIdx]:null;
+}
+function dcOpponentOf(p){
+  return S.players.filter(function(x){return x!==p})[0]||null;
+}
+function dcUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function dcAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:dcUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,color:null,wins:0,captures:0,maxChain:0,
+    lastAct:"",lastThrowAt:0};
+  S.players.push(p);
+  return p;
+}
+function dcIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function dcSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function dcAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+function dcRemaining(color){
+  if(!color)return 0;
+  var n=0;
+  S.board.forEach(function(cell){
+    if(cell&&cell.color===color)n++;
+  });
+  return n;
+}
+function dcViewFor(playerId){
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    turnId:dcCurrent()?dcCurrent().id:null,
+    leaderId:S.players[S.leaderIdx]?S.players[S.leaderIdx].id:null,
+    chain:S.chain?{idx:S.chain.idx,count:S.chain.count,
+      playerId:dcCurrent()?dcCurrent().id:null}:null,
+    board:dcSanitize(S.board),
+    captured:{r:S.captured.r.slice(),b:S.captured.b.slice()},
+    quietSteps:S.quietSteps,moveCount:S.moveCount,
+    downCount:dcDownCount(S.board),
+    lastMove:S.lastMove,lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,
+        connected:p.connected,left:p.left,color:p.color,
+        wins:p.wins,captures:p.captures,maxChain:p.maxChain,
+        remaining:p.color?dcRemaining(p.color):null,
+        lastAct:p.lastAct};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function dcShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function dcStartRound(){
+  if(S.players.filter(function(p){return !p.left}).length!==2)
+    return false;
+  S.players.forEach(function(p){
+    if(p.left){p.left=false;p.takeover=true;p.connected=false;
+      if(!p.botLevel)p.botLevel="normal"}
+    p.color=null;p.captures=0;p.maxChain=0;p.lastAct="";
+  });
+  S.roundNo++;
+  S.leaderIdx=(S.roundNo-1)%2;
+  S.turnIdx=S.leaderIdx;
+  var deck=[];
+  ["r","b"].forEach(function(color){
+    for(var rank=1;rank<=7;rank++)
+      for(var i=0;i<DC_COUNTS[rank];i++)
+        deck.push({color:color,rank:rank,faceUp:false});
+  });
+  S.board=dcShuffle(deck);
+  S.chain=null;S.captured={r:[],b:[]};
+  S.quietSteps=0;S.moveCount=0;S.lastMove=null;S.lastResult=null;
+  S.phase="playing";
+  S.lastAction="第 "+S.roundNo+" 場開始！紅黑各 16 子蓋著擺滿棋盤，"+
+    dcCurrent().name+" 先翻一子——翻到什麼顏色，你就是那一方！";
+  dcSysChat("♟️ 暗棋連吃版第 "+S.roundNo+" 場開始，"+
+    dcCurrent().name+" 先翻子定陣營。吃子可以連吃，連蓋子都能吃！");
+  S.seq++;S.event="start";
+  return true;
+}
+function dcFinishRound(winner,reason){
+  S.phase="finished";S.chain=null;
+  if(winner)winner.wins++;
+  S.lastResult={
+    winnerId:winner?winner.id:null,draw:!winner,reason:reason,
+    players:S.players.map(function(p){
+      return{id:p.id,wins:p.wins,captures:p.captures,
+        maxChain:p.maxChain,color:p.color,
+        remaining:p.color?dcRemaining(p.color):0};
+    })};
+  S.lastAction=winner
+    ?"🏆 "+winner.name+"（"+(winner.color==="r"?"紅方":"黑方")+
+      "）獲勝！"+reason
+    :"🤝 和棋！"+reason;
+  dcSysChat(S.lastAction);
+  S.seq++;S.event="finish";
+}
+/* After any completed action that passes the turn: check the
+   draw rule and whether the next player can act at all. */
+function dcPassTurn(note){
+  S.chain=null;
+  if(S.quietSteps>=DC_QUIET_DRAW){
+    S.lastAction=note;
+    dcFinishRound(null,"連續 "+DC_QUIET_DRAW+
+      " 步沒有吃子也沒有翻子，判和棋。");
+    return;
+  }
+  S.turnIdx=1-S.turnIdx;
+  var next=dcCurrent();
+  if(next.color&&dcRemaining(next.color)===0){
+    S.lastAction=note;
+    dcFinishRound(dcOpponentOf(next),
+      next.name+" 的子全被吃光了。");
+    return;
+  }
+  if(!dcHasAction(S.board,next.color)){
+    S.lastAction=note;
+    dcFinishRound(dcOpponentOf(next),
+      next.name+" 無子可翻也無子可走，無路可走判輸。");
+    return;
+  }
+  S.lastAction=note+"輪到 "+next.name+"。";
+}
+/* A capture just landed `piece` on `to`; enter or continue
+   連吃 if it has chain targets, else pass the turn. */
+function dcAfterCapture(p,to,note){
+  var targets=dcTargets(S.board,to,true);
+  if(targets.length>0){
+    S.chain={idx:to,count:S.chain?S.chain.count+1:1};
+    if(S.chain.count>p.maxChain)p.maxChain=S.chain.count;
+    S.lastAction=note+"🔥 連吃中（已連吃 "+S.chain.count+
+      " 子）——"+p.name+" 可以繼續吃（蓋子也能吃：吃不了或同色就停），"+
+      "不想吃就按「結束連吃」。";
+    S.seq++;S.event=S.chain.count>=2?"chain":"capture";
+  }else{
+    var count=S.chain?S.chain.count+1:1;
+    if(count>p.maxChain)p.maxChain=count;
+    dcPassTurn(note+(count>=2?"連吃 "+count+" 子後沒得吃了。":""));
+    if(S.phase==="playing"){S.seq++;S.event="capture"}
+  }
+}
+function dcDoFlip(p,idx){
+  if(!S||S.phase!=="playing"||dcCurrent()!==p||S.chain)return false;
+  idx=Number(idx);
+  var cell=S.board[idx];
+  if(!cell||cell.faceUp)return false;
+  cell.faceUp=true;
+  S.moveCount++;S.quietSteps=0;
+  S.lastMove={from:null,to:idx,kind:"flip",
+    piece:{color:cell.color,rank:cell.rank},victim:null,chainCount:0};
+  var note=p.name+" 翻開"+dcPieceLabel(cell.color,cell.rank)+"。";
+  if(!p.color){
+    p.color=cell.color;
+    var opp=dcOpponentOf(p);
+    if(opp)opp.color=dcOpp(cell.color);
+    note+="陣營決定："+p.name+" 是"+(cell.color==="r"?"紅方":"黑方")+
+      "，"+(opp?opp.name:"")+" 是"+(cell.color==="r"?"黑方":"紅方")+"！";
+    dcSysChat("🎨 "+note);
+  }
+  p.lastAct="翻"+dcPieceLabel(cell.color,cell.rank);
+  dcPassTurn(note);
+  if(S.phase==="playing"){S.seq++;S.event="flip"}
+  return true;
+}
+function dcDoMove(p,from,to){
+  if(!S||S.phase!=="playing"||dcCurrent()!==p||S.chain)return false;
+  from=Number(from);to=Number(to);
+  var piece=S.board[from];
+  if(!piece||!piece.faceUp||piece.color!==p.color)return false;
+  var target=null;
+  dcTargets(S.board,from,false).forEach(function(t){
+    if(t.to===to)target=t;
+  });
+  if(!target)return false;
+  S.moveCount++;
+  if(target.kind==="move"){
+    S.board[to]=piece;S.board[from]=null;
+    S.quietSteps++;
+    S.lastMove={from:from,to:to,kind:"move",
+      piece:{color:piece.color,rank:piece.rank},victim:null,
+      chainCount:0};
+    p.lastAct=dcPieceLabel(piece.color,piece.rank)+" 移動";
+    dcPassTurn(p.name+" 移動"+dcPieceLabel(piece.color,piece.rank)+"。");
+    if(S.phase==="playing"){S.seq++;S.event="move"}
+    return true;
+  }
+  /* capture a face-up enemy */
+  var victim=S.board[to];
+  S.board[to]=piece;S.board[from]=null;
+  S.captured[victim.color].push(victim.rank);
+  p.captures++;S.quietSteps=0;
+  S.lastMove={from:from,to:to,kind:"eat",
+    piece:{color:piece.color,rank:piece.rank},
+    victim:{color:victim.color,rank:victim.rank},chainCount:1};
+  p.lastAct=dcPieceLabel(piece.color,piece.rank)+" 吃"+
+    dcPieceLabel(victim.color,victim.rank);
+  var note=p.name+" 用"+dcPieceLabel(piece.color,piece.rank)+" 吃掉"+
+    dcPieceLabel(victim.color,victim.rank)+"！";
+  if(dcRemaining(victim.color)===0){
+    S.lastAction=note;
+    dcFinishRound(p,"對方的子全被吃光了。");
+    return true;
+  }
+  dcAfterCapture(p,to,note);
+  return true;
+}
+function dcDoChain(p,to){
+  if(!S||S.phase!=="playing"||dcCurrent()!==p||!S.chain)return false;
+  to=Number(to);
+  var from=S.chain.idx,piece=S.board[from];
+  if(!piece||!piece.faceUp||piece.color!==p.color)return false;
+  var target=null;
+  dcTargets(S.board,from,true).forEach(function(t){
+    if(t.to===to)target=t;
+  });
+  if(!target)return false;
+  S.moveCount++;
+  var victim=S.board[to];
+  if(target.kind==="gamble"){
+    /* reveal first: same colour or not capturable stops here */
+    victim.faceUp=true;
+    var capturable=piece.rank===2?true
+      :dcCanEat(piece.rank,victim.rank);
+    if(victim.color===p.color||!capturable){
+      var count=S.chain.count;
+      S.quietSteps=0;
+      S.lastMove={from:from,to:to,kind:"gamble-fail",
+        piece:{color:piece.color,rank:piece.rank},
+        victim:{color:victim.color,rank:victim.rank},
+        chainCount:count};
+      p.lastAct="連吃蓋子翻到"+dcPieceLabel(victim.color,victim.rank)+
+        "，停";
+      var failNote=p.name+" 連吃賭蓋子，翻開是"+
+        dcPieceLabel(victim.color,victim.rank)+
+        (victim.color===p.color?"——自己人！":"——吃不了！")+
+        "連吃停在 "+count+" 子，該子翻開留在原地。";
+      dcSysChat("🛑 "+failNote);
+      dcPassTurn(failNote);
+      if(S.phase==="playing"){S.seq++;S.event="gamblefail"}
+      return true;
+    }
+  }
+  /* successful chain capture (face-up enemy, or gamble won) */
+  S.board[to]=piece;S.board[from]=null;
+  S.captured[victim.color].push(victim.rank);
+  p.captures++;S.quietSteps=0;
+  var newCount=S.chain.count+1;
+  S.lastMove={from:from,to:to,
+    kind:target.kind==="gamble"?"gamble-eat":"eat",
+    piece:{color:piece.color,rank:piece.rank},
+    victim:{color:victim.color,rank:victim.rank},
+    chainCount:newCount};
+  p.lastAct="連吃×"+newCount+" 吃"+
+    dcPieceLabel(victim.color,victim.rank);
+  var note=p.name+" 連吃第 "+newCount+" 子："+
+    dcPieceLabel(piece.color,piece.rank)+" 吃掉"+
+    dcPieceLabel(victim.color,victim.rank)+
+    (target.kind==="gamble"?"（蓋子賭中了！）":"")+"！";
+  if(newCount>=3)dcSysChat("🔥 "+note);
+  if(dcRemaining(victim.color)===0){
+    if(newCount>p.maxChain)p.maxChain=newCount;
+    S.lastAction=note;
+    dcFinishRound(p,"連吃 "+newCount+" 子，把對方的子全吃光了！");
+    return true;
+  }
+  dcAfterCapture(p,to,note);
+  return true;
+}
+function dcDoEndChain(p){
+  if(!S||S.phase!=="playing"||dcCurrent()!==p||!S.chain)return false;
+  var count=S.chain.count;
+  p.lastAct="連吃 "+count+" 子後停下";
+  dcPassTurn(p.name+" 連吃 "+count+" 子後主動結束連吃。");
+  if(S.phase==="playing"){S.seq++;S.event="endchain"}
+  return true;
+}
+function dcAfterHostChange(){
+  DC.view=dcViewFor(DC.myId);
+  if(DC.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"dc-state",state:dcViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  dcOnNewState();
+  dcScheduleBot();
+}
+function dcScheduleBot(){
+  clearTimeout(DC.botTimer);
+  if(!S||S.phase!=="playing")return;
+  var current=dcCurrent();
+  if(!current||current.left||!dcIsBotControlled(current))return;
+  var delay=S.chain?1050:950+Math.random()*450;
+  DC.botTimer=setTimeout(dcBotStep,delay);
+}
+function dcBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var current=dcCurrent();
+  if(!current||current.left||!dcIsBotControlled(current))return;
+  var level=current.botLevel||"normal";
+  var choice=dcBotChoose(dcSanitize(S.board),S.captured,
+    current.color,level,S.chain?S.chain.idx:-1,S.quietSteps);
+  var ok=false;
+  if(!choice){
+    /* no legal action should have ended the game already;
+       end chain defensively so the game never stalls */
+    if(S.chain)ok=dcDoEndChain(current);
+  }else if(choice.type==="flip")ok=dcDoFlip(current,choice.idx);
+  else if(choice.type==="move")
+    ok=dcDoMove(current,choice.from,choice.to);
+  else if(choice.type==="chain")ok=dcDoChain(current,choice.to);
+  else if(choice.type==="end")ok=dcDoEndChain(current);
+  if(ok)dcAfterHostChange();
+  else if(S.chain&&dcDoEndChain(current))dcAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var dcAudio=null;
+function dcTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!dcAudio)
+      dcAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(dcAudio.state==="suspended")dcAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=dcAudio.currentTime+(delay||0);
+    var osc=dcAudio.createOscillator(),gain=dcAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(dcAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function dcSoundFlip(){dcTone(660,0,0.08,"square",0.05);
+  dcTone(880,0.06,0.12,"triangle",0.09)}
+function dcSoundMove(){dcTone(392,0,0.09,"triangle",0.08)}
+function dcSoundCapture(chainCount){
+  var base=520+Math.min(chainCount||1,6)*70;
+  dcTone(base,0,0.1,"square",0.07);
+  dcTone(base*1.5,0.07,0.16,"triangle",0.12);
+  if((chainCount||1)>=3)
+    [1046,1318,1568].forEach(function(f,i){
+      dcTone(f,0.14+i*0.07,0.16,"triangle",0.11)});
+}
+function dcSoundFail(){[440,415,349].forEach(function(f,i){
+  dcTone(f,i*0.13,0.2,"sawtooth",0.06)})}
+function dcSoundFinish(){[523,659,784,1046].forEach(function(f,i){
+  dcTone(f,i*0.13,0.24,"triangle",0.14)})}
+function dcSoundPop(){dcTone(320,0,0.09,"square",0.07);
+  dcTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- local record （勝場紀錄，存本機） ---------- */
+function dcLoadRecord(){
+  try{
+    var raw=localStorage.getItem(DC_RECORD_KEY)||
+      localStorage.getItem(DC_RECORD_KEY+"__backup");
+    var rec=raw?JSON.parse(raw):null;
+    if(rec&&typeof rec.wins==="number")return rec;
+  }catch(e){}
+  return{wins:0,losses:0,draws:0};
+}
+function dcSaveRecord(rec){
+  try{
+    var raw=JSON.stringify(rec);
+    localStorage.setItem(DC_RECORD_KEY,raw);
+    localStorage.setItem(DC_RECORD_KEY+"__backup",raw);
+  }catch(e){}
+}
+function dcRecordText(){
+  var rec=dcLoadRecord();
+  return "🏆 我的暗棋紀錄："+rec.wins+" 勝・"+rec.losses+" 敗・"+
+    rec.draws+" 和（存在這台裝置）";
+}
+function dcCountResult(view){
+  if(view.phase!=="finished"||!view.lastResult)return;
+  if(DC.countedFor===view.roundNo)return;
+  DC.countedFor=view.roundNo;
+  var rec=dcLoadRecord();
+  if(view.lastResult.draw)rec.draws++;
+  else if(view.lastResult.winnerId===DC.myId)rec.wins++;
+  else rec.losses++;
+  dcSaveRecord(rec);
+}
+
+/* ---------- rendering ---------- */
+function dcSetConn(on,text){
+  $("dcConnDot").className="dot "+(on?"on":"off");
+  $("dcConnText").textContent=text;
+}
+function dcSetHtml(el,html){
+  if(el._dcHtml!==html){el._dcHtml=html;el.innerHTML=html}
+}
+function dcViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function dcColorZh(color){
+  return color==="r"?"紅方":color==="b"?"黑方":"陣營未定";
+}
+function dcDiscHtml(color,rank,extraCls){
+  return '<span class="dc-disc dc-disc-'+color+
+    (extraCls?" "+extraCls:"")+'" role="img" aria-label="'+
+    dcPieceLabel(color,rank)+'">'+dcGlyph(color,rank)+"</span>";
+}
+/* Legal targets for my selected piece, from the public view. */
+function dcMyTargets(view){
+  var me=dcViewPlayer(view,DC.myId);
+  if(!me||view.phase!=="playing"||view.turnId!==DC.myId)return[];
+  if(view.chain)return dcTargets(view.board,view.chain.idx,true);
+  if(DC.sel==null)return[];
+  return dcTargets(view.board,DC.sel,false);
+}
+function dcBoardHtml(view,myTurn){
+  var me=dcViewPlayer(view,DC.myId);
+  var targets=dcMyTargets(view);
+  var targetKind={};
+  targets.forEach(function(t){targetKind[t.to]=t.kind});
+  var selIdx=view.chain?view.chain.idx:DC.sel;
+  var html='<div class="dc-board" role="grid" aria-label="暗棋棋盤 4 列 8 行">';
+  for(var i=0;i<32;i++){
+    var cell=view.board[i];
+    var cls="dc-cell",label="",inner="";
+    if(view.lastMove&&view.lastMove.to===i)cls+=" dc-cell-last";
+    if(view.lastMove&&view.lastMove.from===i)cls+=" dc-cell-from";
+    if(selIdx===i&&myTurn)cls+=" dc-cell-sel";
+    if(view.chain&&view.chain.idx===i)cls+=" dc-cell-chain";
+    if(targetKind[i])cls+=" dc-cell-target dc-target-"+targetKind[i];
+    if(!cell){
+      label="空格";
+      if(targetKind[i]==="move")
+        inner='<span class="dc-dot" aria-hidden="true"></span>';
+    }else if(cell.down){
+      cls+=" dc-cell-down";
+      label="蓋著的棋子"+(targetKind[i]==="gamble"
+        ?"（連吃可吃：吃不了或同色就停）"
+        :myTurn&&!view.chain?"（點一下翻開）":"");
+      inner='<span class="dc-disc dc-disc-down" aria-hidden="true">'+
+        '<span class="dc-down-glyph">棋</span></span>';
+      if(targetKind[i]==="gamble")
+        inner+='<span class="dc-gamble-badge" aria-hidden="true">?</span>';
+    }else{
+      label=dcPieceLabel(cell.color,cell.rank)+
+        (me&&cell.color===me.color?"（你的子）":"（對方的子）");
+      inner=dcDiscHtml(cell.color,cell.rank,
+        view.lastMove&&view.lastMove.to===i?"dc-disc-anim":"");
+      if(targetKind[i]==="eat")
+        inner+='<span class="dc-eat-badge" aria-hidden="true">吃</span>';
+    }
+    var clickable=myTurn&&view.phase==="playing";
+    html+='<button type="button" class="'+cls+'" data-dc-cell="'+i+
+      '" role="gridcell" aria-label="'+esc(label)+'"'+
+      (clickable?"":" disabled")+">"+inner+"</button>";
+  }
+  html+="</div>";
+  return html;
+}
+function dcCapturedHtml(view){
+  if(view.phase==="lobby")return "";
+  var rows=view.players.map(function(p){
+    if(!p.color)return "";
+    var eaten=view.captured[dcOpp(p.color)].slice()
+      .sort(function(a,b){return b-a});
+    return '<div class="dc-cap-row"><span class="dc-cap-name">'+
+      esc(p.avatar||"🙂")+" "+esc(p.name)+
+      ' <span class="dc-color-badge dc-badge-'+p.color+'">'+
+      dcColorZh(p.color)+"</span></span>"+
+      '<span class="dc-cap-info">剩 '+(p.remaining==null?"—":p.remaining)+
+      " 子・吃掉 "+eaten.length+" 子</span>"+
+      '<span class="dc-cap-discs">'+
+      (eaten.length?eaten.map(function(rank){
+        return dcDiscHtml(dcOpp(p.color),rank,"dc-disc-mini");
+      }).join(""):'<span class="dc-cap-none">還沒吃到子</span>')+
+      "</span></div>";
+  }).join("");
+  if(!rows)
+    rows='<div class="dc-cap-row"><span class="dc-cap-info">'+
+      "蓋子剩 "+view.downCount+" 個，先翻子決定陣營</span></div>";
+  return '<div class="dc-captured">'+rows+"</div>";
+}
+function dcActionHtml(view,myTurn){
+  if(view.phase!=="playing")return "";
+  var me=dcViewPlayer(view,DC.myId);
+  var current=dcViewPlayer(view,view.turnId);
+  var html="";
+  if(view.chain){
+    var chainPiece=view.board[view.chain.idx];
+    var who=current?current.name:"";
+    html+='<div class="dc-chain-box'+(myTurn?" dc-chain-mine":"")+'">'+
+      '<div class="dc-chain-label">🔥 連吃中 ×'+view.chain.count+
+      "（"+esc(who)+" 的"+
+      (chainPiece&&!chainPiece.down
+        ?dcPieceLabel(chainPiece.color,chainPiece.rank):"棋子")+"）"+
+      (myTurn
+        ?"——點高亮的格子繼續吃，<b>蓋子也能吃</b>（翻開判定："+
+          "敵子吃得下就吃掉續連；<b>同色或吃不了就停</b>，該子翻開留原地）。"
+        :"——對方連吃中，等他吃完或停下。")+"</div>";
+    if(myTurn)
+      html+='<button type="button" id="dcEndChainBtn" '+
+        'class="dc-end-chain-btn">✋ 結束連吃（不想吃就停，換對方）</button>';
+    html+="</div>";
+    return html;
+  }
+  html+='<div class="dc-action-box">';
+  if(myTurn){
+    if(!me||!me.color){
+      html+='<div class="dc-action-label">輪到你：點一個蓋子翻開，'+
+        "翻到什麼顏色你就是那一方。</div>";
+    }else if(DC.sel!=null){
+      var selPiece=view.board[DC.sel];
+      var targets=dcMyTargets(view);
+      html+='<div class="dc-action-label">已選 <b>'+
+        (selPiece&&!selPiece.down
+          ?dcPieceLabel(selPiece.color,selPiece.rank):"棋子")+
+        "</b>：點高亮格子移動／吃子"+
+        (targets.length?"":"（這子目前沒路可走，換一子或翻蓋子）")+
+        "；點蓋子可改成翻子。</div>";
+    }else{
+      html+='<div class="dc-action-label">輪到你：點自己的子移動／吃子'+
+        "（吃子後可<b>連吃</b>，連蓋子都能吃），或點蓋子翻子。</div>";
+    }
+  }else{
+    html+='<div class="dc-action-label">等 <b>'+
+      esc(current?current.name:"")+"</b> 行動…</div>";
+  }
+  html+='<div class="dc-action-note">大小：帥將＞仕士＞相象＞俥車＞'+
+    "傌馬＞炮包＞兵卒（同級可互吃）；兵卒可吃帥將、帥將不可吃兵卒；"+
+    "炮包隔一子跳吃、不限大小。連續 "+DC_QUIET_DRAW+
+    " 步無吃子無翻子判和（目前 "+view.quietSteps+" 步）。</div>";
+  return html+"</div>";
+}
+function dcRender(){
+  var view=DC.view;
+  var inGame=!!view;
+  $("dcSetup").classList.toggle("hidden",inGame);
+  $("dcGame").classList.toggle("hidden",!inGame);
+  $("dcRoomPill").classList.toggle("hidden",
+    !(DC.code&&DC.role!=="solo"));
+  if(DC.code)$("dcRoomCode").textContent=DC.code;
+  var recEl=$("dcRecordLine");
+  if(recEl)recEl.textContent=dcRecordText();
+  if(!view)return;
+
+  var me=dcViewPlayer(view,DC.myId);
+  var current=dcViewPlayer(view,view.turnId);
+  var myTurn=view.phase==="playing"&&me&&current&&
+    me.id===current.id;
+  if(!myTurn||view.chain)DC.sel=null;
+
+  var showInvite=DC.role==="host"&&view.phase==="lobby";
+  $("dcInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("dcInviteLink").textContent=dcInviteUrl();
+
+  dcSetHtml($("dcPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===DC.myId)sub.push("你");
+    if(p.isBot)sub.push(DC_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    if(view.phase!=="lobby"){
+      sub.push(p.color?dcColorZh(p.color)+"・剩 "+
+        (p.remaining==null?"—":p.remaining)+" 子":"陣營未定");
+      if(p.maxChain>=2)sub.push("連吃 ×"+p.maxChain);
+    }
+    var canKick=(DC.role==="host"||DC.role==="solo")&&
+      p.id!==DC.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (DC.throwPick&&p.id!==DC.myId?" throwable":"")+
+      '" data-dc-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      (p.color?'<span class="dc-color-badge dc-badge-'+p.color+'">'+
+        (p.color==="r"?"紅":"黑")+"</span>":"")+
+      '<span class="dc-wins" title="勝場">🏆'+p.wins+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-dc-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=DC.role==="host"?"等待朋友加入（2 人對戰）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" / 2 人"+
+      (DC.role==="host"?"，湊滿按「開始遊戲」（可加電腦）":"");
+  }else if(view.phase==="finished"){
+    var winner=view.lastResult&&view.lastResult.winnerId
+      ?dcViewPlayer(view,view.lastResult.winnerId):null;
+    bannerTop=view.lastResult&&view.lastResult.draw
+      ?"🤝 和棋！"
+      :"🏆 "+esc(winner?winner.name:"")+" 獲勝！";
+    bannerSub=esc(view.lastResult?view.lastResult.reason:"")+
+      "看下方結算"+
+      (DC.role==="guest"?"，等房主開下一場":"，可再來一場累計勝場");
+  }else if(view.phase==="playing"&&current){
+    bannerTop="第 "+view.roundNo+" 場・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"")+
+      (current.color?"（"+dcColorZh(current.color)+"）":"");
+    if(view.chain){
+      bannerSub="🔥 連吃 ×"+view.chain.count+" 中——"+
+        (myTurn?"繼續吃蓋子也行，不想吃按「結束連吃」"
+          :"對方還在連吃！");
+    }else if(myTurn){
+      bannerSub=!me||!me.color
+        ?"點蓋子翻開決定陣營"
+        :"翻子、移動或吃子；吃子後可連吃（蓋子也能吃）";
+    }else{
+      bannerSub="蓋子剩 "+view.downCount+" 個・已下 "+
+        view.moveCount+" 步";
+    }
+  }
+  dcSetHtml($("dcTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  dcSetHtml($("dcCentre"),
+    view.phase==="lobby"
+      ?'<div class="dc-lobby-note">2 人對戰，4×8 棋盤紅黑各 16 子'+
+        "蓋著擺滿。湊滿 2 人後房主按「開始遊戲」。</div>"
+      :dcBoardHtml(view,myTurn)+dcCapturedHtml(view));
+  dcSetHtml($("dcActionBox"),dcActionHtml(view,myTurn));
+  dcSetHtml($("dcLastAction"),esc(view.lastAction||""));
+
+  var isHostLike=DC.role==="host"||DC.role==="solo";
+  $("dcHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("dcStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("dcStartBtn").disabled=count!==2;
+    $("dcStartBtn").textContent=count===2
+      ?"開始遊戲（2 人）":"開始遊戲（還差 "+(2-count)+" 人）";
+    $("dcNextBtn").classList.toggle("hidden",view.phase!=="finished");
+    var canAddBot=view.phase==="lobby"&&count<2;
+    $("dcAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("dcAddBotLevel").classList.toggle("hidden",!canAddBot);
+    var hint=$("dcHostHint");
+    var hintText=view.phase==="lobby"&&count<2
+      ?"2 人對戰：等朋友加入，或加入電腦":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  dcRenderResult(view);
+  dcRenderChat(view);
+}
+function dcRenderResult(view){
+  var box=$("dcResult");
+  if(view.phase!=="finished"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._dcHtml){box._dcHtml="";box.innerHTML=""}
+    return;
+  }
+  var winner=view.lastResult.winnerId
+    ?dcViewPlayer(view,view.lastResult.winnerId):null;
+  var html="<h3>♟️ 暗棋連吃版第 "+view.roundNo+" 場結算</h3>"+
+    '<p class="note" style="margin-top:0">'+
+    (view.lastResult.draw?"🤝 和棋！":"🏆 "+esc(winner?winner.name:"")+
+      " 獲勝！")+esc(view.lastResult.reason)+
+    " 共下 "+view.moveCount+" 步。</p>"+
+    '<ol class="sv-result-list">'+
+    view.lastResult.players.map(function(r){
+      var p=dcViewPlayer(view,r.id);
+      var isWinner=r.id===view.lastResult.winnerId;
+      return "<li><div class=\"sv-result-top\">"+
+        '<span class="sv-rank-no">'+(isWinner?"👑":
+          view.lastResult.draw?"🤝":"♟️")+"</span>"+
+        '<span class="sv-rname">'+esc(p?p.name:"")+
+        (r.id===DC.myId?"（你）":"")+
+        (r.color?' <span class="dc-color-badge dc-badge-'+r.color+'">'+
+          dcColorZh(r.color)+"</span>":"")+
+        '<span class="sv-rdetail">吃 '+r.captures+" 子・最高連吃 ×"+
+        Math.max(r.maxChain,0)+"・剩 "+r.remaining+
+        " 子・累計勝場 "+r.wins+"</span></span>"+
+        '<span class="sv-result-score">'+
+        (isWinner?"勝":view.lastResult.draw?"和":"敗")+"</span>"+
+        "</div></li>";
+    }).join("")+'</ol>'+
+    '<p class="note">'+esc(dcRecordText())+"</p>"+
+    '<div class="sv-result-btns">';
+  if(DC.role==="host"||DC.role==="solo")
+    html+='<button id="dcNextBtn2" class="primary">再來一場（累計勝場）</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一場</span>";
+  html+='<button id="dcCopyResultBtn">複製結果貼 LINE</button>'+
+    '<button id="dcResultBackBtn">回大廳</button></div>';
+  if(box._dcHtml===html){box.classList.remove("hidden");return}
+  box._dcHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("dcNextBtn2");
+  if(next)next.addEventListener("click",dcHostNext);
+  $("dcCopyResultBtn").addEventListener("click",function(){
+    dcCopyText(dcResultText(view),"結果已複製，貼到 LINE 吧！");
+  });
+  $("dcResultBackBtn").addEventListener("click",function(){
+    dcLeave(true)});
+  if(DC.resultShownFor!==view.roundNo){
+    DC.resultShownFor=view.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function dcResultText(view){
+  var winner=view.lastResult.winnerId
+    ?dcViewPlayer(view,view.lastResult.winnerId):null;
+  var lines=["♟️ 暗棋連吃版第 "+view.roundNo+" 場結算",
+    view.lastResult.draw?"🤝 和棋":"🏆 "+(winner?winner.name:"")+" 獲勝",
+    view.lastResult.reason+"共下 "+view.moveCount+" 步。"];
+  view.lastResult.players.forEach(function(r){
+    var p=dcViewPlayer(view,r.id);
+    lines.push((r.id===view.lastResult.winnerId?"👑 ":"♟️ ")+
+      (p?p.name:"")+"（"+(r.color?dcColorZh(r.color):"未定")+
+      "）吃 "+r.captures+" 子・最高連吃 ×"+Math.max(r.maxChain,0)+
+      "・剩 "+r.remaining+" 子・累計勝場 "+r.wins);
+  });
+  return lines.join("\n");
+}
+function dcRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===DC.lastChatKey)return;
+  DC.lastChatKey=key;
+  var box=$("dcChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function dcOnNewState(){
+  var view=DC.view;
+  DC.acting=false;
+  if(view&&view.seq!==DC.lastSeq){
+    var first=DC.lastSeq<0;
+    DC.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="flip")dcSoundFlip();
+      else if(view.event==="move"||view.event==="endchain")
+        dcSoundMove();
+      else if(view.event==="capture"||view.event==="chain")
+        dcSoundCapture(view.lastMove?view.lastMove.chainCount:1);
+      else if(view.event==="gamblefail")dcSoundFail();
+      else if(view.event==="finish")dcSoundFinish();
+      else if(view.event==="start")dcSoundFlip();
+    }
+  }
+  if(view)dcCountResult(view);
+  dcRender();
+}
+
+/* ---------- player actions ---------- */
+function dcAct(act,payload){
+  payload=payload||{};
+  if(DC.role==="guest"){
+    if(DC.conn&&DC.conn.open){
+      var msg={t:"dc-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{DC.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=dcPlayerById(DC.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="flip")ok=dcDoFlip(me,payload.idx);
+  else if(act==="move")ok=dcDoMove(me,payload.from,payload.to);
+  else if(act==="chain")ok=dcDoChain(me,payload.to);
+  else if(act==="endchain")ok=dcDoEndChain(me);
+  else if(act==="chat"){
+    ok=dcAddChat(me,payload.text);
+    if(ok&&DC.role==="solo")dcMaybeBotReply();
+  }
+  else if(act==="throw"){dcDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)dcAfterHostChange();
+  else dcRender();
+}
+function dcMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    dcAddChat(bot,DC_QUICK[Math.floor(Math.random()*DC_QUICK.length)]);
+    dcAfterHostChange();
+  },900+Math.random()*900);
+}
+function dcBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function dcDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(DC_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=dcPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"dc-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(DC.role==="host")dcBroadcast(msg);
+  dcAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function dcAnimateThrow(fromId,toId,emoji){
+  var layer=$("dcThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-dc-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-dc-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    dcSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function dcHostStart(){
+  if(!S||(DC.role!=="host"&&DC.role!=="solo"))return;
+  if(S.phase==="lobby"&&dcStartRound())dcAfterHostChange();
+}
+function dcHostNext(){
+  if(!S||(DC.role!=="host"&&DC.role!=="solo"))return;
+  if(S.phase==="finished"&&dcStartRound())dcAfterHostChange();
+}
+function dcHostAddBot(){
+  if(!S||(DC.role!=="host"&&DC.role!=="solo"))return;
+  if(S.phase!=="lobby"||
+     S.players.filter(function(p){return !p.left}).length>=2)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("dcAddBotLevel").value||"normal";
+  dcAddPlayer("dcbot-"+Date.now()+"-"+used,
+    DC_BOT_NAMES[used%DC_BOT_NAMES.length],
+    DC_BOT_AVATARS[used%DC_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  dcAfterHostChange();
+}
+function dcHostKick(id){
+  if(!S||(DC.role!=="host"&&DC.role!=="solo"))return;
+  var p=dcPlayerById(id);
+  if(!p||p.id===DC.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"dc-error",
+    message:"你已被房主移出暗棋房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  dcSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  dcAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function dcInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=darkchess&dc="+
+    encodeURIComponent(DC.code||"")+"#dc="+encodeURIComponent(DC.code||"");
+}
+function dcMyName(){
+  var name=($("dcName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("dcName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function dcEnterScreen(){
+  ["lobby","game","yahtzee","bigtwo","sevens","bridge","bluff",
+    "pickred","oldmaid","blackjack"].forEach(function(id){
+    $(id).classList.add("hidden")});
+  $("darkchess").classList.remove("hidden");
+  $("dcVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("dcName").value)
+    $("dcName").value=($("nameInput").value||"").trim()||saved;
+  window.scrollTo(0,0);
+  dcRender();
+}
+function dcResetSession(){
+  clearTimeout(DC.botTimer);clearTimeout(DC.reconnectTimer);
+  if(DC.conn){try{DC.conn.close()}catch(e){}}
+  if(DC.peer){try{DC.peer.destroy()}catch(e){}}
+  S=null;DC.role=null;DC.peer=null;DC.conn=null;DC.code=null;
+  DC.view=null;DC.lastSeq=-1;DC.lastChatKey="";DC.resultShownFor=-1;
+  DC.countedFor=-1;DC.throwPick=null;DC.sel=null;DC.acting=false;
+  DC.reconnectTries=0;DC.creating=false;DC.joining=false;
+  $("dcCreateBtn").disabled=false;$("dcJoinBtn").disabled=false;
+  $("dcSoloBtn").disabled=false;
+  dcSetConn(false,"尚未開始");
+}
+function dcLeave(toLobby){
+  DC.leaving=true;
+  if(DC.role==="guest"&&DC.conn&&DC.conn.open){
+    try{DC.conn.send({t:"dc-act",act:"leave"})}catch(e){}
+  }
+  if(DC.role==="host")dcBroadcast({t:"dc-error",
+    message:"房主已離開，暗棋房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("dc_session")}catch(e){}
+  dcResetSession();
+  DC.leaving=false;
+  if(toLobby){
+    $("darkchess").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  dcRender();
+}
+function dcStartSolo(){
+  var name=dcMyName();
+  dcResetSession();
+  DC.role="solo";DC.myId=myClientId;DC.code=null;
+  S=dcNewState();
+  dcAddPlayer(DC.myId,name,myAvatar,false,null,null);
+  var level=$("dcBotLevel").value||"normal";
+  dcAddPlayer("dcbot-solo-0",DC_BOT_NAMES[0],DC_BOT_AVATARS[0],
+    true,level,null);
+  dcSetConn(true,"單機模式・暗棋連吃版");
+  dcStartRound();
+  dcAfterHostChange();
+}
+function dcCreateRoom(attempt){
+  if(DC.creating)return;
+  attempt=attempt||0;
+  var name=dcMyName();
+  DC.creating=true;
+  $("dcCreateBtn").disabled=true;$("dcSoloBtn").disabled=true;
+  dcSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-darkchess-"+code.toLowerCase(),PEER_OPTS);
+    DC.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||DC.peer!==thisPeer)return;
+      DC.creating=false;
+      $("dcCreateBtn").disabled=false;$("dcSoloBtn").disabled=false;
+      dcSetConn(false,"建立房間逾時");
+      showBanner("建立暗棋房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(DC.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      DC.creating=false;
+      $("dcCreateBtn").disabled=false;$("dcSoloBtn").disabled=false;
+      DC.role="host";DC.code=code;DC.myId=myClientId;
+      S=dcNewState();
+      dcAddPlayer(DC.myId,name,myAvatar,false,null,null);
+      dcSetConn(true,"你是房主，房間已開啟");
+      showBanner("暗棋房間已建立！複製邀請連結傳給朋友"+
+        "（2 人對戰），湊滿後按「開始遊戲」。也可以加入電腦。");
+      dcAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){dcHostOnData(conn,msg)});
+      conn.on("close",function(){dcHostOnClose(conn)});
+      conn.on("error",function(){dcHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(DC.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        DC.creating=false;
+        if(attempt<5)dcCreateRoom(attempt+1);
+        else{
+          $("dcCreateBtn").disabled=false;$("dcSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);DC.creating=false;
+        $("dcCreateBtn").disabled=false;$("dcSoloBtn").disabled=false;
+        dcSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      dcSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(DC.peer!==thisPeer||DC.role!=="host"||DC.leaving)return;
+      dcSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    DC.creating=false;
+    $("dcCreateBtn").disabled=false;$("dcSoloBtn").disabled=false;
+    dcSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function dcHostOnClose(conn){
+  if(!S)return;
+  var p=conn._dcId?dcPlayerById(conn._dcId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    dcSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    dcAfterHostChange();
+  }
+}
+function dcHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="dc-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"dc-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=dcPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"dc-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._dcId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      dcSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"dc-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      dcAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"){
+      reject("這場暗棋已經開始了（2 人對戰）。"+
+        "請等房主重新建立房間，或先單機跟電腦玩。");
+      return;
+    }
+    if(S.players.filter(function(p){return !p.left}).length>=2){
+      reject("房間已滿（2 人對戰）。");
+      return;
+    }
+    var p=dcAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._dcId=p.id;
+    dcSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"dc-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    dcAfterHostChange();
+    return;
+  }
+  if(msg.t!=="dc-act")return;
+  var player=conn._dcId?dcPlayerById(conn._dcId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="flip")ok=dcDoFlip(player,Number(msg.idx));
+  else if(msg.act==="move")
+    ok=dcDoMove(player,Number(msg.from),Number(msg.to));
+  else if(msg.act==="chain")ok=dcDoChain(player,Number(msg.to));
+  else if(msg.act==="endchain")ok=dcDoEndChain(player);
+  else if(msg.act==="chat")ok=dcAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    dcDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      dcSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      dcSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    dcAfterHostChange();
+    return;
+  }
+  if(ok)dcAfterHostChange();
+}
+function dcParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/[?&#]dc=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function dcJoinRoom(code,isReconnect){
+  if(DC.joining&&!isReconnect)return;
+  code=dcParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=dcMyName();
+  if(!isReconnect){
+    dcResetSession();
+    DC.reconnectTries=0;
+  }
+  DC.joining=true;DC.leaving=false;
+  DC.role="guest";DC.code=code;DC.myId=myClientId;
+  $("dcJoinBtn").disabled=true;$("dcSoloBtn").disabled=true;
+  dcSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(DC.role!=="guest"||DC.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    DC.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||DC.peer!==thisPeer)return;
+      dcGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(DC.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-darkchess-"+code.toLowerCase(),
+        {reliable:true});
+      DC.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"dc-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="dc-welcome"){
+          welcomed=true;clearTimeout(timer);
+          DC.joining=false;DC.reconnectTries=0;
+          DC.myId=msg.playerId||myClientId;
+          $("dcJoinBtn").disabled=false;$("dcSoloBtn").disabled=false;
+          dcSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("dc_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="dc-state"){
+          DC.view=msg.state;
+          dcOnNewState();
+        }else if(msg.t==="dc-throw"){
+          dcAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="dc-error"){
+          clearTimeout(timer);
+          dcGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(DC.leaving||DC.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)dcGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(DC.peer!==thisPeer||DC.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        dcGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        dcGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    dcGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function dcGuestReconnect(){
+  if(DC.leaving||DC.role!=="guest")return;
+  DC.reconnectTries++;
+  if(DC.reconnectTries>6){
+    dcGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  dcSetConn(false,"連線中斷，自動重連中（第 "+DC.reconnectTries+" 次）…");
+  var code=DC.code;
+  if(DC.peer){try{DC.peer.destroy()}catch(e){}DC.peer=null}
+  DC.conn=null;DC.joining=false;
+  DC.reconnectTimer=setTimeout(function(){
+    if(!DC.leaving&&DC.role==="guest")dcJoinRoom(code,true);
+  },1200*DC.reconnectTries);
+}
+function dcGuestFailed(message){
+  var code=DC.code;
+  dcResetSession();
+  if(code)$("dcCodeInput").value=code;
+  dcSetConn(false,"尚未開始");
+  showBanner(message,true);
+  dcRender();
+}
+function dcCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- wiring ---------- */
+function dcSendChat(){
+  var input=$("dcChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  dcAct("chat",{text:text});
+}
+function dcBoardClick(idx){
+  var view=DC.view;
+  if(!view||view.phase!=="playing"||view.turnId!==DC.myId)return;
+  if(DC.acting)return;
+  var me=dcViewPlayer(view,DC.myId);
+  var cell=view.board[idx];
+  function send(act,payload){
+    DC.acting=true;
+    setTimeout(function(){DC.acting=false},1200);
+    DC.sel=null;
+    dcAct(act,payload);
+  }
+  if(view.chain){
+    var isTarget=dcMyTargets(view).some(function(t){
+      return t.to===idx});
+    if(isTarget)send("chain",{to:idx});
+    else showBanner("連吃中：點高亮的格子繼續吃，"+
+      "或按「結束連吃」停下。",true);
+    return;
+  }
+  if(DC.sel!=null){
+    var hit=null;
+    dcMyTargets(view).forEach(function(t){
+      if(t.to===idx)hit=t;
+    });
+    if(hit){send("move",{from:DC.sel,to:idx});return}
+  }
+  if(cell&&!cell.down&&me&&cell.color===me.color){
+    DC.sel=DC.sel===idx?null:idx;
+    dcTone(740,0,0.06,"triangle",0.05);
+    dcRender();
+    return;
+  }
+  if(cell&&cell.down){send("flip",{idx:idx});return}
+  DC.sel=null;
+  dcRender();
+}
+function dcInit(){
+  $("dcVer").textContent=APP_VERSION;
+  var entry=$("darkchessBtn");
+  if(entry)entry.addEventListener("click",function(){
+    dcEnterScreen();
+    setTimeout(function(){
+      if(!$("dcName").value)$("dcName").focus();
+    },250);
+  });
+  function dcSetRulesOpen(open){
+    var m=$("dcRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("dcRulesCloseBtn").focus();
+  }
+  ["dcRulesBtnLobby","dcRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){dcSetRulesOpen(true)});
+  });
+  $("dcRulesCloseBtn").addEventListener("click",function(){
+    dcSetRulesOpen(false)});
+  $("dcRulesModal").addEventListener("click",function(e){
+    if(e.target===$("dcRulesModal"))dcSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("dcRulesModal").classList.contains("hidden"))
+      dcSetRulesOpen(false)});
+  $("dcBackBtn").addEventListener("click",function(){
+    var inActiveGame=DC.view&&DC.view.phase==="playing";
+    if(inActiveGame&&Date.now()>DC.backArmUntil){
+      DC.backArmUntil=Date.now()+3500;
+      $("dcBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("dcBackBtn").textContent="← 回大廳"},3600);
+      showBanner(DC.role==="host"
+        ?"你是房主，離開會結束整個暗棋房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("dcBackBtn").textContent="← 回大廳";
+    dcLeave(true);
+  });
+  $("dcSoloBtn").addEventListener("click",dcStartSolo);
+  $("dcCreateBtn").addEventListener("click",function(){
+    dcCreateRoom(0)});
+  $("dcJoinBtn").addEventListener("click",function(){
+    dcJoinRoom($("dcCodeInput").value,false);
+  });
+  $("dcCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")dcJoinRoom($("dcCodeInput").value,false);
+  });
+  $("dcStartBtn").addEventListener("click",dcHostStart);
+  $("dcNextBtn").addEventListener("click",dcHostNext);
+  $("dcAddBotBtn").addEventListener("click",dcHostAddBot);
+  $("dcPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-dc-kick]");
+    if(kick){dcHostKick(kick.getAttribute("data-dc-kick"));return}
+    var chip=e.target.closest("[data-dc-chip]");
+    if(chip&&DC.throwPick){
+      var toId=chip.getAttribute("data-dc-chip");
+      if(toId!==DC.myId)
+        dcAct("throw",{toId:toId,emoji:DC.throwPick});
+    }
+  });
+  $("dcCentre").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-dc-cell]");
+    if(btn)dcBoardClick(Number(btn.getAttribute("data-dc-cell")));
+  });
+  $("dcActionBox").addEventListener("click",function(e){
+    if(e.target.closest("#dcEndChainBtn")){
+      if(DC.acting)return;
+      DC.acting=true;
+      setTimeout(function(){DC.acting=false},1200);
+      dcAct("endchain",{});
+    }
+  });
+  $("dcCopyBtn").addEventListener("click",function(){
+    dcCopyText(dcInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("dcCopyTextBtn").addEventListener("click",function(){
+    dcCopyText("♟️ 暗棋連吃版開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+dcInviteUrl()+
+      "\n・2 人對戰，紅黑各 16 子蓋著擺滿 4×8 棋盤，翻子定陣營"+
+      "\n・吃子可以連吃，連蓋著的子都能吃：吃不了或同色就停"+
+      "\n・不想吃也可以按「結束連吃」停下；兵吃帥、炮隔一跳吃"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("dcChatSend").addEventListener("click",dcSendChat);
+  $("dcChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")dcSendChat();
+  });
+  var throwBar=$("dcThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    DC_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-dc-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-dc-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-dc-throw");
+    DC.throwPick=DC.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-dc-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-dc-throw")===DC.throwPick);
+    });
+    dcRender();
+  });
+  var quick=$("dcQuick");
+  quick.innerHTML=DC_QUICK.map(function(text){
+    return '<button type="button" data-dc-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-dc-quick]");
+    if(btn)dcAct("chat",{text:btn.getAttribute("data-dc-quick")});
+  });
+
+  /* invite landing: ?game=darkchess&dc=CODE */
+  var params=new URLSearchParams(location.search);
+  var dcCode=params.get("dc");
+  if(!dcCode){
+    var hm=(location.hash||"").match(/dc=([^&#]+)/i);
+    if(hm)dcCode=decodeURIComponent(hm[1]);
+  }
+  if(dcCode){
+    var code=dcParseCode(dcCode);
+    dcEnterScreen();
+    $("dcCodeInput").value=code;
+    var note=$("dcInviteNote");
+    note.textContent="♟️ 朋友邀請你加入暗棋連吃版房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（2 人對戰）。"+
+      "也可以先單機跟電腦玩。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("dc_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("dcName").value=savedSession.name;
+      showBanner("偵測到你在暗棋房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(DC.role==null&&!$("darkchess").classList.contains("hidden"))
+          dcJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("dcName").value)$("dcName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",dcInit);
+else dcInit();
 })();
 </script>
 </body>
