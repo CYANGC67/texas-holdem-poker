@@ -7088,6 +7088,217 @@ button.om-back.pickable:active{transform:translateY(-2px) scale(.96)}
 }
 body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
 
+
+/* ===== v2026.12.22.3: 21點 (Blackjack) — ninth game, own
+   lobby zone + button, own screen, own PeerJS namespace
+   (dz-blackjack-<code>). Solo vs a computer dealer (optional
+   bot bettors); online the dealer seat rotates each round,
+   sits out betting and pays out unlimited (never blocks).
+   Card faces reuse the Big Two 8 skins (shared bt_card_skin
+   storage); --bt-* variables re-declared on #blackjack.
+   Chips/chat/result reuse the sv-* classes. */
+.lobby-zone-blackjack{background:linear-gradient(165deg,rgba(4,120,87,.5),
+  rgba(2,32,24,.42) 55%);border-color:#34d399}
+.lobby-zone-blackjack .bj-entry-desc{color:#d1fae5;line-height:1.65;
+  margin:6px 0 12px;font-size:.94rem}
+.blackjack-entry{margin-top:0;min-height:72px;
+  background:linear-gradient(180deg,#059669,#064e3b);
+  border-color:#6ee7b7;color:#ecfdf5}
+.blackjack-entry:hover:not(:disabled){border-color:var(--gold)}
+.bj-feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bj-feat{border:1px solid rgba(110,231,183,.5);background:rgba(2,44,34,.55);
+  color:#d1fae5;border-radius:999px;padding:4px 11px;font-size:.82rem;
+  font-weight:800;white-space:nowrap}
+.lobby.invite .lobby-zone-blackjack{display:none}
+body:has(#blackjack:not(.hidden)) .version-tag{display:none}
+body:has(#blackjack:not(.hidden)) #chatPanel{display:none}
+body:has(#blackjack:not(.hidden)) .banner{position:fixed;top:8px;left:8px;
+  right:8px;z-index:130;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  pointer-events:none}
+#blackjack{max-width:880px;margin:0 auto;overflow-anchor:none;
+  --bt-card-bg:linear-gradient(160deg,#fffdf6,#f1ead8);
+  --bt-card-border:#b8ad8f;--bt-red:#c62f2f;--bt-black:#22252b;
+  --bt-card-ink:#22252b;--bt-card-glow:transparent}
+#blackjack[data-bj-skin="neon"]{
+  --bt-card-bg:linear-gradient(160deg,#1b2440,#0a0f22 70%);
+  --bt-card-border:#22d3ee;--bt-red:#f472b6;--bt-black:#67e8f9;
+  --bt-card-ink:#e8fbff;--bt-card-glow:rgba(103,232,249,.55)}
+#blackjack[data-bj-skin="sakura"]{
+  --bt-card-bg:linear-gradient(160deg,#fff5f8,#f9d3e0 65%,#f3b8cc);
+  --bt-card-border:#d97b9c;--bt-red:#c62f5f;--bt-black:#8c2f4d;
+  --bt-card-ink:#6e2440;--bt-card-glow:transparent}
+#blackjack[data-bj-skin="blackgold"]{
+  --bt-card-bg:linear-gradient(160deg,#3a3325,#14110a 62%,#26200f);
+  --bt-card-border:#a97e24;--bt-red:#ff9d8a;--bt-black:#e9c766;
+  --bt-card-ink:#f5e3ae;--bt-card-glow:rgba(233,199,102,.45)}
+#blackjack[data-bj-skin="ocean"]{
+  --bt-card-bg:linear-gradient(160deg,#eaf7ff,#bfe6fa 60%,#93d2f2);
+  --bt-card-border:#4a9fd8;--bt-red:#d64570;--bt-black:#0d4a76;
+  --bt-card-ink:#0d3a5c;--bt-card-glow:transparent}
+#blackjack[data-bj-skin="catpaw"]{
+  --bt-card-bg:linear-gradient(160deg,#fffaf0,#f6e7cd);
+  --bt-card-border:#d9b77c;--bt-red:#d96a8a;--bt-black:#6b4a2a;
+  --bt-card-ink:#5c3d20;--bt-card-glow:transparent}
+#blackjack[data-bj-skin="royal"]{
+  --bt-card-bg:linear-gradient(160deg,#4a2560,#2a1440 62%,#3a1c52);
+  --bt-card-border:#c99a35;--bt-red:#ffb3c8;--bt-black:#f0cd72;
+  --bt-card-ink:#f7ead0;--bt-card-glow:rgba(201,154,53,.4)}
+#blackjack[data-bj-skin="mint"]{
+  --bt-card-bg:linear-gradient(160deg,#f2fff7,#cdeed9 62%,#a8dfc0);
+  --bt-card-border:#4a9a6a;--bt-red:#c64545;--bt-black:#1e4d33;
+  --bt-card-ink:#1e4030;--bt-card-glow:transparent}
+#blackjack[data-bj-skin="catpaw"] .bt-card .bt-pip::after{content:"🐾";
+  font-size:11px;vertical-align:top}
+#bjRulesModal .modal{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bj-skin-panel{border-color:#34d399;
+  background:linear-gradient(170deg,rgba(4,120,87,.34),rgba(2,32,24,.44))}
+.bj-skin-bar button{border-color:#34d399;
+  background:linear-gradient(180deg,#059669,#064e3b);color:#ecfdf5}
+#blackjack .sv-chip{align-items:flex-start}
+#blackjack .sv-chip-sub{white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.45}
+.bj-chips{color:#ffe9a8;font-weight:900;white-space:nowrap}
+.bj-dealer-badge{flex:0 0 auto;border-radius:999px;padding:3px 9px;
+  font-size:.76rem;font-weight:900;white-space:nowrap;
+  border:1px solid #6ee7b7;
+  background:linear-gradient(180deg,#059669,#065f46);color:#ecfdf5}
+/* centre felt table */
+.bj-centre{border:1px solid #1f9d74;border-radius:16px;
+  padding:14px 12px;margin-top:10px;
+  background:radial-gradient(ellipse 92% 96% at 50% 30%,
+    rgba(16,185,129,.34),rgba(6,78,59,.62) 58%,rgba(2,32,24,.92));
+  box-shadow:inset 0 10px 26px rgba(0,0,0,.5)}
+.bj-centre-head{display:flex;flex-wrap:wrap;gap:6px 14px;
+  justify-content:center;align-items:center;color:#a7f3d0;
+  font-weight:900;font-size:.94rem;text-align:center}
+.bj-centre-head b{color:#ffe9a8}
+.bj-dealer-box{margin-top:12px;border:1px solid rgba(110,231,183,.5);
+  border-radius:14px;padding:10px;background:rgba(2,32,24,.5);
+  text-align:center}
+.bj-seat-head{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;
+  justify-content:center;color:#ecfdf5;font-weight:900;line-height:1.5}
+.bj-seat-head .bj-seat-sub{color:#a7f3d0;font-size:.84rem;font-weight:800}
+.bj-cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  padding:10px 2px 2px}
+.bj-cards .bt-card{width:50px;height:71px}
+.bj-back{display:inline-block;position:relative;width:50px;height:71px;
+  flex:0 0 auto;border-radius:8px;border:2px solid #6ee7b7;
+  background:repeating-linear-gradient(45deg,#065f46 0 7px,#022c22 7px 14px);
+  box-shadow:0 5px 12px rgba(0,0,0,.5)}
+.bj-back::after{content:"21";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:17px;
+  font-weight:900;color:rgba(167,243,208,.75)}
+.bj-flip{animation:bjFlip .45s ease both}
+@keyframes bjFlip{from{transform:rotateY(88deg) scale(.92);opacity:.3}
+  to{transform:none;opacity:1}}
+.bj-point{display:inline-block;border-radius:999px;padding:2px 11px;
+  font-size:.84rem;font-weight:900;white-space:nowrap;
+  border:1px solid rgba(167,243,208,.6);color:#ecfdf5;
+  background:rgba(2,44,34,.75)}
+.bj-point.bj-point-bust{border-color:#fca5a5;color:#fecaca;
+  background:rgba(80,10,10,.75)}
+.bj-point.bj-point-bj{border-color:var(--gold);color:#1c1503;
+  background:linear-gradient(180deg,#f6d67c,#d9a93a);
+  box-shadow:0 0 16px rgba(227,185,89,.65)}
+.bj-point.bj-point-win{border-color:#6ee7b7;color:#022c22;
+  background:linear-gradient(180deg,#6ee7b7,#10b981)}
+.bj-point.bj-point-lose{border-color:rgba(252,165,165,.6);color:#fecaca;
+  background:rgba(80,10,10,.6)}
+.bj-seats{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media (min-width:640px){.bj-seats{grid-template-columns:1fr 1fr}}
+.bj-seat{border:1px solid rgba(110,231,183,.35);border-radius:14px;
+  padding:10px;background:rgba(2,32,24,.45);min-width:0}
+.bj-seat.bj-seat-me{border-color:rgba(227,185,89,.75);
+  background:rgba(60,44,8,.32)}
+.bj-seat.bj-seat-turn{border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(227,185,89,.45),0 0 22px rgba(227,185,89,.28)}
+.bj-seat.bj-seat-off{opacity:.55}
+.bj-hand-row{margin-top:8px;border-radius:11px;padding:6px 4px 8px}
+.bj-hand-row.bj-hand-active{background:rgba(227,185,89,.13);
+  outline:2px solid rgba(227,185,89,.55);outline-offset:-2px}
+.bj-hand-meta{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center;
+  justify-content:center;color:#d1fae5;font-weight:900;font-size:.88rem;
+  line-height:1.5;text-align:center}
+.bj-hand-meta .bj-bet-amt{color:#ffe9a8}
+.bj-seat-empty{color:#a7f3d0;font-weight:800;text-align:center;
+  padding:12px 4px 4px;line-height:1.6}
+.bj-big-banner{margin-top:12px;text-align:center;font-weight:900;
+  font-size:1.18rem;color:#1c1503;border:1px solid var(--gold);
+  border-radius:12px;padding:11px 10px;line-height:1.5;
+  background:linear-gradient(180deg,#f6d67c,#d9a93a);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(227,185,89,.5);
+  animation:bjPop .5s ease both}
+.bj-big-banner.bj-banner-bust{color:#fff1f1;border-color:#fca5a5;
+  background:linear-gradient(180deg,#dc2626,#7f1d1d);
+  box-shadow:0 10px 26px rgba(0,0,0,.45)}
+@keyframes bjPop{0%{transform:scale(.82);opacity:0}
+  60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+#blackjack .sv-turn-line{white-space:normal}
+.bj-centre-note{color:#a7f3d0;font-weight:700;font-size:.84rem;
+  line-height:1.65;text-align:center;margin-top:12px}
+/* action box: betting + play buttons (static DOM) */
+.bj-action-box{margin-top:12px;border:1px dashed rgba(110,231,183,.65);
+  border-radius:14px;padding:12px}
+.bj-action-label{font-weight:900;line-height:1.65}
+.bj-action-label b{color:#ffe9a8}
+.bj-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.bj-chip-btn{min-width:62px;min-height:52px;flex:1 1 15%;
+  border-radius:999px;font-weight:900;font-size:1rem;
+  border:2px dashed rgba(255,255,255,.75);color:#fff;
+  box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.bj-chip-btn[data-bj-chip-amt="10"]{background:radial-gradient(circle,#3b82f6 58%,#1e40af)}
+.bj-chip-btn[data-bj-chip-amt="20"]{background:radial-gradient(circle,#10b981 58%,#065f46)}
+.bj-chip-btn[data-bj-chip-amt="50"]{background:radial-gradient(circle,#dc2626 58%,#7f1d1d)}
+.bj-chip-btn[data-bj-chip-amt="100"]{background:radial-gradient(circle,#1f2937 58%,#030712)}
+.bj-chip-btn[data-bj-chip-amt="500"]{background:radial-gradient(circle,#9333ea 58%,#581c87)}
+.bj-chip-btn.bj-chip-all{background:radial-gradient(circle,#d97706 58%,#78350f)}
+.bj-chip-btn.selected{outline:3px solid var(--gold);outline-offset:2px;
+  transform:translateY(-3px)}
+.bj-chip-btn:disabled{opacity:.38;transform:none}
+.bj-bet-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px;
+  align-items:stretch}
+.bj-bet-row .bj-custom-wrap{flex:1 1 130px;display:flex;gap:7px;
+  align-items:center}
+.bj-bet-row .bj-custom-wrap label{margin:0;white-space:nowrap}
+.bj-bet-row .bj-custom-wrap input{min-width:0}
+.bj-bet-row>button{min-height:52px;flex:1 1 30%;font-size:1.02rem;
+  border-radius:13px;font-weight:900}
+.bj-play-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.bj-play-row button{min-height:58px;flex:1 1 42%;font-size:1.06rem;
+  border-radius:13px;font-weight:900;line-height:1.35}
+.bj-play-row button small{display:block;font-size:.76rem;font-weight:800;
+  opacity:.85}
+.bj-hit-btn{background:linear-gradient(180deg,#10b981,#065f46);
+  border-color:#6ee7b7;color:#ecfdf5}
+.bj-stand-btn{background:linear-gradient(180deg,#dc2626,#7f1d1d);
+  border-color:#fca5a5;color:#fff1f1}
+.bj-double-btn{background:linear-gradient(180deg,#d97706,#92400e);
+  border-color:#fcd34d;color:#fffbeb}
+.bj-split-btn{background:linear-gradient(180deg,#2563eb,#1e3a8a);
+  border-color:#93c5fd;color:#eff6ff}
+.bj-play-row button:disabled{opacity:.38}
+.bj-action-note{color:var(--muted);font-weight:800;font-size:.88rem;
+  line-height:1.65;margin-top:9px}
+@media (max-width:560px){
+  .bj-centre{padding:12px 8px}
+  .bj-centre-head{font-size:.88rem;gap:4px 10px}
+  .bj-cards .bt-card,.bj-back{width:46px;height:66px}
+}
+@media (max-width:380px){
+  .bj-action-box{padding:10px 8px}
+  .bj-cards .bt-card,.bj-back{width:42px;height:60px}
+  #blackjack .bt-card .bt-rank{font-size:15px}
+  .bj-chip-btn{min-width:52px;flex-basis:28%}
+  .bj-bet-row>button{flex-basis:100%}
+  .bj-big-banner{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .bj-flip,.bj-big-banner{animation:none}
+  .bj-chip-btn.selected{transform:none}
+}
+body.perf-mode .bj-flip,body.perf-mode .bj-big-banner{animation:none}
+
 </style>
 
 
@@ -7100,7 +7311,7 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
   <!-- Lobby -->
   <section id="lobby" class="lobby">
     <h1>遊戲大廳<span class="suits" aria-hidden="true"><i class="sb">♠</i><i class="sr">♥</i><i class="sr">♦</i><i class="sb">♣</i></span> 🎲</h1>
-    <p class="sub" id="lobbySub">八個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
+    <p class="sub" id="lobbySub">九個遊戲分開選：🎲 快艇骰子、👑 性奴大老二、7️⃣ 排七、♠ 橋牌、🤥 吹牛、🔴 撿紅點、👻 抽鬼牌、🂡 21點、🃏 德州撲克，各有自己的入口。輸入名字就能玩，不用註冊。</p>
     <div id="recoveryBox"></div>
     <label for="nameInput">你的名字</label>
     <input id="nameInput" maxlength="16" placeholder="例如：阿明" autocomplete="off">
@@ -7146,6 +7357,12 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
       <p class="om-entry-desc">4 人抽鬼牌，52 張＋1 張鬼牌全發完，開局自動丟掉同點數成對的牌。其他人的牌蓋著攤開一排在桌上，輪到你自己挑下家的一張抽——點哪張抽哪張；抽到湊對丟掉、抽到鬼牌全桌都知道換人。被抽前記得洗牌，最後剩鬼牌的人輸。</p>
       <button id="oldmaidBtn" class="mode-btn oldmaid-entry"><b>👻 進入抽鬼牌</b><span>單機跟 3 位電腦・朋友連線 4 人</span></button>
       <div class="om-feat-row"><span class="om-feat">👆 自己挑位置抽</span><span class="om-feat">🔀 被抽前洗牌</span><span class="om-feat">🤖 電腦難度可選</span><span class="om-feat">🎨 8 款牌面造型</span><span class="om-feat">🏆 結算貼 LINE</span></div>
+    </div>
+    <div class="lobby-zone lobby-zone-blackjack" id="lobbyBlackjackZone">
+      <div class="lobby-zone-head"><h2>🂡 21點</h2><span>Blackjack・起始 1,500・Blackjack 賠 1.5 倍</span><button type="button" id="bjRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="21點規則">📖 規則</button></div>
+      <p class="bj-entry-desc">經典 21 點：每局自己下注，跟莊家比點數，越接近 21 越好、超過就爆牌。起手 21 點 Blackjack 賠 1.5 倍，還能分牌、加倍。單機打電腦莊家（可加電腦玩家同桌），朋友連線輪流當莊。</p>
+      <button id="blackjackBtn" class="mode-btn blackjack-entry"><b>🂡 進入21點</b><span>單機打電腦莊家・朋友連線最多 7 人</span></button>
+      <div class="bj-feat-row"><span class="bj-feat">🂡 Blackjack 賠 1.5 倍</span><span class="bj-feat">✂️ 分牌・加倍</span><span class="bj-feat">🤖 電腦基本策略</span><span class="bj-feat">🎨 8 款牌面造型</span><span class="bj-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -7319,9 +7536,9 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.22.2</h2>
+<h2>最新更新 v2026.12.22.3</h2>
 <ul>
-<li>👻 <b>新增第八個遊戲「抽鬼牌」</b>：大廳自己一個入口。4 人、52 張＋1 張鬼牌共 53 張全發完（13／13／13／14），開局自動丟掉同點數成對的牌。<b>其他人的牌蓋著攤開一排在桌上</b>，輪到你從下家那排<b>自己挑一張</b>點選抽走（點哪張抽哪張、位置編號看得到）；抽到的牌翻開給全桌看，湊成對自動丟掉、抽到鬼牌有專屬特效音效、全桌都知道鬼牌換人。怕被猜中位置隨時可按「🔀 洗牌」打亂自己手牌順序。手牌出完依序離場定名次，最後剩鬼牌的人輸。單機跟 3 位電腦（難度可選，困難電腦會記住鬼牌位置機率挑牌、被抽前必洗牌）、朋友連線 4 人邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE、勝場紀錄。</li>
+<li>🂡 <b>新增第九個遊戲「21點」</b>：大廳自己一個入口。起始籌碼 <b>1,500</b>，每局自己下注（快捷籌碼 10／20／50／100／500＋自訂，不可超過持有籌碼；輸光可 Rebuy 補一組 1,500 並記錄次數）。每人先發 2 張、莊家一明一暗，A 算 1 或 11（軟點顯示如「7/17」）、J／Q／K 算 10；<b>要牌／停牌</b>、爆牌直接輸，起手 21 點 <b>Blackjack 賠 1.5 倍</b>（莊家也是 Blackjack 平手退注），起手同點數可<b>分牌</b>（分 A 只補一張、21 不算 Blackjack）、起手兩張可<b>加倍</b>只補一張；莊家 16 點以下必須要牌、<b>17 點以上停牌（含軟 17）</b>，平手退注。單機打電腦莊家，可加 1–5 位電腦玩家同桌（基本策略）；朋友連線最多 7 人<b>輪流當莊</b>（莊家該局不下注、無限賠付不扣籌碼），邀請連結免註冊，附規則說明、聊天丟表情、8 款牌面造型、結算複製 LINE（籌碼／淨損益／Rebuy 次數），結算後自動下一局。</li>
 </ul>
     </div>
   </section>
@@ -8121,6 +8338,161 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
     <div id="omThrowLayer" aria-hidden="true"></div>
   </section>
 
+  <!-- 21點 (Blackjack) -->
+  <section id="blackjack" class="hidden" aria-label="21點">
+    <div class="sv-head">
+      <button id="bjBackBtn" class="ghost">← 回大廳</button>
+      <h2>🂡 21點</h2>
+      <button type="button" id="bjRulesBtn" class="ghost sv-rules-btn" aria-haspopup="dialog" title="21點規則">📖 規則</button>
+      <span class="pill"><span id="bjConnDot" class="dot"></span><span id="bjConnText">尚未開始</span></span>
+      <span class="pill hidden" id="bjRoomPill">房間碼 <b id="bjRoomCode">—</b></span>
+      <span class="sv-ver" id="bjVer"></span>
+    </div>
+
+    <div class="sv-skin-bar bj-skin-bar">
+      <span class="sv-skin-label">🎨 牌面造型</span>
+      <button type="button" id="bjSkinBtn" aria-expanded="false" aria-haspopup="dialog"><span id="bjSkinCur">經典白</span> ▾</button>
+      <span class="sv-skin-note">自己看的，存在這台裝置（與性奴大老二、排七、橋牌、吹牛、撿紅點、抽鬼牌共用）</span>
+    </div>
+    <div id="bjSkinPanel" class="sv-skin-panel bj-skin-panel hidden" role="dialog" aria-label="選擇牌面造型">
+      <div class="bt-skin-grid" id="bjSkinGrid"></div>
+    </div>
+
+    <div id="bjSetup" class="yz-card">
+      <div class="yz-invite-note hidden" id="bjInviteNote"></div>
+      <label for="bjName">你的名字</label>
+      <input id="bjName" maxlength="16" placeholder="例如：阿明" autocomplete="off">
+      <div class="yz-mode-grid">
+        <div class="yz-mode">
+          <h3>🤖 單機打電腦莊家</h3>
+          <p class="note" style="margin-top:0">起始籌碼 1,500，每局自己下注跟電腦莊家比點數。可以加電腦玩家同桌一起打（他們用基本策略下注、要牌），看誰籌碼先翻倍。</p>
+          <label for="bjBotCount">同桌電腦玩家</label>
+          <select id="bjBotCount">
+            <option value="0">0 位（你單挑莊家）</option>
+            <option value="1">1 位</option>
+            <option value="2" selected>2 位（預設）</option>
+            <option value="3">3 位</option>
+            <option value="4">4 位</option>
+            <option value="5">5 位</option>
+          </select>
+          <label for="bjBotLevel">電腦難度</label>
+          <select id="bjBotLevel">
+            <option value="easy">簡單（下注小、偶爾亂要牌）</option>
+            <option value="normal" selected>普通（基本策略）</option>
+            <option value="hard">困難（基本策略＋下注較大膽）</option>
+          </select>
+          <button id="bjSoloBtn" class="primary yz-big">開始單機</button>
+        </div>
+        <div class="yz-mode">
+          <h3>👥 朋友連線</h3>
+          <button id="bjCreateBtn" class="primary yz-big" style="margin-top:0">建立房間（你是房主）</button>
+          <div class="divider">或加入朋友的房間</div>
+          <label for="bjCodeInput">房間碼（或貼上完整邀請連結）</label>
+          <div class="row">
+            <input id="bjCodeInput" placeholder="例如：K7QX2M" autocomplete="off" style="text-transform:uppercase">
+            <button id="bjJoinBtn" class="primary">加入房間</button>
+          </div>
+          <p class="note">最多 7 人，至少 2 人開局（房主可加電腦補位）。朋友連線<b>輪流當莊</b>：莊家該局不下注、無限賠付（不扣莊家籌碼），其他人各拿 1,500 籌碼下注。點邀請連結、輸入名字就能加入，不用註冊。</p>
+        </div>
+      </div>
+      <details class="sv-rules">
+        <summary>21點規則（簡版，完整版按上方「📖 規則」）</summary>
+        <p><b>下注</b>：每人起始籌碼 <b>1,500</b>，每局自己下注（快捷 10／20／50／100／500 或自訂，不可超過持有籌碼）。輸光可 <b>Rebuy</b> 補一組 1,500 並記錄次數。</p>
+        <p><b>發牌</b>：每人 2 張，莊家一張明牌、一張蓋牌。<b>A 算 1 或 11</b>（自動取對你最有利的，軟點會顯示如「7/17」），J／Q／K 算 10。</p>
+        <p><b>行動</b>：<b>要牌</b>補一張、<b>停牌</b>結束；超過 21 點<b>爆牌</b>直接輸。起手兩張同點數可<b>分牌</b>成兩手（各再下等額注；分 A 每手只補一張、21 點不算 Blackjack）；起手兩張可<b>加倍</b>（注金翻倍、只補一張）。</p>
+        <p><b>莊家</b>：16 點以下必須要牌、<b>17 點以上停牌（含軟 17）</b>。起手 21 點 <b>Blackjack 賠 1.5 倍</b>（莊家也是 Blackjack 則平手退注）；一般贏賠 1 倍、平手退注。</p>
+        <p><b>莊家是誰</b>：單機是電腦莊家；朋友連線<b>輪流當莊</b>，莊家該局不下注、無限賠付不扣籌碼。</p>
+      </details>
+    </div>
+
+    <div id="bjGame" class="hidden">
+      <div id="bjInvite" class="yz-card hidden">
+        <h3>邀請朋友</h3>
+        <div class="yz-invite-link" id="bjInviteLink"></div>
+        <div class="sv-result-btns" style="margin-top:10px">
+          <button id="bjCopyBtn" class="primary">複製邀請連結</button>
+          <button id="bjCopyTextBtn">複製 LINE 邀請文字</button>
+        </div>
+        <p class="note" style="margin-top:8px">朋友點連結、輸入名字即可加入。至少 2 人按「開始遊戲」，也可以先加入電腦補位（最多 7 人）。</p>
+      </div>
+
+      <div id="bjPlayers" class="sv-players" aria-label="玩家"></div>
+
+      <div id="bjResult" class="yz-card hidden"></div>
+
+      <div class="yz-card">
+        <div class="sv-turn" id="bjTurnBanner" aria-live="polite"></div>
+        <div id="bjCentre"></div>
+
+        <div class="bj-action-box" id="bjActionBox">
+          <div id="bjBetBox" class="hidden">
+            <div class="bj-action-label" id="bjBetLabel">下注</div>
+            <div class="bj-chip-row" id="bjChipRow" role="group" aria-label="快捷下注籌碼">
+              <button type="button" class="bj-chip-btn" data-bj-chip-amt="10">10</button>
+              <button type="button" class="bj-chip-btn" data-bj-chip-amt="20">20</button>
+              <button type="button" class="bj-chip-btn" data-bj-chip-amt="50">50</button>
+              <button type="button" class="bj-chip-btn" data-bj-chip-amt="100">100</button>
+              <button type="button" class="bj-chip-btn" data-bj-chip-amt="500">500</button>
+              <button type="button" class="bj-chip-btn bj-chip-all" data-bj-chip-amt="all">全部</button>
+            </div>
+            <div class="bj-bet-row">
+              <span class="bj-custom-wrap">
+                <label for="bjCustomBet">自訂</label>
+                <input id="bjCustomBet" type="number" min="10" step="10" inputmode="numeric" placeholder="金額">
+              </span>
+              <button type="button" id="bjBetBtn" class="primary">確認下注</button>
+              <button type="button" id="bjSitOutBtn">這局不下注</button>
+              <button type="button" id="bjRebuyBtn" class="hidden">Rebuy +1,500</button>
+            </div>
+            <div class="bj-action-note" id="bjBetNote"></div>
+          </div>
+          <div id="bjPlayBox" class="hidden">
+            <div class="bj-action-label" id="bjPlayLabel">輪到你</div>
+            <div class="bj-play-row">
+              <button type="button" id="bjHitBtn" class="bj-hit-btn">要牌<small>Hit・再補一張</small></button>
+              <button type="button" id="bjStandBtn" class="bj-stand-btn">停牌<small>Stand・就這樣比</small></button>
+              <button type="button" id="bjDoubleBtn" class="bj-double-btn">加倍<small>Double・注金×2 補一張</small></button>
+              <button type="button" id="bjSplitBtn" class="bj-split-btn">分牌<small>Split・分成兩手</small></button>
+            </div>
+            <div class="bj-action-note" id="bjPlayNote"></div>
+          </div>
+          <div id="bjWaitBox" class="hidden">
+            <div class="bj-action-label" id="bjWaitLabel"></div>
+            <div class="bj-action-note" id="bjWaitNote"></div>
+          </div>
+        </div>
+
+        <div class="sv-last" id="bjLastAction" aria-live="polite"></div>
+        <div class="sv-host-tools hidden" id="bjHostTools">
+          <span class="sv-host-hint hidden" id="bjHostHint"></span>
+          <button id="bjStartBtn" class="primary hidden">開始遊戲</button>
+          <button id="bjForceDealBtn" class="hidden">開始發牌（未下注者跳過）</button>
+          <button id="bjForceStandBtn" class="hidden">代目前玩家停牌</button>
+          <button id="bjNextBtn" class="primary hidden">立即下一局</button>
+          <select id="bjAddBotLevel" aria-label="加入電腦的難度">
+            <option value="easy">簡單電腦</option>
+            <option value="normal" selected>普通電腦</option>
+            <option value="hard">困難電腦</option>
+          </select>
+          <button id="bjAddBotBtn" class="hidden">加入電腦</button>
+          <button id="bjCopySettleBtn" class="hidden">複製結算貼 LINE</button>
+        </div>
+      </div>
+
+      <div class="yz-card">
+        <h3>聊天・丟表情</h3>
+        <div class="sv-throw-bar" id="bjThrowBar"></div>
+        <div class="sv-chat-msgs" id="bjChatMsgs" aria-live="polite"></div>
+        <div class="row">
+          <input id="bjChatInput" maxlength="120" placeholder="打一句話…" autocomplete="off" aria-label="聊天訊息">
+          <button id="bjChatSend" class="primary">送出</button>
+        </div>
+        <div class="sv-quick" id="bjQuick"></div>
+      </div>
+    </div>
+    <div id="bjThrowLayer" aria-hidden="true"></div>
+  </section>
+
   <!-- Game -->
   <section id="game" class="hidden">
     <div class="topbar">
@@ -8874,6 +9246,37 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
       </div>
     </div>
   </div>
+  <div class="modal-backdrop hidden" id="bjRulesModal" role="dialog" aria-modal="true" aria-labelledby="bjRulesTitle">
+    <div class="modal">
+      <div class="yz-rules-head"><h2 id="bjRulesTitle">🂡 21點規則</h2><button type="button" id="bjRulesCloseBtn" class="primary">關閉</button></div>
+      <div class="yz-rules-body">
+        <h3>目標</h3>
+        <p>跟<b>莊家</b>比點數：手牌越接近 <b>21 點</b>越好，超過 21 點<b>爆牌</b>直接輸。比莊家大、或莊家爆牌，你就贏。</p>
+        <h3>籌碼與下注</h3>
+        <p>每人起始籌碼 <b>1,500</b>。每局開始先下注：快捷籌碼 <b>10／20／50／100／500</b>，或自訂金額（10 的倍數、不可超過持有籌碼），也可以這局不下注在旁邊看。籌碼輸光後可以 <b>Rebuy</b> 補一組 1,500（比照德州現金桌），次數會記錄在結算裡。</p>
+        <h3>牌面點數</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">2–10</span><span>照牌面點數</span><span class="yz-rule-pts">2–10 點</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">J／Q／K</span><span>人頭牌</span><span class="yz-rule-pts">10 點</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">A</span><span>算 1 或 11，自動取對你最有利的；兩種算法都成立時顯示如「7/17」（軟點）</span><span class="yz-rule-pts">1／11 點</span></div>
+        <h3>發牌與行動</h3>
+        <p>每位下注者發 2 張，莊家一張<b>明牌</b>、一張<b>蓋牌</b>。依座位順序輪流行動：</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">要牌 Hit</span><span>再補一張，可以一直要到滿意或爆牌</span><span class="yz-rule-pts">補牌</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">停牌 Stand</span><span>不再補牌，用目前點數跟莊家比</span><span class="yz-rule-pts">結束</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">加倍 Double</span><span>起手兩張時可選：注金翻倍、只補一張就停（分牌後的兩張也可加倍，分 A 除外）</span><span class="yz-rule-pts">注金 ×2</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">分牌 Split</span><span>起手兩張同點數（10／J／Q／K 都算 10 點、可互分）時可選：再下等額注、分成兩手依序打，最多分到 4 手</span><span class="yz-rule-pts">兩手</span></div>
+        <p><b>分 A 特別規則</b>：分牌的兩張 A 每手只補一張就自動停牌，補到 21 點<b>不算 Blackjack</b>、只算一般 21 點。</p>
+        <h3>Blackjack 與賠付</h3>
+        <div class="yz-rule-row"><span class="yz-rule-name">🂡 Blackjack</span><span>起手兩張就是 21 點（A＋10 點牌）</span><span class="yz-rule-pts">賠 1.5 倍</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">一般贏</span><span>點數比莊家大，或莊家爆牌</span><span class="yz-rule-pts">賠 1 倍</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">平手</span><span>跟莊家同點（莊家也是 Blackjack 時，你的 Blackjack 也算平手）</span><span class="yz-rule-pts">退注</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">輸</span><span>爆牌、點數比莊家小，或莊家 Blackjack（你不是）</span><span class="yz-rule-pts">注金歸莊家</span></div>
+        <h3>莊家規則（固定，不用猜）</h3>
+        <p>全部玩家行動完，莊家翻開蓋牌：<b>16 點以下必須要牌、17 點以上停牌，軟 17（A＋6）也停牌</b>。莊家爆牌，沒爆的玩家全贏。</p>
+        <h3>莊家是誰・其他</h3>
+        <p><b>單機</b>：電腦當莊家，你可以再加 1–5 位電腦玩家同桌（用基本策略下注、要牌、停牌、分牌、加倍）。<b>朋友連線</b>（最多 7 人）：<b>輪流當莊</b>，每局換下一位；莊家該局不下注、<b>無限賠付</b>（賠多少都不扣莊家籌碼，所以不會卡局），其他人下注跟莊家比。每局重新洗一副 52 張牌。結算可複製每人籌碼、淨損益與 Rebuy 次數貼 LINE。有人中途離開時座位由電腦接手，該局照常打完。</p>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop hidden" id="dressModal" role="dialog" aria-modal="true" aria-labelledby="dressTitle">
     <div class="modal">
       <div class="dress-head"><h2 id="dressTitle">換裝</h2><button type="button" id="dressCloseBtn" class="primary">關閉</button></div>
@@ -9062,7 +9465,7 @@ body.perf-mode .om-flip-card,body.perf-mode .om-joker-banner{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.22.2";
+var APP_VERSION="v2026.12.22.3";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -31811,6 +32214,7 @@ function yzEnterScreen(){
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
   $("yahtzee").classList.remove("hidden");
   $("yzVer").textContent=APP_VERSION;
   var saved="";
@@ -33540,6 +33944,7 @@ function btEnterScreen(){
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
   $("bigtwo").classList.remove("hidden");
   try{btApplySkin(localStorage.getItem(BT_SKIN_KEY)||"classic",false)}
   catch(e){}
@@ -35145,6 +35550,7 @@ function svEnterScreen(){
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
   $("sevens").classList.remove("hidden");
   $("svVer").textContent=APP_VERSION;
   var saved="";
@@ -37102,6 +37508,7 @@ function brEnterScreen(){
   $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
   $("bridge").classList.remove("hidden");
   $("brVer").textContent=APP_VERSION;
   var saved="";
@@ -38756,6 +39163,7 @@ function blEnterScreen(){
   $("bridge").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
   $("bluff").classList.remove("hidden");
   $("blVer").textContent=APP_VERSION;
   var saved="";
@@ -38795,6 +39203,7 @@ function blLeave(toLobby){
     $("bluff").classList.add("hidden");
   $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -40477,6 +40886,7 @@ function pkLeave(toLobby){
   if(toLobby){
     $("pickred").classList.add("hidden");
   $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -42057,6 +42467,7 @@ function omLeave(toLobby){
   OM.leaving=false;
   if(toLobby){
     $("oldmaid").classList.add("hidden");
+  $("blackjack").classList.add("hidden");
     $("lobby").classList.remove("hidden");
     window.scrollTo(0,0);
   }
@@ -42574,6 +42985,1902 @@ else omInit();
 })();
 
 
+</script>
+<script>
+/* ================= v2026.12.22.3: 21點 (Blackjack) ==========
+   Ninth game, independent module like Old Maid: own lobby
+   zone + button, own screen, own PeerJS namespace
+   (dz-blackjack-<code>), host-authoritative. Start 1,500
+   chips, bet each round (10/20/50/100/500 quick chips or
+   custom multiple of 10, never above your stack; busted
+   players may rebuy one 1,500 stack, counted). Two cards
+   each, dealer one up one hole; A = 1/11 best, J/Q/K = 10.
+   Hit / Stand / Double (first two cards, incl. after split
+   except split aces) / Split (equal value pair, resplit to
+   4 hands; split aces take one card each and 21 is not
+   Blackjack). Natural Blackjack pays 3:2, dealer natural
+   beats everything except a player natural (push). Dealer
+   hits 16 or less, stands on all 17s (soft 17 stands).
+   Solo: computer dealer + optional 0-5 bot bettors playing
+   basic strategy. Online (max 7): the dealer seat rotates
+   each round, sits out betting and pays out unlimited (no
+   chips deducted), so a round can never stall on the bank.
+   Fresh shuffled 52-card deck every round. Player hands are
+   public; only the dealer hole card is hidden until reveal.
+   Shared globals used read-only: $, esc, APP_VERSION,
+   myClientId, myAvatar, cleanPlayerName, validAvatar,
+   ensurePeer, PEER_OPTS, randomCode, showBanner,
+   fallbackCopy, sfxOn, sfxVol. */
+(function(){
+"use strict";
+
+/* BJ-PURE-START (no DOM below until BJ-PURE-END; unit-tested) */
+/* Card id 0..51 = suit*13 + (rank-1).
+   suit 0..3 = spades, hearts, diamonds, clubs. rank 1..13. */
+var BJ_SUITS=["♠","♥","♦","♣"];
+var BJ_SUIT_ZH=["黑桃","紅心","方塊","梅花"];
+var BJ_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+var BJ_START_CHIPS=1500;
+var BJ_MAX_HANDS=4;
+function bjSuit(c){return Math.floor(c/13)}
+function bjRank(c){return c%13+1}
+function bjIsRed(c){var s=bjSuit(c);return s===1||s===2}
+function bjCardValue(c){var r=bjRank(c);return r===1?11:(r>10?10:r)}
+function bjCardText(c){return BJ_SUITS[bjSuit(c)]+BJ_RANKS[bjRank(c)-1]}
+/* Best total for a hand: aces count 11 while that does not
+   bust, else 1. soft = an ace still counts as 11. */
+function bjHandValue(cards){
+  var total=0,aces=0,i;
+  for(i=0;i<cards.length;i++){
+    var r=bjRank(cards[i]);
+    if(r===1){aces++;total+=11}
+    else total+=Math.min(r,10);
+  }
+  var softAces=aces;
+  while(total>21&&softAces>0){total-=10;softAces--}
+  return{total:total,soft:softAces>0,bust:total>21,
+    blackjack:cards.length===2&&total===21};
+}
+/* Display label: soft totals show both readings ("7/17"). */
+function bjPointLabel(cards,isNatural){
+  var v=bjHandValue(cards);
+  if(v.blackjack&&isNatural!==false)return"🂡 Blackjack!";
+  if(v.bust)return"爆牌 "+v.total;
+  if(v.soft&&v.total!==21)return(v.total-10)+"/"+v.total;
+  return String(v.total);
+}
+function bjIsPair(cards){
+  return cards.length===2&&
+    bjCardValue(cards[0])===bjCardValue(cards[1]);
+}
+/* Net result of one finished hand in units of its bet:
+   +1.5 natural, +1 win, 0 push, -1 lose. hand = {cards,bet,
+   natural} (natural=false for split hands). */
+function bjSettleNet(hand,dealerCards){
+  var pv=bjHandValue(hand.cards),dv=bjHandValue(dealerCards);
+  if(pv.bust)return-hand.bet;
+  if(hand.natural&&pv.blackjack)
+    return dv.blackjack?0:hand.bet*1.5;
+  if(dv.blackjack)return-hand.bet;
+  if(dv.bust)return hand.bet;
+  if(pv.total>dv.total)return hand.bet;
+  if(pv.total<dv.total)return-hand.bet;
+  return 0;
+}
+/* Standard basic strategy. dealerUp is a value 2..11.
+   Returns "hit" | "stand" | "double" | "split". */
+function bjBasicAction(cards,dealerUp,canDouble,canSplit){
+  var v=bjHandValue(cards),up=dealerUp;
+  if(v.total>=21)return"stand";
+  if(canSplit&&bjIsPair(cards)){
+    var pv=bjCardValue(cards[0]);
+    if(pv===11||pv===8)return"split";
+    if(pv===10||pv===5){/* never split; play as hard total */}
+    else if(pv===4){if(up===5||up===6)return"split"}
+    else if(pv===2||pv===3){if(up>=2&&up<=7)return"split"}
+    else if(pv===6){if(up>=2&&up<=6)return"split"}
+    else if(pv===7){if(up>=2&&up<=7)return"split"}
+    else if(pv===9){if((up>=2&&up<=6)||up===8||up===9)return"split"}
+  }
+  if(v.soft){
+    var t=v.total;
+    if(t>=19)return"stand";
+    if(t===18){
+      if(up>=3&&up<=6)return canDouble?"double":"stand";
+      if(up===2||up===7||up===8)return"stand";
+      return"hit";
+    }
+    if(t===17){if(up>=3&&up<=6&&canDouble)return"double";return"hit"}
+    if(t===15||t===16){
+      if(up>=4&&up<=6&&canDouble)return"double";return"hit"}
+    /* soft 13/14 */
+    if(up===5||up===6)return canDouble?"double":"hit";
+    return"hit";
+  }
+  var h=v.total;
+  if(h>=17)return"stand";
+  if(h<=8)return"hit";
+  if(h===9)return(up>=3&&up<=6&&canDouble)?"double":"hit";
+  if(h===10)return(up<=9&&canDouble)?"double":"hit";
+  if(h===11)return canDouble?"double":"hit";
+  if(h===12)return(up>=4&&up<=6)?"stand":"hit";
+  /* hard 13-16 */
+  return(up>=2&&up<=6)?"stand":"hit";
+}
+/* Bot bet sizing by level, capped by the stack, multiple of
+   10 (or the whole stack when that is smaller). */
+function bjBotBet(chips,level){
+  if(chips<=0)return 0;
+  var pool=level==="hard"?[20,50,50,100,100,200]
+    :level==="easy"?[10,10,20,20,50]
+    :[10,20,20,50,50,100];
+  var bet=pool[Math.floor(Math.random()*pool.length)];
+  if(bet>chips)bet=chips-(chips%10);
+  if(bet<10)bet=chips;
+  return bet;
+}
+/* BJ-PURE-END */
+
+var BJ_THROW_EMOJIS=["🂡","🍅","🥚","💩","🌸","🍺","🎂","🏆"];
+var BJ_QUICK=["再來一張！","停！不要爆！","Blackjack！","那不可能！",
+  "想騙喔！","含住！"];
+var BJ_BOT_NAMES=["電腦・阿點","電腦・牌后","電腦・老K","電腦・小A",
+  "電腦・賭神","電腦・阿爆"];
+var BJ_BOT_AVATARS=["🦊","🐼","🦉","🐯","🐸","🦁"];
+var BJ_LEVEL_ZH={easy:"簡單",normal:"普通",hard:"困難"};
+var BJ_SKINS=[
+  {k:"classic",label:"經典白"},{k:"neon",label:"霓虹夜"},
+  {k:"sakura",label:"櫻花粉"},{k:"blackgold",label:"黑金"},
+  {k:"ocean",label:"海洋藍"},{k:"catpaw",label:"貓掌"},
+  {k:"royal",label:"皇家紫金"},{k:"mint",label:"薄荷綠"}
+];
+var BJ_SKIN_KEY="bt_card_skin"; /* shared with the other card games */
+var BJ_MAX_PLAYERS=7;
+
+/* ---------- state ---------- */
+var S=null; /* authoritative state (solo/host only) */
+var BJ={
+  role:null,peer:null,conn:null,code:null,myId:null,view:null,
+  leaving:false,reconnectTries:0,reconnectTimer:null,botTimer:null,
+  autoNextTimer:null,lastSeq:-1,lastChatKey:"",resultShownFor:-1,
+  backArmUntil:0,creating:false,joining:false,throwPick:null,
+  skin:"classic",acting:false,betPick:50,betPickForRound:-1
+};
+function bjNewState(){
+  return{phase:"lobby",players:[],roundNo:0,dealerIdx:-1,
+    dealerCards:[],dealerRevealed:false,deck:[],turnIdx:-1,
+    banner:"",lastResult:null,lastAction:"",seq:0,event:"",chat:[]};
+}
+function bjPlayerById(id){
+  if(!S)return null;
+  for(var i=0;i<S.players.length;i++)
+    if(S.players[i].id===id)return S.players[i];
+  return null;
+}
+function bjActivePlayers(){
+  return S.players.filter(function(p){return !p.left});
+}
+function bjIsDealerSeat(p){
+  return S.dealerIdx>=0&&S.players[S.dealerIdx]===p;
+}
+function bjUniqueName(name){
+  var base=name,n=2;
+  while(S.players.some(function(p){return p.name===base&&!p.left}))
+    base=name+"（"+(n++)+"）";
+  return base;
+}
+function bjAddPlayer(id,name,avatar,isBot,botLevel,conn){
+  var p={id:id,name:bjUniqueName(cleanPlayerName(name,isBot?"電腦":"玩家")),
+    avatar:validAvatar(avatar)||(isBot?"🤖":"🙂"),isBot:!!isBot,
+    takeover:false,botLevel:botLevel||null,connected:true,left:false,
+    conn:conn||null,chips:BJ_START_CHIPS,rebuys:0,hands:[],
+    activeHand:0,betState:null,roundNet:0,lastAct:"",
+    bjCount:0,roundsWon:0,lastThrowAt:0};
+  S.players.push(p);
+  return p;
+}
+function bjIsBotControlled(p){
+  return p.isBot||p.takeover||(!p.connected&&!p.left);
+}
+function bjSysChat(text){
+  if(!S)return;
+  S.chat.push({sys:true,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+}
+function bjAddChat(p,text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text)return false;
+  S.chat.push({name:p.name,avatar:p.avatar,text:text});
+  if(S.chat.length>60)S.chat=S.chat.slice(-60);
+  S.seq++;S.event="chat";
+  return true;
+}
+function bjNetOf(p){
+  return p.chips-BJ_START_CHIPS*(1+p.rebuys);
+}
+function bjViewFor(playerId){
+  var dealer=S.dealerIdx>=0?S.players[S.dealerIdx]:null;
+  var revealed=S.dealerRevealed||S.phase==="settled";
+  return{phase:S.phase,roundNo:S.roundNo,seq:S.seq,event:S.event,
+    dealerId:dealer?dealer.id:null,
+    dealerCards:S.dealerCards.map(function(c,i){
+      return(i===1&&!revealed)?null:c}),
+    dealerRevealed:revealed,
+    deckCount:S.deck.length,
+    turnId:S.turnIdx>=0&&S.players[S.turnIdx]
+      ?S.players[S.turnIdx].id:null,
+    banner:S.banner,lastResult:S.lastResult,
+    lastAction:S.lastAction,
+    players:S.players.map(function(p,i){
+      return{id:p.id,name:p.name,avatar:p.avatar,isBot:p.isBot,
+        takeover:p.takeover,botLevel:p.botLevel,seat:i,
+        connected:p.connected,left:p.left,
+        chips:p.chips,rebuys:p.rebuys,net:bjNetOf(p),
+        betState:p.betState,activeHand:p.activeHand,
+        roundNet:p.roundNet,lastAct:p.lastAct,
+        bjCount:p.bjCount,roundsWon:p.roundsWon,
+        hands:p.hands.map(function(h){
+          return{cards:h.cards.slice(),bet:h.bet,done:h.done,
+            doubled:h.doubled,split:h.split,natural:h.natural,
+            result:h.result,net:h.net}})};
+    }),
+    chat:S.chat.slice(-40)};
+}
+
+/* ---------- engine (host/solo) ---------- */
+function bjShuffle(deck){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  return deck;
+}
+function bjDrawCard(){
+  if(!S.deck.length){
+    S.deck=bjShuffle(Array.from({length:52},function(_,i){return i}));
+  }
+  return S.deck.pop();
+}
+function bjNewHand(bet,split,natural){
+  return{cards:[],bet:bet,done:false,doubled:false,
+    split:!!split,natural:!!natural,result:null,net:null};
+}
+function bjBettors(){
+  return S.players.filter(function(p){
+    return !p.left&&!bjIsDealerSeat(p)});
+}
+function bjStartBetting(){
+  /* rotate the dealer seat online; solo dealer is the house */
+  if(BJ.role!=="solo"){
+    var active=bjActivePlayers();
+    if(active.length<2)return false;
+    var start=S.dealerIdx;
+    for(var step=1;step<=S.players.length;step++){
+      var idx=(start+step)%S.players.length;
+      if(!S.players[idx].left){S.dealerIdx=idx;break}
+    }
+  }else S.dealerIdx=-1;
+  S.roundNo++;
+  S.phase="betting";
+  S.dealerCards=[];S.dealerRevealed=false;S.deck=[];
+  S.turnIdx=-1;S.banner="";S.lastResult=null;
+  S.players.forEach(function(p){
+    p.hands=[];p.activeHand=0;p.betState=null;p.roundNet=0;
+    p.lastAct="";
+    if(bjIsDealerSeat(p))p.betState="dealer";
+    else if(p.left)p.betState="sitout";
+    else if(bjIsBotControlled(p)&&p.chips<=0){
+      p.chips+=BJ_START_CHIPS;p.rebuys++;
+      bjSysChat(p.name+" 籌碼輸光，Rebuy +1,500（第 "+p.rebuys+" 次）。");
+    }
+  });
+  var dealer=S.dealerIdx>=0?S.players[S.dealerIdx]:null;
+  S.lastAction="第 "+S.roundNo+" 局開始下注，莊家是 "+
+    (dealer?dealer.name:"電腦莊家")+"。";
+  bjSysChat("🂡 第 "+S.roundNo+" 局，莊家 "+
+    (dealer?dealer.name:"電腦")+"，請下注。");
+  S.seq++;S.event="betting";
+  return true;
+}
+function bjMaybeDeal(){
+  if(S.phase!=="betting")return;
+  var bettors=bjBettors();
+  var undecided=bettors.filter(function(p){return !p.betState});
+  var anyBet=bettors.some(function(p){return p.betState==="bet"});
+  if(!undecided.length&&anyBet)bjDeal();
+}
+function bjDeal(){
+  if(S.phase!=="betting")return false;
+  var bettors=bjBettors().filter(function(p){
+    return p.betState==="bet"});
+  if(!bettors.length)return false;
+  bjBettors().forEach(function(p){
+    if(!p.betState)p.betState="sitout"});
+  S.deck=bjShuffle(Array.from({length:52},function(_,i){return i}));
+  bettors.forEach(function(p){p.hands[0].cards.push(bjDrawCard())});
+  S.dealerCards=[bjDrawCard()];
+  bettors.forEach(function(p){p.hands[0].cards.push(bjDrawCard())});
+  S.dealerCards.push(bjDrawCard());
+  S.dealerRevealed=false;
+  var dealerBJ=bjHandValue(S.dealerCards).blackjack;
+  var bjNames=[];
+  bettors.forEach(function(p){
+    var h=p.hands[0];
+    if(bjHandValue(h.cards).blackjack){
+      h.done=true;p.bjCount++;bjNames.push(p.name);
+    }
+  });
+  S.seq++;
+  if(dealerBJ){
+    S.dealerRevealed=true;
+    S.banner="莊家 Blackjack！";
+    S.lastAction="莊家起手 Blackjack"+
+      (bjNames.length?"，"+bjNames.join("、")+" 也是 Blackjack 平手退注"
+        :"，全桌輸了")+"。";
+    S.event="bj";
+    bjSettle();
+    return true;
+  }
+  S.phase="playing";
+  S.event=bjNames.length?"bj":"deal";
+  S.lastAction="發牌完成，莊家明牌 "+
+    bjCardText(S.dealerCards[0])+
+    (bjNames.length?"；"+bjNames.join("、")+" Blackjack！":"")+"。";
+  if(bjNames.length)S.banner="🂡 "+bjNames.join("、")+" Blackjack！";
+  bjAdvanceTurn(true);
+  return true;
+}
+function bjCurrentHand(p){
+  return p&&p.hands[p.activeHand]?p.hands[p.activeHand]:null;
+}
+/* Move to the next unfinished hand/player; when nobody is
+   left, hand over to the dealer. */
+function bjAdvanceTurn(first){
+  var startIdx=first?0:S.turnIdx;
+  for(var i=startIdx;i<S.players.length;i++){
+    var p=S.players[i];
+    if(p.left||bjIsDealerSeat(p)||p.betState!=="bet")continue;
+    if(!first&&i===S.turnIdx){
+      /* same player, next split hand */
+      var h=bjCurrentHand(p);
+      if(h&&!h.done){bjActivateHand(p);return}
+    }
+    for(var hi=0;hi<p.hands.length;hi++){
+      if(!p.hands[hi].done){
+        S.turnIdx=i;p.activeHand=hi;
+        bjActivateHand(p);
+        return;
+      }
+    }
+  }
+  S.turnIdx=-1;
+  bjDealerPlay();
+}
+function bjActivateHand(p){
+  var h=bjCurrentHand(p);
+  if(!h||h.done)return;
+  if(h.cards.length===1){
+    h.cards.push(bjDrawCard());
+    if(h.splitAces||bjHandValue(h.cards).total>=21){
+      h.done=true;
+      bjAdvanceTurn(false);
+    }
+  }
+}
+function bjFinishHand(p){
+  var h=bjCurrentHand(p);
+  if(h)h.done=true;
+  bjAdvanceTurn(false);
+}
+function bjCanDouble(p,h){
+  return h.cards.length===2&&!h.splitAces&&p.chips>=h.bet;
+}
+function bjCanSplit(p,h){
+  return bjIsPair(h.cards)&&p.hands.length<BJ_MAX_HANDS&&
+    p.chips>=h.bet&&!h.splitAces;
+}
+function bjDoBet(p,amount){
+  if(S.phase!=="betting"||p.left||bjIsDealerSeat(p))return false;
+  if(p.betState)return false;
+  amount=Math.floor(Number(amount)||0);
+  if(amount<10||amount%10!==0||amount>p.chips)return false;
+  p.chips-=amount;
+  p.hands=[bjNewHand(amount,false,true)];
+  p.activeHand=0;p.betState="bet";
+  p.lastAct="下注 "+amount.toLocaleString();
+  S.lastAction=p.name+" 下注 "+amount.toLocaleString()+"。";
+  S.seq++;S.event="bet";
+  bjMaybeDeal();
+  return true;
+}
+function bjDoSitOut(p){
+  if(S.phase!=="betting"||p.left||bjIsDealerSeat(p))return false;
+  if(p.betState)return false;
+  p.betState="sitout";p.lastAct="這局不下注";
+  S.lastAction=p.name+" 這局不下注。";
+  S.seq++;S.event="bet";
+  bjMaybeDeal();
+  return true;
+}
+function bjDoRebuy(p){
+  if(p.left||p.chips>0)return false;
+  if(S.phase!=="betting"&&S.phase!=="settled")return false;
+  if(p.betState==="bet")return false;
+  p.chips+=BJ_START_CHIPS;p.rebuys++;
+  p.lastAct="Rebuy 第 "+p.rebuys+" 次";
+  S.lastAction=p.name+" Rebuy +1,500（第 "+p.rebuys+" 次）。";
+  bjSysChat(p.name+" Rebuy +1,500（第 "+p.rebuys+" 次）。");
+  S.seq++;S.event="rebuy";
+  return true;
+}
+function bjDoAction(p,act){
+  if(S.phase!=="playing")return false;
+  if(S.players[S.turnIdx]!==p)return false;
+  var h=bjCurrentHand(p);
+  if(!h||h.done)return false;
+  S.banner="";
+  if(act==="hit"){
+    h.cards.push(bjDrawCard());
+    var v=bjHandValue(h.cards);
+    p.lastAct="要牌 → "+bjPointLabel(h.cards,false);
+    S.lastAction=p.name+" 要牌，拿到 "+
+      bjCardText(h.cards[h.cards.length-1])+"，目前 "+
+      bjPointLabel(h.cards,false)+"。";
+    S.seq++;S.event=v.bust?"bust":"hit";
+    if(v.bust){S.banner="💥 "+p.name+" 爆牌 "+v.total+"！";
+      bjFinishHand(p)}
+    else if(v.total===21)bjFinishHand(p);
+    return true;
+  }
+  if(act==="stand"){
+    p.lastAct="停牌 "+bjHandValue(h.cards).total;
+    S.lastAction=p.name+" 停牌（"+bjHandValue(h.cards).total+" 點）。";
+    S.seq++;S.event="stand";
+    bjFinishHand(p);
+    return true;
+  }
+  if(act==="double"){
+    if(!bjCanDouble(p,h))return false;
+    p.chips-=h.bet;h.bet*=2;h.doubled=true;
+    h.cards.push(bjDrawCard());
+    var dv=bjHandValue(h.cards);
+    p.lastAct="加倍 → "+bjPointLabel(h.cards,false);
+    S.lastAction=p.name+" 加倍到 "+h.bet.toLocaleString()+
+      "，補到 "+bjCardText(h.cards[h.cards.length-1])+"，"+
+      bjPointLabel(h.cards,false)+"。";
+    S.seq++;S.event=dv.bust?"bust":"double";
+    if(dv.bust)S.banner="💥 "+p.name+" 加倍爆牌 "+dv.total+"！";
+    bjFinishHand(p);
+    return true;
+  }
+  if(act==="split"){
+    if(!bjCanSplit(p,h))return false;
+    var aces=bjRank(h.cards[0])===1;
+    p.chips-=h.bet;
+    var second=bjNewHand(h.bet,true,false);
+    second.cards=[h.cards.pop()];
+    h.natural=false;h.split=true;
+    if(aces){h.splitAces=true;second.splitAces=true}
+    p.hands.splice(p.activeHand+1,0,second);
+    h.cards.push(bjDrawCard());
+    p.lastAct="分牌"+(aces?"（A）":"");
+    S.lastAction=p.name+" 分牌成 "+p.hands.length+" 手"+
+      (aces?"（分 A，每手只補一張）":"")+"。";
+    S.seq++;S.event="split";
+    if(aces||bjHandValue(h.cards).total>=21){
+      h.done=true;
+      bjAdvanceTurn(false);
+    }
+    return true;
+  }
+  return false;
+}
+function bjDealerPlay(){
+  S.phase="dealer";
+  S.dealerRevealed=true;
+  var anyLive=S.players.some(function(p){
+    return p.hands.some(function(h){
+      var v=bjHandValue(h.cards);
+      return !v.bust&&!(h.natural&&v.blackjack)})});
+  var dv=bjHandValue(S.dealerCards);
+  S.lastAction="莊家翻開蓋牌 "+bjCardText(S.dealerCards[1])+
+    "，目前 "+bjPointLabel(S.dealerCards,false)+"。";
+  S.seq++;S.event="reveal";
+  if(!anyLive||dv.total>=17){
+    bjSettle();
+  }
+  /* otherwise bjScheduleBot steps the dealer draws */
+}
+function bjDealerStep(){
+  if(!S||S.phase!=="dealer")return;
+  var dv=bjHandValue(S.dealerCards);
+  if(dv.total>=17){bjSettle();bjAfterHostChange();return}
+  S.dealerCards.push(bjDrawCard());
+  var nv=bjHandValue(S.dealerCards);
+  S.lastAction="莊家要牌，拿到 "+
+    bjCardText(S.dealerCards[S.dealerCards.length-1])+"，目前 "+
+    bjPointLabel(S.dealerCards,false)+"。";
+  if(nv.bust)S.banner="💥 莊家爆牌 "+nv.total+"！";
+  S.seq++;S.event=nv.bust?"bust":"hit";
+  if(nv.total>=17)bjSettle();
+  bjAfterHostChange();
+}
+function bjSettle(){
+  S.phase="settled";
+  S.dealerRevealed=true;
+  var dv=bjHandValue(S.dealerCards);
+  var rows=[];
+  S.players.forEach(function(p){
+    var roundNet=0;
+    p.hands.forEach(function(h){
+      var net=bjSettleNet(h,S.dealerCards);
+      h.net=net;
+      h.result=net>0?(h.natural&&bjHandValue(h.cards).blackjack
+          ?"blackjack":"win")
+        :net<0?(bjHandValue(h.cards).bust?"bust":"lose"):"push";
+      p.chips+=h.bet+net;
+      roundNet+=net;
+    });
+    p.roundNet=roundNet;
+    if(roundNet>0)p.roundsWon++;
+    rows.push({id:p.id,roundNet:roundNet,chips:p.chips,
+      net:bjNetOf(p),rebuys:p.rebuys,
+      dealer:bjIsDealerSeat(p),bet:p.betState==="bet"});
+  });
+  rows.sort(function(a,b){return b.chips-a.chips});
+  S.lastResult={roundNo:S.roundNo,
+    dealerTotal:dv.total,dealerBust:dv.bust,
+    dealerBJ:dv.blackjack,rows:rows};
+  var dealer=S.dealerIdx>=0?S.players[S.dealerIdx]:null;
+  S.lastAction="第 "+S.roundNo+" 局結算：莊家 "+
+    (dv.blackjack?"Blackjack":dv.bust?"爆牌 "+dv.total:dv.total+" 點")+
+    "。";
+  bjSysChat("🂡 第 "+S.roundNo+" 局結算，莊家 "+
+    (dealer?dealer.name:"電腦")+" "+
+    (dv.blackjack?"Blackjack":dv.bust?"爆牌":dv.total+" 點")+"。");
+  S.seq++;S.event="settle";
+  bjArmAutoNext();
+}
+function bjArmAutoNext(){
+  clearTimeout(BJ.autoNextTimer);
+  if(BJ.role==="guest")return;
+  BJ.autoNextTimer=setTimeout(function(){
+    if(S&&S.phase==="settled"&&bjStartBetting())
+      bjAfterHostChange();
+  },8000);
+}
+function bjAfterHostChange(){
+  BJ.view=bjViewFor(BJ.myId);
+  if(BJ.role==="host"){
+    S.players.forEach(function(p){
+      if(p.conn&&p.connected){
+        try{p.conn.send({t:"bj-state",state:bjViewFor(p.id)})}catch(e){}
+      }
+    });
+  }
+  bjOnNewState();
+  bjScheduleBot();
+}
+function bjScheduleBot(){
+  clearTimeout(BJ.botTimer);
+  if(!S)return;
+  if(S.phase==="betting"){
+    var pending=bjBettors().filter(function(p){
+      return !p.betState&&bjIsBotControlled(p)});
+    if(pending.length)
+      BJ.botTimer=setTimeout(bjBotBetStep,900);
+    return;
+  }
+  if(S.phase==="dealer"){
+    if(bjHandValue(S.dealerCards).total<17)
+      BJ.botTimer=setTimeout(bjDealerStep,1050);
+    return;
+  }
+  if(S.phase!=="playing")return;
+  var current=S.players[S.turnIdx];
+  if(!current||current.left||!bjIsBotControlled(current))return;
+  BJ.botTimer=setTimeout(bjBotStep,1250);
+}
+function bjBotBetStep(){
+  if(!S||S.phase!=="betting")return;
+  var pending=bjBettors().filter(function(p){
+    return !p.betState&&bjIsBotControlled(p)});
+  if(!pending.length)return;
+  var p=pending[0];
+  if(p.chips<=0)bjDoRebuy(p);
+  var bet=bjBotBet(p.chips,p.botLevel||"normal");
+  if(bet>0)bjDoBet(p,bet);else bjDoSitOut(p);
+  bjAfterHostChange();
+}
+function bjBotStep(){
+  if(!S||S.phase!=="playing")return;
+  var p=S.players[S.turnIdx];
+  if(!p||p.left||!bjIsBotControlled(p))return;
+  var h=bjCurrentHand(p);
+  if(!h||h.done)return;
+  var up=bjCardValue(S.dealerCards[0]);
+  var act=bjBasicAction(h.cards,up,bjCanDouble(p,h),bjCanSplit(p,h));
+  if((p.botLevel||"normal")==="easy"&&Math.random()<0.18){
+    var v=bjHandValue(h.cards);
+    act=v.total<17?"hit":"stand";
+  }
+  if(!bjDoAction(p,act))bjDoAction(p,"stand");
+  bjAfterHostChange();
+}
+
+/* ---------- sound ---------- */
+var bjAudio=null;
+function bjTone(freq,delay,dur,type,peak){
+  if(typeof sfxOn!=="undefined"&&!sfxOn)return;
+  try{
+    if(!bjAudio)
+      bjAudio=new (window.AudioContext||window.webkitAudioContext)();
+    if(bjAudio.state==="suspended")bjAudio.resume();
+    var vol=(typeof sfxVol==="number")?sfxVol:0.8;
+    var t=bjAudio.currentTime+(delay||0);
+    var osc=bjAudio.createOscillator(),gain=bjAudio.createGain();
+    osc.type=type||"triangle";osc.frequency.value=freq;
+    gain.gain.setValueAtTime((peak||0.12)*vol,t);
+    gain.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    osc.connect(gain);gain.connect(bjAudio.destination);
+    osc.start(t);osc.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function bjSoundChip(){bjTone(1568,0,0.07,"square",0.05);
+  bjTone(2093,0.05,0.1,"square",0.045)}
+function bjSoundDeal(){bjTone(740,0,0.08,"square",0.06);
+  bjTone(988,0.07,0.12,"triangle",0.1)}
+function bjSoundStand(){bjTone(523,0,0.14,"triangle",0.1)}
+function bjSoundBust(){[494,466,415,330].forEach(function(f,i){
+  bjTone(f,i*0.15,0.22,"sawtooth",0.07)})}
+function bjSoundBJ(){[659,784,988,1319,1568].forEach(function(f,i){
+  bjTone(f,i*0.1,0.26,"triangle",0.14)})}
+function bjSoundWin(){[523,659,784,1046].forEach(function(f,i){
+  bjTone(f,i*0.12,0.24,"triangle",0.13)})}
+function bjSoundLose(){[392,349,311].forEach(function(f,i){
+  bjTone(f,i*0.16,0.24,"triangle",0.1)})}
+function bjSoundPop(){bjTone(320,0,0.09,"square",0.07);
+  bjTone(180,0.05,0.12,"square",0.06)}
+
+/* ---------- rendering ---------- */
+function bjSetConn(on,text){
+  $("bjConnDot").className="dot "+(on?"on":"off");
+  $("bjConnText").textContent=text;
+}
+function bjSetHtml(el,html){
+  if(el._bjHtml!==html){el._bjHtml=html;el.innerHTML=html}
+}
+function bjCardHtml(card,extraCls){
+  var red=bjIsRed(card);
+  var cls="bt-card static"+(red?" red":"")+
+    (extraCls?" "+extraCls:"");
+  var inner='<span class="bt-rank">'+BJ_RANKS[bjRank(card)-1]+"</span>"+
+    '<span class="bt-suit">'+BJ_SUITS[bjSuit(card)]+"</span>"+
+    '<span class="bt-pip" aria-hidden="true">'+
+    BJ_SUITS[bjSuit(card)]+"</span>";
+  var label=BJ_SUIT_ZH[bjSuit(card)]+BJ_RANKS[bjRank(card)-1];
+  return '<span class="'+cls+'" role="img" aria-label="'+label+'">'+
+    inner+"</span>";
+}
+function bjViewPlayer(view,id){
+  for(var i=0;i<view.players.length;i++)
+    if(view.players[i].id===id)return view.players[i];
+  return null;
+}
+function bjFmt(n){
+  return (n>0?"+":"")+Number(n).toLocaleString();
+}
+function bjHandHtml(view,p,h,hi){
+  var v=bjHandValue(h.cards);
+  var isTurn=view.phase==="playing"&&view.turnId===p.id&&
+    p.activeHand===hi&&!h.done;
+  var pointCls="bj-point";
+  var label;
+  if(h.result==="blackjack"){pointCls+=" bj-point-bj";
+    label="🂡 Blackjack "+bjFmt(h.net)}
+  else if(h.result==="win"){pointCls+=" bj-point-win";
+    label=v.total+" 點・贏 "+bjFmt(h.net)}
+  else if(h.result==="push"){label=v.total+" 點・平手退注"}
+  else if(h.result==="bust"){pointCls+=" bj-point-bust";
+    label="爆牌 "+v.total+"・"+bjFmt(h.net)}
+  else if(h.result==="lose"){pointCls+=" bj-point-lose";
+    label=v.total+" 點・輸 "+bjFmt(h.net)}
+  else{
+    label=bjPointLabel(h.cards,h.natural);
+    if(v.blackjack&&h.natural)pointCls+=" bj-point-bj";
+    else if(v.bust)pointCls+=" bj-point-bust";
+  }
+  var meta='<span class="'+pointCls+'">'+esc(label)+"</span>"+
+    '<span class="bj-bet-amt">注 '+
+    h.bet.toLocaleString()+(h.doubled?"（已加倍）":"")+"</span>"+
+    (p.hands.length>1?"<span>第 "+(hi+1)+" 手</span>":"")+
+    (isTurn?"<span>👉 行動中</span>":"");
+  return '<div class="bj-hand-row'+(isTurn?" bj-hand-active":"")+'">'+
+    '<div class="bj-hand-meta">'+meta+"</div>"+
+    '<div class="bj-cards">'+
+    h.cards.map(function(c,i){
+      return bjCardHtml(c,i===h.cards.length-1&&
+        view.phase!=="settled"?"bj-flip":"")}).join("")+
+    "</div></div>";
+}
+function bjCentreHtml(view){
+  if(view.phase==="lobby")return "";
+  var dealer=bjViewPlayer(view,view.dealerId);
+  var dealerName=dealer?esc(dealer.avatar||"")+" "+esc(dealer.name)
+    :"🤖 電腦莊家";
+  var visible=view.dealerCards.filter(function(c){return c!=null});
+  var dealerLabel;
+  if(!view.dealerCards.length)dealerLabel="等下注完成發牌";
+  else if(!view.dealerRevealed)
+    dealerLabel="明牌 "+bjCardText(view.dealerCards[0])+
+      "（"+bjCardValue(view.dealerCards[0])+" 點）・蓋牌一張";
+  else dealerLabel=bjPointLabel(view.dealerCards,true);
+  var dealerPointCls="bj-point";
+  if(view.dealerRevealed&&visible.length){
+    var dv=bjHandValue(visible);
+    if(dv.blackjack)dealerPointCls+=" bj-point-bj";
+    else if(dv.bust)dealerPointCls+=" bj-point-bust";
+  }
+  var html='<div class="bj-centre">';
+  html+='<div class="bj-centre-head">'+
+    "<span>🂡 21點・第 <b>"+view.roundNo+"</b> 局</span>"+
+    "<span>莊家 <b>"+dealerName+"</b></span>"+
+    (view.deckCount?"<span>牌堆剩 <b>"+view.deckCount+"</b> 張</span>":"")+
+    "</div>";
+  if(view.banner){
+    var bustBanner=view.banner.indexOf("爆牌")>=0;
+    html+='<div class="bj-big-banner'+
+      (bustBanner?" bj-banner-bust":"")+'">'+esc(view.banner)+"</div>";
+  }
+  html+='<div class="bj-dealer-box">'+
+    '<div class="bj-seat-head"><span>🎩 莊家 '+dealerName+"</span>"+
+    '<span class="'+dealerPointCls+'">'+esc(dealerLabel)+"</span></div>";
+  if(view.dealerCards.length){
+    html+='<div class="bj-cards">'+view.dealerCards.map(function(c,i){
+      if(c==null)return '<span class="bj-back" role="img" '+
+        'aria-label="莊家蓋牌"></span>';
+      return bjCardHtml(c,view.dealerRevealed&&i>=1?"bj-flip":"");
+    }).join("")+"</div>";
+  }else{
+    html+='<div class="bj-seat-empty">下注完成後發牌，莊家一明一暗。</div>';
+  }
+  html+="</div>";
+  html+='<div class="bj-seats">';
+  view.players.forEach(function(p){
+    if(p.left)return;
+    var isDealer=view.dealerId===p.id;
+    var isTurn=view.phase==="playing"&&view.turnId===p.id;
+    var sub="籌碼 "+p.chips.toLocaleString()+
+      "・淨 "+bjFmt(p.net)+(p.rebuys?"・Rebuy×"+p.rebuys:"");
+    html+='<div class="bj-seat'+(p.id===BJ.myId?" bj-seat-me":"")+
+      (isTurn?" bj-seat-turn":"")+
+      ((!p.connected&&!p.isBot&&!p.takeover)?" bj-seat-off":"")+'">'+
+      '<div class="bj-seat-head"><span>'+esc(p.avatar||"🙂")+" "+
+      esc(p.name)+(p.id===BJ.myId?"（你）":"")+"</span>"+
+      (isDealer?'<span class="bj-dealer-badge">🎩 莊家・不下注</span>':"")+
+      '<span class="bj-seat-sub">'+esc(sub)+"</span></div>";
+    if(isDealer){
+      html+='<div class="bj-seat-empty">這局當莊，無限賠付'+
+        "（不扣籌碼），下一局換人。</div>";
+    }else if(p.hands.length){
+      html+=p.hands.map(function(h,hi){
+        return bjHandHtml(view,p,h,hi)}).join("");
+    }else if(view.phase==="betting"){
+      html+='<div class="bj-seat-empty">'+
+        (p.betState==="sitout"?"這局不下注，旁邊看戲 🍿"
+          :p.chips<=0?"籌碼輸光了，等 Rebuy…"
+          :"下注中…")+"</div>";
+    }else{
+      html+='<div class="bj-seat-empty">這局沒下注。</div>';
+    }
+    html+="</div>";
+  });
+  html+="</div>";
+  html+='<div class="bj-centre-note">莊家 16 點以下必須要牌、'+
+    "17 點以上停牌（含軟 17）・Blackjack 賠 1.5 倍・平手退注</div>";
+  html+="</div>";
+  return html;
+}
+function bjRender(){
+  var view=BJ.view;
+  var inGame=!!view;
+  $("bjSetup").classList.toggle("hidden",inGame);
+  $("bjGame").classList.toggle("hidden",!inGame);
+  $("bjRoomPill").classList.toggle("hidden",
+    !(BJ.code&&BJ.role!=="solo"));
+  if(BJ.code)$("bjRoomCode").textContent=BJ.code;
+  if(!view)return;
+
+  var me=bjViewPlayer(view,BJ.myId);
+  var current=bjViewPlayer(view,view.turnId);
+  var dealer=bjViewPlayer(view,view.dealerId);
+  var myTurn=view.phase==="playing"&&me&&current&&
+    me.id===current.id;
+  var iAmDealer=!!(me&&view.dealerId===me.id);
+
+  var showInvite=BJ.role==="host"&&view.phase==="lobby";
+  $("bjInvite").classList.toggle("hidden",!showInvite);
+  if(showInvite)$("bjInviteLink").textContent=bjInviteUrl();
+
+  /* player chips */
+  bjSetHtml($("bjPlayers"),view.players.map(function(p){
+    var sub=[];
+    if(p.id===BJ.myId)sub.push("你");
+    if(view.dealerId===p.id)sub.push("🎩 莊家");
+    if(p.isBot)sub.push(BJ_LEVEL_ZH[p.botLevel]||"電腦");
+    else if(p.takeover)sub.push("電腦接手");
+    else if(p.left)sub.push("已離開");
+    else if(!p.connected)sub.push("離線中・電腦暫代");
+    sub.push("淨 "+bjFmt(p.net));
+    if(p.rebuys)sub.push("Rebuy×"+p.rebuys);
+    if(p.bjCount)sub.push("🂡×"+p.bjCount);
+    if(p.lastAct)sub.push(p.lastAct);
+    var canKick=(BJ.role==="host"||BJ.role==="solo")&&
+      p.id!==BJ.myId&&!p.left&&view.phase==="lobby";
+    return '<span class="sv-chip'+
+      (current&&p.id===current.id&&view.phase==="playing"?" turn":"")+
+      ((p.left||(!p.connected&&!p.isBot&&!p.takeover))?" off":"")+
+      (BJ.throwPick&&p.id!==BJ.myId?" throwable":"")+
+      '" data-bj-chip="'+esc(p.id)+'">'+
+      "<span>"+esc(p.avatar||"🙂")+"</span>"+
+      '<span class="sv-chip-main">'+
+      '<span class="sv-chip-name" title="'+esc(p.name)+'">'+
+      esc(p.name.indexOf("電腦・")===0?p.name.slice(3):p.name)+"</span>"+
+      '<span class="sv-chip-sub">'+esc(sub.join("・")||" ")+
+      "</span></span>"+
+      '<span class="bj-chips" title="籌碼">🪙'+
+      p.chips.toLocaleString()+"</span>"+
+      (canKick?'<button type="button" class="sv-kick" data-bj-kick="'+
+        esc(p.id)+'" title="移除這位玩家" aria-label="移除 '+
+        esc(p.name)+'">✕</button>':"")+
+      "</span>";
+  }).join(""));
+
+  /* turn banner: always two lines */
+  var bannerTop="",bannerSub="";
+  if(view.phase==="lobby"){
+    var activeCount=view.players.filter(function(p){
+      return !p.left}).length;
+    bannerTop=BJ.role==="host"?"等待朋友加入（最多 7 人）"
+      :"等待房主開始遊戲…";
+    bannerSub="目前 "+activeCount+" 人"+
+      (BJ.role==="host"?"，至少 2 人可開始（可加電腦補位）":"");
+  }else if(view.phase==="betting"){
+    bannerTop="第 "+view.roundNo+" 局・下注時間，莊家 "+
+      (dealer?esc(dealer.name):"電腦");
+    if(iAmDealer)bannerSub="🎩 你這局當莊，不用下注，等大家下注發牌";
+    else if(me&&me.betState==="bet")
+      bannerSub="你已下注，等其他人下注完成就發牌";
+    else if(me&&me.betState==="sitout")
+      bannerSub="你這局不下注，看戲模式 🍿";
+    else if(me&&me.chips<=0)
+      bannerSub="籌碼輸光了，先按 Rebuy 補一組 1,500";
+    else bannerSub="選籌碼或自訂金額，確認下注（也可這局不下注）";
+  }else if(view.phase==="playing"&&current){
+    bannerTop="第 "+view.roundNo+" 局・輪到 "+
+      esc(current.avatar||"")+" "+esc(current.name)+
+      (myTurn?' <span class="sv-you">（你）</span>':"");
+    if(myTurn){
+      var myHand=me.hands[me.activeHand];
+      bannerSub="你的牌 "+(myHand?bjPointLabel(myHand.cards,
+        myHand.natural):"")+"，莊家明牌 "+
+        (view.dealerCards[0]!=null
+          ?bjCardText(view.dealerCards[0]):"")+"——要牌還是停牌？";
+    }else{
+      bannerSub="等 "+esc(current.name)+" 行動"+
+        (iAmDealer?"（你當莊，看他敢不敢要）":"");
+    }
+  }else if(view.phase==="dealer"){
+    bannerTop="莊家翻牌！";
+    bannerSub="16 點以下必須要牌、17 點以上停牌…";
+  }else if(view.phase==="settled"){
+    var r=view.lastResult;
+    bannerTop="第 "+view.roundNo+" 局結算，莊家 "+
+      (r?(r.dealerBJ?"Blackjack":r.dealerBust
+        ?"爆牌 "+r.dealerTotal:r.dealerTotal+" 點"):"");
+    if(me&&iAmDealer)bannerSub="🎩 你當莊這局不下注，下一局換人當莊";
+    else if(me&&me.betState==="bet")
+      bannerSub="你這局 "+bjFmt(me.roundNet)+
+        "，籌碼 "+me.chips.toLocaleString()+
+        (BJ.role==="guest"?"，等房主開下一局":"，馬上自動下一局");
+    else bannerSub=BJ.role==="guest"
+      ?"等房主開下一局":"馬上自動進入下一局下注";
+  }
+  bjSetHtml($("bjTurnBanner"),
+    '<span class="sv-turn-line">'+bannerTop+"</span>"+
+    '<span class="sv-turn-line">'+bannerSub+"</span>");
+
+  bjSetHtml($("bjCentre"),bjCentreHtml(view));
+  bjRenderAction(view,me,myTurn,iAmDealer);
+  bjSetHtml($("bjLastAction"),esc(view.lastAction||""));
+
+  /* host tools */
+  var isHostLike=BJ.role==="host"||BJ.role==="solo";
+  $("bjHostTools").classList.toggle("hidden",!isHostLike);
+  if(isHostLike){
+    var count=view.players.filter(function(p){return !p.left}).length;
+    $("bjStartBtn").classList.toggle("hidden",view.phase!=="lobby");
+    $("bjStartBtn").disabled=count<2;
+    $("bjStartBtn").textContent=count>=2
+      ?"開始遊戲（"+count+" 人）":"開始遊戲（還差 "+(2-count)+" 人）";
+    $("bjForceDealBtn").classList.toggle("hidden",
+      view.phase!=="betting");
+    $("bjForceStandBtn").classList.toggle("hidden",
+      view.phase!=="playing");
+    $("bjNextBtn").classList.toggle("hidden",
+      view.phase!=="settled");
+    var canAddBot=(view.phase==="lobby"||view.phase==="settled")&&
+      count<BJ_MAX_PLAYERS&&BJ.role!=="solo";
+    $("bjAddBotBtn").classList.toggle("hidden",!canAddBot);
+    $("bjAddBotLevel").classList.toggle("hidden",!canAddBot);
+    $("bjCopySettleBtn").classList.toggle("hidden",
+      view.phase==="lobby");
+    var hint=$("bjHostHint");
+    var hintText=view.phase==="lobby"&&count<2
+      ?"至少 2 人：等朋友加入，或加入電腦補位"
+      :view.phase==="betting"
+        ?"有人一直沒下注？按「開始發牌」跳過他"
+        :view.phase==="settled"
+          ?"約 8 秒後自動下一局，也可立即開始":"";
+    hint.textContent=hintText;
+    hint.classList.toggle("hidden",!hintText);
+  }
+
+  bjRenderResult(view);
+  bjRenderChat(view);
+}
+function bjRenderAction(view,me,myTurn,iAmDealer){
+  var betBox=$("bjBetBox"),playBox=$("bjPlayBox"),
+    waitBox=$("bjWaitBox");
+  var showBet=view.phase==="betting"&&me&&!iAmDealer&&
+    !me.betState&&!me.left;
+  var showPlay=myTurn;
+  betBox.classList.toggle("hidden",!showBet);
+  playBox.classList.toggle("hidden",!showPlay);
+  waitBox.classList.toggle("hidden",showBet||showPlay);
+  if(showBet){
+    if(BJ.betPickForRound!==view.roundNo){
+      BJ.betPickForRound=view.roundNo;
+      var saved=50;
+      try{saved=Number(localStorage.getItem("bj_last_bet"))||50}
+      catch(e){}
+      BJ.betPick=saved;
+      $("bjCustomBet").value="";
+    }
+    if(BJ.betPick>me.chips)BJ.betPick=me.chips-(me.chips%10)||me.chips;
+    if(BJ.betPick<10)BJ.betPick=Math.min(10,me.chips);
+    $("bjBetLabel").innerHTML="下注（你有 <b>"+
+      me.chips.toLocaleString()+"</b> 籌碼）・目前選 <b>"+
+      BJ.betPick.toLocaleString()+"</b>";
+    document.querySelectorAll("[data-bj-chip-amt]").forEach(
+      function(b){
+        var amt=b.getAttribute("data-bj-chip-amt");
+        var val=amt==="all"?me.chips:Number(amt);
+        b.disabled=val>me.chips||val<10;
+        b.classList.toggle("selected",val===BJ.betPick);
+      });
+    $("bjBetBtn").disabled=me.chips<10||BJ.betPick<10||
+      BJ.betPick>me.chips||BJ.betPick%10!==0;
+    $("bjBetBtn").textContent="確認下注 "+
+      BJ.betPick.toLocaleString();
+    $("bjRebuyBtn").classList.toggle("hidden",me.chips>0);
+    $("bjBetNote").textContent=me.chips<=0
+      ?"籌碼輸光了：按 Rebuy 補一組 1,500（會記錄次數），或這局先不下注。"
+      :"Blackjack 賠 1.5 倍・一般贏賠 1 倍・平手退注。"+
+       "下注後不能改，全部人下注完成自動發牌。";
+  }
+  if(showPlay){
+    var h=me.hands[me.activeHand];
+    var v=h?bjHandValue(h.cards):{total:0};
+    $("bjPlayLabel").innerHTML="輪到你・目前 <b>"+
+      (h?esc(bjPointLabel(h.cards,h.natural)):"")+"</b>"+
+      (me.hands.length>1?"（第 "+(me.activeHand+1)+" 手）":"")+
+      "，莊家明牌 <b>"+
+      (view.dealerCards[0]!=null
+        ?bjCardText(view.dealerCards[0]):"")+"</b>";
+    var canDouble=h&&h.cards.length===2&&me.chips>=h.bet;
+    var canSplit=h&&bjIsPair(h.cards)&&
+      me.hands.length<BJ_MAX_HANDS&&me.chips>=h.bet;
+    $("bjDoubleBtn").disabled=!canDouble;
+    $("bjSplitBtn").disabled=!canSplit;
+    $("bjPlayNote").textContent=
+      "要牌補一張、停牌比大小；"+
+      (canDouble?"加倍注金×2 只補一張；":"")+
+      (canSplit?"兩張同點數可分牌成兩手；":"")+
+      "超過 21 點爆牌直接輸。";
+  }
+  if(!showBet&&!showPlay){
+    var label="",note="";
+    if(view.phase==="lobby"){
+      label=BJ.role==="host"?"等人到齊按「開始遊戲」":"等待房主開始…";
+      note="朋友連線輪流當莊，莊家不下注、無限賠付。";
+    }else if(view.phase==="betting"){
+      label=iAmDealer?"🎩 你這局當莊":"下注中…";
+      note=iAmDealer
+        ?"等大家下注完成自動發牌，你的蓋牌最後才翻。"
+        :"等其他人下注完成就發牌。";
+    }else if(view.phase==="playing"){
+      var current=bjViewPlayer(view,view.turnId);
+      label="等 "+(current?current.name:"")+" 行動…";
+      note="莊家明牌 "+
+        (view.dealerCards[0]!=null
+          ?bjCardText(view.dealerCards[0]):"")+
+        "，蓋牌等全桌行動完才翻。";
+    }else if(view.phase==="dealer"){
+      label="莊家翻牌中…";
+      note="16 點以下必須要牌、17 點以上停牌（含軟 17）。";
+    }else if(view.phase==="settled"){
+      label="本局結算完成";
+      note=BJ.role==="guest"?"等房主開下一局下注。"
+        :"約 8 秒後自動下一局，也可按「立即下一局」。";
+    }
+    $("bjWaitLabel").textContent=label;
+    $("bjWaitNote").textContent=note;
+  }
+}
+function bjRenderResult(view){
+  var box=$("bjResult");
+  if(view.phase!=="settled"||!view.lastResult){
+    box.classList.add("hidden");
+    if(box._bjHtml){box._bjHtml="";box.innerHTML=""}
+    return;
+  }
+  var r=view.lastResult;
+  var html="<h3>🂡 21點第 "+r.roundNo+" 局結算</h3>"+
+    '<p class="note" style="margin-top:0">莊家 '+
+    (r.dealerBJ?"Blackjack":r.dealerBust
+      ?"爆牌 "+r.dealerTotal:r.dealerTotal+" 點")+
+    "。依籌碼排序，淨損益含 Rebuy 成本。</p>"+
+    '<ol class="sv-result-list">'+
+    r.rows.map(function(row,i){
+      var p=bjViewPlayer(view,row.id);
+      var detail="淨 "+bjFmt(row.net)+
+        (row.rebuys?"・Rebuy×"+row.rebuys:"")+
+        (row.dealer?"・🎩 這局莊家"
+          :row.bet?"・本局 "+bjFmt(row.roundNet):"・本局沒下注");
+      return "<li><div class=\"sv-result-top\">"+
+        '<span class="sv-rank-no">'+(i===0?"👑":(i+1))+"</span>"+
+        '<span class="sv-rname">'+esc(p?p.name:"")+
+        (row.id===BJ.myId?"（你）":"")+
+        '<span class="sv-rdetail">'+esc(detail)+"</span></span>"+
+        '<span class="sv-result-score">🪙 '+
+        row.chips.toLocaleString()+"</span>"+
+        "</div></li>";
+    }).join("")+'</ol><div class="sv-result-btns">';
+  if(BJ.role==="host"||BJ.role==="solo")
+    html+='<button id="bjNextBtn2" class="primary">立即下一局</button>';
+  else
+    html+='<span class="muted small" style="align-self:center">'+
+      "等房主開下一局</span>";
+  html+='<button id="bjCopyResultBtn">複製結算貼 LINE</button>'+
+    '<button id="bjResultBackBtn">回大廳</button></div>';
+  if(box._bjHtml===html){box.classList.remove("hidden");return}
+  box._bjHtml=html;
+  box.innerHTML=html;
+  box.classList.remove("hidden");
+  var next=$("bjNextBtn2");
+  if(next)next.addEventListener("click",bjHostNext);
+  $("bjCopyResultBtn").addEventListener("click",function(){
+    bjCopyText(bjResultText(view),"結算已複製，貼到 LINE 吧！");
+  });
+  $("bjResultBackBtn").addEventListener("click",function(){
+    bjLeave(true)});
+  if(BJ.resultShownFor!==r.roundNo){
+    BJ.resultShownFor=r.roundNo;
+    setTimeout(function(){
+      box.scrollIntoView({behavior:"smooth",block:"start"});
+    },350);
+  }
+}
+function bjResultText(view){
+  var r=view.lastResult;
+  var lines=["🂡 21點結算（第 "+view.roundNo+" 局後）"];
+  var rows=r?r.rows:view.players.filter(function(p){
+    return !p.left}).map(function(p){
+    return{id:p.id,chips:p.chips,net:p.net,rebuys:p.rebuys,
+      roundNet:p.roundNet,dealer:view.dealerId===p.id,
+      bet:p.betState==="bet"}}).sort(function(a,b){
+    return b.chips-a.chips});
+  rows.forEach(function(row,i){
+    var p=bjViewPlayer(view,row.id);
+    lines.push((i===0?"👑":(i+1)+".")+" "+(p?p.name:"")+
+      "：籌碼 "+row.chips.toLocaleString()+
+      "・淨 "+bjFmt(row.net)+
+      (row.rebuys?"・Rebuy×"+row.rebuys:"")+
+      (row.dealer?"（莊家）":""));
+  });
+  return lines.join("\n");
+}
+function bjRenderChat(view){
+  var key=view.chat.length+"|"+(view.chat.length?
+    JSON.stringify(view.chat[view.chat.length-1]):"");
+  if(key===BJ.lastChatKey)return;
+  BJ.lastChatKey=key;
+  var box=$("bjChatMsgs");
+  box.innerHTML=view.chat.map(function(m){
+    if(m.sys)return '<div class="sv-chat-msg sys">'+esc(m.text)+"</div>";
+    return '<div class="sv-chat-msg"><b>'+esc(m.avatar||"")+" "+
+      esc(m.name)+"：</b>"+esc(m.text)+"</div>";
+  }).join("")||'<div class="sv-chat-msg sys">還沒有訊息，打聲招呼吧。</div>';
+  box.scrollTop=box.scrollHeight;
+}
+function bjOnNewState(){
+  var view=BJ.view;
+  if(view&&view.seq!==BJ.lastSeq){
+    var first=BJ.lastSeq<0;
+    BJ.lastSeq=view.seq;
+    if(!first){
+      if(view.event==="bj")bjSoundBJ();
+      else if(view.event==="bust")bjSoundBust();
+      else if(view.event==="bet"||view.event==="rebuy"||
+        view.event==="double")bjSoundChip();
+      else if(view.event==="deal"||view.event==="hit"||
+        view.event==="split"||view.event==="reveal")bjSoundDeal();
+      else if(view.event==="stand")bjSoundStand();
+      else if(view.event==="settle"){
+        var me=bjViewPlayer(view,BJ.myId);
+        if(me&&me.betState==="bet"){
+          if(me.roundNet>0)bjSoundWin();
+          else if(me.roundNet<0)bjSoundLose();
+          else bjSoundStand();
+        }else bjSoundStand();
+      }
+    }
+  }
+  bjRender();
+}
+
+/* ---------- player actions ---------- */
+function bjAct(act,payload){
+  payload=payload||{};
+  if(BJ.role==="guest"){
+    if(BJ.conn&&BJ.conn.open){
+      var msg={t:"bj-act",act:act};
+      Object.keys(payload).forEach(function(k){msg[k]=payload[k]});
+      try{BJ.conn.send(msg)}catch(e){}
+    }
+    return;
+  }
+  if(!S)return;
+  var me=bjPlayerById(BJ.myId);
+  if(!me)return;
+  var ok=false;
+  if(act==="bet")ok=bjDoBet(me,payload.amount);
+  else if(act==="sitout")ok=bjDoSitOut(me);
+  else if(act==="rebuy")ok=bjDoRebuy(me);
+  else if(act==="hit"||act==="stand"||act==="double"||
+    act==="split")ok=bjDoAction(me,act);
+  else if(act==="chat"){
+    ok=bjAddChat(me,payload.text);
+    if(ok&&BJ.role==="solo")bjMaybeBotReply();
+  }
+  else if(act==="throw"){bjDoThrow(me,payload.toId,payload.emoji);return}
+  if(ok)bjAfterHostChange();
+  else bjRender();
+}
+function bjMaybeBotReply(){
+  if(!S||Math.random()>0.4)return;
+  var bots=S.players.filter(function(p){return p.isBot&&!p.left});
+  if(!bots.length)return;
+  var bot=bots[Math.floor(Math.random()*bots.length)];
+  setTimeout(function(){
+    if(!S)return;
+    bjAddChat(bot,BJ_QUICK[Math.floor(Math.random()*BJ_QUICK.length)]);
+    bjAfterHostChange();
+  },900+Math.random()*900);
+}
+function bjBroadcast(msg){
+  if(!S)return;
+  S.players.forEach(function(p){
+    if(p.conn&&p.connected){try{p.conn.send(msg)}catch(e){}}
+  });
+}
+function bjDoThrow(from,toId,emoji){
+  if(!S)return false;
+  if(BJ_THROW_EMOJIS.indexOf(emoji)<0)return false;
+  var to=bjPlayerById(toId);
+  if(!to||to===from)return false;
+  var now=Date.now();
+  if(now-(from.lastThrowAt||0)<700)return false;
+  from.lastThrowAt=now;
+  var msg={t:"bj-throw",fromId:from.id,toId:to.id,emoji:emoji};
+  if(BJ.role==="host")bjBroadcast(msg);
+  bjAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+  return true;
+}
+function bjAnimateThrow(fromId,toId,emoji){
+  var layer=$("bjThrowLayer");
+  var fromEl=document.querySelector(
+    '[data-bj-chip="'+CSS.escape(fromId)+'"]');
+  var toEl=document.querySelector(
+    '[data-bj-chip="'+CSS.escape(toId)+'"]');
+  if(!layer||!toEl)return;
+  var tr=toEl.getBoundingClientRect();
+  var fr=fromEl?fromEl.getBoundingClientRect():tr;
+  var el=document.createElement("div");
+  el.className="sv-fly";el.textContent=emoji;
+  el.style.left=fr.left+fr.width/2+"px";
+  el.style.top=fr.top+fr.height/2+"px";
+  layer.appendChild(el);
+  var dx=(tr.left+tr.width/2)-(fr.left+fr.width/2);
+  var dy=(tr.top+tr.height/2)-(fr.top+fr.height/2);
+  var anim=el.animate([
+    {transform:"translate(-50%,-50%) scale(0.7) rotate(0deg)"},
+    {transform:"translate(calc(-50% + "+dx*0.5+"px),calc(-50% + "+
+      (dy*0.5-70)+"px)) scale(1.25) rotate(200deg)",offset:0.55},
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+      "px)) scale(1.7) rotate(360deg)"}
+  ],{duration:620,easing:"cubic-bezier(.2,.7,.3,1)"});
+  anim.onfinish=function(){
+    bjSoundPop();
+    el.animate([
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+
+        "px)) scale(1.7)",opacity:1},
+      {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+
+        (dy+16)+"px)) scale(2.3)",opacity:0}
+    ],{duration:320,easing:"ease-out"}).onfinish=function(){
+      el.remove()};
+  };
+}
+
+/* ---------- host controls ---------- */
+function bjHostStart(){
+  if(!S||(BJ.role!=="host"&&BJ.role!=="solo"))return;
+  if(S.phase==="lobby"&&bjActivePlayers().length>=2&&
+    bjStartBetting())bjAfterHostChange();
+}
+function bjHostNext(){
+  if(!S||(BJ.role!=="host"&&BJ.role!=="solo"))return;
+  clearTimeout(BJ.autoNextTimer);
+  if(S.phase==="settled"&&bjStartBetting())bjAfterHostChange();
+}
+function bjHostForceDeal(){
+  if(!S||(BJ.role!=="host"&&BJ.role!=="solo"))return;
+  if(S.phase!=="betting")return;
+  var anyBet=bjBettors().some(function(p){
+    return p.betState==="bet"});
+  if(!anyBet){
+    showBanner("還沒有任何人下注，至少一人下注才能發牌。",true);
+    return;
+  }
+  if(bjDeal())bjAfterHostChange();
+}
+function bjHostForceStand(){
+  if(!S||(BJ.role!=="host"&&BJ.role!=="solo"))return;
+  if(S.phase!=="playing")return;
+  var current=S.players[S.turnIdx];
+  if(current&&bjDoAction(current,"stand"))bjAfterHostChange();
+}
+function bjHostAddBot(){
+  if(!S||BJ.role!=="host")return;
+  if((S.phase!=="lobby"&&S.phase!=="settled")||
+    bjActivePlayers().length>=BJ_MAX_PLAYERS)return;
+  var used=S.players.filter(function(p){return p.isBot}).length;
+  var level=$("bjAddBotLevel").value||"normal";
+  bjAddPlayer("bjbot-"+Date.now()+"-"+used,
+    BJ_BOT_NAMES[used%BJ_BOT_NAMES.length],
+    BJ_BOT_AVATARS[used%BJ_BOT_AVATARS.length],true,level,null);
+  S.seq++;S.event="join";
+  bjAfterHostChange();
+}
+function bjHostKick(id){
+  if(!S||(BJ.role!=="host"&&BJ.role!=="solo"))return;
+  var p=bjPlayerById(id);
+  if(!p||p.id===BJ.myId||p.left||S.phase!=="lobby")return;
+  S.players=S.players.filter(function(x){return x!==p});
+  if(p.conn){try{p.conn.send({t:"bj-error",
+    message:"你已被房主移出21點房間。"})}catch(e){}
+    try{p.conn.close()}catch(e){}}
+  bjSysChat(p.name+" 已被房主移出。");
+  S.seq++;S.event="kick";
+  bjAfterHostChange();
+}
+
+/* ---------- networking ---------- */
+function bjInviteUrl(){
+  return "https://cyangc67.github.io/texas-holdem-poker/?game=blackjack&bj="+
+    encodeURIComponent(BJ.code||"")+"#bj="+encodeURIComponent(BJ.code||"");
+}
+function bjMyName(){
+  var name=($("bjName").value||"").trim();
+  if(!name)name=($("nameInput").value||"").trim();
+  name=cleanPlayerName(name,"玩家");
+  $("bjName").value=name;
+  $("nameInput").value=name;
+  try{localStorage.setItem("poker_name",name)}catch(e){}
+  return name;
+}
+function bjEnterScreen(){
+  ["lobby","game","yahtzee","bigtwo","sevens","bridge","bluff",
+    "pickred","oldmaid"].forEach(function(id){
+    $(id).classList.add("hidden")});
+  $("blackjack").classList.remove("hidden");
+  $("bjVer").textContent=APP_VERSION;
+  var saved="";
+  try{saved=localStorage.getItem("poker_name")||""}catch(e){}
+  if(!$("bjName").value)
+    $("bjName").value=($("nameInput").value||"").trim()||saved;
+  var savedSkin="classic";
+  try{savedSkin=localStorage.getItem(BJ_SKIN_KEY)||"classic"}catch(e){}
+  bjApplySkin(savedSkin,false);
+  window.scrollTo(0,0);
+  bjRender();
+}
+function bjResetSession(){
+  clearTimeout(BJ.botTimer);clearTimeout(BJ.reconnectTimer);
+  clearTimeout(BJ.autoNextTimer);
+  if(BJ.conn){try{BJ.conn.close()}catch(e){}}
+  if(BJ.peer){try{BJ.peer.destroy()}catch(e){}}
+  S=null;BJ.role=null;BJ.peer=null;BJ.conn=null;BJ.code=null;
+  BJ.view=null;BJ.lastSeq=-1;BJ.lastChatKey="";BJ.resultShownFor=-1;
+  BJ.throwPick=null;BJ.acting=false;BJ.betPickForRound=-1;
+  BJ.reconnectTries=0;BJ.creating=false;BJ.joining=false;
+  $("bjCreateBtn").disabled=false;$("bjJoinBtn").disabled=false;
+  $("bjSoloBtn").disabled=false;
+  bjSetConn(false,"尚未開始");
+}
+function bjLeave(toLobby){
+  BJ.leaving=true;
+  if(BJ.role==="guest"&&BJ.conn&&BJ.conn.open){
+    try{BJ.conn.send({t:"bj-act",act:"leave"})}catch(e){}
+  }
+  if(BJ.role==="host")bjBroadcast({t:"bj-error",
+    message:"房主已離開，21點房間結束。回到大廳可以自己建立新房間。"});
+  try{localStorage.removeItem("bj_session")}catch(e){}
+  bjResetSession();
+  BJ.leaving=false;
+  if(toLobby){
+    $("blackjack").classList.add("hidden");
+    $("lobby").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+  bjRender();
+}
+function bjStartSolo(){
+  var name=bjMyName();
+  bjResetSession();
+  BJ.role="solo";BJ.myId=myClientId;BJ.code=null;
+  S=bjNewState();
+  bjAddPlayer(BJ.myId,name,myAvatar,false,null,null);
+  var count=Number($("bjBotCount").value)||0;
+  var level=$("bjBotLevel").value||"normal";
+  for(var i=0;i<count;i++)
+    bjAddPlayer("bjbot-solo-"+i,BJ_BOT_NAMES[i%BJ_BOT_NAMES.length],
+      BJ_BOT_AVATARS[i%BJ_BOT_AVATARS.length],true,level,null);
+  bjSetConn(true,"單機模式・21點");
+  bjStartBetting();
+  bjAfterHostChange();
+}
+function bjCreateRoom(attempt){
+  if(BJ.creating)return;
+  attempt=attempt||0;
+  var name=bjMyName();
+  BJ.creating=true;
+  $("bjCreateBtn").disabled=true;$("bjSoloBtn").disabled=true;
+  bjSetConn(false,"建立房間中…");
+  ensurePeer(function(){
+    var code=randomCode();
+    var thisPeer=new Peer("dz-blackjack-"+code.toLowerCase(),PEER_OPTS);
+    BJ.peer=thisPeer;
+    var opened=false;
+    var timer=setTimeout(function(){
+      if(opened||BJ.peer!==thisPeer)return;
+      BJ.creating=false;
+      $("bjCreateBtn").disabled=false;$("bjSoloBtn").disabled=false;
+      bjSetConn(false,"建立房間逾時");
+      showBanner("建立21點房間逾時：連不上連線伺服器，"+
+        "請換網路後再試，或先玩單機。",true);
+      try{thisPeer.destroy()}catch(e){}
+    },15000);
+    thisPeer.on("open",function(){
+      if(BJ.peer!==thisPeer)return;
+      opened=true;clearTimeout(timer);
+      BJ.creating=false;
+      $("bjCreateBtn").disabled=false;$("bjSoloBtn").disabled=false;
+      BJ.role="host";BJ.code=code;BJ.myId=myClientId;
+      S=bjNewState();
+      bjAddPlayer(BJ.myId,name,myAvatar,false,null,null);
+      bjSetConn(true,"你是房主，房間已開啟");
+      showBanner("21點房間已建立！複製邀請連結傳給朋友"+
+        "（最多 7 人、輪流當莊），至少 2 人按「開始遊戲」。" +
+        "也可以加入電腦補位。");
+      bjAfterHostChange();
+    });
+    thisPeer.on("connection",function(conn){
+      conn.on("data",function(msg){bjHostOnData(conn,msg)});
+      conn.on("close",function(){bjHostOnClose(conn)});
+      conn.on("error",function(){bjHostOnClose(conn)});
+    });
+    thisPeer.on("error",function(err){
+      if(BJ.peer!==thisPeer)return;
+      if(err&&err.type==="unavailable-id"&&!opened){
+        clearTimeout(timer);
+        try{thisPeer.destroy()}catch(e){}
+        BJ.creating=false;
+        if(attempt<5)bjCreateRoom(attempt+1);
+        else{
+          $("bjCreateBtn").disabled=false;$("bjSoloBtn").disabled=false;
+          showBanner("建立房間失敗（房間碼一直被占用），請再試一次。",true);
+        }
+        return;
+      }
+      if(!opened){
+        clearTimeout(timer);BJ.creating=false;
+        $("bjCreateBtn").disabled=false;$("bjSoloBtn").disabled=false;
+        bjSetConn(false,"尚未開始");
+        showBanner("建立房間失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。",true);
+        return;
+      }
+      bjSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+    thisPeer.on("disconnected",function(){
+      if(BJ.peer!==thisPeer||BJ.role!=="host"||BJ.leaving)return;
+      bjSetConn(false,"與連線伺服器斷線，嘗試重連中…");
+      try{thisPeer.reconnect()}catch(e){}
+    });
+  },function(){
+    BJ.creating=false;
+    $("bjCreateBtn").disabled=false;$("bjSoloBtn").disabled=false;
+    bjSetConn(false,"尚未開始");
+    showBanner("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。",true);
+  });
+}
+function bjHostOnClose(conn){
+  if(!S)return;
+  var p=conn._bjId?bjPlayerById(conn._bjId):null;
+  if(p&&p.conn===conn&&p.connected){
+    p.connected=false;
+    bjSysChat(p.name+" 斷線了（座位保留、電腦暫時代打，"+
+      "點原邀請連結可回來接手）。");
+    S.seq++;S.event="leave";
+    bjAfterHostChange();
+  }
+}
+function bjHostOnData(conn,msg){
+  if(!S||!msg)return;
+  if(msg.t==="bj-join"){
+    var deviceId=typeof msg.deviceId==="string"?msg.deviceId:"";
+    if(!deviceId||deviceId.length>64)return;
+    function reject(message){
+      try{conn.send({t:"bj-error",message:message})}catch(e){}
+      setTimeout(function(){try{conn.close()}catch(e){}},400);
+    }
+    var existing=bjPlayerById(deviceId);
+    if(existing&&!existing.isBot){
+      if(existing.conn&&existing.conn!==conn&&existing.connected){
+        try{existing.conn.send({t:"bj-error",
+          message:"你已在其他分頁回到這個座位，本頁停止連線。"})}catch(e){}
+        try{existing.conn.close()}catch(e){}
+      }
+      existing.conn=conn;existing.connected=true;
+      existing.left=false;existing.takeover=false;
+      conn._bjId=existing.id;
+      if(validAvatar(msg.avatar))existing.avatar=validAvatar(msg.avatar);
+      bjSysChat(existing.name+" 回到座位了。");
+      S.seq++;S.event="join";
+      try{conn.send({t:"bj-welcome",playerId:existing.id,
+        hostVersion:APP_VERSION})}catch(e){}
+      bjAfterHostChange();
+      return;
+    }
+    if(S.phase!=="lobby"&&S.phase!=="settled"){
+      reject("這一局21點已經開始了。"+
+        "請等本局結算後再加入，或先單機跟電腦玩。");
+      return;
+    }
+    if(bjActivePlayers().length>=BJ_MAX_PLAYERS){
+      reject("房間已滿（最多 7 人）。");
+      return;
+    }
+    var p=bjAddPlayer(deviceId,msg.name,msg.avatar,false,null,conn);
+    conn._bjId=p.id;
+    if(S.phase==="settled")p.betState="sitout";
+    bjSysChat(p.name+" 加入房間。");
+    S.seq++;S.event="join";
+    try{conn.send({t:"bj-welcome",playerId:p.id,
+      hostVersion:APP_VERSION})}catch(e){}
+    bjAfterHostChange();
+    return;
+  }
+  if(msg.t!=="bj-act")return;
+  var player=conn._bjId?bjPlayerById(conn._bjId):null;
+  if(!player||player.left)return;
+  var ok=false;
+  if(msg.act==="bet")ok=bjDoBet(player,Number(msg.amount));
+  else if(msg.act==="sitout")ok=bjDoSitOut(player);
+  else if(msg.act==="rebuy")ok=bjDoRebuy(player);
+  else if(msg.act==="hit"||msg.act==="stand"||
+    msg.act==="double"||msg.act==="split")
+    ok=bjDoAction(player,msg.act);
+  else if(msg.act==="chat")ok=bjAddChat(player,msg.text);
+  else if(msg.act==="throw"){
+    bjDoThrow(player,String(msg.toId||""),String(msg.emoji||""));
+    return;
+  }
+  else if(msg.act==="leave"){
+    player.connected=false;
+    if(S.phase==="lobby"){
+      S.players=S.players.filter(function(x){return x!==player});
+      bjSysChat(player.name+" 離開了。");
+    }else{
+      player.takeover=true;
+      if(!player.botLevel)player.botLevel="normal";
+      bjSysChat(player.name+" 離開了，座位由電腦接手。");
+    }
+    S.seq++;S.event="leave";
+    bjAfterHostChange();
+    return;
+  }
+  if(ok)bjAfterHostChange();
+}
+function bjParseCode(raw){
+  var s=String(raw||"").trim();
+  var m=s.match(/[?&#]bj=([A-Za-z0-9]+)/i);
+  if(m)return m[1].toUpperCase();
+  return s.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+}
+function bjJoinRoom(code,isReconnect){
+  if(BJ.joining&&!isReconnect)return;
+  code=bjParseCode(code);
+  if(!code){
+    showBanner("請先輸入房間碼，或貼上朋友給的邀請連結。",true);
+    return;
+  }
+  var name=bjMyName();
+  if(!isReconnect){
+    bjResetSession();
+    BJ.reconnectTries=0;
+  }
+  BJ.joining=true;BJ.leaving=false;
+  BJ.role="guest";BJ.code=code;BJ.myId=myClientId;
+  $("bjJoinBtn").disabled=true;$("bjSoloBtn").disabled=true;
+  bjSetConn(false,isReconnect?"重新連線中…":"連線到房間 "+code+"…");
+  ensurePeer(function(){
+    if(BJ.role!=="guest"||BJ.leaving)return;
+    var thisPeer=new Peer(undefined,PEER_OPTS);
+    BJ.peer=thisPeer;
+    var welcomed=false;
+    var timer=setTimeout(function(){
+      if(welcomed||BJ.peer!==thisPeer)return;
+      bjGuestFailed("連線逾時：找不到房間 "+code+
+        "，或房主已離開。請確認房間碼與邀請連結。");
+    },15000);
+    thisPeer.on("open",function(){
+      if(BJ.peer!==thisPeer)return;
+      var conn=thisPeer.connect("dz-blackjack-"+code.toLowerCase(),
+        {reliable:true});
+      BJ.conn=conn;
+      conn.on("open",function(){
+        try{conn.send({t:"bj-join",deviceId:myClientId,name:name,
+          avatar:myAvatar,version:APP_VERSION})}catch(e){}
+      });
+      conn.on("data",function(msg){
+        if(!msg)return;
+        if(msg.t==="bj-welcome"){
+          welcomed=true;clearTimeout(timer);
+          BJ.joining=false;BJ.reconnectTries=0;
+          BJ.myId=msg.playerId||myClientId;
+          $("bjJoinBtn").disabled=false;$("bjSoloBtn").disabled=false;
+          bjSetConn(true,"已加入房間 "+code);
+          try{localStorage.setItem("bj_session",
+            JSON.stringify({code:code,name:name}))}catch(e){}
+        }else if(msg.t==="bj-state"){
+          BJ.view=msg.state;
+          BJ.acting=false;
+          bjOnNewState();
+        }else if(msg.t==="bj-throw"){
+          bjAnimateThrow(msg.fromId,msg.toId,msg.emoji);
+        }else if(msg.t==="bj-error"){
+          clearTimeout(timer);
+          bjGuestFailed(msg.message||"無法加入房間。");
+        }
+      });
+      conn.on("close",function(){
+        if(BJ.leaving||BJ.peer!==thisPeer)return;
+        clearTimeout(timer);
+        if(welcomed)bjGuestReconnect();
+      });
+      conn.on("error",function(){});
+    });
+    thisPeer.on("error",function(err){
+      if(BJ.peer!==thisPeer||BJ.leaving)return;
+      if(err&&err.type==="peer-unavailable"){
+        clearTimeout(timer);
+        bjGuestFailed("找不到房間 "+code+
+          "：房主可能還沒建立、已離開，或房間碼打錯了。");
+        return;
+      }
+      if(!welcomed){
+        clearTimeout(timer);
+        bjGuestFailed("連線失敗（"+(err&&err.type||"連線錯誤")+
+          "），請檢查網路後再試。");
+      }
+    });
+  },function(){
+    bjGuestFailed("連線元件載入失敗，你可以先玩單機跟電腦，"+
+      "或換個網路後重新整理再試。");
+  });
+}
+function bjGuestReconnect(){
+  if(BJ.leaving||BJ.role!=="guest")return;
+  BJ.reconnectTries++;
+  if(BJ.reconnectTries>6){
+    bjGuestFailed("與房主的連線中斷，自動重連失敗。"+
+      "點原邀請連結或重新輸入房間碼可回到座位（電腦暫時代打）。");
+    return;
+  }
+  bjSetConn(false,"連線中斷，自動重連中（第 "+BJ.reconnectTries+" 次）…");
+  var code=BJ.code;
+  if(BJ.peer){try{BJ.peer.destroy()}catch(e){}BJ.peer=null}
+  BJ.conn=null;BJ.joining=false;
+  BJ.reconnectTimer=setTimeout(function(){
+    if(!BJ.leaving&&BJ.role==="guest")bjJoinRoom(code,true);
+  },1200*BJ.reconnectTries);
+}
+function bjGuestFailed(message){
+  var code=BJ.code;
+  bjResetSession();
+  if(code)$("bjCodeInput").value=code;
+  bjSetConn(false,"尚未開始");
+  showBanner(message,true);
+  bjRender();
+}
+function bjCopyText(text,doneMsg){
+  function done(){showBanner(doneMsg||"已複製！")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){
+      if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+      else showBanner("複製失敗，請長按選取文字手動複製。",true);
+    });
+  }else if(typeof fallbackCopy==="function")fallbackCopy(text,done);
+  else showBanner("複製失敗，請長按選取文字手動複製。",true);
+}
+
+/* ---------- card-face skins (shared with the other card games) ---------- */
+function bjValidSkin(k){
+  return BJ_SKINS.some(function(s){return s.k===k})?k:"classic";
+}
+function bjApplySkin(k,save){
+  BJ.skin=bjValidSkin(k);
+  $("blackjack").setAttribute("data-bj-skin",BJ.skin);
+  var def=BJ_SKINS.filter(function(s){return s.k===BJ.skin})[0];
+  $("bjSkinCur").textContent=def?def.label:BJ.skin;
+  var grid=$("bjSkinGrid");
+  if(grid)grid.querySelectorAll("[data-bj-skin-opt]").forEach(function(b){
+    var on=b.getAttribute("data-bj-skin-opt")===BJ.skin;
+    b.classList.toggle("selected",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(save){try{localStorage.setItem(BJ_SKIN_KEY,BJ.skin)}catch(e){}}
+}
+function bjInitSkin(){
+  var grid=$("bjSkinGrid");
+  grid.innerHTML=BJ_SKINS.map(function(s){
+    return '<button type="button" class="bt-skin-opt" data-bt-skin-opt="'+
+      s.k+'" data-bj-skin-opt="'+s.k+'" aria-pressed="false" '+
+      'aria-label="牌面造型 '+s.label+'">'+
+      '<span class="bt-mini-cards" aria-hidden="true">'+
+      '<span class="bt-mini-card">A<small>♠</small></span>'+
+      '<span class="bt-mini-card red">2<small>♥</small></span></span>'+
+      "<span>"+s.label+"</span></button>";
+  }).join("");
+  var saved="classic";
+  try{saved=localStorage.getItem(BJ_SKIN_KEY)||"classic"}catch(e){}
+  bjApplySkin(saved,false);
+  $("bjSkinBtn").addEventListener("click",function(){
+    var panel=$("bjSkinPanel");
+    var open=panel.classList.contains("hidden");
+    panel.classList.toggle("hidden",!open);
+    $("bjSkinBtn").setAttribute("aria-expanded",String(open));
+  });
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bj-skin-opt]");
+    if(!btn)return;
+    bjApplySkin(btn.getAttribute("data-bj-skin-opt"),true);
+    bjTone(880,0,0.08,"triangle",0.08);
+    $("bjSkinPanel").classList.add("hidden");
+    $("bjSkinBtn").setAttribute("aria-expanded","false");
+  });
+}
+
+/* ---------- wiring ---------- */
+function bjSendChat(){
+  var input=$("bjChatInput");
+  var text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  bjAct("chat",{text:text});
+}
+function bjInit(){
+  $("bjVer").textContent=APP_VERSION;
+  bjInitSkin();
+  var entry=$("blackjackBtn");
+  if(entry)entry.addEventListener("click",function(){
+    bjEnterScreen();
+    setTimeout(function(){
+      if(!$("bjName").value)$("bjName").focus();
+    },250);
+  });
+  function bjSetRulesOpen(open){
+    var m=$("bjRulesModal");if(!m)return;
+    m.classList.toggle("hidden",!open);
+    if(open)$("bjRulesCloseBtn").focus();
+  }
+  ["bjRulesBtnLobby","bjRulesBtn"].forEach(function(id){
+    var b=$(id);
+    if(b)b.addEventListener("click",function(){bjSetRulesOpen(true)});
+  });
+  $("bjRulesCloseBtn").addEventListener("click",function(){
+    bjSetRulesOpen(false)});
+  $("bjRulesModal").addEventListener("click",function(e){
+    if(e.target===$("bjRulesModal"))bjSetRulesOpen(false)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!$("bjRulesModal").classList.contains("hidden"))
+      bjSetRulesOpen(false)});
+  $("bjBackBtn").addEventListener("click",function(){
+    var inActiveGame=BJ.view&&BJ.view.phase!=="lobby"&&
+      BJ.view.phase!=="settled";
+    if(inActiveGame&&Date.now()>BJ.backArmUntil){
+      BJ.backArmUntil=Date.now()+3500;
+      $("bjBackBtn").textContent="確定離開？再按一次";
+      setTimeout(function(){$("bjBackBtn").textContent="← 回大廳"},3600);
+      showBanner(BJ.role==="host"
+        ?"你是房主，離開會結束整個21點房間。再按一次「確定離開」確認。"
+        :"離開後座位由電腦接手。再按一次「確定離開」確認。",true);
+      return;
+    }
+    $("bjBackBtn").textContent="← 回大廳";
+    bjLeave(true);
+  });
+  $("bjSoloBtn").addEventListener("click",bjStartSolo);
+  $("bjCreateBtn").addEventListener("click",function(){
+    bjCreateRoom(0)});
+  $("bjJoinBtn").addEventListener("click",function(){
+    bjJoinRoom($("bjCodeInput").value,false);
+  });
+  $("bjCodeInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")bjJoinRoom($("bjCodeInput").value,false);
+  });
+  $("bjStartBtn").addEventListener("click",bjHostStart);
+  $("bjNextBtn").addEventListener("click",bjHostNext);
+  $("bjForceDealBtn").addEventListener("click",bjHostForceDeal);
+  $("bjForceStandBtn").addEventListener("click",bjHostForceStand);
+  $("bjAddBotBtn").addEventListener("click",bjHostAddBot);
+  $("bjCopySettleBtn").addEventListener("click",function(){
+    if(BJ.view)bjCopyText(bjResultText(BJ.view),
+      "結算已複製，貼到 LINE 吧！");
+  });
+  $("bjPlayers").addEventListener("click",function(e){
+    var kick=e.target.closest("[data-bj-kick]");
+    if(kick){bjHostKick(kick.getAttribute("data-bj-kick"));return}
+    var chip=e.target.closest("[data-bj-chip]");
+    if(chip&&BJ.throwPick){
+      var toId=chip.getAttribute("data-bj-chip");
+      if(toId!==BJ.myId)
+        bjAct("throw",{toId:toId,emoji:BJ.throwPick});
+    }
+  });
+  /* betting controls */
+  $("bjChipRow").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bj-chip-amt]");
+    if(!btn||btn.disabled)return;
+    var amt=btn.getAttribute("data-bj-chip-amt");
+    var me=BJ.view?bjViewPlayer(BJ.view,BJ.myId):null;
+    BJ.betPick=amt==="all"?(me?me.chips-(me.chips%10)||me.chips:0)
+      :Number(amt);
+    $("bjCustomBet").value="";
+    bjSoundChip();
+    bjRender();
+  });
+  $("bjCustomBet").addEventListener("input",function(){
+    var val=Math.floor(Number($("bjCustomBet").value)||0);
+    if(val>0){BJ.betPick=val;bjRender()}
+  });
+  $("bjBetBtn").addEventListener("click",function(){
+    try{localStorage.setItem("bj_last_bet",String(BJ.betPick))}
+    catch(e){}
+    bjAct("bet",{amount:BJ.betPick});
+  });
+  $("bjSitOutBtn").addEventListener("click",function(){
+    bjAct("sitout",{})});
+  $("bjRebuyBtn").addEventListener("click",function(){
+    bjAct("rebuy",{})});
+  /* play controls */
+  [["bjHitBtn","hit"],["bjStandBtn","stand"],
+   ["bjDoubleBtn","double"],["bjSplitBtn","split"]].forEach(
+   function(pair){
+    $(pair[0]).addEventListener("click",function(){
+      if(BJ.acting)return;
+      BJ.acting=true;
+      setTimeout(function(){BJ.acting=false},700);
+      bjAct(pair[1],{});
+    });
+  });
+  $("bjCopyBtn").addEventListener("click",function(){
+    bjCopyText(bjInviteUrl(),"邀請連結已複製，貼給朋友吧！");
+  });
+  $("bjCopyTextBtn").addEventListener("click",function(){
+    bjCopyText("🂡 21點開桌啦！\n"+
+      "點連結、輸入名字就能加入，不用註冊：\n"+bjInviteUrl()+
+      "\n・起始籌碼 1,500，每局自己下注跟莊家比點數"+
+      "\n・Blackjack 賠 1.5 倍，可分牌、加倍，輸光可 Rebuy"+
+      "\n・朋友連線輪流當莊，莊家不下注、無限賠付"+
+      "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
+      " 再點連結。",
+      "LINE 邀請文字已複製！");
+  });
+  $("bjChatSend").addEventListener("click",bjSendChat);
+  $("bjChatInput").addEventListener("keydown",function(e){
+    if(e.key==="Enter")bjSendChat();
+  });
+  var throwBar=$("bjThrowBar");
+  throwBar.innerHTML='<span class="sv-throw-hint">丟表情：先選，再點一位玩家</span>'+
+    BJ_THROW_EMOJIS.map(function(emoji){
+      return '<button type="button" data-bj-throw="'+emoji+
+        '" aria-label="丟 '+emoji+'">'+emoji+"</button>";
+    }).join("");
+  throwBar.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bj-throw]");
+    if(!btn)return;
+    var emoji=btn.getAttribute("data-bj-throw");
+    BJ.throwPick=BJ.throwPick===emoji?null:emoji;
+    throwBar.querySelectorAll("[data-bj-throw]").forEach(function(b){
+      b.classList.toggle("selected",
+        b.getAttribute("data-bj-throw")===BJ.throwPick);
+    });
+    bjRender();
+  });
+  var quick=$("bjQuick");
+  quick.innerHTML=BJ_QUICK.map(function(text){
+    return '<button type="button" data-bj-quick="'+esc(text)+'">'+
+      esc(text)+"</button>";
+  }).join("");
+  quick.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-bj-quick]");
+    if(btn)bjAct("chat",{text:btn.getAttribute("data-bj-quick")});
+  });
+
+  /* invite landing: ?game=blackjack&bj=CODE */
+  var params=new URLSearchParams(location.search);
+  var bjCode=params.get("bj");
+  if(!bjCode){
+    var hm=(location.hash||"").match(/bj=([^&#]+)/i);
+    if(hm)bjCode=decodeURIComponent(hm[1]);
+  }
+  if(bjCode){
+    var code=bjParseCode(bjCode);
+    bjEnterScreen();
+    $("bjCodeInput").value=code;
+    var note=$("bjInviteNote");
+    note.textContent="🂡 朋友邀請你加入21點房間 "+code+
+      "：輸入名字後按「加入房間」即可，不用註冊（最多 7 人、輪流當莊）。"+
+      "也可以先單機打電腦莊家。";
+    note.classList.remove("hidden");
+    var savedSession=null;
+    try{savedSession=JSON.parse(
+      localStorage.getItem("bj_session")||"null")}catch(e){}
+    if(savedSession&&savedSession.code===code&&savedSession.name){
+      $("bjName").value=savedSession.name;
+      showBanner("偵測到你在21點房間 "+code+
+        " 的座位，正在自動回到座位…");
+      setTimeout(function(){
+        if(BJ.role==null&&!$("blackjack").classList.contains("hidden"))
+          bjJoinRoom(code,false);
+      },700);
+    }else{
+      setTimeout(function(){
+        if(!$("bjName").value)$("bjName").focus();
+      },300);
+    }
+  }
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",bjInit);
+else bjInit();
+})();
 </script>
 </body>
 </html>
