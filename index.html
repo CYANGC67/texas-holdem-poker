@@ -7508,9 +7508,9 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
     </div>
     <div class="lobby-zone lobby-zone-darkchess" id="lobbyDarkchessZone">
       <div class="lobby-zone-head"><h2>♟️ 暗棋連吃版</h2><span>2 人・連吃蓋子也吃・吃不了就停</span><button type="button" id="dcRulesBtnLobby" class="ghost sv-rules-btn" aria-haspopup="dialog" title="暗棋連吃版規則">📖 規則</button></div>
-      <p class="dc-entry-desc">2 人暗棋，4×8 棋盤紅黑各 16 子蓋著擺滿，翻子決定陣營。吃子可以<b>連吃</b>，連<b>蓋著的子都能吃</b>——翻開判定：敵子吃得下就吃掉繼續連，<b>同色或吃不了就停</b>；不想吃也可以按「結束連吃」停下。兵吃帥、炮隔一子跳吃。</p>
+      <p class="dc-entry-desc">2 人暗棋，4×8 棋盤紅黑各 16 子蓋著擺滿，翻子決定陣營。<b>第一吃就可直接吃蓋子</b>，不用先吃明子才能連吃——翻開判定：敵子吃得下就吃掉進入連吃繼續，<b>同色或吃不了就停</b>換對方；不想吃也可以按「結束連吃」停下。兵吃帥、炮隔恰好一子跳吃（距離不限）。</p>
       <button id="darkchessBtn" class="mode-btn darkchess-entry"><b>♟️ 進入暗棋連吃版</b><span>單機打電腦・朋友連線 2 人</span></button>
-      <div class="dc-feat-row"><span class="dc-feat">🔥 連吃蓋子也吃</span><span class="dc-feat">🛑 吃不了／同色就停</span><span class="dc-feat">✋ 不想吃可停</span><span class="dc-feat">🤖 電腦難度可選</span><span class="dc-feat">🏆 結算貼 LINE</span></div>
+      <div class="dc-feat-row"><span class="dc-feat">🔥 第一吃就可吃蓋子</span><span class="dc-feat">🛑 吃不了／同色就停</span><span class="dc-feat">✋ 不想吃可停</span><span class="dc-feat">🤖 電腦難度可選</span><span class="dc-feat">🏆 結算貼 LINE</span></div>
     </div>
     <div class="lobby-zone lobby-zone-poker" id="lobbyPokerZone">
       <div class="lobby-zone-head"><h2>🃏 德州撲克</h2><span>現金桌・錦標賽・朋友連線</span></div>
@@ -7684,9 +7684,9 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
     </div>
     </div>
     <div class="latest-update" id="lobbyNote">
-<h2>最新更新 v2026.12.22.4</h2>
+<h2>最新更新 v2026.12.22.5</h2>
 <ul>
-<li>♟️ <b>新增第十個遊戲「暗棋連吃版」</b>：大廳自己一個入口。2 人對戰，4×8 棋盤紅黑各 16 子（帥／將 1、仕／士 2、相／象 2、俥／車 2、傌／馬 2、炮／包 2、兵／卒 5）蓋著隨機擺滿，輪流翻子或移動，<b>第一個翻開的顏色決定陣營</b>。大小帥將＞仕士＞相象＞俥車＞傌馬＞炮包＞兵卒（同級可互吃），<b>兵卒可吃帥將、帥將不可吃兵卒</b>，炮包隔一個子跳吃、不限大小。<b>連吃</b>：吃子後同一子可繼續連吃，連<b>蓋著的子都能吃</b>——翻開判定，敵子吃得下就吃掉續連，<b>同色或吃不了就停</b>（該子翻開留原地、換對方）；連吃中<b>不想吃也可以停</b>，有明顯的「結束連吃」按鈕。子被吃光或無路可走判輸，連續 60 步無吃子無翻子判和。單機打電腦（簡單／普通／困難，電腦會算連吃期望）、朋友連線 2 人邀請連結免註冊，附規則說明、聊天丟表情、被吃子列表、勝場紀錄、結算複製 LINE。</li>
+<li>♟️ <b>暗棋連吃版修正</b>：<b>第一吃就可直接吃蓋子</b>，不用先吃一顆翻開的才能連吃——自己已翻開的子可直接吃相鄰蓋子，<b>炮／包也可直接隔恰好一子跳吃蓋子</b>開始連吃；翻開判定：敵子吃得下就吃掉並進入連吃繼續，<b>同色或吃不了就停</b>、該子翻開留在原地換對方（這次嘗試算用掉回合）。同時修好<b>炮／包有時連吃不了</b>：炮台與目標之間有空格、距離較遠時（中間恰好一子）現在也正確高亮可吃，第一跳與連吃都適用。其他規則不變：不想吃可按「結束連吃」停、兵吃帥帥不吃兵、同級可互吃、連續 60 步無吃子無翻子判和。朋友請同版 v2026.12.22.5 再開房。</li>
 </ul>
     </div>
   </section>
@@ -8659,7 +8659,7 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
       <div class="yz-mode-grid">
         <div class="yz-mode">
           <h3>🤖 單機打電腦</h3>
-          <p class="note" style="margin-top:0">2 人對戰，4×8 棋盤紅黑各 16 子蓋著擺滿。輪流翻子或移動，翻到什麼顏色你就是那一方。吃子可以<b>連吃</b>，連蓋著的子都能吃——翻開判定，吃不了或同色就停；不想吃也可以按「結束連吃」停下。</p>
+          <p class="note" style="margin-top:0">2 人對戰，4×8 棋盤紅黑各 16 子蓋著擺滿。輪流翻子或移動，翻到什麼顏色你就是那一方。<b>第一吃就可直接吃蓋子</b>進入連吃，翻開判定：吃不了或同色就停換對方；不想吃也可以按「結束連吃」停下。</p>
           <label for="dcBotLevel">電腦難度</label>
           <select id="dcBotLevel">
             <option value="easy">簡單（亂翻亂吃，連吃常亂停）</option>
@@ -8685,8 +8685,8 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
         <summary>暗棋連吃版規則（簡版，完整版按上方「📖 規則」）</summary>
         <p><b>棋盤</b>：2 人，4×8 共 32 格，紅黑各 16 子（帥／將 1、仕／士 2、相／象 2、俥／車 2、傌／馬 2、炮／包 2、兵／卒 5）全部蓋著隨機擺滿。</p>
         <p><b>回合</b>：輪流<b>翻一子</b>，或移動自己已翻開的子上下左右一格（空格移動、或吃相鄰敵子）。第一個翻開的顏色決定翻者陣營，另一人是另一色。</p>
-        <p><b>大小</b>：帥將＞仕士＞相象＞俥車＞傌馬＞炮包＞兵卒，同級可互吃；<b>兵卒可吃帥將、帥將不可吃兵卒</b>。炮包吃子須<b>隔一個子跳吃</b>（炮台翻開蓋著都可）、不限大小，不能吃相鄰子；炮移動同一般子一格。</p>
-        <p><b>連吃</b>：吃掉一子後，同一子可在同一回合<b>繼續連吃</b>，連<b>蓋著的子也能吃</b>——嘗試吃蓋子時翻開判定：敵子且吃得下就吃掉並可繼續；<b>同色、或敵子但吃不了，就停</b>，該子翻開留在原地、換對方回合。連吃中<b>不想吃也可以停</b>，按明顯的「<b>結束連吃</b>」按鈕隨時停下。第一吃只能吃已翻開的敵子，連吃階段才可吃蓋子；翻子不連吃。</p>
+        <p><b>大小</b>：帥將＞仕士＞相象＞俥車＞傌馬＞炮包＞兵卒，同級可互吃；<b>兵卒可吃帥將、帥將不可吃兵卒</b>。炮包吃子須<b>隔恰好一個子跳吃</b>（炮台翻開蓋著都可，炮台與目標之間可有空格、距離不限）、不限大小，不能吃相鄰子；炮移動同一般子一格。</p>
+        <p><b>連吃</b>：<b>第一吃就可直接吃蓋子</b>，不用先吃一顆翻開的——自己明子吃相鄰蓋子、炮包隔恰好一子跳吃蓋子都可以；成功吃掉後同一子可在同一回合<b>繼續連吃</b>。嘗試吃蓋子時翻開判定：敵子且吃得下就吃掉並可繼續；<b>同色、或敵子但吃不了，就停</b>，該子翻開留在原地、換對方回合（算用掉回合）。連吃中<b>不想吃也可以停</b>，按明顯的「<b>結束連吃</b>」按鈕隨時停下。翻子不連吃；想翻被選子旁的蓋子而不是吃它，先點自己的子取消選取再點蓋子。</p>
         <p><b>勝負</b>：一方子全被吃光、或輪到他無子可翻也無子可走，判輸。連續 <b>60 步</b>無吃子無翻子判和棋，避免死局。</p>
       </details>
     </div>
@@ -9531,17 +9531,17 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
         <h3>每回合做一件事</h3>
         <div class="yz-rule-row"><span class="yz-rule-name">翻子</span><span>點一個蓋著的子翻開（不連吃）</span><span class="yz-rule-pts">翻一子</span></div>
         <div class="yz-rule-row"><span class="yz-rule-name">移動</span><span>自己的明子上下左右移動一格到空格</span><span class="yz-rule-pts">走一格</span></div>
-        <div class="yz-rule-row"><span class="yz-rule-name">吃子</span><span>吃相鄰的敵方明子（炮包除外，見下）</span><span class="yz-rule-pts">可連吃</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">吃子</span><span>吃相鄰敵方明子，或<b>直接吃相鄰蓋子</b>（翻開判定）；炮包隔恰好一子跳吃明子或蓋子</span><span class="yz-rule-pts">可連吃</span></div>
         <h3>大小關係</h3>
         <p><b>帥將 ＞ 仕士 ＞ 相象 ＞ 俥車 ＞ 傌馬 ＞ 炮包 ＞ 兵卒</b>，同級可互吃。特別規則：<b>兵／卒可以吃帥／將，但帥／將不能吃兵／卒</b>，帥將旁邊有蓋子要小心。</p>
         <h3>炮／包</h3>
-        <p>炮包吃子必須<b>隔恰好一個子（炮台）跳過去吃</b>，炮台翻開或蓋著都可以當；跳吃<b>不限大小</b>，連帥將都能吃。炮包<b>不能吃相鄰的子</b>，移動跟一般子一樣走一格到空格。</p>
+        <p>炮包吃子必須<b>隔恰好一個子（炮台）跳過去吃</b>，炮台翻開或蓋著都可以當，<b>炮台與目標之間可以有空格、距離不限</b>（中間恰好一子）；跳吃<b>不限大小</b>，連帥將都能吃。炮包<b>不能吃相鄰的子</b>，移動跟一般子一樣走一格到空格。<b>第一跳就可跳吃蓋子</b>開始連吃，翻開是同色就停、該子翻開留在原地換對方。</p>
         <h3>🔥 連吃（本版重點）</h3>
-        <p>吃掉一子後，<b>同一子可以在同一回合繼續連吃</b>，一路吃下去。連吃時<b>蓋著的子也能吃</b>：相鄰蓋子可直接嘗試吃，炮包連吃同樣隔一子跳吃蓋子。嘗試吃蓋子時<b>翻開判定</b>：</p>
+        <p><b>不用先吃明子：第一吃就可直接吃蓋子</b>——自己明子吃相鄰蓋子、炮包隔恰好一子跳吃蓋子，成功就進入連吃；吃掉明子後也一樣，<b>同一子可以在同一回合繼續連吃</b>，一路吃下去。嘗試吃蓋子時<b>翻開判定</b>：</p>
         <div class="yz-rule-row"><span class="yz-rule-name">敵子・吃得下</span><span>吃掉它，可以繼續連吃（兵吃帥、炮跳吃不限大小都算吃得下）</span><span class="yz-rule-pts">繼續連</span></div>
-        <div class="yz-rule-row"><span class="yz-rule-name">同色子</span><span>自己人！該子翻開留在原地，連吃結束</span><span class="yz-rule-pts">停</span></div>
-        <div class="yz-rule-row"><span class="yz-rule-name">敵子・吃不了</span><span>比自己大、或帥將碰到兵卒：該子翻開留在原地，連吃結束</span><span class="yz-rule-pts">停</span></div>
-        <p>連吃中<b>不想吃也可以停</b>：畫面有明顯的「<b>✋ 結束連吃</b>」按鈕，隨時按就停下換對方，不強迫吃蓋子。注意：<b>第一吃只能吃已翻開的敵子</b>，連吃階段才可以吃蓋子；翻子不觸發連吃；連吃中只能吃子或結束，不能移動到空格。</p>
+        <div class="yz-rule-row"><span class="yz-rule-name">同色子</span><span>自己人！該子翻開留在原地，連吃結束換對方</span><span class="yz-rule-pts">停</span></div>
+        <div class="yz-rule-row"><span class="yz-rule-name">敵子・吃不了</span><span>比自己大、或帥將碰到兵卒：該子翻開留在原地，連吃結束換對方</span><span class="yz-rule-pts">停</span></div>
+        <p>連吃中<b>不想吃也可以停</b>：畫面有明顯的「<b>✋ 結束連吃</b>」按鈕，隨時按就停下換對方，不強迫吃蓋子。注意：<b>第一吃吃蓋子失敗（同色或吃不了）算用掉回合</b>；翻子不觸發連吃；連吃中只能吃子或結束，不能移動到空格。選了自己的子後，紫色「？」蓋子是直接吃、其他蓋子是翻子；想翻紫色那顆，先點自己的子取消選取再點它。</p>
         <h3>勝負與和棋</h3>
         <p>一方子<b>全被吃光</b>判輸；輪到某方<b>無子可翻也無子可走</b>（無任何合法行動）判輸。連續 <b>60 步</b>沒有吃子也沒有翻子，判<b>和棋</b>避免死局（吃子或翻子會重置計數，畫面會顯示目前步數）。</p>
         <h3>其他</h3>
@@ -9721,7 +9721,7 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
   <div class="emoji-wheel hidden" id="emojiWheel" role="dialog" aria-label="表情轉盤"></div>
  <div class="outs-pop hidden" id="outsPop" role="dialog" aria-label="完整 Outs 清單"></div>
 <div class="heartbeat-fx" id="heartbeatFx" aria-hidden="true"></div>
-<div class="version-tag" aria-hidden="true">v2026.12.21.16</div>
+<div class="version-tag" aria-hidden="true">v2026.12.22.5</div>
 <script>
 /* PeerJS 1.5.4 (MIT License) — inlined so this single HTML file is
    self-contained and can be deployed to any static host as-is. */
@@ -9737,7 +9737,7 @@ body.perf-mode .dc-disc-anim,body.perf-mode .dc-cell-chain{animation:none}
 "use strict";
 /* ================= Constants ================= */
 var MAX_PLAYERS=9; /* physical seats on the table; room maxPlayers (6-9) caps who sits */
-var APP_VERSION="v2026.12.22.4";
+var APP_VERSION="v2026.12.22.5";
 /* v2026.12.21.15: local records must survive every app update.
    All record keys are FIXED strings (never derived from APP_VERSION)
    and nothing clears storage on a version change. As a second line
@@ -45164,16 +45164,18 @@ else bjInit();
 })();
 </script>
 <script>
-/* ================= v2026.12.22.4: 暗棋連吃版 (Dark Chess) =====
+/* ================= v2026.12.22.5: 暗棋連吃版 (Dark Chess) =====
    Tenth game, independent module like Old Maid / Blackjack:
    own lobby zone + button, own screen, own PeerJS namespace
    (dz-darkchess-<code>), host-authoritative, 2 players.
    Banqi on a 4x8 board, red/black 16 pieces each face down.
-   First flip decides colours. 連吃 (chain capture): after a
-   capture the same piece may keep capturing in the same turn,
-   including face-down pieces — a face-down target is revealed:
-   enemy + capturable = eaten, keep chaining; same colour or
-   not capturable = it stays revealed, chain ends, turn passes.
+   First flip decides colours. 連吃 (chain capture): the FIRST
+   capture may already eat a face-down piece (adjacent, or a
+   cannon jump over exactly one screen at any distance) — no
+   need to eat a face-up piece first. A face-down target is
+   revealed: enemy + capturable = eaten, enter/keep chaining;
+   same colour or not capturable = it stays revealed, chain
+   ends, turn passes (the attempt uses up the turn).
    The player may also press 結束連吃 any time to stop.
    Privacy: face-down identities live only on the host; every
    view (host included) is sanitised, and the bot AI only ever
@@ -45210,12 +45212,16 @@ function dcInBoard(r,c){return r>=0&&r<4&&c>=0&&c<8}
 var DC_DIRS=[[-1,0],[1,0],[0,-1],[0,1]];
 function dcIsDown(cell){return !!cell&&(cell.down===true||!cell.faceUp)}
 /* Targets for the face-up piece at idx.
-   chainMode=false (first action): move to empty, eat adjacent
-     face-up enemy (cannon: jump one screen to face-up enemy,
-     any rank; cannon never eats adjacent).
-   chainMode=true （連吃）: captures only — face-up enemy as
-     above, plus face-down pieces as "gamble" targets
-     (adjacent, or cannon jump over one screen). */
+   chainMode=false (first action): move to adjacent empty, eat
+     adjacent face-up enemy, OR directly eat an adjacent
+     face-down piece ("gamble", revealed and judged) — the
+     first capture does not need a face-up victim first.
+     Cannon: move one step; capture by jumping over exactly
+     one screen at ANY distance (empty squares before/after
+     the screen are ignored) onto a face-up enemy (any rank)
+     or a face-down gamble target; never eats adjacent.
+   chainMode=true （連吃）: captures only (eat + gamble as
+     above), no moves. */
 function dcTargets(board,idx,chainMode){
   var piece=board[idx],out=[];
   if(!piece||dcIsDown(piece))return out;
@@ -45225,26 +45231,32 @@ function dcTargets(board,idx,chainMode){
     if(!dcInBoard(r1,c1))return;
     var i1=r1*8+c1,cell=board[i1];
     if(piece.rank===2){ /* cannon / 包 */
-      if(!cell){
-        if(!chainMode)out.push({to:i1,kind:"move"});
-        return;
-      }
-      /* cell is the screen; look one step beyond */
-      var r2=r1+d[0],c2=c1+d[1];
-      if(!dcInBoard(r2,c2))return;
-      var i2=r2*8+c2,target=board[i2];
-      if(!target)return;
-      if(dcIsDown(target)){
-        if(chainMode)out.push({to:i2,kind:"gamble"});
-      }else if(target.color!==piece.color){
-        out.push({to:i2,kind:"eat"});
+      if(!cell&&!chainMode)out.push({to:i1,kind:"move"});
+      /* Scan the whole ray: the first occupied square is the
+         screen, the second occupied square is the only
+         capture target. (v.4 only checked distance exactly 2,
+         so a screen/target with empty squares between could
+         never be eaten — "有時候連吃不了".) */
+      var occupied=0,rr=r,cc=c;
+      while(true){
+        rr+=d[0];cc+=d[1];
+        if(!dcInBoard(rr,cc))break;
+        var target=board[rr*8+cc];
+        if(!target)continue;
+        occupied++;
+        if(occupied===1)continue; /* the screen */
+        if(dcIsDown(target))
+          out.push({to:rr*8+cc,kind:"gamble"});
+        else if(target.color!==piece.color)
+          out.push({to:rr*8+cc,kind:"eat"});
+        break;
       }
       return;
     }
     if(!cell){
       if(!chainMode)out.push({to:i1,kind:"move"});
     }else if(dcIsDown(cell)){
-      if(chainMode)out.push({to:i1,kind:"gamble"});
+      out.push({to:i1,kind:"gamble"});
     }else if(cell.color!==piece.color&&
              dcCanEat(piece.rank,cell.rank)){
       out.push({to:i1,kind:"eat"});
@@ -45317,12 +45329,20 @@ function dcThreatened(board,idx){
        cell.rank!==2&&dcCanEat(cell.rank,piece.rank)){
       found=true;return;
     }
-    if(!cell)return;
-    var r2=r1+d[0],c2=c1+d[1];
-    if(!dcInBoard(r2,c2))return;
-    var beyond=board[r2*8+c2];
-    if(beyond&&!dcIsDown(beyond)&&beyond.color!==piece.color&&
-       beyond.rank===2)found=true;
+    /* enemy cannon: exactly one screen between it and us,
+       at any distance (empty squares ignored) */
+    var occupied=0,rr=r,cc=c;
+    while(true){
+      rr+=d[0];cc+=d[1];
+      if(!dcInBoard(rr,cc))break;
+      var beyond=board[rr*8+cc];
+      if(!beyond)continue;
+      occupied++;
+      if(occupied===1)continue; /* the screen */
+      if(!dcIsDown(beyond)&&beyond.color!==piece.color&&
+         beyond.rank===2)found=true;
+      break;
+    }
   });
   return found;
 }
@@ -45452,6 +45472,12 @@ function dcBotChoose(board,captured,myColor,level,chainIdx,quietSteps){
       if(t.kind==="eat"){
         actions.push({type:"move",from:from,to:t.to,kind:"eat",
           score:eatScore(from,t.to)+4});
+      }else if(t.kind==="gamble"){
+        /* first capture straight into a face-down piece,
+           judged by the same EV as a chain gamble */
+        actions.push({type:"move",from:from,to:t.to,kind:"gamble",
+          score:dcGambleEV(board,captured,myColor,cell.rank,
+            cell.rank===2)+pressBonus-stallBonus});
       }else{
         var sim=board.slice();sim[t.to]=cell;sim[from]=null;
         var score=2-dangerPenalty(sim,t.to,cell.rank)+stallBonus;
@@ -45500,7 +45526,7 @@ function dcBotChoose(board,captured,myColor,level,chainIdx,quietSteps){
   if(level==="easy"){
     var weighted=[];
     actions.forEach(function(a){
-      var w=a.kind==="eat"?3:a.type==="flip"?2:1;
+      var w=a.kind==="eat"?3:(a.kind==="gamble"||a.type==="flip")?2:1;
       for(var i=0;i<w;i++)weighted.push(a);
     });
     return weighted[Math.floor(Math.random()*weighted.length)];
@@ -45641,7 +45667,7 @@ function dcStartRound(){
   S.lastAction="第 "+S.roundNo+" 場開始！紅黑各 16 子蓋著擺滿棋盤，"+
     dcCurrent().name+" 先翻一子——翻到什麼顏色，你就是那一方！";
   dcSysChat("♟️ 暗棋連吃版第 "+S.roundNo+" 場開始，"+
-    dcCurrent().name+" 先翻子定陣營。吃子可以連吃，連蓋子都能吃！");
+    dcCurrent().name+" 先翻子定陣營。第一吃就可直接吃蓋子連吃！");
   S.seq++;S.event="start";
   return true;
 }
@@ -45751,18 +45777,46 @@ function dcDoMove(p,from,to){
     if(S.phase==="playing"){S.seq++;S.event="move"}
     return true;
   }
-  /* capture a face-up enemy */
+  /* capture: face-up enemy, or first capture straight into a
+     face-down piece (gamble — reveal and judge, same as chain) */
   var victim=S.board[to];
+  if(target.kind==="gamble"){
+    victim.faceUp=true;
+    var capturable=piece.rank===2?true
+      :dcCanEat(piece.rank,victim.rank);
+    if(victim.color===p.color||!capturable){
+      S.quietSteps=0;
+      S.lastMove={from:from,to:to,kind:"gamble-fail",
+        piece:{color:piece.color,rank:piece.rank},
+        victim:{color:victim.color,rank:victim.rank},
+        chainCount:0};
+      p.lastAct="直接吃蓋子翻到"+
+        dcPieceLabel(victim.color,victim.rank)+"，停";
+      var failNote=p.name+" 直接吃蓋子，翻開是"+
+        dcPieceLabel(victim.color,victim.rank)+
+        (victim.color===p.color?"——自己人！":"——吃不了！")+
+        "該子翻開留在原地，換對方回合。";
+      dcSysChat("🛑 "+failNote);
+      dcPassTurn(failNote);
+      if(S.phase==="playing"){S.seq++;S.event="gamblefail"}
+      return true;
+    }
+  }
   S.board[to]=piece;S.board[from]=null;
   S.captured[victim.color].push(victim.rank);
   p.captures++;S.quietSteps=0;
-  S.lastMove={from:from,to:to,kind:"eat",
+  S.lastMove={from:from,to:to,
+    kind:target.kind==="gamble"?"gamble-eat":"eat",
     piece:{color:piece.color,rank:piece.rank},
     victim:{color:victim.color,rank:victim.rank},chainCount:1};
   p.lastAct=dcPieceLabel(piece.color,piece.rank)+" 吃"+
     dcPieceLabel(victim.color,victim.rank);
-  var note=p.name+" 用"+dcPieceLabel(piece.color,piece.rank)+" 吃掉"+
-    dcPieceLabel(victim.color,victim.rank)+"！";
+  var note=target.kind==="gamble"
+    ?p.name+" 直接吃蓋子賭中了："+
+      dcPieceLabel(piece.color,piece.rank)+" 吃掉"+
+      dcPieceLabel(victim.color,victim.rank)+"！"
+    :p.name+" 用"+dcPieceLabel(piece.color,piece.rank)+" 吃掉"+
+      dcPieceLabel(victim.color,victim.rank)+"！";
   if(dcRemaining(victim.color)===0){
     S.lastAction=note;
     dcFinishRound(p,"對方的子全被吃光了。");
@@ -46002,7 +46056,8 @@ function dcBoardHtml(view,myTurn){
     }else if(cell.down){
       cls+=" dc-cell-down";
       label="蓋著的棋子"+(targetKind[i]==="gamble"
-        ?"（連吃可吃：吃不了或同色就停）"
+        ?"（可直接吃蓋子：翻開判定，敵子吃得下就吃掉續連，"+
+          "同色或吃不了就停換對方）"
         :myTurn&&!view.chain?"（點一下翻開）":"");
       inner='<span class="dc-disc dc-disc-down" aria-hidden="true">'+
         '<span class="dc-down-glyph">棋</span></span>';
@@ -46083,10 +46138,12 @@ function dcActionHtml(view,myTurn){
           ?dcPieceLabel(selPiece.color,selPiece.rank):"棋子")+
         "</b>：點高亮格子移動／吃子"+
         (targets.length?"":"（這子目前沒路可走，換一子或翻蓋子）")+
-        "；點蓋子可改成翻子。</div>";
+        "；紫色「？」蓋子是<b>直接吃蓋子</b>（翻開判定，"+
+        "同色或吃不了就換對方），點其他蓋子翻子；"+
+        "想翻紫色那顆，先點自己的子取消選取。</div>";
     }else{
       html+='<div class="dc-action-label">輪到你：點自己的子移動／吃子'+
-        "（吃子後可<b>連吃</b>，連蓋子都能吃），或點蓋子翻子。</div>";
+        "（<b>第一吃就可直接吃蓋子</b>，吃子後可連吃），或點蓋子翻子。</div>";
     }
   }else{
     html+='<div class="dc-action-label">等 <b>'+
@@ -46183,7 +46240,7 @@ function dcRender(){
     }else if(myTurn){
       bannerSub=!me||!me.color
         ?"點蓋子翻開決定陣營"
-        :"翻子、移動或吃子；吃子後可連吃（蓋子也能吃）";
+        :"翻子、移動或吃子；第一吃就可吃蓋子，吃子後可連吃";
     }else{
       bannerSub="蓋子剩 "+view.downCount+" 個・已下 "+
         view.moveCount+" 步";
@@ -46935,7 +46992,7 @@ function dcInit(){
     dcCopyText("♟️ 暗棋連吃版開桌啦！\n"+
       "點連結、輸入名字就能加入，不用註冊：\n"+dcInviteUrl()+
       "\n・2 人對戰，紅黑各 16 子蓋著擺滿 4×8 棋盤，翻子定陣營"+
-      "\n・吃子可以連吃，連蓋著的子都能吃：吃不了或同色就停"+
+      "\n・第一吃就可直接吃蓋子連吃（炮隔恰好一子跳吃蓋子也可以）：吃不了或同色就停換對方"+
       "\n・不想吃也可以按「結束連吃」停下；兵吃帥、炮隔一跳吃"+
       "\n⚠️ 之前開過舊版的，先強制重新整理確認是 "+APP_VERSION+
       " 再點連結。",
